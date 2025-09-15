@@ -1,0 +1,1688 @@
+<!--表单头部-->
+<link rel="stylesheet" href="../../css/form-newbornRecord.css">
+<div class="panel panel-default form-header">
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-lg-6 col-md-6 col-sm-6 text-left">
+                <button class="btn btn-normal">新生儿记录</button>
+                <a class="btn btn-default" href="?seal&1">母子印章</a>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-6 text-right">
+                <button class="btn btn-default" id="saveHtml">保存</button>
+                <a href="javascript:PrintT(1)" class="btn btn-default" data-options="iconCls:'icon-print'">预览</a>
+                <a href="javascript:PrintT(0)" class="btn btn-default" data-options="iconCls:'icon-print'">打印</a>
+            </div>
+        </div>
+    </div>
+</div>
+<!--表单内容区域-->
+<div class="form-content panel panel-default" style="border-top:none;width:1200px;" id="outBox">
+    <style>
+
+        .illNessCheckStyle {
+            vertical-align: middle;
+        }
+
+        #ExceptionalCase {
+            margin-left: 15px;
+        }
+
+        .box1 .footer {
+            display: flex;
+            float: right;
+            padding: 11px 18px 20px 0;
+        }
+
+        .jiaoyin {
+            margin-right: 12px;
+        }
+        /* .open{
+            display: none;
+        } */
+
+
+        /*伍刚样式开始*/
+        body {
+            font-family: 'Microsoft YaHei', arial, tahoma, \5b8b\4f53, sans-serif;
+            font-size: 14px;
+            line-height: 1.42857143;
+            color: #333;
+            background-color: #fff;
+        }
+
+        .wg_titleTop {
+            font-size: 20px;
+            text-align: center;
+            height: 40px;
+            line-height: 40px;
+            margin: 0;
+            border-bottom: 1px solid #DDDDDD;
+        }
+
+        .wg_table_tr {
+            height: 40px;
+        }
+
+        .wg_table_tr_ext {
+            height: 20px;
+        }
+
+        .wg_patientinfo_div {
+            padding-bottom: 15px;
+            border-bottom: 1px solid #dddddd;
+        }
+
+        .wg_patientinfo_table {
+            margin-left: 8px;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        .wg_patientinfo_table_td_titel {
+            width: 92px;
+            text-align: right;
+            color: #4A4A4A;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .wg_patientinfo_table_td_titel_ext {
+            width: 50px;
+        }
+
+        .wg_patientinfo_table_td_context {
+        }
+
+        .wg_patientinfo_table_td_span {
+            border-bottom: 1px solid;
+            width: 130px;
+            float: left;
+        }
+
+        .wg_patientinfo_table_td_input {
+            border-top: none;
+            border-left: none;
+            border-right: none;
+            border-bottom: 1px solid;
+        }
+
+        label {
+            font-weight: normal;
+        }
+
+        .wg_rushi_input {
+            width: 800px;
+            border-top: none;
+            border-left: none;
+            border-right: none;
+            border-bottom: 1px solid;
+        }
+
+        .wg_rs_table_td_titel_ext {
+            width: 76px;
+        }
+
+        .wg_qianm {
+            margin-top: 10px;
+            height: 50px;
+            padding-left: 15px;
+        }
+    </style>
+    <p class="wg_titleTop">新生儿记录单</p>
+    <p style="margin-top: 15px; margin-left: 15px;" class="litleT">基本信息</p>
+    <div class="wg_patientinfo_div">
+        <table class="wg_patientinfo_table">
+            <tr class="wg_table_tr">
+                <td class="wg_patientinfo_table_td_titel wg_patientinfo_table_td_titel_ext">姓名：</td>
+                <td class="wg_patientinfo_table_td_context"><span id="PatientName" class="wg_patientinfo_table_td_span" style="width:96px;"></span></td>
+                <td class="wg_patientinfo_table_td_titel">床号：</td>
+                <td class="wg_patientinfo_table_td_context"><span id="BedName" class="wg_patientinfo_table_td_span" style="width:76px;"></span></td>
+                <td class="wg_patientinfo_table_td_titel">住院号：</td>
+                <td class="wg_patientinfo_table_td_context"><span id="InpatientNo" class="wg_patientinfo_table_td_span"></span></td>
+            </tr>
+            <tr class="wg_table_tr">
+                <td class="wg_patientinfo_table_td_titel">联系人姓名：</td>
+                <td class="wg_patientinfo_table_td_context"><input type="text" name="ContactsName" id="ContactsName" class="wg_patientinfo_table_td_input" style="width:140px;"></td>
+                <td class="wg_patientinfo_table_td_titel">与患者关系：</td>
+                <td class="wg_patientinfo_table_td_context">
+                    <select leipiplugins="select" name="ChildrenRelation" style="width: 75px; line-height: 28px; height: 28px;" orgdesc="与患者关系" id="ChildrenRelation">
+                        <option orgdesc="与患者关系" value="">请选择</option>
+                        <option orgdesc="与患者关系" value="母子">母子</option>
+                        <option orgdesc="与患者关系" value="母女">母女</option>
+                        <option orgdesc="与患者关系" value="未定">未定</option>
+                    </select>
+                </td>
+                <td class="wg_patientinfo_table_td_titel">出生时间：</td>
+                <td class="wg_patientinfo_table_td_context"><input type="datetime-local" orgdesc="日期" value="" orgtype="datetime" title="date" name="TimeOfBirth" style="text-align: left; width: 175px; height: 24px;" class="wg_patientinfo_table_td_input" id="TimeOfBirth"></td>
+            </tr>
+            <tr class="wg_table_tr">
+                <td class="wg_patientinfo_table_td_titel">性别：</td>
+                <td class="wg_patientinfo_table_td_context">
+                    <label style="margin-right: 15px;" class="chosesex"><input type="radio" name="sex" value="1">男</label>
+                    <label style="margin-right: 15px;" class="chosesex"><input type="radio" name="sex" id="nv" value="2">女</label>
+                    <label class="chosesex"><input type="radio" name="sex" value="0">性别不详</label>
+                </td>
+                <td class="wg_patientinfo_table_td_titel wg_patientinfo_table_td_titel_ext">胎龄：</td>
+                <td class="wg_patientinfo_table_td_context">
+                    <input type="text" class="wg_patientinfo_table_td_input" name="GestationalAgeWeek" style="width: 25px;" id="GestationalAgeWeek">
+                    <span>周+</span>
+                    <input type="text" class="wg_patientinfo_table_td_input" name="GestationalAgeDay" style="width: 25px;" id="GestationalAgeDay">
+                    <span>天</span>
+                </td>
+                <td class="wg_patientinfo_table_td_titel">出生体重：</td>
+                <td class="wg_patientinfo_table_td_context"><input type="text" class="wg_patientinfo_table_td_input" name="Weigth" id="Weigth" style="width:50px;">公斤</td>
+            </tr>
+            <tr class="wg_table_tr">
+                <td class="wg_patientinfo_table_td_titel">分娩方式：</td>
+                <td class="wg_patientinfo_table_td_context">
+                    <select leipiplugins="select" name="ChildbirthMode" style="width: 140px; line-height: 28px; height: 28px;" orgdesc="分娩方式" id="ChildbirthMode">
+                        <option orgdesc="分娩方式" value="">请选择</option>
+                        <option orgdesc="分娩方式" value="自然分娩">自然分娩</option>
+                        <option orgdesc="分娩方式" value="吸引产">吸引产</option>
+                        <option orgdesc="分娩方式" value="低位产钳产">低位产钳产</option>
+                        <option orgdesc="分娩方式" value="中位产钳产">中位产钳产</option>
+                        <option orgdesc="分娩方式" value="吸引产+产钳产">吸引产+产钳产</option>
+                        <option orgdesc="分娩方式" value="臀位助产">臀位助产</option>
+                        <option orgdesc="分娩方式" value="臀抽">臀抽</option>
+                        <option orgdesc="分娩方式" value="内倒转">内倒转</option>
+                        <option orgdesc="分娩方式" value="碎胎">碎胎</option>
+                        <option orgdesc="分娩方式" value="剖宫产">剖宫产</option>
+                    </select>
+                </td>
+                <td class="wg_patientinfo_table_td_titel">接生者：</td>
+                <td class="wg_patientinfo_table_td_context"><select id="Midwife" class="selectpicker" data-live-search="true" multiple="multiple" data-none-selected-text title="请选择"></select></td>
+                <td class="wg_patientinfo_table_td_titel">记录者：</td>
+                <td class="wg_patientinfo_table_td_context"><select id="Recorder" class="selectpicker" data-live-search="true" multiple="multiple" data-none-selected-text title="请选择"></select></td>
+            </tr>
+        </table>
+    </div>
+    <!--<p style="margin-top: 15px; margin-left: 15px;" class="litleT">入室体检记录</p>
+    <div class="wg_patientinfo_div">
+        <table class="wg_patientinfo_table">
+            <tr class="wg_table_tr">
+                <td class="wg_patientinfo_table_td_titel wg_rs_table_td_titel_ext">一般情况：</td>
+                <td><input type="text" id="GeneralSituation" maxlength="10" class="wg_rushi_input"></td>
+                <td class="wg_patientinfo_table_td_titel wg_rs_table_td_titel_ext">头、五官：</td>
+                <td><input type="text" id="HeadFacial" maxlength="10" class="wg_rushi_input"></td>
+                <td class="wg_patientinfo_table_td_titel">心：</td>
+                <td><input type="text" id="Heart" maxlength="10" class="wg_rushi_input"></td>
+                <td class="wg_patientinfo_table_td_titel">肺：</td>
+                <td><input type="text" id="Lung" maxlength="10" class="wg_rushi_input"></td>
+            </tr>
+            <tr class="wg_table_tr">
+                <td class="wg_patientinfo_table_td_titel wg_rs_table_td_titel_ext">腹、脐：</td>
+                <td><input type="text" id="Abdomen" maxlength="10" class="wg_rushi_input"></td>
+                <td class="wg_patientinfo_table_td_titel wg_rs_table_td_titel_ext">四肢关节：</td>
+                <td><input type="text" id="JointExtremitie" maxlength="10" class="wg_rushi_input"></td>
+                <td class="wg_patientinfo_table_td_titel">肛、生殖器：</td>
+                <td><input type="text" id="AnalGenital" maxlength="10" class="wg_rushi_input"></td>
+                <td class="wg_patientinfo_table_td_titel">肤色：</td>
+                <td><input type="text" id="SkinColour" maxlength="10" class="wg_rushi_input"></td>
+            </tr>
+            <tr class="wg_table_tr">
+                <td class="wg_patientinfo_table_td_titel wg_rs_table_td_titel_ext">畸形：</td>
+                <td><input type="text" id="Malformation" maxlength="10" class="wg_rushi_input"></td>
+                <td class="wg_patientinfo_table_td_titel wg_rs_table_td_titel_ext">签名：</td>
+                <td><input type="text" id="DoctorAutograph" maxlength="10" class="wg_rushi_input"></td>
+            </tr>
+        </table>
+    </div>
+
+    <p style="margin-top: 15px; margin-left: 15px;" class="litleT">疾病诊断</p>
+    <div class="wg_patientinfo_div">
+        <table class="wg_patientinfo_table">
+            <tr class="wg_table_tr fenlei">
+                <td class="wg_patientinfo_table_td_titel wg_rs_table_td_titel_ext">分类：</td>
+                <td><input id='a1' type="checkbox" class="illNessCheckStyle" name="illNessType" value="1" /><label for="a1">正常儿</label></td>
+                <td><input id='a2' type="checkbox" class="illNessCheckStyle" name="illNessType" value="2" /><label for="a2">缺氧</label></td>
+                <td><input id='a3' type="checkbox" class="illNessCheckStyle" name="illNessType" value="3" /><label for="a3">产伤</label></td>
+                <td><input id='a4' type="checkbox" class="illNessCheckStyle" name="illNessType" value="4" /><label for="a4">感染</label></td>
+                <td><input id='a5' type="checkbox" class="illNessCheckStyle" name="illNessType" value="5" /><label for="a5">畸形</label></td>
+                <td><input id='a6' type="checkbox" class="illNessCheckStyle" name="illNessType" value="6" /><label for="a6">溶血病</label></td>
+                <td><input id='a7' type="checkbox" class="illNessCheckStyle" name="illNessType" value="7" /><label for="a7">其他</label></td>
+            </tr>
+            <tr class="wg_table_tr zhenduan">
+                <td class="wg_patientinfo_table_td_titel wg_rs_table_td_titel_ext">具体诊断：</td>
+                <td><input id='b1' type="checkbox" class="illNessCheckStyle" name="illNessType" value="1" /><label for="b1">早产</label></td>
+                <td><input id='b2' type="checkbox" class="illNessCheckStyle" name="illNessType" value="2" /><label for="b2">小样</label></td>
+                <td><input id='b3' type="checkbox" class="illNessCheckStyle" name="illNessType" value="3" /><label for="b3">过热</label></td>
+                <td><input id='b5' type="checkbox" class="illNessCheckStyle" name="illNessType" value="5" /><label for="b5">窒息</label></td>
+                <td colspan="5"><input id='b4' type="checkbox" class="illNessCheckStyle" name="illNessType" value="4" /><label for="b4">宫内窘迫</label></td>
+            </tr>
+            <tr class="wg_table_tr kajiemiao">
+                <td class="wg_patientinfo_table_td_titel wg_rs_table_td_titel_ext">卡介苗：</td>
+                <td><input id='c2' type="checkbox" class="illNessCheckStyle" name="illNessType" value="2" /><label for="c2">未种</label></td>
+                <td><input id='c1' type="checkbox" class="illNessCheckStyle" name="illNessType" value="1" /><label for="c1">已种</label></td>
+                <td><input id='c3' type="checkbox" class="illNessCheckStyle" name="illNessType" value="3" /><label for="c1">左上臂</label></td>
+                <td><input id='c4' type="checkbox" class="illNessCheckStyle" name="illNessType" value="4" /><label for="c1">右上臂</label></td>
+                <td><input id='c5' type="checkbox" class="illNessCheckStyle" name="illNessType" value="5" /><label for="c1">其他</label>
+            </tr>
+            <tr class="wg_table_tr yigan">
+                <td class="wg_patientinfo_table_td_titel wg_rs_table_td_titel_ext">乙肝疫苗：</td>
+                <td><input id='d2' type="checkbox" class="illNessCheckStyle" name="illNessType" value="2" /><label for="d2">未种</label></td>
+                <td><input id='d1' type="checkbox" class="illNessCheckStyle" name="illNessType" value="1" /><label for="d1">已种</label></td>
+                <td><input id='d3' type="checkbox" class="illNessCheckStyle" name="illNessType" value="3" /><label for="c1">左上臂</label></td>
+                <td><input id='d4' type="checkbox" class="illNessCheckStyle" name="illNessType" value="4" /><label for="c1">右上臂</label></td>
+                <td>
+                    <input id='d5' type="checkbox" class="illNessCheckStyle" name="illNessType" value="5" /><label for="c1">其他</label>
+                </td>
+            </tr>
+            <tr class="wg_table_tr wg_table_tr_ext zhiliao">
+                <td class="wg_patientinfo_table_td_titel wg_rs_table_td_titel_ext" rowspan="2" style="vertical-align: top;">主要治疗：</td>
+                <td><input id='e1' type="checkbox" class="illNessCheckStyle" name="illNessType" value="1" /><label for="e1">给氧</label></td>
+                <td><input id='e2' type="checkbox" class="illNessCheckStyle" name="illNessType" value="2" /><label for="e2">光疗</label></td>
+                <td><input id='e3' type="checkbox" class="illNessCheckStyle" name="illNessType" value="3" /><label for="e3">激素</label></td>
+                <td><input id='e4' type="checkbox" class="illNessCheckStyle" name="illNessType" value="4" /><label for="e4">温箱</label></td>
+                <td><input id='e5' type="checkbox" class="illNessCheckStyle" name="illNessType" value="5" /><label for="e5">换血</label></td>
+                <td><input id='e6' type="checkbox" class="illNessCheckStyle" name="illNessType" value="6" /><label for="e6">止血剂</label></td>
+                <td><input id='e7' type="checkbox" class="illNessCheckStyle" name="illNessType" value="7" /><label for="e7">输血</label></td>
+                <td><input id='e8' type="checkbox" class="illNessCheckStyle" name="illNessType" value="8" /><label for="e8">血浆</label></td>
+                <td><input id='e9' type="checkbox" class="illNessCheckStyle" name="illNessType" value="9" /><label for="e9">氨基酸</label></td>
+                <td><input id='e10' type="checkbox" class="illNessCheckStyle" name="illNessType" value="10" /><label for="e10">鼻饲</label></td>
+            </tr>
+            <tr class="wg_table_tr wg_table_tr_ext zhiliao">
+                <td><input id='e11' type="checkbox" class="illNessCheckStyle" name="illNessType" value="11" /><label for="e11">镇静剂</label></td>
+                <td><input id='e12' type="checkbox" class="illNessCheckStyle" name="illNessType" value="12" /><label for="e12">补碱</label></td>
+                <td><input id='e13' type="checkbox" class="illNessCheckStyle" name="illNessType" value="13" /><label for="e13">抗胆碱</label></td>
+                <td><input id='e14' type="checkbox" class="illNessCheckStyle" name="illNessType" value="14" /><label for="e14">补液</label></td>
+                <td><input id='e15' type="checkbox" class="illNessCheckStyle" name="illNessType" value="15" /><label for="e15">补钾</label></td>
+                <td><input id='e16' type="checkbox" class="illNessCheckStyle" name="illNessType" value="16" /><label for="e16">补钠</label></td>
+                <td><input id='e17' type="checkbox" class="illNessCheckStyle" name="illNessType" value="17" /><label for="e17">补钙</label></td>
+                <td><input id='e18' type="checkbox" class="illNessCheckStyle" name="illNessType" value="18" /><label for="e18">肝素</label></td>
+                <td><input id='e19' type="checkbox" class="illNessCheckStyle" name="illNessType" value="19" /><label for="e19">巴比妥</label></td>
+                <td><input id='e20' type="checkbox" class="illNessCheckStyle" name="illNessType" value="20" /><label for="e20">抗菌素</label></td>
+                <td><input id='e21' type="checkbox" class="illNessCheckStyle" name="illNessType" value="21" /><label for="e21">VITE</label></td>
+            </tr>
+        </table>
+    </div>-->
+
+    <p style="margin-top: 15px; margin-left: 15px;" class="litleT">病情交接</p>
+    <div class="wg_patientinfo_div">
+        <table class="wg_patientinfo_table">
+            <tr class="wg_table_tr fenlei">
+                <td class="wg_patientinfo_table_td_titel wg_rs_table_td_titel_ext">分类：</td>
+                <td><input id='a1' type="checkbox" class="illNessCheckStyle" name="illNessType" value="1" /><label for="a1">足月儿</label></td>
+                <td><input id='a2' type="checkbox" class="illNessCheckStyle" name="illNessType" value="2" /><label for="a2">早产儿</label></td>
+                <td><input id='a3' type="checkbox" class="illNessCheckStyle" name="illNessType" value="3" /><label for="a3">足月低体重儿</label></td>
+            </tr>
+            <tr class="wg_table_tr kajiemiao">
+                <td class="wg_patientinfo_table_td_titel wg_rs_table_td_titel_ext">疫苗接种：</td>
+                <td><input id='c2' type="checkbox" class="illNessCheckStyle" name="illNessType" value="2" /><label for="c2">乙肝疫苗</label></td>
+                <td colspan="2"><input id='c1' type="checkbox" class="illNessCheckStyle" name="illNessType" value="1" /><label for="c1">卡介苗</label></td>
+            </tr>
+            <tr class="wg_table_tr kajiemiao">
+                <td class="wg_patientinfo_table_td_titel wg_rs_table_td_titel_ext">特殊情况：</td>
+                <td colspan="3"><input type="text" id="GeneralSituation" class="wg_rushi_input"></td>
+            </tr>
+        </table>
+    </div>
+
+    <p style="margin-top: 15px; margin-left: 15px;" class="litleT">阿氏评分<button class="btn btn-default" style="margin-left:20px;" id="addAspf">新增</button></p>
+    <table class="table table-bordered" id="aspfTable">
+    </table>
+    <p style="margin-top: 15px; margin-left: 15px;" class="litleT">新生儿特殊情况及处理</p>
+    <div class="wg_patientinfo_div">
+        <table>
+            <tr>
+                <td colspan="6"><textarea name="ExceptionalCase" cols="180" id="ExceptionalCase" style="width: 96%;" rows="3" placeholder="请输入" ondblclick="dbClickModalObservation()"></textarea></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="text-align:right;width:90px;">
+                    交婴儿者：
+                </td>
+                <td style="width:100px;">
+                    <select id="HandOverChild" class="selectpicker" data-live-search="true" multiple="multiple" data-none-selected-text title="请选择"></select>
+                </td>
+                <td style="text-align:right;width:110px;">接婴儿者：</td>
+                <td style="width:80px;">
+                    <input style="width:80px;" type="text" id="MeetChild" maxlength="10">
+                </td>
+                <td style="width:50px;"></td>
+            </tr>
+        </table>
+
+    </div>
+
+    <!--<p style="margin-top: 15px; margin-left: 15px;" class="litleT">
+        24小时观察记录
+        <button class="btn btn-default" style="margin-left:20px;" id="addNotice">新增</button>
+    </p>
+    <table class="table table-bordered" id="newBornRecord">
+    </table>-->
+
+    <div class="wg_qianm">
+        <span style="display:none;">签名：</span>
+        <inpu type="text" class="active" name="Autograph" style="width: 150px; border: none; border-bottom: 1px solid; display:none;" id="Autograph">
+    </div>
+</div>
+<script type="text/javascript" src="../../js/lib/calendar.js"></script>
+<script type="text/javascript" src="../../js/lib/dateAlert.js"></script>
+<script type="text/javascript" src="../../js/table-tool.js"></script>
+<script type="text/javascript" src="../../js/jquery.select.js"></script>
+<script src="../../js/form/LodopFuncs.js"></script>
+<script type="text/javascript">
+    var { UserName, UserCode } = JSON.parse($main.getCookie('UserInfo'))
+    var OrgCode = $main.OrgIdOrgId().OrgCode
+    var queryData = {}
+    var NewbornAlbertScore = []
+    var NewbornObserRecord = []
+    var columnsA = [
+        {
+            title: '出生分钟',
+            field: 'BirthDate',
+            width: "15%"
+        },
+        {
+            title: '心跳(分)',
+            field: 'HeartBeat',
+            width: "10%",
+            formatter: 'getxt'
+        },
+        {
+            title: '呼吸情况',
+            field: 'BreathCondition',
+            width: "10%",
+            formatter: 'gethx'
+        },
+        {
+            title: '肌肉张力',
+            field: 'MuscleTension',
+            width: "10%",
+            formatter: 'getjr'
+        },
+        {
+            title: '弹足或插鼻反应',
+            field: 'ProjectileFoot',
+            width: "10%",
+            formatter: 'getfy'
+        },
+        {
+            title: '皮肤颜色',
+            field: 'SkinColor',
+            width: "10%",
+            formatter: 'getfs'
+        },
+        {
+            title: '总分',
+            field: 'TotalScore',
+            width: "10%"
+        },
+        {
+            title: '评估者',
+            field: 'Evaluator',
+            width: "10%"
+        },
+        {
+            title: '操作',
+            formatter: 'addBtn',
+            width: "15%"
+        }
+    ]
+    var columns = [
+        {
+            title: '时间',
+            field: 'RecordDate',
+            formatter: 'getTimeSort',
+            width: "12%"
+        },
+        {
+            title: '体温(℃)',
+            field: 'Temperature',
+            width: "5%"
+        },
+        {
+            title: '哭声',
+            field: 'Cry',
+            width: "5%"
+        },
+        {
+            title: '肤色',
+            field: 'SkinColour',
+            width: "5%"
+        },
+        {
+            title: '呼吸',
+            field: 'Breathe',
+            width: "5%"
+        },
+        {
+            title: '反应',
+            field: 'Reaction',
+            width: "5%"
+        },
+        {
+            title: '呕吐',
+            field: 'Vomit',
+            width: "5%"
+        },
+        {
+            title: '脐带',
+            field: 'UmbilicalCord',
+            width: "5%"
+        },
+        {
+            title: '小便',
+            field: 'Urine',
+            width: "5%"
+        },
+        {
+            title: '其他',
+            field: 'Other',
+            width: "25%"
+        },
+        {
+            title: '签名',
+            field: 'Autograph',
+            width: "13%"
+        },
+        {
+            title: '操作',
+            formatter: 'addBtn2',
+            width: "10%"
+        }
+    ]
+
+
+
+    $(function () {
+        //获取患者详情
+        var ajax1 = {
+            type: 'get',
+            callback: getPatientInfo,
+            url: `/PatientInfo/GetPatientDetailInfo?patientCode=${onePatient.PatientCode}`,
+        }
+        $ajax.request(ajax1);
+
+        $("#PatientName").text(onePatient.PatientName)
+        $("#BedName").text(onePatient.BedNo)
+        $("#newBornRecord").bootstrapTable(getTableOptions(columns));
+        $("#aspfTable").bootstrapTable(getTableOptions(columnsA));
+        //获取页面数据详情
+        var requestOption = {
+            type: 'get',
+            callback: getData,
+            url: `/api/NewbornRecord/GetNewbornRecord?patientCode=${onePatient.PatientCode}&orgCode=${OrgCode}`,
+            host: 3
+        };
+        $ajax.request(requestOption);
+    })
+
+    /**
+     * 弹出框 (病情观察模板)
+     */
+    function dbClickModalObservation() {
+        $.get('./modal-observation-measure.html', {}, function (ret) {
+            var modalOpt = {
+                type: 'normal',
+                session: 'text',
+                title: '病情观察模板',
+                content: ret,
+                toggleModal: false
+            };
+            $modal.init(modalOpt, function (obj) {
+                if (obj.type === 'comfirm') {
+                    $modal.toggle();
+                    var wholeData = $('#observationMeasureTable').bootstrapTable('getSelections');
+                    if (wholeData.length < 1)
+                        return [0].templateIntro
+                    var val = wholeData[0].templateIntro;
+                    $("#ExceptionalCase").val(val);
+                }
+            });
+        });
+    }
+
+    function getPatientInfo(ret) {
+        if (ret.Status == 1) {
+            $("#InpatientNo").text(ret.Data.InpatientNo)
+            $("#TimeOfBirth").val(ret.Data.BirthDate.replace(' ','T'))
+            $(":radio[name='sex'][value='" + ret.Data.Sex + "']").prop("checked", true)
+        }
+    }
+
+    function checkboxSetVal(dom, arrstr) {
+        if (arrstr == "" || arrstr == null) return;
+        var arrVal = arrstr.split(',');
+        var _labelList = $(dom).find('label')
+        _labelList.each(function () {
+            var labelVal = $(this).text();
+            if (arrVal.indexOf(labelVal) != -1) $(this).siblings('input').attr('checked', 'checked');
+        })
+    }
+    function getData(ret) {
+
+        var midwifeVal = "";    //接生者姓名
+        var recorderVal = "";   //记录者姓名
+        var handOverChildVal = ""; //交婴儿者姓名
+        var meetChildVal = "";  //接婴儿者姓名
+
+        $("#newBornRecord").bootstrapTable('removeAll');
+        $("#aspfTable").bootstrapTable('removeAll');
+
+        if (ret.Data) {
+            var ptNameArray = onePatient.PatientName.split("之");
+
+            checkboxSetVal('.fenlei', ret.Data.Classification);
+            checkboxSetVal('.zhenduan', ret.Data.SpecificDiagno);
+            checkboxSetVal('.zhiliao', ret.Data.PrimaryTreatment);
+            checkboxSetVal('.kajiemiao', ret.Data.BacillusGuerin);
+            checkboxSetVal('.yigan', ret.Data.HBVVaccine);
+            queryData = { ...ret.Data }
+            if (ret.Data.ContactsName == null || ret.Data.ContactsName == '')
+                $("#ContactsName").val(ptNameArray[0]);
+            else
+                $("#ContactsName").val(ret.Data.ContactsName);
+
+            if (ptNameArray.length == 2 && (ret.Data.ChildrenRelation == null || ret.Data.ChildrenRelation == '')) {
+                if (ptNameArray[1] == "子")
+                    $("#ChildrenRelation").val("母子");
+                else if (ptNameArray[1] == "女")
+                    $("#ChildrenRelation").val("母女");
+                else
+                    $("#ChildrenRelation").val(ret.Data.ChildrenRelation);
+            }
+            else
+                $("#ChildrenRelation").val(ret.Data.ChildrenRelation);
+
+            $("#GestationalAgeWeek").val(ret.Data.GestationalAgeWeek)
+            $("#GestationalAgeDay").val(ret.Data.GestationalAgeDay)
+            $("#Weigth").val(ret.Data.Weigth)
+            $("#ExceptionalCase").val(ret.Data.ExceptionalCase)
+            $("#Autograph").val(ret.Data.Autograph)
+            //$("#Midwife").val(ret.Data.Midwife)
+            //$("#Recorder").val(ret.Data.Recorder)
+            //$("#HandOverChild").val(ret.Data.HandOverChild)
+            $("#MeetChild").val(ret.Data.MeetChild)
+            midwifeVal = ret.Data.Midwife == null ? "" : ret.Data.Midwife;
+            recorderVal = ret.Data.Recorder == null ? "" : ret.Data.Recorder;
+            handOverChildVal = ret.Data.HandOverChild == null ? "" : ret.Data.HandOverChild;
+            //meetChildVal = ret.Data.MeetChild == null ? "" : ret.Data.MeetChild;
+
+            $("#ChildbirthMode").val(ret.Data.ChildbirthMode)
+            $("#GeneralSituation").val(ret.Data.GeneralSituation)
+            $("#HeadFacial").val(ret.Data.HeadFacial)
+            $("#Heart").val(ret.Data.Heart)
+            $("#Lung").val(ret.Data.Lung)
+            $("#Abdomen").val(ret.Data.Abdomen)
+            $("#JointExtremitie").val(ret.Data.JointExtremitie)
+            $("#AnalGenital").val(ret.Data.AnalGenital)
+            $("#SkinColour").val(ret.Data.SkinColour)
+            $("#Malformation").val(ret.Data.Malformation)
+            $("#DoctorAutograph").val(ret.Data.DoctorAutograph)
+            if (ret.Data.NewbornObserRecord) {
+                NewbornObserRecord = ret.Data.NewbornObserRecord
+
+                for (i = 0; i < ret.Data.NewbornObserRecord.length; i++) {
+                    $("#newBornRecord").bootstrapTable('insertRow', {
+                        index: i,
+                        row: ret.Data.NewbornObserRecord[i]
+                    });
+                }
+            }
+            if (ret.Data.NewbornAlbertScore) {
+                NewbornAlbertScore = ret.Data.NewbornAlbertScore;
+                for (j = 0; j < ret.Data.NewbornAlbertScore.length; j++) {
+                    $("#aspfTable").bootstrapTable('insertRow', {
+                        index: j,
+                        row: ret.Data.NewbornAlbertScore[j]
+                    });
+                }
+            }
+        }
+        //下拉数据加载
+        $.ajax({
+            type: 'get',
+            //url: $ajax.hosts[$ajax.DATA_HOST].BLUE_API_URL + "/UserInfo/GetAllUsersInfo?orgCode=" + OrgCode,
+            url: $ajax.hosts[$ajax.DATA_HOST].BLUE_API_URL + "/UserInfo/GetUserInfoByOrgCode?orgCode=" + OrgCode,
+            dataType: 'json',
+            success: function (datas) {//返回list数据并循环获取
+                var midwifeSelect = $("#Midwife");  //接生者
+                var recorderSelect = $("#Recorder");    //记录者
+                var handOverChildSelect = $("#HandOverChild");   //交婴儿者
+                var meetChild = $("#MeetChild");    //接婴儿者
+                for (var i = 0; i < datas.Data.length; i++) {
+                    var item = datas.Data[i];
+                    midwifeSelect.append("<option value='" + item.UserName + "'>" + item.UserName + "</option>");
+                    recorderSelect.append("<option value='" + item.UserName + "'>" + item.UserName + "</option>");
+                    handOverChildSelect.append("<option value='" + item.UserName + "'>" + item.UserName + "</option>");
+                    meetChild.append("<option value='" + item.UserName + "'>" + item.UserName + "</option>");
+                }
+
+                //var ss = "揭雅琴,余萍娟";//["揭雅琴", "余萍娟"]
+                //var ff = ss.split(',');
+                midwifeSelect.selectpicker({ width: 180 });
+                midwifeSelect.selectpicker('val', midwifeVal.split(','));
+                midwifeSelect.selectpicker('refresh');
+
+                recorderSelect.selectpicker({ width: 100 });
+                recorderSelect.selectpicker('val', recorderVal.split(','));
+                recorderSelect.selectpicker('refresh');
+
+                handOverChildSelect.selectpicker({ width: 100 });
+                handOverChildSelect.selectpicker('val', handOverChildVal.split(','));
+                handOverChildSelect.selectpicker('refresh');
+
+                meetChild.selectpicker({ width: 100 });
+                meetChild.selectpicker('val', meetChildVal.split(','));
+                meetChild.selectpicker('refresh');
+            }
+        });
+    }
+
+    function editInfoT(tag) {
+        $(tag).next().show()
+    }
+
+    function choseItem(tag, e) {
+        var e = e || window.event
+        e.preventDefault();
+        e.stopPropagation();
+        var a = $(tag).text()
+        $(tag).parents().prev().eq(0).val(a).blur()
+    }
+
+    function hasEditT(tag) {
+        $(tag).next().hide()
+    }
+
+    function getxt(v) {
+        if (v == 0) {
+            return '无'
+        } else if (v == 1) {
+            return '<100'
+        } else if (v == 2) {
+            return '>100'
+        } else {
+            return ''
+        }
+
+    }
+    function gethx(v) {
+        if (v == 0) {
+            return '无'
+        } else if (v == 1) {
+            return '浅，哭声小'
+        } else if (v == 2) {
+            return '佳，哭声响'
+        } else {
+            return ''
+        }
+
+    }
+    function getjr(v) {
+        if (v == 0) {
+            return '松弛'
+        } else if (v == 1) {
+            return '四肢屈曲'
+        } else if (v == 2) {
+            return '四肢活动'
+        } else {
+            return ''
+        }
+
+    }
+    function getfy(v) {
+        if (v == 0) {
+            return '无'
+        } else if (v == 1) {
+            return '微动蹙眼'
+        } else if (v == 2) {
+            return '哭、打嚏'
+        } else {
+            return ''
+        }
+
+    }
+    function getfs(v) {
+        if (v == 0) {
+            return '青紫苍白'
+        } else if (v == 1) {
+            return '体红肢紫'
+        } else if (v == 2) {
+            return '全身红'
+        } else {
+            return ''
+        }
+
+    }
+    function getCheckboxVal(dom) {
+        var _inputList = $(dom).find('input'),
+            _valArr = [];
+        _inputList.each(function () {
+            if ($(this).is(':checked')) {
+                _valArr.push($(this).siblings('label').text());
+            }
+        })
+        return _valArr.join(',');
+    }
+    $("#saveHtml").click(function (params) {
+        var val_fenlei = getCheckboxVal('.fenlei'),
+            val_zhenduan = getCheckboxVal('.zhenduan'),
+            val_kajiemiao = getCheckboxVal('.kajiemiao'),
+            val_yigan = getCheckboxVal('.yigan'),
+            val_zhiliao = getCheckboxVal('.zhiliao');
+
+        var saveMidwifeVal = '', saverecorderVal = '', saveHandOverChildVal = '', saveMeetChildVal = '';
+        var midwifeArray = $("#Midwife").val();
+        var recorderArray = $("#Recorder").val();
+        var handOverChildArray = $("#HandOverChild").val();
+        //var meetChildArray = $("#MeetChild").val();
+        if (midwifeArray != null) {
+            for (var i = 0; i < midwifeArray.length; i++) {
+                saveMidwifeVal += midwifeArray[i] + ',';
+            }
+            saveMidwifeVal = saveMidwifeVal.substring(0, saveMidwifeVal.length - 1);
+        }
+
+        if (recorderArray != null) {
+            for (var i = 0; i < recorderArray.length; i++) {
+                saverecorderVal += recorderArray[i] + ',';
+            }
+            saverecorderVal = saverecorderVal.substring(0, saverecorderVal.length - 1);
+        }
+
+        if (handOverChildArray != null) {
+            for (var i = 0; i < handOverChildArray.length; i++) {
+                saveHandOverChildVal += handOverChildArray[i] + ',';
+            }
+            saveHandOverChildVal = saveHandOverChildVal.substring(0, saveHandOverChildVal.length - 1);
+        }
+
+        //if (meetChildArray != null) {
+        //    for (var i = 0; i < meetChildArray.length; i++) {
+        //        saveMeetChildVal += meetChildArray[i] + ',';
+        //    }
+        //    saveMeetChildVal = saveMeetChildVal.substring(0, saveMeetChildVal.length - 1);
+        //}
+
+
+        let data = {
+            ...queryData,
+            OrgCode: OrgCode,
+            PatientCode: onePatient.PatientCode,
+            PatientName: onePatient.PatientName,
+            BedName: onePatient.BedNo,
+            InpatientNo: $("#InpatientNo").text(),
+            ContactsName: $("#ContactsName").val(),
+            ChildrenRelation: $("#ChildrenRelation").val(),
+            Sex: $(":radio[name='sex']:checked").val(),
+            GestationalAgeWeek: $("#GestationalAgeWeek").val(),
+            GestationalAgeDay: $("#GestationalAgeDay").val(),
+            Weigth: $("#Weigth").val(),
+            ChildbirthMode: $("#ChildbirthMode").val(),
+            TimeOfBirth: $("#TimeOfBirth").val() ? getTime($("#TimeOfBirth").val(), 1) : "",
+            Midwife: saveMidwifeVal,//saveMidwifeVal,//$("#Midwife").val(),
+            Recorder: saverecorderVal,//saverecorderVal,//$("#Recorder").val(),
+            ExceptionalCase: $("#ExceptionalCase").val(),
+            HandOverChild: saveHandOverChildVal, //saveHandOverChildVal,//$("#HandOverChild").val(),
+            MeetChild: $("#MeetChild").val(), //saveMeetChildVal,//$("#MeetChild").val(),
+            GeneralSituation: $("#GeneralSituation").val(),
+            HeadFacial: $("#HeadFacial").val(),
+            Heart: $("#Heart").val(),
+            Lung: $("#Lung").val(),
+            Abdomen: $("#Abdomen").val(),
+            JointExtremitie: $("#JointExtremitie").val(),
+            AnalGenital: $("#AnalGenital").val(),
+            SkinColour: $("#SkinColour").val(),
+            Malformation: $("#Malformation").val(),
+            DoctorAutograph: $("#DoctorAutograph").val(),
+            Autograph: $("#Autograph").val(),
+            //NewbornAlbertScore: NewbornAlbertScore,
+            Classification: val_fenlei,
+            SpecificDiagno: val_zhenduan,
+            PrimaryTreatment: val_zhiliao,
+            BacillusGuerin: val_kajiemiao,
+            HBVVaccine: val_yigan
+        }
+        if (queryData == {}) {
+            data.CreateUserId = UserCode
+        }
+        data.EditUserId = UserCode;
+        //delete data.NewbornObserRecord
+        var requestOption = {
+            type: 'post',
+            callback: saveSucess,
+            url: `/api/NewbornRecord/MaintainNewbornRecord`,
+            host: 3,
+            data: data
+        };
+        $ajax.request(requestOption);
+    })
+
+    function saveSucess(ret) {
+        if (ret.Status == 1) {
+            location.reload();
+        }
+    }
+
+    $("#addAspf").click(function () {
+        $("#aspfTable").find(".no-records-found").remove()
+        let a = $("#aspfTable tbody").children().length
+        let addIs = `<tr>
+                                        <td>
+                                            <!--<input type="text" value="">-->
+<select leipiplugins="select" name="time${a}" id="time${a}" style="width: 180px; line-height: 28px; height: 28px;">
+                    <option value="">请选择</option>
+                    <option value="一分钟">一分钟</option>
+                    <option value="五分钟">五分钟</option>
+                    <option value="十分钟">十分钟</option>
+                    <option value="入院评分">入院评分</option>
+                </select>
+                                        </td>
+                                        <td>
+                                            <label><input type="radio" name="heartbeat${a}" value="0" onchange="changeNum(event, this)">无</label>
+                                            <label><input type="radio" name="heartbeat${a}" value="1" onchange="changeNum(event, this)"><100</label>
+                                            <label><input type="radio" name="heartbeat${a}" value="2" onchange="changeNum(event, this)">>100</label>
+                                        </td>
+                                        <td>
+                                            <label><input type="radio" name="breathCondition${a}" value="0" onchange="changeNum(event, this)">无</label>
+                                            <label><input type="radio" name="breathCondition${a}" value="1" onchange="changeNum(event, this)">浅，哭声小</label>
+                                            <label><input type="radio" name="breathCondition${a}" value="2" onchange="changeNum(event, this)">佳，哭声响</label>
+                                        </td>
+                                        <td>
+                                            <label><input type="radio" name="muscleTension${a}" value="0" onchange="changeNum(event, this)">松弛</label>
+                                            <label><input type="radio" name="muscleTension${a}" value="1" onchange="changeNum(event, this)">四肢屈曲</label>
+                                            <label><input type="radio" name="muscleTension${a}" value="2" onchange="changeNum(event, this)">四肢活动</label>
+                                        </td>
+                                        <td>
+                                            <label><input type="radio" name="projectileFoot${a}" value="0" onchange="changeNum(event, this)">无</label>
+                                            <label><input type="radio" name="projectileFoot${a}" value="1" onchange="changeNum(event, this)">微动蹙眼</label>
+                                            <label><input type="radio" name="projectileFoot${a}" value="2" onchange="changeNum(event, this)">哭、打嚏</label>
+                                        </td>
+                                        <td>
+                                            <label><input type="radio" name="skinColor${a}" value="0" onchange="changeNum(event, this)">青紫苍白</label>
+                                            <label><input type="radio" name="skinColor${a}" value="1" onchange="changeNum(event, this)">体红肢紫</label>
+                                            <label><input type="radio" name="skinColor${a}" value="2" onchange="changeNum(event, this)">全身红</label>
+                                        </td>
+                                        <td>0</td>
+                                        <td><span>${UserName}</span></td>
+                                        <td>
+                                            <button class="btn btn-default save" onclick="saveTr(event, this,1)">保存</button>
+                                            <button class="btn btn-default edit" onclick="editTr(event, this)" style="display: none;">编辑</button>
+                                            <button class="btn btn-default det" onclick="deleteTr(event, this, 1)">删除</button>
+                                        </td>
+                                    </tr>`
+        if ($("#aspfTable tbody").children().length > 0) {
+            $("#aspfTable tbody").children("tr").eq(0).before(addIs)
+        } else {
+            $("#aspfTable tbody").append(addIs)
+        }
+    })
+
+    $("#addNotice").click(function () {
+        $("#newBornRecord").find(".no-records-found").remove()
+        let addHtml = `<tr id="addTr">
+                                            <td>
+                                                <input type="datetime-local" orgdesc="日期" value="" orgtype="datetime" title="date" style="text-align: left; width: 180px; height: 24px;" class="active">
+                                            </td>
+                                            <td>
+                                                <input type="text" style="max-width: 60px" value="">
+                                            </td>
+                                            <td>
+                                                <select leipiplugins="select">
+                                                    <option value="">请选择</option>
+                                                    <option value="响">响</option>
+                                                    <option value="差">差</option>
+                                                    <option value="欠佳">欠佳</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select leipiplugins="select">
+                                                    <option value="">请选择</option>
+                                                    <option value="红">红</option>
+                                                    <option value="青紫">青紫</option>
+                                                    <option value="苍白">苍白</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select leipiplugins="select">
+                                                    <option value="">请选择</option>
+                                                    <option value="平">平</option>
+                                                    <option value="促">促</option>
+                                                    <option value="慢">慢</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select leipiplugins="select">
+                                                    <option value="">请选择</option>
+                                                    <option value="佳">佳</option>
+                                                    <option value="欠佳">欠佳</option>
+                                                    <option value="差">差</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select leipiplugins="select">
+                                                    <option value="">请选择</option>
+                                                    <option value="有">有</option>
+                                                    <option value="无">无</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select leipiplugins="select">
+                                                    <option value="">请选择</option>
+                                                    <option value="干燥">干燥</option>
+                                                    <option value="渗血">渗血</option>
+                                                    <option value="水肿">水肿</option>
+                                                    <option value="其他">其他</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select leipiplugins="select">
+                                                    <option value="">请选择</option>
+                                                    <option value="已解">已解</option>
+                                                    <option value="未解">未解</option>
+                                                </select>
+                                            </td>
+                                            <td>
+												<!-- maxlength="" -->
+                                                <textarea maxlength="" value="" cols="20"></textarea>
+                                            </td>
+                                            <td><span>${UserName}</span></td>
+                                            <td>
+                                                <button class="btn btn-default save" onclick="saveTr2(event,this,1)">保存</button>
+                                                <button class="btn btn-default edit" onclick="editTr2(event,this)" style="display: none;">编辑</button>
+                                                <button class="btn btn-default det" onclick="deleteTr(event,this, 2)">删除</button>
+                                            </td>
+                                        </tr>`
+        if ($("#newBornRecord tbody").children().length > 0) {
+            $("#newBornRecord tbody").children("tr").eq(0).before(addHtml)
+        } else {
+            $("#newBornRecord tbody").append(addHtml)
+        }
+    })
+
+    function changeT(ret) {
+        if (ret.Status == 1) {
+            location.reload();
+        }
+    }
+
+    function getTime(time, hav) {
+        if (time) {
+            var data = new Date(time)
+            var y = data.getFullYear()
+            var m = data.getMonth() + 1 > 9 ? data.getMonth() + 1 : `0${data.getMonth() + 1}`
+            var d = data.getDate() > 9 ? data.getDate() : `0${data.getDate()}`
+            var h = data.getHours() > 9 ? data.getHours() : `0${data.getHours()}`
+            var f = data.getMinutes() > 9 ? data.getMinutes() : `0${data.getMinutes()}`
+            if (hav) {
+                return `${y}-${m}-${d}T${h}:${f}:00`
+            } else {
+                return `${y}-${m}-${d} ${h}:${f}`
+            }
+        } else {
+            return ''
+        }
+    }
+
+    function addBtn() {
+        return `<button class="btn btn-default save" onclick="saveTr(event, this,2)" style="display: none;">保存</button>
+                    <button class="btn btn-default edit" onclick="editTr(event, this)">编辑</button>
+                    <button class="btn btn-default det" onclick="deleteTr(event, this, 1)">删除</button>`
+    }
+
+    function addBtn2() {
+        return `<button class="btn btn-default save" onclick="saveTr2(event, this,2)" style="display: none;">保存</button>
+                    <button class="btn btn-default edit" onclick="editTr2(event, this)">编辑</button>
+                    <button class="btn btn-default det" onclick="deleteTr(event, this, 2)">删除</button>`
+    }
+
+    function editTr(e, tag) {
+        var e = e || window.event
+        e.preventDefault();
+        e.stopPropagation();
+        var tr = $(tag).parents('tr')
+        var i = $('#aspfTable tr').length - $('#aspfTable tr').index(tr) - 1
+        tr.children("td:last-child").children(".save").show()
+        tr.children("td:last-child").children(".edit").hide()
+        var time = tr.children().eq(0).text()
+        var xt = tr.children().eq(1).text()
+        var hx = tr.children().eq(2).text()
+        var jr = tr.children().eq(3).text()
+        var fy = tr.children().eq(4).text()
+        var fs = tr.children().eq(5).text()
+        tr.children().eq(0).empty()
+        tr.children().eq(1).empty()
+        tr.children().eq(2).empty()
+        tr.children().eq(3).empty()
+        tr.children().eq(4).empty()
+        tr.children().eq(5).empty()
+        tr.children().eq(0).append(`
+
+<select leipiplugins="select" name="time${i}" id="time${i}" style="width: 180px; line-height: 28px; height: 28px;">
+                    <option value="">请选择</option>
+                    <option value="一分钟">一分钟</option>
+                    <option value="五分钟">五分钟</option>
+                    <option value="十分钟">十分钟</option>
+                    <option value="入院评分">入院评分</option>
+                </select>
+            `)
+        //$(`:select[name="heartbeat${i}"][value="${time}"]`).prop("checked", true)
+        $(`#time${i}`).find(`option[value="${time}"]`).attr("selected", true);
+
+        tr.children().eq(1).append(`
+                    <label><input type="radio" name="heartbeat${i}" value="0" onchange="changeNum(event, this)">无</label>
+                    <label><input type="radio" name="heartbeat${i}" value="1" onchange="changeNum(event, this)"><100</label>
+                    <label><input type="radio" name="heartbeat${i}" value="2" onchange="changeNum(event, this)">>100</label>
+                `)
+        if (xt == "无") {
+            xt = 0
+        }
+        if (xt == "<100") {
+            xt = 1
+        }
+        if (xt == ">100") {
+            xt = 2
+        }
+        $(`:radio[name="heartbeat${i}"][value="${xt}"]`).prop("checked", true)
+        tr.children().eq(2).append(`
+                    <label><input type="radio" name="breathCondition${i}" value="0" onchange="changeNum(event, this)">无</label>
+                    <label><input type="radio" name="breathCondition${i}" value="1" onchange="changeNum(event, this)">浅，哭声小</label>
+                    <label><input type="radio" name="breathCondition${i}" value="2" onchange="changeNum(event, this)">佳，哭声响</label>
+                `)
+        if (hx == "无") {
+            hx = 0
+        }
+        if (hx == "浅，哭声小") {
+            hx = 1
+        }
+        if (hx == "佳，哭声响") {
+            hx = 2
+        }
+        $(`:radio[name="breathCondition${i}"][value="${hx}"]`).prop("checked", true)
+        tr.children().eq(3).append(`
+                    <label><input type="radio" name="muscleTension${i}" value="0" onchange="changeNum(event, this)">松弛</label>
+                    <label><input type="radio" name="muscleTension${i}" value="1" onchange="changeNum(event, this)">四肢屈曲</label>
+                    <label><input type="radio" name="muscleTension${i}" value="2" onchange="changeNum(event, this)">四肢活动</label>
+                `)
+        if (jr == "松弛") {
+            jr = 0
+        }
+        if (jr == "四肢屈曲") {
+            jr = 1
+        }
+        if (jr == "四肢活动") {
+            jr = 2
+        }
+        $(`:radio[name="muscleTension${i}"][value="${jr}"]`).prop("checked", true)
+        tr.children().eq(4).append(`
+                    <label><input type="radio" name="projectileFoot${i}" value="0" onchange="changeNum(event, this)">无</label>
+                    <label><input type="radio" name="projectileFoot${i}" value="1" onchange="changeNum(event, this)">微动蹙眼</label>
+                    <label><input type="radio" name="projectileFoot${i}" value="2" onchange="changeNum(event, this)">哭、打嚏</label>
+                `)
+        if (fy == "无") {
+            fy = 0
+        }
+        if (fy == "微动蹙眼") {
+            fy = 1
+        }
+        if (fy == "哭、打嚏") {
+            fy = 2
+        }
+        $(`:radio[name="projectileFoot${i}"][value="${fy}"]`).prop("checked", true)
+        tr.children().eq(5).append(`
+                    <label><input type="radio" name="skinColor${i}" value="0" onchange="changeNum(event, this)">青紫苍白</label>
+                    <label><input type="radio" name="skinColor${i}" value="1" onchange="changeNum(event, this)">体红肢紫</label>
+                    <label><input type="radio" name="skinColor${i}" value="2" onchange="changeNum(event, this)">全身红</label>
+                `)
+        if (fs == "青紫苍白") {
+            fs = 0
+        }
+        if (fs == "体红肢紫") {
+            fs = 1
+        }
+        if (fs == "全身红") {
+            fs = 2
+        }
+        $(`:radio[name="skinColor${i}"][value="${fs}"]`).prop("checked", true)
+    }
+
+    function changeNum(e, tag) {
+        var e = e || window.event
+        e.preventDefault();
+        e.stopPropagation();
+        var tr = $(tag).parents('tr')
+        var num = 0
+        for (let index = 1; index < 6; index++) {
+            num += parseInt(tr.children('td').eq(index).find(`input[type=radio]:checked`).val() || 0)
+        }
+        tr.children('td').eq(6).text(num)
+    }
+
+    function editTr2(e, tag) {
+        var e = e || window.event
+        e.preventDefault();
+        e.stopPropagation();
+        var tr = $(tag).parents('tr')
+        tr.children("td:last-child").children(".save").show()
+        tr.children("td:last-child").children(".edit").hide()
+        for (let index = 0; index < 10; index++) {
+            let a = tr.children().eq(index).text()
+            switch (index) {
+                case 0:
+                    if (a) {
+                        a = a.replace(" ", "T")
+                    }
+                    tr.children().eq(0).empty()
+                    tr.children().eq(0).append(`
+                            <input type="datetime-local" orgdesc="日期" value="${a}" orgtype="datetime" title="date" style="text-align: left; width: 180px; height: 24px;" class="active">
+                        `)
+                    break;
+
+                case 1:
+                    tr.children().eq(1).empty()
+                    tr.children().eq(1).append(`
+                            <input type="text" style="max-width: 60px" value="${a}">
+                        `)
+                    break;
+
+                case 2:
+                    tr.children().eq(2).empty()
+                    tr.children().eq(2).append(`
+                            <select leipiplugins="select">
+                                <option value="">请选择</option>
+                                <option value="响">响</option>
+                                <option value="差">差</option>
+                                <option value="欠佳">欠佳</option>
+                            </select>
+                        `)
+                    tr.children().eq(2).find(`option[value=${a}]`).attr("selected", true)
+                    break;
+
+                case 3:
+                    tr.children().eq(3).empty()
+                    tr.children().eq(3).append(`
+                            <select leipiplugins="select">
+                                <option value="">请选择</option>
+                                <option value="红">红</option>
+                                <option value="青紫">青紫</option>
+                                <option value="苍白">苍白</option>
+                            </select>
+                        `)
+                    tr.children().eq(3).find(`option[value=${a}]`).attr("selected", true)
+                    break;
+
+                case 4:
+                    tr.children().eq(4).empty()
+                    tr.children().eq(4).append(`
+                            <select leipiplugins="select">
+                                <option value="">请选择</option>
+                                <option value="平">平</option>
+                                <option value="促">促</option>
+                                <option value="慢">慢</option>
+                            </select>
+                        `)
+                    tr.children().eq(4).find(`option[value=${a}]`).attr("selected", true)
+                    break;
+
+                case 5:
+                    tr.children().eq(5).empty()
+                    tr.children().eq(5).append(`
+                            <select leipiplugins="select">
+                                <option value="">请选择</option>
+                                <option value="佳">佳</option>
+                                <option value="欠佳">欠佳</option>
+                                <option value="差">差</option>
+                            </select>
+                        `)
+                    tr.children().eq(5).find(`option[value=${a}]`).attr("selected", true)
+                    break;
+
+                case 6:
+                    tr.children().eq(6).empty()
+                    tr.children().eq(6).append(`
+                            <select leipiplugins="select">
+                                <option value="">请选择</option>
+                                <option value="有">有</option>
+                                <option value="无">无</option>
+                            </select>
+                        `)
+                    tr.children().eq(6).find(`option[value=${a}]`).attr("selected", true)
+                    break;
+
+                case 7:
+                    tr.children().eq(7).empty()
+                    tr.children().eq(7).append(`
+                            <select leipiplugins="select">
+                                <option value="">请选择</option>
+                                <option value="干燥">干燥</option>
+                                <option value="渗血">渗血</option>
+                                <option value="水肿">水肿</option>
+                                <option value="其他">其他</option>
+                            </select>
+                        `)
+                    tr.children().eq(7).find(`option[value=${a}]`).attr("selected", true)
+                    break;
+
+                case 8:
+                    tr.children().eq(8).empty()
+                    tr.children().eq(8).append(`
+                            <select leipiplugins="select">
+                                <option value="">请选择</option>
+                                <option value="已解">已解</option>
+                                <option value="未解">未解</option>
+                            </select>
+                        `)
+                    tr.children().eq(8).find(`option[value=${a}]`).attr("selected", true)
+                    break;
+
+                case 9:
+                    tr.children().eq(9).empty()
+                    tr.children().eq(9).append(`
+                            <textarea cols="20" maxlength="25"></textarea>
+                        `)
+                    tr.children().eq(9).children(0).val(a)
+                    break;
+
+                default:
+                    break;
+            }
+        }
+    }
+
+    /**
+     *
+     * @param e
+     * @param tag
+     * @param type  1:新增；2：修改
+     */
+    function saveTr(e, tag, type) {
+        var e = e || window.event
+        var tr = $(tag).parents('tr')
+        var i = $('#aspfTable tr').length - $('#aspfTable tr').index(tr) - 1;
+        var trIndex = 0;
+       
+        if (type == 1)
+            trIndex = $('#aspfTable tr').length - $('#aspfTable tr').index(tr) - 1;
+        else
+            trIndex = Math.abs($('#aspfTable tr').index(tr)) - 1;
+
+        e.preventDefault();
+        e.stopPropagation();
+        var time = tr.children().eq(0).children().val()
+        var xt = $(`input[name='heartbeat${i}']:checked`).parent().text()
+        var hx = $(`input[name='breathCondition${i}']:checked`).parent().text()
+        var jr = $(`input[name='muscleTension${i}']:checked`).parent().text()
+        var fy = $(`input[name='projectileFoot${i}']:checked`).parent().text()
+        var fs = $(`input[name='skinColor${i}']:checked`).parent().text()
+        tr.children().eq(0).empty().text(time)
+        tr.children().eq(1).empty().text(xt)
+        tr.children().eq(2).empty().text(hx)
+        tr.children().eq(3).empty().text(jr)
+        tr.children().eq(4).empty().text(fy)
+        tr.children().eq(5).empty().text(fs)
+        tr.children("td:last-child").children(".save").hide()
+        tr.children("td:last-child").children(".edit").show()
+        if (xt == "无") {
+            xt = 0
+        }
+        if (xt == "<100") {
+            xt = 1
+        }
+        if (xt == ">100") {
+            xt = 2
+        }
+        if (hx == "无") {
+            hx = 0
+        }
+        if (hx == "浅，哭声小") {
+            hx = 1
+        }
+        if (hx == "佳，哭声响") {
+            hx = 2
+        }
+        if (jr == "松弛") {
+            jr = 0
+        }
+        if (jr == "四肢屈曲") {
+            jr = 1
+        }
+        if (jr == "四肢活动") {
+            jr = 2
+        }
+        if (fy == "无") {
+            fy = 0
+        }
+        if (fy == "微动蹙眼") {
+            fy = 1
+        }
+        if (fy == "哭、打嚏") {
+            fy = 2
+        }
+        if (fs == "青紫苍白") {
+            fs = 0
+        }
+        if (fs == "体红肢紫") {
+            fs = 1
+        }
+        if (fs == "全身红") {
+            fs = 2
+        }
+        NewbornAlbertScore[trIndex] = {
+            BirthDate: time,
+            HeartBeat: xt,
+            BreathCondition: hx,
+            MuscleTension: jr,
+            ProjectileFoot: fy,
+            SkinColor: fs,
+            TotalScore: tr.children().eq(6).text(),
+            Evaluator: UserName
+        }
+
+        saveAlbertScore();
+    }
+
+    function saveAlbertScore() {
+        let data = {
+            PatientCode: onePatient.PatientCode,
+            NewbornAlbertScore: NewbornAlbertScore,
+        }
+        
+        let requestOption = {
+            type: 'post',
+            callback: (ret) => {
+                if (ret.Status == 1) {
+                    let requestOption = {
+                        type: 'get',
+                        callback: getAlbertScoreData,
+                        url: `/api/NewbornRecord/GetNewbornRecord?patientCode=${onePatient.PatientCode}&orgCode=${OrgCode}`,
+                        host: 3
+                    };
+                    $ajax.request(requestOption);
+                }
+            },
+            url: `/api/NewbornRecord/MaintainNewbornAlbertScore`,
+            host: 3,
+            data: data
+        };
+        $ajax.request(requestOption);
+    }
+
+    function getAlbertScoreData(ret) {
+        $("#aspfTable").bootstrapTable('removeAll');
+        if (ret.Data) {
+            queryData = { ...ret.Data }
+            if (ret.Data.NewbornAlbertScore) {
+                NewbornAlbertScore = ret.Data.NewbornAlbertScore;
+                for (i = 0; i < ret.Data.NewbornAlbertScore.length; i++) {
+                    $("#aspfTable").bootstrapTable('insertRow', {
+                        index: i,
+                        row: ret.Data.NewbornAlbertScore[i]
+                    });
+                }
+            }
+        }
+    }
+
+
+    /**
+     *
+     * @param e
+     * @param tag
+     * @param type  1:添加；2：修改
+     */
+    function saveTr2(e, tag, type) {
+        var e = e || window.event
+        let tr = $(tag).parents('tr')
+        let i = 0;
+
+        if (type == 1)
+            i = $('#newBornRecord tr').length - $('#newBornRecord tr').index(tr) - 1
+        else
+            i = Math.abs($('#newBornRecord tr').index(tr)) - 1; //获取当前修改行的索引，上面的获取索引是错误的。
+
+
+        let item = []
+        e.preventDefault();
+        e.stopPropagation();
+        for (let index = 0; index < 10; index++) {
+            if (index == 0) {
+                item[index] = tr.children().eq(index).children().val()
+                tr.children().eq(index).empty().text(item[index] ? item[index].replace("T", " ") : "")
+            } else {
+                item[index] = tr.children().eq(index).children().val()
+                tr.children().eq(index).empty().text(item[index])
+            }
+        }
+        item.push(UserName)
+
+        tr.children("td:last-child").children(".save").hide()
+        tr.children("td:last-child").children(".edit").show()
+        NewbornObserRecord[i] = {
+            RecordDate: item[0],//getTime(item[0], 1),
+            Temperature: item[1],
+            Cry: item[2],
+            SkinColour: item[3],
+            Breathe: item[4],
+            Reaction: item[5],
+            Vomit: item[6],
+            UmbilicalCord: item[7],
+            Urine: item[8],
+            Other: item[9],
+            Autograph: UserName,
+        }
+        saveBtable()
+    }
+
+    function saveBtable() {
+        let data = {
+            PatientCode: onePatient.PatientCode,
+            NewbornModel: NewbornObserRecord,
+        }
+        data.NewbornModel.map(item => {
+            if (item && item.RecordDate) {
+                //item.RecordDate = getTime(item.RecordDate, 1)
+            } else {
+                data.NewbornModel.splice(data.NewbornModel.indexOf(item), 1)
+            }
+        })
+        let requestOption = {
+            type: 'post',
+            callback: (ret) => {
+                if (ret.Status == 1) {
+                    let requestOption = {
+                        type: 'get',
+                        callback: getBtableData,
+                        url: `/api/NewbornRecord/GetNewbornRecord?patientCode=${onePatient.PatientCode}&orgCode=${OrgCode}`,
+                        host: 3
+                    };
+                    $ajax.request(requestOption);
+                }
+            },
+            url: `/api/NewbornRecord/MaintainNewRecord`,
+            host: 3,
+            data: data
+        };
+        $ajax.request(requestOption);
+    }
+
+    function getBtableData(ret) {
+        $("#newBornRecord").bootstrapTable('removeAll');
+        if (ret.Data) {
+            queryData = { ...ret.Data }
+            if (ret.Data.NewbornObserRecord) {
+                NewbornObserRecord = ret.Data.NewbornObserRecord;
+                for (i = 0; i < ret.Data.NewbornObserRecord.length; i++) {
+                    $("#newBornRecord").bootstrapTable('insertRow', {
+                        index: i,
+                        row: ret.Data.NewbornObserRecord[i]
+                    });
+                }
+            }
+        }
+    }
+
+    $("#Autograph").click(function () {
+        $(this).val(UserName)
+    })
+
+    function deleteTr(v, tag, TabNum) {
+        var tr = $(tag).parents('tr')
+        var e = v || window.event
+        e.preventDefault();
+        e.stopPropagation();
+        if (TabNum == 1) {
+            //let i = $('#aspfTable tr').length - $('#aspfTable tr').index(tr) - 2;	//写个屁的算法，艹
+			let i = $('#aspfTable tr').index(tr) - 1;
+            NewbornAlbertScore.splice(i, 1);
+            tr.remove();
+            saveAlbertScore();
+        } else {
+            //let i = $('#newBornRecord tr').length - $('#newBornRecord tr').index(tr) - 2;	////写个屁的算法，艹
+			let i = $('#newBornRecord tr').index(tr) - 1;
+            NewbornObserRecord.splice(i, 1)
+            tr.remove()
+            saveBtable()
+        }
+    }
+
+    function getTimeSort(v) {
+        return getTime(v)
+    }
+
+
+    function PrintT(number) {
+        $(".chosesex").each(function () {
+            $(this).css({
+                "margin": "0",
+                "padding": "0"
+            })
+        })
+        $(`input[name=sex]`).attr({
+            "type": "checkbox",
+        })
+        $(`input[name=sex]:checked`).attr({
+            "type": "checkbox",
+            "checked": "true"
+        })
+        $("#aspfTable td").css("padding", "3px 15px")
+        $("#aspfTable thead tr").each(function () {
+            $(this).children("th:last-child").remove()
+            $(this).children().css({
+                "padding": "0",
+                "text-align": "center"
+            })
+        })
+        $("#aspfTable tbody tr").each(function () {
+            $(this).children("td:last-child").remove()
+            $(this).children().css({
+                "padding": "0",
+                "text-align": "center"
+            })
+        })
+
+        $("#newBornRecord td").css("padding", "3px 15px")
+        $("#newBornRecord thead tr").each(function () {
+            $(this).children("th:last-child").remove()
+            $(this).children().css({
+                "padding": "0",
+                "text-align": "center"
+            })
+        })
+        $("#newBornRecord tbody tr").each(function () {
+            $(this).children("td:last-child").remove()
+            $(this).children().css({
+                "padding": "0",
+                "text-align": "center"
+            })
+        })
+
+        //$(".footer").css({
+        //    "display": "flex",
+        //    "justify-content": "flex-end",
+        //    "height": "20px"
+        //})
+        //$(".footer").children().each(function () {
+        //    $(this).css({
+        //        "display": "flex",
+        //        "margin-right": "15px",
+        //        "align-items": "center"
+        //    })
+        //})
+
+
+        $("textarea").each(function () {
+            $(this).after("<p style='height: auto; padding: 0; margin-top: 10px;border: 1px solid;min-height:80px;min-width:100%;'>" + $(this).val() + "</p>")
+            $(this).hide()
+        })
+        $("input[type=text], select").each(function () {
+            if ($(this).attr("id") == "GestationalAgeWeek") {
+                $(this).after(`<span style="border-bottom: 1px solid; width: 25px; height: 20px; light-height: 20px;">${$(this).val()}</span>`)
+            }
+            else if ($(this).attr("id") == "GestationalAgeDay") {
+                $(this).after(`<span style="border-bottom: 1px solid; width: 25px; height: 20px; light-height: 20px;">${$(this).val()}</span>`)
+            }
+            else if ($(this).attr("id") == "Weigth") {
+                $(this).after(`<span style="border-bottom: 1px solid; width: 50px; height: 20px; light-height: 20px;">${$(this).val()}</span>`)
+            }else if ($(this).attr("id") == "MeetChild") {
+                $(this).after(`<p style="border-bottom: 1px solid; width: 80px; height: 20px; light-height: 20px;">${$(this).val()}</p>`)
+            }
+                else if ($(this).attr("id") == "HandOverChild") {
+                $(this).after(`<p style="border-bottom: 1px solid; width: 80px; height: 20px; light-height: 20px;">${$(this).val()}</p>`)
+            }
+            else {
+                $(this).after(`<p style="border-bottom: 1px solid; width: 130px; height: 20px; light-height: 20px;">${$(this).val()}</p>`)
+            }
+            $(this).hide()
+        })
+        $("input[type=datetime-local]").each(function () {
+            $(this).after(`<p style="border-bottom: 1px solid; width: 130px; height: 20px; light-height: 20px;">${getTime($(this).val())}</p>`)
+            $(this).hide()
+        })
+        $(".litleT").each(function () {
+            $(this).css({
+                "background": "#DDDDDD",
+                "margin": "5px 0"
+            })
+        })
+
+        $(".btn-default").remove()
+        $(".fixed-table-pagination").remove()
+        $(".fixed-table-loading").remove()
+        $("#outBox").css("padding-bottom", "10px")
+
+        $(`input[name=sex]`).attr({
+            "type": "checkbox",
+        })
+
+        $("input[type=checkbox]").each(function () {
+            $(this).attr({"type":"checkbox"});
+            
+        })
+        //$("input[type=checkbox]").each(function () {
+        //    $(this).attr({"type":"checkbox"});
+        //    if ($(this).attr("checked") == true) {
+        //        $(this).attr({
+        //            "type": "checkbox",
+        //            "checked": "true"
+        //        });
+        //    }
+        //})
+
+        $('.zhiliao').css({ 'position': 'relative', 'top': '20px' })
+        $('.checkWapper').css('height', '170px');
+
+        var strStyleCSS = "<link rel='stylesheet' type='text/css' href='../../css/bootstrap.css'><link rel='stylesheet' type='text/css' href='../../css/bootstrap-select.min.css'>";
+        // return;
+        var strHtmlContent = "<head>" + strStyleCSS + "</head><body>" + $("#outBox").html() + "</body>";
+        //console.log(strHtmlContent);
+        //return;
+        //var strHtmlContent = $("#outBox").html()
+        LODOP = getLodop()
+        LODOP.PRINT_INIT("");
+        LODOP.SET_PRINT_PAGESIZE(1, 0, 0, "A4");
+        LODOP.SET_PRINT_MODE("FULL_WIDTH_FOR_OVERFLOW", true)
+        LODOP.SET_PRINT_MODE("FULL_HEIGHT_FOR_OVERFLOW", true)
+        LODOP.ADD_PRINT_HTM(0, 0, 0, '100%', strHtmlContent)
+        if ($main.getCookie('isPrint') == "true") {
+            LODOP.SET_PRINT_MODE("PRINT_DUPLEX", 2)
+        }
+        if (number == 1) {
+            LODOP.PREVIEW();
+        } else {
+            LODOP.PRINT();
+        }
+        location.reload();
+    }
+</script>

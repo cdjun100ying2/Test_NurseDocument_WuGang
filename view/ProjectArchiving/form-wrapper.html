@@ -1,0 +1,2412 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta HTTP-EQUIV="pragma" content="no-cache">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap.css">
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap-select.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap-table.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/iconfont.css">
+    <link rel="stylesheet" type="text/css" href="../../css/form-wrapper.css">
+    <link rel="stylesheet" type="text/css" href="../../css/main.css">
+    <link rel="stylesheet" type="text/css" href="../../js/layui/css/layui.css" />
+    <title>护理文书</title>
+
+    <style>
+        .input-group {
+            margin-top: 5px;
+        }
+
+        .input-group {
+            margin-top: 2px;
+        }
+
+        .panel-body {
+            padding: 5px;
+        }
+
+        .wrapper .wrapper-left .tab-select .active::after {
+            position: absolute;
+            width: auto;
+            height: 2px;
+            background-color: #2273F2;
+            bottom: -10px;
+            left: 5px;
+            right: 5px;
+            content: "";
+        }
+
+        .input-group-order {
+            cursor: pointer;
+            border: none;
+            margin-left: 5px;
+        }
+
+        .order-span {
+            width: 50px;
+        }
+
+        .order-title {}
+
+        .dialog {
+            display: none;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 910px;
+            min-height: 200px;
+            overflow: visible;
+            background-color: #fff;
+            padding: 0 20px 20px 20px;
+            box-sizing: border-box;
+            z-index: 999;
+        }
+
+        .dialog.fenmian {
+            width: 400px;
+            min-height: 100px;
+            padding: 36px 0 0 64px;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="nav"></div>
+    <div class="wrapper container-fluid">
+        <div class="wrapper-left patient-wrapper"></div>
+        <!--右侧内容区域-->
+        <div class="bingli-right" style="z-index: 1; width: calc(100% - 220px); overflow:auto;">
+            <!--右侧头部标题-->
+            <div class="panel panel-default bingli-top">
+                <div class="panel-body text-center blue-padded-t-15 blue-padded-b-15">
+                    <strong>病历归档</strong>
+                </div>
+            </div>
+
+            <!--右侧内容区域-->
+            <div style="padding:10px ;background-color: #fff;height:100%;">
+                <!--存放自定义表单和护理记录单的 html 容器 - Begin-->
+                <div id="gOutHtml">
+                    <style>
+                        table {
+                            border-collapse: collapse;
+                            font-size: 13px;
+                        }
+
+                        th {
+                            border: 1px solid;
+                            background-color: rgb(237, 245, 250);
+                        }
+
+                        td {
+                            border: 1px solid;
+                        }
+
+                        input {
+                            border-top: 0;
+                            border-left: 0;
+                            border-right: 0;
+                            border-bottom: 1px solid;
+                            cursor: pointer;
+                            margin: 0;
+                            font: inherit;
+                            color: inherit;
+                        }
+
+                        #middle {
+                            margin-bottom: 6px;
+                        }
+
+                        #DTtemplate input {
+                            border: 0;
+                        }
+
+                        #DTtemplate select {
+                            border: 0;
+                            display: block;
+                            position: relative;
+                            min-height: 1.146667rem;
+                            line-height: 1.146667rem;
+                            white-space: nowrap;
+                            width: 100%;
+                            overflow: hidden;
+                            padding-right: 0.6rem;
+                            background-color: #eee;
+                            background: transparent;
+                            appearance: none;
+                            -moz-appearance: none;
+                            /* Firefox */
+                            -webkit-appearance: none;
+                            /* Safari 和 Chrome */
+                        }
+
+                        #DTtemplate textarea {
+                            border: 0;
+                            text-align: left;
+                            margin: 4px;
+                        }
+
+                        .Remarks {
+                            display: none;
+                        }
+
+                        .csData {
+                            display: none;
+                        }
+                    </style>
+                    <div id="fromHtml">
+
+                    </div>
+                    <div id="fromByTableHtml" style="display: none;">
+
+                    </div>
+                </div>
+                <!--存放自定义表单和护理记录单的 html 容器 - End-->
+                <div style="height:100%;">
+                    <div class="con-header">
+                        <form class="bing-inline">
+                            <div class="form-group">
+                                <p style="color: red;">
+                                    <span style="font-size: 16px; font-weight: bold;">注意：</span><br />
+                                    <span style="margin-left: 20px;">1、已归档的数据再次归档后将会使用最新内容覆盖历史归档数据！</span><br />
+                                    <span style="margin-left: 20px;">2、未签名的体温单将不会出现在归档列表中，归档的体温单需要先签名！</span><br />
+                                    <span style="margin-left: 20px;">3、未写的护理记录单将不会归档到档案系统，在该列表中将会一直显示为【未归档】！</span>
+                                </p>
+                                <button type="button" class="btn btn-primary" onclick="medicalRecord()">
+                                    归档
+                                </button>
+                                <button type="button" class="btn btn-primary" onclick="revokeArchive()">
+                                    撤销归档
+                                </button>
+
+                            </div>
+                        </form>
+                    </div>
+                    <div class="con-body" style="margin-top:30px;">
+                        <p class="info"></p>
+                        <div style="margin-bottom:1000px;">
+                            <table class="table" id="BingLiTabletable"></table>
+                        </div>
+
+
+                        <!--存放体温单的 html 容器 - Begin-->
+                        <div>
+                            <div class="panel-body" style="height:inherit; overflow: scroll;" id="canvasWrapper">
+                                <!--新版体温单-->
+                                <link href='dist/static/css/app.css' rel="stylesheet" type="text/css">
+                                <div class="text-center"
+                                    style="font-size:18px; font-weight:600; color:#555; margin:15px 0 30px 0;">体温单</div>
+                                <div id="app"></div>
+                                <!--新版体温单-->
+                                <script src="dist/static/js/manifest.js"></script>
+                                <script src="dist/static/js/vendor.js"></script>
+                                <script src="dist/static/js/app.js"></script>
+                            </div>
+                        </div>
+                        <!--存放体温单的 html 容器 - End-->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dialog fenmian" id="element_bar" style="display:none;">
+        <div class="layui-progress layui-progress-big" lay-showpercent="true">
+            <div class="layui-progress-bar layui-bg-red" lay-percent="归档进度"></div>
+        </div>
+    </div>
+</body>
+
+</html>
+
+<script type="text/javascript" src="../../js/jquery.1.10.2.js"></script>
+<script type="text/javascript" src="../../js/bootstrap.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-select.min.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-table.min.js"></script>
+<script type="text/javascript" src="../../js/lib/colResizable-1.6.min.js"></script>
+<script type="text/javascript" src="../../js/lib/drop.js"></script>
+<script type="text/javascript" src="../../js/lib/modal.js"></script>
+<script type="text/javascript" src="../../js/lib/alert.js"></script>
+<script type="text/javascript" src="../../js/lib/pagination.js"></script>
+<script type="text/javascript" src="../../js/lib/main.js"></script>
+<script type="text/javascript" src="../../js/lib/loading.js"></script>
+<script type="text/javascript" src="../../js/lib/host.js"></script>
+<script type="text/javascript" src="../../js/lib/calendar.js"></script>
+<script type="text/javascript" src="../../js/lib/dateAlert.js"></script>
+<script type="text/javascript" src="../../js/lib/patient-list.js"></script>
+<script type="text/javascript" src="../../js/lib/html2canvas.js"></script>
+<!--<script type="text/javascript" src="../../js/lib/jspdf.debug.js"></script>-->
+<script type="text/javascript" src="../../js/lib/jspdf.min.js"></script>
+<script type="text/javascript" src="../../js/layui/layui.js"></script>
+<script type="text/javascript">
+    var infoData;
+    var hljldbeindate;
+    var hljldenddate
+    var userIndex;
+    var Frequency = 0;
+    $main.nav({
+        nav: '护理文书',
+        notice: {
+            link: '#'
+        },
+        branch: '../../images/logo.png',
+        el: '#nav'
+    });
+    //全部的患者
+    var allPatient = [];
+    //一个患者
+    var onePatient;
+    var dd = -1;
+    $(function () {
+        $patientBar.init({
+            ele: '.patient-wrapper',
+            afterMounted: function () {
+                //获取全部患者数据
+                allPatient = $patientBar.allPatient;
+
+                //获取存在缓存中的历史记录患者信息
+                var historyIndex = localStorage.getItem('userIndex');
+                //判断是否有历史记录患者信息,没有就默认加载第一条
+                if (Number(historyIndex) > -1) {
+                    //全局患者对象赋值
+                    onePatient = allPatient[Number(historyIndex)];
+                    //列表定位到该患者
+                    $patientBar.chooseOne(Number(historyIndex));
+                    //渲染该患者的相关表单页面
+                    chooseItem();
+                } else {
+                    onePatient = $patientBar.oneItem();
+                    chooseItem();
+                }
+
+                func.QueryData(onePatient);
+            },
+            onclickItem: function (item, ele) {
+                window.$main.updateHuLiMenu();
+                onePatient = item;
+                localStorage.setItem("onePatientCode", JSON.stringify(item));
+                var thisIndex = $(ele).attr('data-index');
+                localStorage.setItem("userIndex", thisIndex);
+                chooseItem();
+                $(".info").html("");
+                chooseItem();
+                func.QueryData(onePatient);
+            }
+        });
+        func.init();
+    });
+
+    function addFunctionAlty(value, row, index) {
+        var hrefUrl = "#";
+        if (row.TableCode == "dbo.NurseRecords") {
+            hrefUrl = "/view/form-wrapper/form-wrapper.html?hlws";
+        } else if (row.TableCode == "dbo.twd") {
+            hrefUrl = "/view/temperature/form-wrapper.html";
+        } else {
+            var biaodan = row.TableCode.split('.')[1];
+            if (row.FormType == 1)
+                hrefUrl = "/view/form-wrapper/form-wrapper.html?" + biaodan + "&1";
+            else
+                hrefUrl = "/view/form-wrapper/form-wrapper.html?" + biaodan;
+        }
+        var aHtml = '<a href="' + hrefUrl + '" target="_blank">查看</a>';
+        return [
+            aHtml,
+        ].join('');
+    }
+
+    var $table = $("#BingLiTabletable");
+    var func = {
+        init: function () {
+            var height = $(document).height();
+            $table.bootstrapTable({
+                columns: [{
+                    field: "",
+                    checkbox: true,
+                    title: '',
+                },
+                {
+                    field: "TableCode",
+                    title: "表单编码",
+                    width: "80px",
+                    align: "center",
+                    visible: false
+                },
+                {
+                    field: "TypeName",
+                    title: "类型",
+                    width: "80px",
+                    align: "center"
+                },
+                {
+                    field: "TableName",
+                    title: "表单名称",
+                    width: "150px",
+                    align: "center"
+                },
+                {
+                    field: "FilingDate",
+                    title: "归档时间",
+                    width: "80px",
+                    align: "center"
+                },
+                {
+                    field: "Status",
+                    title: "状态",
+                    width: "80px",
+                    align: "center"
+                },
+                {
+                    field: "chakan",
+                    title: "操作",
+                    width: "80px",
+                    align: "center",
+                    //events: operateEvents,
+                    formatter: addFunctionAlty//表格中增加按钮
+                },
+                ],
+                striped: true, //是否显示行间隔色
+                cache: false, //是否使用缓存，默认为true，所以一般情况下需要设置一下这个属性（*）
+                pagination: false, //是否显示分页（*）
+                sortable: false, //是否启用排序
+                sortOrder: "asc", //排序方式
+                sidePagination: "client", //分页方式client客户端分页，server服务端分页（*）
+                pageNumber: 1, //初始化加载第一页，默认第一页
+                pageSize: 10, //每页的记录行数（*）
+                pageList: [10, 25, 50, 100], //可供选择的每页的行数（*）
+                search: false, //是否显示表格搜索，此搜索是客户端搜索，不会进服务端，所以，个人感觉意义不大
+                strictSearch: true,
+                showColumns: false, //是否显示所有的列
+                showRefresh: false, //是否显示刷新按钮
+                minimumCountColumns: 2, //最少允许的列数
+                clickToSelect: true, //是否启用点击选中行
+                //height: 700, //行高，如果没有设置height属性，表格自动根据记录条数觉得表格高度
+                uniqueId: "ExecuteCode", //每一行的唯一标识，一般为主键列
+                rowStyle: function (row, index) {
+                    return {
+                        css: {
+                            background: row.ExecuteTimes == "1/1" ? "#00ba83" : '',
+                        },
+                    }
+                },
+                showToggle: false, //是否显示详细视图和列表视图的切换按钮
+                cardView: false, //是否显示详细视图
+                detailView: false, //是否显示父子表
+                // 点击一行事件
+                onClickRow: function (row, element, field) {
+                    func.CheckOneGroup(
+                        row,
+                        $(element)
+                            .find("input")
+                            .prop("checked")
+                    );
+                },
+                onDblClickRow: function (row, element, field) {
+                },
+                onLoadSuccess: function (aa, bb, cc) { }
+            });
+        },
+        CheckOneGroup: function (row, flag) {
+            var allTableData = $table.bootstrapTable("getData"); //获取表格的所有内容行
+            var rowindex = 0;
+
+            allTableData.forEach(e => {
+                if (
+                    row.LabelCode == e.LabelCode &&
+                    e.GroupOrderCode == row.GroupOrderCode &&
+                    row.ExecuteCode != e.ExecuteCode
+                ) {
+                    if (flag == false) $table.bootstrapTable("check", rowindex);
+                    else $table.bootstrapTable("uncheck", rowindex);
+                }
+                rowindex++;
+            });
+        },
+        Sort: function (list) {
+            if (list == null) {
+                return [];
+            }
+            if (list.length < 1) {
+                return [];
+            }
+            var GroupOrderCodes = [];
+            var LabelCodes = [];
+            list.forEach(e => {
+                GroupOrderCodes.push(e.GroupOrderCode);
+                LabelCodes.push(e.LabelCode);
+            });
+            var groups = GroupOrderCodes.reduce((o, k) => {
+                k in o ? o[k]++ : (o[k] = 1);
+                return o;
+            }, {});
+            var Labels = LabelCodes.reduce((o, k) => {
+                k in o ? o[k]++ : (o[k] = 1);
+                return o;
+            }, {});
+            var newlist = [];
+            var GroupOrderCode = list[0].GroupOrderCode;
+            var LabelCode = list[0].LabelCode;
+            var status = 0;
+            var count = 0;
+            var pushstatus = [];
+            list.forEach(e => {
+                var newobj = e;
+                var CurrentGroupOrderCode = e.GroupOrderCode;
+                var CurrentLabelCode = e.LabelCode;
+                if (count >= 1 && count <= list.length - 2) {
+                    var nexttGroupOrderCode = list[count + 1].GroupOrderCode;
+                    var nextlabelCode = list[count + 1].LabelCode;
+                    if (GroupOrderCode == CurrentGroupOrderCode && CurrentGroupOrderCode == nexttGroupOrderCode) {
+                        if (LabelCode == CurrentLabelCode && nextlabelCode == CurrentLabelCode) {
+                            newobj["DisplayStatus"] = "2";
+                        } else if (LabelCode == CurrentLabelCode && nextlabelCode != CurrentLabelCode) {
+                            newobj["DisplayStatus"] = "3";
+                        } else if (LabelCode != CurrentLabelCode && nextlabelCode == CurrentLabelCode) {
+                            newobj["DisplayStatus"] = "1";
+                        }
+                    } else if (GroupOrderCode == CurrentGroupOrderCode && CurrentGroupOrderCode != nexttGroupOrderCode) {
+                        newobj["DisplayStatus"] = "3";
+                    } else if (GroupOrderCode != CurrentGroupOrderCode && CurrentGroupOrderCode != nexttGroupOrderCode) {
+                        newobj["DisplayStatus"] = "0";
+                    } else if (GroupOrderCode != CurrentGroupOrderCode && CurrentGroupOrderCode == nexttGroupOrderCode) {
+                        newobj["DisplayStatus"] = "1";
+                    }
+                } else if (count == list.length - 1) {
+                    if (GroupOrderCode == CurrentGroupOrderCode) {
+                        if (LabelCode == CurrentLabelCode && nextlabelCode == CurrentLabelCode) {
+                            newobj["DisplayStatus"] = "2";
+                        } else if (LabelCode == CurrentLabelCode && nextlabelCode != CurrentLabelCode) {
+                            newobj["DisplayStatus"] = "3";
+                        } else if (LabelCode != CurrentLabelCode && nextlabelCode == CurrentLabelCode) {
+                            newobj["DisplayStatus"] = "1";
+                        }
+                    } else {
+                        newobj["DisplayStatus"] = "0";
+                    }
+                } else {
+                    newobj["DisplayStatus"] = "1";
+                    pushstatus.push("1");
+                }
+                GroupOrderCode = CurrentGroupOrderCode;
+                LabelCode = CurrentLabelCode;
+                newlist.push(newobj);
+                count++;
+            });
+            newlist.forEach(e => {
+                if (groups[e.GroupOrderCode] == 1) {
+                    e.DisplayStatus = "0";
+                } else {
+                    if (Labels[e.LabelCode] == 1) {
+                        e.DisplayStatus = "0";
+                    }
+                }
+            });
+            return newlist;
+        },
+        QueryData: function (onePatient) {
+            $ajax.request({
+                host: $ajax.DOC_HOST,
+                url: "/api/FormIdentification/GetIdcationNameByCode?patientCode=" + onePatient.PatientCode + "&orgCode=" + $main.OrgIdOrgId().OrgCode,
+                type: "GET",
+                callback: function (ret) {
+                    var newdata = func.Sort(ret.Data);
+                    if (ret.Status == 1) {
+                        var data = {
+                            rows: newdata,
+                            total: ret.Data.length
+                        };
+                        $table.bootstrapTable("load", data);
+                        // 合并行 start
+                        let i = 0;
+                        data.rows.forEach((el, index) => {
+                            if (index >= i) {
+                                i = index + 1;
+                                $table.bootstrapTable('mergeCells', { index, field: 'Checkbox', colspan: 1, rowspan: 1 });
+                                $table.bootstrapTable('mergeCells', { index, field: 'TypeName', colspan: 1, rowspan: 1 });
+                                $table.bootstrapTable('mergeCells', { index, field: 'FormName', colspan: 1, rowspan: 1 });
+                            }
+                        });
+                        // 合并行end
+                    } else {
+                        $alert.show({
+                            type: ret.Status == 1 ? "success" : "error",
+                            text: "" + ret.Message,
+                            positions: "center",
+                            duration: 300
+                        });
+
+                        $table.bootstrapTable("load", []);
+                    }
+                }
+            })
+
+        },
+    };
+
+    function chooseItem() {
+        var exp = new Date(onePatient.InHospatilDate);
+        exp = exp.format('yyyy-MM-dd');
+        sessionStorage.setItem("PatientCode", onePatient.PatientCode);
+        sessionStorage.setItem("InHospatilDate", exp);
+
+        $ajax.request({
+            host: $ajax.DATA_HOST,
+            type: 'get',
+            url: '/PatientInfo/GetPatientDetailInfo?patientCode=' + onePatient.PatientCode,
+            callback: function (ret) {
+                if (ret.Status == 1) {
+                    infoData = ret.Data;
+
+                    //todo 处理产科新生儿科的新生儿体温单正常结束
+                    $ajax.request({
+                        host: $ajax.DOC_HOST,
+                        type: 'get',
+                        url: '/api/PatientExtendInfo/GetPatientInfoByPatientCode?patientCode=' + onePatient.PatientCode,
+                        callback: function (retExData) {
+                            if (retExData.Status == 1 && retExData.Data) {
+                                if (retExData.Data.InHospatilDate != null && retExData.Data.InHospatilDate.length > 0)
+                                    infoData.InHospatilDate = new Date(retExData.Data.InHospatilDate);
+                                if (retExData.Data.OutHospatilDate != null && retExData.Data.OutHospatilDate.length > 0)
+                                    infoData.OutHospatilDate = new Date(retExData.Data.OutHospatilDate);
+                            }
+                            if (onePatient.PatientCode.split("_").length == 2) //产科新生儿处理出院时间
+                            {
+                                if (retExData.Status == 1 && retExData.Data) {
+                                    if (retExData.Data.TimeOfBirth != null && retExData.Data.TimeOfBirth.length > 0)
+                                        infoData.InHospatilDate = new Date(retExData.Data.TimeOfBirth);
+                                    if (retExData.Data.OutHospatilDate != null && retExData.Data.OutHospatilDate.length > 0)
+                                        infoData.OutHospatilDate = new Date(retExData.Data.OutHospatilDate);
+                                }
+
+                                //获取新生儿的转科特殊维护记录
+                                $ajax.request({
+                                    host: $ajax.DOC_HOST,
+                                    type: 'get',
+                                    url: '/api/BadyInRoom/GetBadyInRoomDate?orgCode=' + onePatient.OrgCode + '&patientCode=' + onePatient.PatientCode,
+                                    callback: function (retBaby) {
+                                        if (retBaby.Status == 1 && retBaby.Data && retBaby.Data.TransOrgDate != null && retBaby.Data.TransOrgDate != "631152000000") {
+                                            var data = retBaby.Data;
+                                            infoData.OutHospatilDate = new Date(data.TransOrgDate).format('yyyy-MM-dd HH:mm:ss');
+                                        }
+
+                                        sessionStorage.setItem("info", JSON.stringify(infoData));
+                                        loadTemperAndGuiDang(infoData);
+                                    }
+                                })
+                            }
+                            else {
+                                sessionStorage.setItem("info", JSON.stringify(ret.Data));
+                                loadTemperAndGuiDang(infoData);
+                            }
+                        }
+                    });
+                }
+            }
+        });
+    }
+
+    //todo 加载体温单及归档
+    /**
+     * 加载体温单及归档
+     * infoData：病人信息
+     * */
+    function loadTemperAndGuiDang(infoData) {
+        /**加载体温单数据 - Begin*/
+        var presentPatientInfo = JSON.parse(sessionStorage.getItem("info"));
+        var patientInDate = new Date(presentPatientInfo.InHospatilDate.replace("Z", ""));
+        var startDate = Date.parse(patientInDate.format("yyyy-MM-dd"));
+
+        var nowSystemDate = new Date();	//系统当前时间
+        if (presentPatientInfo.OutHospatilDate != null) {
+            var patientOutDate = new Date(presentPatientInfo.OutHospatilDate);
+            var outDateAfter = addDay(1, patientOutDate);
+
+            nowSystemDate = outDateAfter.format("yyyy-MM-dd");
+        }
+
+
+        //计算系统当前时间与患者入院时间相差的天数
+        var differenceDay = 0;
+
+        //var startDate = Date.parse(patientInDate.format('yyyy-MM-dd'));
+        var endDate = Date.parse(nowSystemDate);
+
+        if (patientInDate > nowSystemDate) {
+            differenceDay = 0;
+        }
+        if (startDate == endDate) {
+            differenceDay = 1;
+        }
+        differenceDay = (endDate - startDate) / (1 * 24 * 60 * 60 * 1000);
+
+        //计算病人在院共多少周
+        var inHospatilWeek = Math.ceil(differenceDay / 7);
+        if (inHospatilWeek == 0)
+            inHospatilWeek = 1;
+
+        var dataSearBeginDate;
+        var dataSearEndDate;
+
+        //计算跳转周下拉列表的绑定值
+        for (var i = 1; i <= inHospatilWeek; i++) {
+            var weekBeginDate = addDay(6 * (i - 1), patientInDate);
+            var weekEndDate = addDay(6 * i, patientInDate);
+            if (i != 1) {
+                weekBeginDate = addDay(7 * (i - 1), patientInDate);
+                weekEndDate = addDay(7 * i - 1, patientInDate);
+            }
+            var searchBeginValue = getDateTime(weekBeginDate);
+            if (i == 1)
+                dataSearBeginDate = searchBeginValue;
+            if (i == inHospatilWeek)
+                dataSearEndDate = searchBeginValue;
+        }
+
+
+        //获取体温单数据
+        var beginWeek = new Date(dataSearBeginDate);
+        var endWeek = new Date(dataSearEndDate);
+        var times = [];
+        while (beginWeek <= endWeek) {
+            beginTime = getDateTime(addDay(0, beginWeek));
+            endTime = getDateTime(endWeek)
+            times.push({
+                begin: beginTime, end: getDateTime(addDay(6, beginWeek))
+            })
+            beginWeek = addDay(7, beginWeek)
+        }
+        var patientData = {
+            cstId: presentPatientInfo.PatientCode,
+            PatroInfoType: 6,
+            OrgCode: presentPatientInfo.OrgCode,
+            times: times
+        };
+        localStorage.setItem('patientData', JSON.stringify(patientData));
+        localStorage.setItem('ServerIP', $ajax.configNurseDocment.BLUE_API_URL);
+        importVue(infoData);
+        /**加载体温单数据 - End*/
+
+
+        loadPatientInfo(infoData);
+    }
+
+    /**
+     * 使用病人实时信息替换各个表单的头部信息【没有替换科室】
+     * */
+    function replacePatientTitleInfo() {
+        //从缓存中获取病人实时数据
+        var realPaInfo = JSON.parse(sessionStorage.getItem("info"));
+
+        if ($("#Name") != undefined)
+            $("#Name").val(realPaInfo.PatientName);
+
+        if ($("#InHospitalDate") != undefined) {
+            if (realPaInfo.InHospatilDate.length == 24)
+                $("#InHospitalDate").val(realPaInfo.InHospatilDate.substring(0, realPaInfo.InHospatilDate.length - 8).replace('T', ' '));
+            else
+                $("#InHospitalDate").val(new Date(realPaInfo.InHospatilDate).format("yyyy-MM-dd HH:mm"));
+        }
+
+        if ($("#Sex") != undefined) {
+            var paSex = "男";
+            switch (realPaInfo.Sex) {
+                case 1:
+                    paSex = "男"
+                    break;
+                case 2:
+                    paSex = "女"
+                    break;
+                default:
+                    paSex = "其他"
+                    break;
+            }
+            $("#Sex").val(paSex);
+        }
+
+        if ($("#Age") != undefined)
+            $("#Age").val(realPaInfo.Age);
+
+        if ($("#HisBedId") != undefined)
+            $("#HisBedId").val(realPaInfo.BedNo);
+
+        if ($("#InpatientNo") != undefined)
+            $("#InpatientNo").val(realPaInfo.InpatientNo);
+
+        if ($("#DiagnoseVerdict") != undefined)
+            $("#DiagnoseVerdict").val(realPaInfo.Diagenose);
+    }
+
+    /**
+     * 获取当前病人详细信息
+     * */
+    function loadPatientInfo(ret) {
+        var Diagenose = ret.Diagenose; //诊断
+        var BedNo = ret.BedNo; //床号
+        var OutTime;
+        var Sex;
+        switch (ret.Sex) {
+            case 1:
+                Sex = "男"
+                break;
+            case 0:
+                Sex = "其他"
+                break;
+            case 2:
+                Sex = "女"
+                break;
+            default:
+                break;
+        }
+        if (Diagenose == null) {
+            Diagenose = "无"
+        } else {
+            Diagenose = ret.Diagenose
+        }
+        if (BedNo == null) {
+            BedNo = "无"
+        } else {
+            BedNo = ret.BedNo
+        }
+
+        if (BedNo == null) {
+            BedNo = "无"
+        } else {
+            BedNo = ret.BedNo
+        }
+
+        if (ret.OutHospatilDate == null) {
+            OutTime = "无"
+        } else {
+            OutTime = new Date(ret.OutHospatilDate).format("yyyy-MM-dd HH:mm");
+        }
+
+        $(".info").html("入院时间：" + new Date(ret.InHospatilDate).format("yyyy-MM-dd HH:mm") + "&emsp;姓名：" + ret.PatientName +
+            "&emsp;性别：" + Sex + " &emsp;床号：" + BedNo + "&emsp;年龄：" + ret.Age +
+            "&emsp;住院号：" + ret
+                .InpatientNo + "&emsp;出院时间：" + OutTime + "&emsp;科室：" + $main.OrgIdOrgId().OrgName + "&emsp;诊断：" + Diagenose)
+    }
+
+    /**
+     * 撤销病历归档（只处理我们系统的记录数据状态为未归档）
+     * */
+    function revokeArchive() {
+        var selectData = $("#BingLiTabletable").bootstrapTable("getAllSelections");
+        if (selectData.length > 1) {
+            $alert.show({
+                type: "error",
+                text: "一次只可以取消一条数据",
+                positions: "center",
+                duration: 300
+            });
+            return;
+        }
+        if (selectData.length < 1) {
+            $alert.show({
+                type: "error",
+                text: "未有选中行，请先选择要打印的记录！",
+                positions: "center",
+                duration: 300
+            });
+            return;
+        }
+
+        var fromeInfoData = selectData[0];
+
+        var paramData = {
+            "OrgCode": fromeInfoData.OrgCode,
+            "PatientCode": fromeInfoData.PatientCode,
+            "Status": 0,
+            "TableCode": fromeInfoData.TableCode
+        };
+        //var jsondata = JSON.stringify(json);
+        $ajax.request({
+            host: $ajax.DOC_HOST,
+            url: "/api/FormClassify/RevokeFileForm",
+            type: "post",
+            data: paramData,
+            callback: function (res) {
+                if (res.Status == 1) {
+                    alert("撤销归档成功");
+                    //刷新当前页面
+                    window.location.reload();
+                } else {
+                    alert("撤销归档失败");
+                }
+            }
+        });
+    }
+
+    /**
+     * 病历归档
+     * */
+    function medicalRecord() {
+        var selectData = $("#BingLiTabletable").bootstrapTable("getAllSelections");
+        if (selectData.length < 1) {
+            $alert.show({
+                type: "error",
+                text: "未有选中行，请先选择要打印的记录！",
+                positions: "center",
+                duration: 300
+            });
+            return;
+        }
+
+        localStorage.setItem("gSelectData", JSON.stringify(selectData));
+
+        lateralFromArchive(0, false);
+    }
+
+    /**
+     * 病历归档业务处理
+     * selectDataIndex：当前归档病历索引
+     * isMultiple：是否是多次归档。竖式表单填写多次的情况，同一个表单需要归档两次
+     * */
+    function lateralFromArchive(selectDataIndex, isMultiple) {
+        var selectData = JSON.parse(localStorage.getItem("gSelectData"));
+        try {
+            if (selectDataIndex == undefined) {
+                var usingIndex = parseInt(localStorage.getItem("selectDataIndexWg"));
+                lateralFromArchive(usingIndex + 1, false);
+            }
+            else if (selectDataIndex >= selectData.length && !isMultiple) {
+                alert("归档完成！");
+                $('#element_bar').hide();
+                //刷新当前页面
+                window.location.reload();
+                return false;
+            }
+            else {
+                var fromInfoData = selectData[selectDataIndex];
+
+                var usingIndex = selectDataIndex + 1;
+                if (!isMultiple) {
+                    localStorage.setItem("selectDataIndexWg", selectDataIndex + 1);
+                    localStorage.setItem("wggmqjFormCount", "");
+                }
+
+                //显示模态弹出框
+                $('#element_bar').show();
+                layui.use(['element', 'jquery'], function () {
+                    var element = layui.element;
+                    var $ = layui.jquery;
+
+                    // 初始化进度条
+                    var progress = Math.ceil(100 / selectData.length * usingIndex);
+                    var progressBar = $('.layui-progress-bar');
+
+                    if (progress <= 100) {
+                        progressBar.css('width', progress + '%');
+                        /*progressBar.attr('lay-percent', progress + '%');*/
+                        /*setTimeout(increaseProgress, 1000); // 模拟进度增加的延迟*/
+                    }
+                });
+
+
+
+                //fromInfoData.FormType = 4;
+                let wg_nurse_page_size = 25;    //页记录数
+
+                if (fromInfoData.FormType == 1) {
+                    //获取表单共填写了几次
+                    $.ajax({
+                        url: $ajax.configNurseDocment.BLUE_API_URL + '/api/FormTemplate/GetDynamicFormCount?code=' + fromInfoData.TableCode.replace("dbo.", "") + '&patientCode=' + fromInfoData.PatientCode + '&channel=0',
+                        type: "GET",
+                        mode: 'cors',
+                        credentials: 'include',
+                        headers: {
+                            'Content-Type': 'application/json; charset=utf-8'
+                        },
+                        data: JSON.stringify(paramter),
+                        dataType: "json",
+                        async: false,    // 将请求设置为同步
+                        success: function (retGo) {
+                            var wgFormCount = 1;
+                            var dFc = localStorage.getItem("wggmqjFormCount");
+                            if (dFc != '' && dFc != undefined)
+                                wgFormCount = parseInt(dFc);
+                            localStorage.setItem("wggmqjFormCount", wgFormCount + 1);
+                            var totalFc = retGo.Data;
+
+                            var paramter = {
+                                code: fromInfoData.TableCode.replace("dbo.", ""),
+                                cstId: fromInfoData.PatientCode,
+                                channel: 0,
+                                beginDate: "",
+                                endData: "",
+                                Frequency: wgFormCount,
+                                //OrgCode: fromInfoData.OrgCode
+                            }
+
+                            $.ajax({
+                                url: $ajax.configNurseDocment.BLUE_API_URL + "/api/FormTemplate/LoadDynamicForm",
+                                type: "POST",
+                                mode: 'cors',
+                                credentials: 'include',
+                                headers: {
+                                    'Content-Type': 'application/json; charset=utf-8'
+                                },
+                                data: JSON.stringify(paramter),
+                                dataType: "json",
+                                async: false,    // 将请求设置为同步
+                                success: function (ret) {
+                                    if (ret.Status == 1) {
+                                        //清除 fromHtml 容器中的内容
+                                        $("#fromHtml").empty();
+
+                                        $("#fromHtml").append(ret.Data.Template);
+
+                                        //查找 fromHtml 容器中的 时间控件，并将时间控件的宽度变小
+                                        var dateInputObjectArray = $("#fromHtml input[title*=date]");
+                                        dateInputObjectArray.each(function () {
+                                            var dateVal = $(this).val();
+                                            if (dateVal != "")
+                                                $(this).val(new Date(dateVal).format("yyyy-MM-dd HH:mm"));
+                                            $(this).css("width", "120px");
+                                        });
+
+                                        //查找 fromHtml 容器中的 下拉列表select标签，并将它高度设置为xx
+                                        var selectObjectArray = $("#fromHtml select");
+                                        selectObjectArray.each(function () {
+                                            $(this).css("height", "30px");
+                                        });
+
+                                        //查找 fromHtml 容器中的 textarea 标签，并将它前面的div删除，并将它替换成div标签
+                                        var textareaObjectArray = $("#fromHtml textarea");
+                                        textareaObjectArray.each(function () {
+                                            $(this).prev().remove();    //删除它相邻的上一个div标签
+                                            var contentVal = $(this).val();
+                                            var contentWidth = $(this).width();
+                                            var contentRepalceHtml = "<div style='width:" + contentWidth + "px; text-align: left; margin:2px;'>" + contentVal + "</div>";
+                                            $(this).after(contentRepalceHtml);  //将新的div展示内容追加到 textarea 后面
+                                            $(this).remove();   //删除 textarea
+                                        });
+
+                                        //查找 fromHtml 容器中的 签名控件，并将签名控件对应的图片控件赋值
+                                        var autographInputObjectArray = $("#fromHtml input[title*=autograph]");
+                                        autographInputObjectArray.each(function () {
+                                            var contentVal = $(this).val();
+                                            $(this).next().attr("src", contentVal);
+                                        });
+
+                                        //查找 fromHtml 容器中的 患者及家属或医生 签名控件，并将签名控件对应的图片控件赋值
+                                        var autographInputOtherObjectArray = $("#fromHtml input[class*=huanzheqianzi]");
+                                        autographInputOtherObjectArray.each(function () {
+                                            var contentVal = $(this).val();
+                                            $(this).next().attr("src", contentVal);
+                                        });
+
+                                        //查找 fromHtml 容器中的 护士或医生 签名控件，并将签名控件对应的图片控件赋值
+                                        var autographInputHuShiObjectArray = $("#fromHtml input[class*=hushiqianzi]");
+                                        autographInputHuShiObjectArray.each(function () {
+                                            var contentVal = $(this).val();
+                                            $(this).next().attr("src", contentVal);
+                                        });
+
+                                        replacePatientTitleInfo();  //替换头部病人基础信息为病人当前实时数据
+
+                                        //将表单的宽度重新赋值给gOutHtml容器，使表单能够满页进行归档
+                                        $("#gOutHtml").width($(".tableForm").width() + 20);
+
+                                        html2canvas(gOutHtml).then(function (canvas) {
+                                            var contentWidth = canvas.width;
+                                            var contentHeight = canvas.height;
+
+                                            var a4_width = 592.28;
+                                            var a4_height = 821.89
+
+                                            //一页pdf显示html页面生成的canvas高度;
+                                            var pageHeight = contentWidth / a4_width * a4_height;
+
+                                            //未生成pdf的html页面高度
+                                            var leftHeight = contentHeight;
+                                            //页面偏移
+                                            var position = 0;
+                                            //a4纸的尺寸[595.28,841.89]，html页面生成的canvas在pdf中图片的宽高
+                                            var imgWidth = a4_width;
+                                            var imgHeight = a4_width / contentWidth * contentHeight;
+
+                                            var pageData = canvas.toDataURL('image/jpeg', 1.0);
+                                            //l表示横版，p：纵向 （默认纵向）
+                                            //var pdf = new jspdf.jsPDF("p", 'pt', 'a4');
+                                            var pdf = new jsPDF("p", 'pt', 'a4');
+
+                                            //有两个高度需要区分，一个是html页面的实际高度，和生成pdf的页面高度(841.89)
+                                            //当内容未超过pdf一页显示的范围，无需分页
+                                            if (leftHeight < pageHeight) {
+                                                pdf.addImage(pageData, 'JPEG', 10, 10, imgWidth, imgHeight);
+                                            } else {
+                                                while (leftHeight > 0) {
+                                                    pdf.addImage(pageData, 'JPEG', 10, position, imgWidth, imgHeight);
+                                                    leftHeight -= pageHeight;
+                                                    position -= 841.89;
+                                                    //避免添加空白页
+                                                    if (leftHeight > 0) {
+                                                        pdf.addPage();
+                                                    }
+                                                }
+                                            }
+                                            //pdf.save(fromInfoData.TableName + '.pdf');
+                                            var pdfData = pdf.output('datauristring');
+                                            /*uploadPdf(fromInfoData, pdfData, usingIndex);*/
+                                            var pdfData = pdf.output('datauristring');
+                                            if (wgFormCount < totalFc)
+                                                uploadPdf(fromInfoData, pdfData, usingIndex - 1, true, wgFormCount);
+                                            else
+                                                uploadPdf(fromInfoData, pdfData, usingIndex, false, wgFormCount);
+                                        });
+                                    }
+                                }
+                            });
+                        }
+                    });
+                }
+                else if (fromInfoData.FormType == 2) {
+                    //#region 新改良的表格形式归档方案（1、按照每25条数据归档一次，避免大数据时His不能接收大文件的问题，使之能够顺利归档；2、每一页都有表头）
+                    //1、获取条件下的表格表单数据总记录数
+                    var presentPatientInfo = JSON.parse(sessionStorage.getItem("info"));
+                    var gBeSearchDate = new Date(presentPatientInfo.InHospatilDate);
+                    gBeSearchDate = gBeSearchDate.setDate(gBeSearchDate.getDate() - 2);
+                    var searchDataBeginDate = new Date(gBeSearchDate).format("yyyy-MM-dd");
+                    var gNowDateTime = new Date();
+                    gNowDateTime = gNowDateTime.setDate(gNowDateTime.getDate() + 1);
+                    var searchDataEndDate = new Date(gNowDateTime).format("yyyy-MM-dd");
+
+                    var paramter = {
+                        code: fromInfoData.TableCode.replace("dbo.", ""),
+                        cstId: fromInfoData.PatientCode,
+                        channel: 0,
+                        beginDate: searchDataBeginDate,
+                        endData: searchDataEndDate,
+                        Frequency: 0,
+                        OrgCode: fromInfoData.OrgCode,
+                        IsPrint: "1"
+                    }
+                    $.ajax({
+                        url: $ajax.configNurseDocment.BLUE_API_URL + "/api/FormTemplate/GetDynamicFormDataCount",
+                        type: "POST",
+                        mode: 'cors',
+                        credentials: 'include',
+                        headers: {
+                            'Content-Type': 'application/json; charset=utf-8'
+                        },
+                        dataType: "json",
+                        data: JSON.stringify(paramter),
+                        async: false,    // 将请求设置为同步
+                        success: function (goRet) {
+                            if (goRet.Status == 1) {
+                                let my_wg_data_count = goRet.Data;  //总记录数
+                                if (my_wg_data_count > 0) {
+                                    let nr_go_pageindex = Math.ceil(my_wg_data_count / wg_nurse_page_size); //总页数
+
+                                    function form_go_func(fp_index) {
+                                        if (fp_index > nr_go_pageindex) {
+                                            return lateralFromArchive(usingIndex, false);   //递归进入下一个表单归档处理
+                                        }
+                                        else {
+                                            //3、获取每一页的数据
+                                            paramter["PageIndex"] = fp_index;
+                                            paramter["PageSize"] = wg_nurse_page_size;
+                                            $.ajax({
+                                                url: $ajax.configNurseDocment.BLUE_API_URL + "/api/FormTemplate/LoadDynamicForm",
+                                                type: "POST",
+                                                mode: 'cors',
+                                                credentials: 'include',
+                                                headers: {
+                                                    'Content-Type': 'application/json; charset=utf-8'
+                                                },
+                                                data: JSON.stringify(paramter),
+                                                dataType: "json",
+                                                async: false,    // 将请求设置为同步
+                                                success: function (ret) {
+                                                    if (ret.Status == 1 && ret.Data != null) {
+                                                        //#region 现在隐藏的 fromByTableHtml 容器中初始化表格自定义表单的内容及初始样式
+
+                                                        //清除 fromByTableHtml 容器中的内容
+                                                        $("#fromByTableHtml").empty();
+                                                        //移除gOutHtml的宽度
+                                                        $("#gOutHtml").width("");
+
+                                                        //将返回的html放入 fromByTableHtml 容器中
+                                                        var fromTitleHtml = '<div style="font-size: 16px; text-align: center;margin-top: 20px; margin-bottom: 20px;">' + fromInfoData.TableName + '</div>';
+                                                        $("#fromByTableHtml").append(fromTitleHtml + ret.Data.Template);
+
+                                                        //查找 fromByTableHtml 容器中的 操作复选框所在的第二列删除
+                                                        $("#fromByTableHtml #DTtemplate tr").each(function () {
+                                                            if ($(this).attr("class") != "firstRow_1")
+                                                                $(this).find("td:eq(1)").remove();
+                                                        });
+
+                                                        //查找 fromByTableHtml 容器中的 时间控件，并将时间控件的宽度变小
+                                                        var dateInputObjectArray = $("#fromByTableHtml input[title*=date]");
+                                                        dateInputObjectArray.each(function () {
+                                                            var dateVal = $(this).val();
+                                                            if (dateVal != "")
+                                                                $(this).val(new Date(dateVal).format("yyyy-MM-dd HH:mm"));
+                                                            $(this).css("width", "120px");
+                                                        });
+
+                                                        //查找 fromByTableHtml 容器中的 下拉列表select标签，并将它高度设置为xx
+                                                        var selectObjectArray = $("#fromByTableHtml select");
+                                                        selectObjectArray.each(function () {
+                                                            $(this).css("height", "30px");
+                                                        });
+
+                                                        //查找 fromByTableHtml 容器中的 textarea 标签，并将它前面的div删除，并将它替换成div标签
+                                                        var textareaObjectArray = $("#fromByTableHtml textarea");
+                                                        textareaObjectArray.each(function () {
+                                                            $(this).prev().remove();    //删除它相邻的上一个div标签
+                                                            var contentVal = $(this).val();
+                                                            var contentWidth = $(this).width();
+                                                            var contentRepalceHtml = "<div style='width:" + contentWidth + "px; text-align: left; margin:2px;'>" + contentVal + "</div>";
+                                                            $(this).after(contentRepalceHtml);  //将新的div展示内容追加到 textarea 后面
+                                                            $(this).remove();   //删除 textarea
+                                                        });
+
+                                                        //查找 fromByTableHtml 容器中的 签名控件，并将签名控件对应的图片控件赋值
+                                                        var autographInputObjectArray = $("#fromByTableHtml input[title*=autograph]");
+                                                        autographInputObjectArray.each(function () {
+                                                            var contentVal = $(this).val();
+                                                            $(this).next().attr("src", contentVal);
+                                                        });
+
+                                                        //查找 fromByTableHtml 容器中的 患者及家属或医生 签名控件，并将签名控件对应的图片控件赋值
+                                                        var autographInputOtherObjectArray = $("#fromByTableHtml input[class*=huanzheqianzi]");
+                                                        autographInputOtherObjectArray.each(function () {
+                                                            var contentVal = $(this).val();
+                                                            $(this).next().attr("src", contentVal);
+                                                        });
+
+                                                        //查找 fromByTableHtml 容器中的 护士或医生 签名控件，并将签名控件对应的图片控件赋值
+                                                        var autographInputHuShiObjectArray = $("#fromByTableHtml input[class*=hushiqianzi]");
+                                                        autographInputHuShiObjectArray.each(function () {
+                                                            var contentVal = $(this).val();
+                                                            $(this).next().attr("src", contentVal);
+                                                        });
+
+                                                        replacePatientTitleInfo();  //替换头部病人基础信息为病人当前实时数据
+                                                        var html2canvasWidth = 100;
+                                                        //查找 fromByTableHtml 容器中的 template 下的第一行数据，取每一列的宽度计算表格的总宽度（用于设置画布的宽度）
+                                                        var templateFirstTrObjectArray = $("#fromByTableHtml .template:first td");
+
+                                                        if (paramter.code == "Dy_xtjcb")    //血糖监测表特殊处理（因为该表宽度不够，导致归档变很大，重新分配每一行的宽度）
+                                                        {
+                                                            templateFirstTrObjectArray.each(function () {
+                                                                $(this).css("width", "300px");
+                                                            });
+                                                        }
+
+                                                        var tdWidthArr = [];
+
+                                                        templateFirstTrObjectArray.each(function () {
+                                                            $(this).find("*").filter(function () {
+                                                                return $(this).attr("style") && /width:\s*\d+px/.test($(this).attr("style"));   //使用正则表达式来更准确地匹配width样式
+                                                            }).each(function () {
+                                                                let styleWidthVal = parseInt($(this).css("width"), 10) + 10;
+                                                                var closestTd = $(this).parents().filter('td').first();
+                                                                $(closestTd).attr("width", styleWidthVal);
+
+                                                                // html2canvasWidth += styleWidthVal;
+                                                            });
+                                                        });
+
+                                                        let nonFirstRowTrs = $('#fromByTableHtml table tr').not('.firstRow, .firstRow_1');
+                                                        let retDataLen = nonFirstRowTrs.length; //表格自定义表单的数据条数
+                                                        nonFirstRowTrs.each(function () {
+                                                            $(this).each(function () {
+                                                                $(this).find("*").filter(function () {
+                                                                    return $(this).attr("style") && /width:\s*\d+px/.test($(this).attr("style"));   //使用正则表达式来更准确地匹配width样式
+                                                                }).each(function () {
+                                                                    let styleWidthVal = parseInt($(this).css("width"), 10) + 10;
+                                                                    var closestTd = $(this).parents().filter('td').first();
+                                                                    $(closestTd).attr("width", styleWidthVal);
+
+                                                                    // html2canvasWidth += styleWidthVal;
+                                                                });
+                                                            });
+                                                        });
+
+                                                        //计算表头的各列宽度，以达到最友好的显示方式
+                                                        let countArr = 0;
+                                                        let itemTdLength = 0;
+                                                        $.each(tdWidthArr, function (i, item) {
+                                                            var tdColspan = $("#DTtemplate tbody .firstRow td").eq(i);
+                                                            let tdColCount = tdColspan.attr("colspan");
+                                                            if (tdColCount != undefined) {
+                                                                if (tdColCount > 1 || tdColspan.attr("iscolspan") != undefined) {
+                                                                    countArr = parseInt(tdColCount) + parseInt(countArr)
+                                                                    let indexLen = tdColCount //td宽度数组累加
+                                                                    for (var x = 0; x < indexLen; x++) {
+                                                                        $("#DTtemplate tbody .firstRow_1 td").eq(parseInt(x) + parseInt(itemTdLength)).css("width", tdWidthArr[countArr - indexLen])
+                                                                        indexLen--
+                                                                    }
+                                                                    itemTdLength = parseInt(indexLen) + parseInt(itemTdLength)
+
+                                                                } else {
+                                                                    tdColspan.css("width", tdWidthArr[countArr])
+                                                                    countArr = parseInt(countArr) + parseInt(1)
+                                                                }
+                                                            }
+                                                        });
+                                                        //#endregion
+
+                                                        //#region 从隐藏的 FromByTableHtml 容器中取出Html数据，从新拼装到 fromHtml 的容器中
+                                                        //1、获取本次表格自定义表单返回数据的总条数【本质：从隐藏的 FromByTableHtml 容器中取出表格中有多少条真实数据 】
+                                                        //l表示横版，p：纵向 （默认纵向）
+                                                        var pdf = new jsPDF('l', 'pt', 'a4');
+
+                                                        function goTableDada(goNum, isFirst) {
+                                                            //清除 fromHtml 容器中的内容
+                                                            $("#fromHtml").empty();
+                                                            //移除gOutHtml的宽度
+                                                            $("#gOutHtml").width("");
+
+                                                            if (goNum >= retDataLen && !isFirst) {
+                                                                //下载pdf
+                                                                // pdf.save(fromInfoData.TableName + '.pdf');
+                                                                var pdfData = pdf.output('datauristring');
+
+                                                                //#region 归档接口处理【和归档系统对接】
+
+                                                                var fromTableName = fromInfoData.TableName;
+                                                                var fromTableCode = fromInfoData.TableCode.replace("dbo.", "");
+
+                                                                var hisFromType = 0;    //His中的文书归档类别
+                                                                if (fromTableCode == "twd") {   //体温单
+                                                                    hisFromType = 33;
+                                                                } else {
+                                                                    if (fromTableName.indexOf("告知书") != -1) {
+                                                                        hisFromType = 75;
+                                                                    } else if (fromTableName.indexOf("量表") != -1) {
+                                                                        hisFromType = 76;
+                                                                    } else if (fromTableName.indexOf("评估") != -1) {
+                                                                        hisFromType = 42;
+                                                                    } else if (fromTableName.indexOf("知情同意书") != -1) {
+                                                                        hisFromType = 38;
+                                                                    } else {
+                                                                        hisFromType = 34;
+                                                                    }
+                                                                }
+
+                                                                var pAllCode = fromInfoData.PatientCode.split(";")[1];
+                                                                var pCode = pAllCode;
+                                                                if (pAllCode.split("_").length > 1) {
+                                                                    pCode = pAllCode.split("_")[0];
+                                                                    if (fromTableCode == "twd")   //体温单
+                                                                        fromTableName = "体温单（新生儿）";
+                                                                }
+
+                                                                var fromIndex_tb = fp_index;
+                                                                var base64File = convertBase64ToFile(pdfData, pCode + "_" + hisFromType + "_1_" + fromTableName + fromIndex_tb);
+
+                                                                /**上传文件到医院档案系统并更改我们数据的归档状态 */
+                                                                let formData = new FormData();
+                                                                formData.append("file", base64File);
+                                                                formData.append("zyh", pCode);
+                                                                formData.append("xssx", 1);
+                                                                formData.append("fileType", "34");
+                                                                $.ajax({
+                                                                    url: "http://192.168.14.146:40000/common/upload2",
+                                                                    type: "post",
+                                                                    async: true,
+                                                                    data: formData,
+                                                                    processData: false,
+                                                                    contentType: false,
+                                                                    async: false,    // 将请求设置为同步
+                                                                    headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' },
+                                                                    success: function (res) {
+                                                                        if (res.code == 200) {
+                                                                            if (fp_index == nr_go_pageindex) {
+                                                                                /**修改数据的状态 */
+                                                                                var gObjData = {
+                                                                                    "OrgCode": fromInfoData.OrgCode,
+                                                                                    "PatientCode": fromInfoData.PatientCode,
+                                                                                    "Status": 1,
+                                                                                    "TableCode": fromInfoData.TableCode
+                                                                                };
+                                                                                $.ajax({
+                                                                                    url: $ajax.configNurseDocment.BLUE_API_URL + "/api/FormClassify/SaveFileForm",
+                                                                                    type: "POST",
+                                                                                    mode: 'cors',
+                                                                                    credentials: 'include',
+                                                                                    headers: {
+                                                                                        'Content-Type': 'application/json; charset=utf-8'
+                                                                                    },
+                                                                                    data: JSON.stringify(gObjData),
+                                                                                    dataType: "json",
+                                                                                    async: false,    // 将请求设置为同步
+                                                                                    success: function (retObj) {
+                                                                                        fp_index = fp_index + 1;
+                                                                                        form_go_func(fp_index); //进入表格自定义表单下一页周期
+                                                                                    },
+                                                                                    error: function () {
+                                                                                        fp_index = fp_index + 1;
+                                                                                        form_go_func(fp_index); //进入表格自定义表单下一页周期
+                                                                                    }
+                                                                                });
+                                                                            }
+                                                                            else {
+                                                                                fp_index = fp_index + 1;
+                                                                                form_go_func(fp_index); //进入表格自定义表单下一页周期
+                                                                            }
+                                                                        } else {
+                                                                            alert("【" + fromInfoData.TableName + "】归档报错，请在本次归档完成后重新对该文件进行归档！");
+                                                                            fp_index = fp_index + 1;
+                                                                            form_go_func(fp_index); //进入表格自定义表单下一页周期
+                                                                        }
+                                                                    }
+                                                                });
+                                                                //#endregion
+                                                            }
+                                                            else {
+                                                                //获取当页第一条数据的科室信息【用来加载当页应该显示的科室信息及病人诊断信息】
+                                                                let nr_data_orgcode = $(nonFirstRowTrs[goNum]).find('[id="OrgCode"]').first().attr('value'); //获取该条数据对应的科室标识
+                                                                $.ajax({
+                                                                    url: $ajax.configNurseDocment.BLUE_API_URL + '/api/NurseRecords/GetNursePatientInfoByOrgCode?orgCode=' + nr_data_orgcode + '&patientCode=' + fromInfoData.PatientCode,
+                                                                    type: "GET",
+                                                                    mode: 'cors',
+                                                                    credentials: 'include',
+                                                                    headers: {
+                                                                        'Content-Type': 'application/json; charset=utf-8'
+                                                                    },
+                                                                    dataType: "json",
+                                                                    async: false,    // 将请求设置为同步
+                                                                    success: function (retPaInfo) {
+                                                                        // 从隐藏的 FromByTableHtml 容器中取出Html数据，放入到 fromHtml 容器中，并将新容器中的真实数据消除，并将病人信息动态替换
+                                                                        $("#fromHtml").append($("#fromByTableHtml").html());
+                                                                        var rowsToRemove = $("#fromHtml table tr").not('.firstRow, .firstRow_1');
+                                                                        rowsToRemove.remove();
+                                                                        $.ajax({
+                                                                            url: $ajax.configNurseDocment.BLUE_API_URL + '/api/NurseRecords/GetNursePatientInfoByOrgCode?orgCode=' + nr_data_orgcode + '&patientCode=' + fromInfoData.PatientCode,
+                                                                            type: "GET",
+                                                                            mode: 'cors',
+                                                                            credentials: 'include',
+                                                                            headers: {
+                                                                                'Content-Type': 'application/json; charset=utf-8'
+                                                                            },
+                                                                            dataType: "json",
+                                                                            async: false,    // 将请求设置为同步
+                                                                            success: function (retPaInfo) {
+                                                                                if (retPaInfo.Data.PatientOrgName != "")
+                                                                                    $("#InterOrgName").val(retPaInfo.Data.PatientOrgName);
+                                                                                if (retPaInfo.Data.PatientDiagViter != "")
+                                                                                    $("#DiagnoseVerdict").val(retPaInfo.Data.PatientDiagViter);
+
+                                                                                //处理正式数据
+                                                                                for (var jk = goNum; jk < retDataLen; jk++) {
+                                                                                    // var nrList = nonFirstRowTrs[jk];
+                                                                                    goNum = goNum + 1;
+                                                                                    $("#fromHtml table").append($(nonFirstRowTrs[jk]).prop('outerHTML'));
+                                                                                    //放入后进行高度计算
+                                                                                    var domHeight = $("#gOutHtml").height();
+                                                                                    if (domHeight > 852) {
+                                                                                        $("#fromHtml table").find("tr:last").remove();
+                                                                                        goNum = goNum - 1;
+                                                                                        break;
+                                                                                    }
+                                                                                }
+
+                                                                                html2canvasWidth = $("#fromHtml table").width() + 300;
+
+                                                                                html2canvas(gOutHtml, {
+                                                                                    scrollX: window.pageXOffset,
+                                                                                    scrollY: window.pageYOffset,
+                                                                                    logging: true,
+                                                                                    useCORS: true,
+                                                                                    allowTaint: true,
+                                                                                    windowWidth: html2canvasWidth,
+                                                                                    windowHeight: document.documentElement.scrollHeight,
+                                                                                    scale: 2
+                                                                                }).then(function (canvas) {
+                                                                                    var contentWidth = canvas.width;
+                                                                                    var contentHeight = canvas.height;
+
+                                                                                    var a4_width = 821.89;
+                                                                                    var a4_height = 592.28;
+
+                                                                                    //一页pdf显示html页面生成的canvas高度;
+                                                                                    var pageHeight = contentWidth / a4_width * a4_height;
+
+                                                                                    //未生成pdf的html页面高度
+                                                                                    var leftHeight = contentHeight;
+
+                                                                                    //a4纸的尺寸[595.28,841.89]，html页面生成的canvas在pdf中图片的宽高
+                                                                                    var imgWidth = a4_width;
+                                                                                    var imgHeight = a4_width / contentWidth * contentHeight;
+
+                                                                                    var pageData = canvas.toDataURL('image/jpeg', 1.0);
+
+
+                                                                                    //页面偏移
+                                                                                    var position = 0;
+                                                                                    //有两个高度需要区分，一个是html页面的实际高度，和生成pdf的页面高度(841.89)
+                                                                                    //当内容未超过pdf一页显示的范围，无需分页
+
+                                                                                    if (leftHeight < pageHeight) {
+                                                                                        if (!isFirst)
+                                                                                            pdf.addPage();
+                                                                                        pdf.addImage(pageData, 'JPEG', 10, 10, imgWidth, imgHeight);
+                                                                                    } else {
+                                                                                        if (goNum != 0)
+                                                                                            pdf.addPage();
+                                                                                        while (leftHeight > 0) {
+                                                                                            pdf.addImage(pageData, 'JPEG', 10, position, imgWidth, imgHeight);
+                                                                                            leftHeight -= pageHeight;
+                                                                                            position -= 595.28;
+                                                                                            //避免添加空白页
+                                                                                            if (leftHeight > 0) {
+                                                                                                pdf.addPage();
+                                                                                            }
+                                                                                        }
+                                                                                    }
+
+                                                                                    goTableDada(goNum, false);
+                                                                                });
+                                                                            }
+                                                                        });
+                                                                    }
+                                                                });
+                                                            }
+                                                        }
+
+                                                        goTableDada(0, true);
+                                                        //#endregion
+                                                    }
+                                                    else {
+                                                        fp_index = fp_index + 1;
+                                                        form_go_func(fp_index); //进入表格自定义表单下一页周期
+                                                    }
+                                                }
+                                            });
+                                        }
+                                    }
+
+
+                                    form_go_func(1);
+                                }
+                                else {
+                                    return lateralFromArchive(usingIndex, false);   //递归进入下一个表单归档处理
+                                }
+                            }
+                            else {
+                                return lateralFromArchive(usingIndex, false);   //递归进入下一个表单归档处理
+                            }
+                        }
+                    });
+                    //#endregion
+
+                    //#region 放老方案代码的位置
+                    //#endregion
+                }
+                else if (fromInfoData.FormType == 3) {
+                    $.ajax({    //获取科室项目
+                        url: $ajax.configNurseDocment.BLUE_API_URL + "/api/DepartmentNurseObject/GetAllList?screen=0&orgId=" + fromInfoData.OrgCode,
+                        type: "GET",
+                        mode: 'cors',
+                        credentials: 'include',
+                        headers: {
+                            'Content-Type': 'application/json; charset=utf-8'
+                        },
+                        dataType: "json",
+                        async: false,    // 将请求设置为同步
+                        success: function (ret) {
+                            if (ret.Status == 1) {
+                                var departNurseObject = ret.Data;
+
+                                //#region 新改良的护理记录归档方案（1、按照每25条数据归档一次，避免大数据时His不能接收大文件的问题，使之能够顺利归档；2、每一页都有表头）
+                                //1、获取条件下的护理记录数据总记录数
+                                var presentPatientInfo = JSON.parse(sessionStorage.getItem("info"));
+                                var gBeSearchDate = new Date(presentPatientInfo.InHospatilDate);
+                                gBeSearchDate = gBeSearchDate.setDate(gBeSearchDate.getDate() - 2);
+                                var searchDataBeginDate = new Date(gBeSearchDate).format("yyyy-MM-dd");
+                                var gNowDateTime = new Date();
+                                gNowDateTime = gNowDateTime.setDate(gNowDateTime.getDate() + 1);
+                                var searchDataEndDate = new Date(gNowDateTime).format("yyyy-MM-dd");
+
+                                var se_par = {
+                                    patientId: fromInfoData.PatientCode,
+                                    OrgId: fromInfoData.OrgCode,
+                                    begin: searchDataBeginDate,
+                                    end: searchDataEndDate
+                                }
+                                $.ajax({
+                                    url: $ajax.configNurseDocment.BLUE_API_URL + "/api/NurseRecords/GetNurseRecordsCount",
+                                    type: "POST",
+                                    mode: 'cors',
+                                    credentials: 'include',
+                                    headers: {
+                                        'Content-Type': 'application/json; charset=utf-8'
+                                    },
+                                    dataType: "json",
+                                    data: JSON.stringify(se_par),
+                                    async: false,    // 将请求设置为同步
+                                    success: function (goRet) {
+                                        if (goRet.Status == 1) {
+                                            let my_wg_data_count = goRet.Data;  //总记录数
+
+                                            if (my_wg_data_count > 0) {
+                                                let nr_go_pageindex = Math.ceil(my_wg_data_count / wg_nurse_page_size); //总页数
+
+                                                function nr_page_func(p_index) {
+                                                    if (p_index > nr_go_pageindex) {
+                                                        return lateralFromArchive(usingIndex, false);   //递归进入下一个表单归档处理
+                                                    }
+                                                    else {
+                                                        //3、获取每一页的数据
+                                                        var go_page_data = {
+                                                            patientId: fromInfoData.PatientCode,
+                                                            begin: searchDataBeginDate,
+                                                            end: searchDataEndDate,
+                                                            OrgId: fromInfoData.OrgCode,
+                                                            Screen: 0,
+                                                            PageIndex: p_index,
+                                                            PageSize: wg_nurse_page_size,
+                                                            IsPrint: true,
+                                                        }
+                                                        $.ajax({
+                                                            url: $ajax.configNurseDocment.BLUE_API_URL + "/api/NurseRecords/QueryNurseRecordsByPage",
+                                                            type: "POST",
+                                                            mode: 'cors',
+                                                            credentials: 'include',
+                                                            headers: {
+                                                                'Content-Type': 'application/json; charset=utf-8'
+                                                            },
+                                                            dataType: "json",
+                                                            data: JSON.stringify(go_page_data),
+                                                            async: false,    // 将请求设置为同步
+                                                            success: function (recordRet) {
+                                                                if (recordRet.Status == 1 && recordRet.Data.NurseData.length > 0) {
+                                                                    var nurseRecordList = recordRet.Data.NurseData;
+                                                                    var retDataLen = nurseRecordList.length; //护理记录数据条数
+
+                                                                    //l表示横版，p：纵向 （默认纵向）
+                                                                    var pdf = new jsPDF('l', 'pt', 'a4');
+                                                                    function goDada(goNum, isFirst) {
+                                                                        if (goNum >= retDataLen && !isFirst) {
+                                                                            //下载pdf
+                                                                            // pdf.save(fromInfoData.TableName + '.pdf');
+                                                                            var pdfData = pdf.output('datauristring');
+                                                                            // uploadPdf(fromInfoData, pdfData, usingIndex, false, 1); //这里uploadPdf完后应该进入到下一页的调用
+
+                                                                            //#region 归档接口处理【和归档系统对接】
+                                                                            //归档接口处理【和归档系统对接】
+                                                                            var pCode = fromInfoData.PatientCode.split(";")[1];
+                                                                            var hisFromType = 34;    //His中的文书归档类别
+                                                                            var fromTableName = fromInfoData.TableName;
+                                                                            var fromIndex_nr = p_index;
+                                                                            var base64File = convertBase64ToFile(pdfData, pCode + "_" + hisFromType + "_1_" + fromTableName + fromIndex_nr);
+
+                                                                            /**上传文件到医院档案系统并更改我们数据的归档状态 */
+                                                                            let formData = new FormData();
+                                                                            formData.append("file", base64File);
+                                                                            formData.append("zyh", pCode);
+                                                                            formData.append("xssx", 1);
+                                                                            formData.append("fileType", "34");
+                                                                            $.ajax({
+                                                                                url: "http://192.168.14.146:40000/common/upload2",
+                                                                                type: "post",
+                                                                                async: true,
+                                                                                data: formData,
+                                                                                processData: false,
+                                                                                contentType: false,
+                                                                                async: false,    // 将请求设置为同步
+                                                                                headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' },
+                                                                                success: function (res) {
+                                                                                    if (res.code == 200) {
+                                                                                        if (p_index == nr_go_pageindex) {
+                                                                                            /**修改数据的状态 */
+                                                                                            var gObjData = {
+                                                                                                "OrgCode": fromInfoData.OrgCode,
+                                                                                                "PatientCode": fromInfoData.PatientCode,
+                                                                                                "Status": 1,
+                                                                                                "TableCode": fromInfoData.TableCode
+                                                                                            };
+                                                                                            $.ajax({
+                                                                                                url: $ajax.configNurseDocment.BLUE_API_URL + "/api/FormClassify/SaveFileForm",
+                                                                                                type: "POST",
+                                                                                                mode: 'cors',
+                                                                                                credentials: 'include',
+                                                                                                headers: {
+                                                                                                    'Content-Type': 'application/json; charset=utf-8'
+                                                                                                },
+                                                                                                data: JSON.stringify(gObjData),
+                                                                                                dataType: "json",
+                                                                                                async: false,    // 将请求设置为同步
+                                                                                                success: function (retObj) {
+                                                                                                    p_index = p_index + 1;
+                                                                                                    nr_page_func(p_index);  //进入护理记录单下一页的周期
+                                                                                                },
+                                                                                                error: function () {
+                                                                                                    p_index = p_index + 1;
+                                                                                                    nr_page_func(p_index);  //进入护理记录单下一页的周期
+                                                                                                }
+                                                                                            });
+                                                                                        }
+                                                                                        else {
+                                                                                            p_index = p_index + 1;
+                                                                                            nr_page_func(p_index);  //进入护理记录单下一页的周期
+                                                                                        }
+                                                                                    } else {
+                                                                                        alert("【" + fromInfoData.TableName + "】归档报错，请在本次归档完成后重新对该文件进行归档！");
+                                                                                        p_index = p_index + 1;
+                                                                                        nr_page_func(p_index);  //进入护理记录单下一页的周期
+                                                                                    }
+                                                                                }
+                                                                            });
+                                                                            //#endregion
+
+                                                                        }
+                                                                        else {
+                                                                            //获取当页第一条数据的科室信息【用来加载当页应该显示的科室信息及病人诊断信息】
+                                                                            let nr_data_orgcode = nurseRecordList[goNum].OrgCode
+                                                                            $.ajax({
+                                                                                url: $ajax.configNurseDocment.BLUE_API_URL + '/api/NurseRecords/GetNursePatientInfoByOrgCode?orgCode=' + nr_data_orgcode + '&patientCode=' + fromInfoData.PatientCode,
+                                                                                type: "GET",
+                                                                                mode: 'cors',
+                                                                                credentials: 'include',
+                                                                                headers: {
+                                                                                    'Content-Type': 'application/json; charset=utf-8'
+                                                                                },
+                                                                                dataType: "json",
+                                                                                async: false,    // 将请求设置为同步
+                                                                                success: function (retPaInfo) {
+                                                                                    var fromTitleHtml = "";
+                                                                                    var fromPatientInfoHtml = "";
+                                                                                    var nurseRecordHtml = "";
+
+                                                                                    //生成护理记录单标题
+                                                                                    fromTitleHtml = '<div style="font-size: 16px; text-align: center;margin-top: 20px; margin-bottom: 20px;">' + fromInfoData.TableName + '</div>';
+
+                                                                                    //生成护理记录单病人信息
+                                                                                    var pSex = '未知';
+                                                                                    if (presentPatientInfo.Sex == 2)
+                                                                                        pSex = '女';
+                                                                                    else if (presentPatientInfo.Sex == 1)
+                                                                                        pSex = '男';
+
+                                                                                    let wg_p_orgname = presentPatientInfo.OrgName;
+                                                                                    let wg_p_diagenose = presentPatientInfo.Diagenose;
+                                                                                    if (retPaInfo.Data.PatientOrgName != "")
+                                                                                        wg_p_orgname = retPaInfo.Data.PatientOrgName;
+                                                                                    if (retPaInfo.Data.PatientDiagViter != "")
+                                                                                        wg_p_diagenose = retPaInfo.Data.PatientDiagViter;
+
+                                                                                    fromPatientInfoHtml = '<p class="info">入院时间：' + new Date(presentPatientInfo.InHospatilDate).format("yyyy-MM-dd HH:mm") +
+                                                                                        '&emsp;姓名：' + presentPatientInfo.PatientName +
+                                                                                        '&emsp;性别：' + pSex +
+                                                                                        ' &emsp;床号：' + presentPatientInfo.BedNo +
+                                                                                        '&emsp;年龄：' + presentPatientInfo.Age +
+                                                                                        '&emsp;住院号：' + presentPatientInfo.InpatientNo.replace("Pa;", "") +
+                                                                                        '&emsp;科室：' + wg_p_orgname +
+                                                                                        '&emsp;诊断：' + wg_p_diagenose + '</p>';
+
+                                                                                    //生成护理记录单Html
+                                                                                    nurseRecordHtml = '<table id="DTNurseRecord"><tbody>';
+                                                                                    //第一行标题
+                                                                                    nurseRecordHtml += '<tr class="firstRow">'
+
+
+                                                                                    //需要拆分表头列的数据
+                                                                                    var parentData_wg = [];
+                                                                                    departNurseObject.forEach(function (item) {
+                                                                                        if (item.ObjectId !== '00000000-0000-0000-0000-000000000000') {
+                                                                                            parentData_wg.push(item.Code);
+                                                                                        }
+                                                                                    });
+                                                                                    var childData_wg = [];
+                                                                                    departNurseObject.forEach(function (item) {
+                                                                                        if (item.ParentId !== '00000000-0000-0000-0000-000000000000') {
+                                                                                            childData_wg.push(item);
+                                                                                        }
+                                                                                    });
+                                                                                    debugger
+                                                                                    //第一行第一列固定记录时间列
+                                                                                    if (childData_wg.length > 0) {
+                                                                                        nurseRecordHtml += '<th rowspan="2" style="text-align: center; vertical-align: middle; width: 121px;">时间</th>'
+                                                                                    }
+                                                                                    else {
+                                                                                        nurseRecordHtml += '<th style="text-align: center; vertical-align: middle; width: 121px;">时间</th>'
+                                                                                    }
+                                                                                    //第一行中间动态项目列
+                                                                                    for (var i = 0; i < departNurseObject.length; i++) {
+                                                                                        var depNursObj = departNurseObject[i];
+
+                                                                                        if (depNursObj.ObjectId != "00000000-0000-0000-0000-000000000000") {
+                                                                                            var cur_wg_child = childData_wg.filter(function (obj_wg) {
+                                                                                                return obj_wg.ParentId == depNursObj.ObjectId
+                                                                                            });
+                                                                                            if (cur_wg_child.length > 0 && depNursObj.ParentId == "00000000-0000-0000-0000-000000000000") {
+                                                                                                nurseRecordHtml += '<th colspan="' + cur_wg_child.length + '" style="text-align: center; vertical-align: middle; width: ' + depNursObj.Width + 'px; ">' + depNursObj.Name + '</th>';
+                                                                                            }
+                                                                                        }
+                                                                                        else {
+                                                                                            if (depNursObj.ParentId == "00000000-0000-0000-0000-000000000000" && childData_wg.length > 0)
+                                                                                                nurseRecordHtml += '<th rowspan="2" style="text-align: center; vertical-align: middle; width: ' + depNursObj.Width + 'px; ">' + depNursObj.Name + '</th>';
+                                                                                            else {
+                                                                                                if (depNursObj.ParentId == "00000000-0000-0000-0000-000000000000")
+                                                                                                    nurseRecordHtml += '<th style="text-align: center; vertical-align: middle; width: ' + depNursObj.Width + 'px; ">' + depNursObj.Name + '</th>';
+                                                                                            }
+                                                                                        }
+                                                                                    }
+                                                                                    //第一行最后一列固定记录人列
+                                                                                    if (childData_wg.length > 0) {
+                                                                                        nurseRecordHtml += '<th rowspan="2" style="text-align: center; vertical-align: middle; width: 100px;">护士签名</th>'
+                                                                                    }
+                                                                                    else {
+                                                                                        nurseRecordHtml += '<th style="text-align: center; vertical-align: middle; width: 100px;">护士签名</th>'
+                                                                                    }
+                                                                                    nurseRecordHtml += '</tr>'
+
+                                                                                    if (childData_wg.length > 0) {
+                                                                                        nurseRecordHtml += '<tr>'
+                                                                                        for (let i_wg = 0; i_wg < childData_wg.length; i_wg++) {
+                                                                                            let element_wg = childData_wg[i_wg];
+                                                                                            nurseRecordHtml += '<th style="text-align: center; vertical-align: middle; width: ' + element_wg.Width + 'px; ">' + element_wg.Name + '</th>';
+                                                                                        }
+                                                                                        nurseRecordHtml += '</tr>'
+                                                                                    }
+
+                                                                                    localStorage.setItem("MeIsCurParentTrCodeArray", parentData_wg);
+
+                                                                                    //生成护理记录单Html
+                                                                                    // nurseRecordHtml = '<table id="DTNurseRecord"><tbody>';
+
+                                                                                    nurseRecordHtml += '</table></tbody>';
+
+                                                                                    //先将公用的table放入容器中
+                                                                                    $("#fromHtml").empty();
+                                                                                    $("#fromHtml").append(fromTitleHtml + fromPatientInfoHtml + nurseRecordHtml); //将html插入到 fromHtml 容器中
+                                                                                    //移除gOutHtml的宽度
+                                                                                    $("#gOutHtml").width("");
+                                                                                    //再一行一行将数据放入table容器中
+                                                                                    //第二行开始的数据行
+                                                                                    for (var jk = goNum; jk < retDataLen; jk++) {
+                                                                                        var nrList = nurseRecordList[jk];
+                                                                                        goNum = goNum + 1;
+                                                                                        var trNrHtml = '<tr class="nurseReObj">'
+                                                                                        //第一列取时间
+                                                                                        trNrHtml += '<td style="text-align: center; vertical-align: middle; width: 121px;">' + nrList["RecordDate"] + '</td>'
+                                                                                        //中间动态列数据
+                                                                                        for (var j = 0; j < departNurseObject.length; j++) {
+                                                                                            var depNObject = departNurseObject[j];
+
+                                                                                            var meIsCurTr_wg = localStorage.getItem("MeIsCurParentTrCodeArray");
+                                                                                            if (meIsCurTr_wg == undefined || meIsCurTr_wg.length == 0 || meIsCurTr_wg.indexOf(depNObject.Code) == -1) {
+
+                                                                                                var tdStyle = 'text-align: center; vertical-align: middle; width:' + depNObject.Width + 'px';
+                                                                                                if (depNObject.Code == 'Observation')
+                                                                                                    tdStyle = 'vertical-align: middle;text-indent: 2em; width:' + depNObject.Width + 'px';
+                                                                                                var tdContent = nrList[depNObject.Code];
+                                                                                                if (tdContent == null)
+                                                                                                    tdContent = "";
+                                                                                                trNrHtml += '<td style="' + tdStyle + '">' + tdContent + '</td>'
+                                                                                            }
+                                                                                        }
+                                                                                        //最后一列取签名图片
+                                                                                        trNrHtml += '<td style="text-align: center; vertical-align: middle; width: 100px;"><img style="min-height:55px;" src=' + nrList["Photo"] + ' /></td>'
+                                                                                        trNrHtml += '</tr>'
+                                                                                        $("#DTNurseRecord").append(trNrHtml);
+                                                                                        //放入后进行高度计算
+                                                                                        var domHeight = $("#gOutHtml").height();
+                                                                                        if (domHeight > 852) {
+                                                                                            $("#DTNurseRecord").find("tr:last").remove();
+                                                                                            goNum = goNum - 1;
+                                                                                            break;
+                                                                                        }
+                                                                                    }
+
+
+                                                                                    var html2canvasWidth = 100;
+                                                                                    //查找 fromHtml 容器中的 template 下的第一行数据，取每一列的宽度计算表格的总宽度（用于设置画布的宽度）
+                                                                                    var templateFirstTrObjectArray = $("#fromHtml .nurseReObj:first td");
+                                                                                    templateFirstTrObjectArray.each(function () {
+                                                                                        var styleWidthVal = parseInt($(this).css("width").replace("px"));
+                                                                                        html2canvasWidth += styleWidthVal;
+                                                                                    });
+
+                                                                                    html2canvas(gOutHtml, {
+                                                                                        scrollX: window.pageXOffset,
+                                                                                        scrollY: window.pageYOffset,
+                                                                                        logging: true,
+                                                                                        useCORS: true,
+                                                                                        allowTaint: true,
+                                                                                        windowWidth: html2canvasWidth,
+                                                                                        windowHeight: document.documentElement.scrollHeight,
+                                                                                        scale: 2
+                                                                                    }).then(function (canvas) {
+                                                                                        var contentWidth = canvas.width;
+                                                                                        var contentHeight = canvas.height;
+
+                                                                                        var a4_width = 821.89;
+                                                                                        var a4_height = 592.28;
+
+                                                                                        //一页pdf显示html页面生成的canvas高度;
+                                                                                        var pageHeight = contentWidth / a4_width * a4_height;
+
+                                                                                        //未生成pdf的html页面高度
+                                                                                        var leftHeight = contentHeight;
+
+                                                                                        //a4纸的尺寸[595.28,841.89]，html页面生成的canvas在pdf中图片的宽高
+                                                                                        var imgWidth = a4_width;
+                                                                                        var imgHeight = a4_width / contentWidth * contentHeight;
+
+                                                                                        var pageData = canvas.toDataURL('image/jpeg', 1.0);
+
+
+                                                                                        //页面偏移
+                                                                                        var position = 0;
+                                                                                        //有两个高度需要区分，一个是html页面的实际高度，和生成pdf的页面高度(841.89)
+                                                                                        //当内容未超过pdf一页显示的范围，无需分页
+
+                                                                                        if (leftHeight < pageHeight) {
+                                                                                            if (!isFirst)
+                                                                                                pdf.addPage();
+                                                                                            pdf.addImage(pageData, 'JPEG', 10, 10, imgWidth, imgHeight);
+                                                                                        } else {
+                                                                                            if (goNum != 0)
+                                                                                                pdf.addPage();
+                                                                                            while (leftHeight > 0) {
+                                                                                                pdf.addImage(pageData, 'JPEG', 10, position, imgWidth, imgHeight);
+                                                                                                leftHeight -= pageHeight;
+                                                                                                position -= 595.28;
+                                                                                                //避免添加空白页
+                                                                                                if (leftHeight > 0) {
+                                                                                                    pdf.addPage();
+                                                                                                }
+                                                                                            }
+                                                                                        }
+
+                                                                                        goDada(goNum, false);
+                                                                                    });
+
+                                                                                }
+                                                                            });
+                                                                        }
+                                                                    }
+
+                                                                    goDada(0, true);
+                                                                }
+                                                                else {
+                                                                    p_index = p_index + 1;
+                                                                    nr_page_func(p_index);  //进入护理记录单下一页的周期
+                                                                }
+                                                            }
+                                                        });
+                                                    }
+                                                }
+
+                                                nr_page_func(1);
+                                            }
+                                            else {
+                                                return lateralFromArchive(usingIndex, false);   //递归进入下一个表单归档处理
+                                            }
+
+
+                                        }
+                                        else {
+                                            return lateralFromArchive(usingIndex, false);   //递归进入下一个表单归档处理
+                                        }
+                                    }
+                                });
+
+                                //#endregion
+
+
+                                //#region 放老方案代码的位置
+                                //#endregion
+                            }
+                        }
+                    });
+                }
+                else if (fromInfoData.FormType == 4) {
+
+                    var twd_num = 0;
+                    var is_in = false;
+                    // 查找 Class=temp-table 的对象
+                    var temp_table_obj = $("#app").find(".temp-table");
+                        var temp_table_obj_length = temp_table_obj.length;
+                    function go_twd(tableGoNum) {
+                        var html2canvasWidth = 1380;
+                        
+                        //l表示横版，p：纵向 （默认纵向）
+                        var pdf = new jsPDF("p", 'pt', 'a4');
+
+                        function goTempTableData(tableGoNum) {
+                            if(tableGoNum > temp_table_obj_length){
+                                return lateralFromArchive(usingIndex, false);   //递归进入下一个表单归档处理
+                            }
+                            else if (tableGoNum == temp_table_obj_length) {
+                                twd_num = twd_num + 1;
+                                var pdfData = pdf.output('datauristring');
+                                uploadPdf(fromInfoData, pdfData, usingIndex, false, twd_num);
+                            }
+                            else if (tableGoNum % 10 == 0 && tableGoNum > 0 && is_in) {
+                                twd_num = twd_num + 1;
+                                var pdfData = pdf.output('datauristring');
+
+                                //#region 归档接口处理【和归档系统对接】
+                                //归档接口处理【和归档系统对接】
+                                var hisFromType = 33;    //His中的文书归档类别
+                                var fromTableName = fromInfoData.TableName;
+
+                                var pAllCode = fromInfoData.PatientCode.split(";")[1];
+                                var pCode = pAllCode;
+                                if (pAllCode.split("_").length > 1) {
+                                    pCode = pAllCode.split("_")[0];
+                                    fromTableName = "体温单（新生儿）";
+                                }
+
+                                var base64File = convertBase64ToFile(pdfData, pCode + "_" + hisFromType + "_1_" + fromTableName + twd_num);
+
+                                /**上传文件到医院档案系统并更改我们数据的归档状态 */
+                                let formData = new FormData();
+                                formData.append("file", base64File);
+                                formData.append("zyh", pCode);
+                                formData.append("xssx", 1);
+                                formData.append("fileType", "34");
+                                $.ajax({
+                                    url: "http://192.168.14.146:40000/common/upload2",
+                                    type: "post",
+                                    async: true,
+                                    data: formData,
+                                    processData: false,
+                                    contentType: false,
+                                    async: false,    // 将请求设置为同步
+                                    headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' },
+                                    success: function (res) {
+                                        if (res.code == 200) {
+                                            tableGoNum = tableGoNum;
+                                            is_in = false;
+                                            go_twd(tableGoNum);
+
+                                        } else {
+                                            alert("【" + fromInfoData.TableName + "】归档报错，请在本次归档完成后重新对该文件进行归档！");
+                                            tableGoNum = tableGoNum;
+                                            is_in = false;
+                                            go_twd(tableGoNum);
+                                        }
+                                    }
+                                });
+                                //#endregion
+
+                            }
+                            else{
+                                is_in = true;
+                                var canvasWrapperObj = temp_table_obj[tableGoNum];
+                                $("#fromHtml").empty();
+                                var temp_table_html = '<link href="dist/static/css/app.css" rel="stylesheet" type="text/css"><div data-v-3197dc39="" id="app" class=""><div data-v-3197dc39="" class="tables">';
+                                temp_table_html += '<div data-v-3197dc39="" class="temp-table"><p class="title">体温单</p><p class="title">第' + parseInt(tableGoNum + 1) + '周</p>';
+                                temp_table_html += '</div></div></div>'
+                                $("#fromHtml").append(temp_table_html); //将html插入到 fromHtml 容器中
+                                //移除gOutHtml的宽度
+                                $("#gOutHtml").width("");
+
+                                html2canvas(canvasWrapperObj, {
+                                    scrollX: window.pageXOffset,
+                                    scrollY: window.pageYOffset,
+                                    logging: true,
+                                    useCORS: true,
+                                    allowTaint: true,
+                                    windowWidth: html2canvasWidth,
+                                    windowHeight: document.documentElement.scrollHeight,
+                                    scale: 2
+                                }).then(function (canvas) {
+                                    var contentWidth = canvas.width;
+                                    var contentHeight = canvas.height;
+
+                                    // var a4_width = 577.28;
+                                    // var a4_height = 821.89;
+                                    var a4_width = 560.28;
+                                    var a4_height = 800.89;
+
+                                    //一页pdf显示html页面生成的canvas高度;
+                                    var pageHeight = (contentWidth / a4_width * a4_height) - 90;
+                                    /* var pageHeight = 2100;*/
+
+                                    //未生成pdf的html页面高度
+                                    var leftHeight = contentHeight;
+                                    //页面偏移
+                                    var position = 0;
+                                    //a4纸的尺寸[595.28,841.89]，html页面生成的canvas在pdf中图片的宽高
+                                    var imgWidth = a4_width;
+                                    var imgHeight = a4_height;
+                                    //var imgHeight = 2050;
+
+                                    var pageData = canvas.toDataURL('image/jpeg', 1.0);
+
+                                    //有两个高度需要区分，一个是html页面的实际高度，和生成pdf的页面高度(841.89)
+                                    //当内容未超过pdf一页显示的范围，无需分页
+                                    // if (leftHeight < pageHeight) {
+                                    //     pdf.addImage(pageData, 'JPEG', 10, 0, imgWidth, imgHeight);
+                                    // } else {
+                                    //     while (leftHeight > 0) {
+                                    //         pdf.addImage(pageData, 'JPEG', 10, position, imgWidth, imgHeight);
+                                    //         leftHeight -= pageHeight;
+                                    //         position -= 841.89;
+                                    //         //避免添加空白页
+                                    //         if (leftHeight > 0) {
+                                    //             pdf.addPage();
+                                    //         }
+                                    //     }
+                                    // }
+                                    pdf.addImage(pageData, 'JPEG', 20, 20, imgWidth, imgHeight);
+                                    if (tableGoNum < temp_table_obj_length - 1)
+                                        pdf.addPage();
+
+                                    tableGoNum = tableGoNum + 1;
+                                    goTempTableData(tableGoNum);
+                                });
+                            }
+                        }
+
+                        goTempTableData(tableGoNum);
+                    }
+
+                    go_twd(0);
+
+                    // var html2canvasWidth = 1380;
+                    // // 查找 Class=temp-table 的对象
+                    // var temp_table_obj = $("#app").find(".temp-table");
+                    // var temp_table_obj_length = temp_table_obj.length;
+
+                    // //l表示横版，p：纵向 （默认纵向）
+                    // var pdf = new jsPDF("p", 'pt', 'a4');
+
+                    // var twd_num = 0;
+
+                    // function goTempTableData(tableGoNum) {
+                    //     debugger
+                    //     if (tableGoNum >= temp_table_obj_length) {
+                    //         twd_num = twd_num + 1;
+                    //         var pdfData = pdf.output('datauristring');
+                    //         uploadPdf(fromInfoData, pdfData, usingIndex, false, twd_num);
+                    //     }
+                    //     else if (tableGoNum % 10 == 0 && tableGoNum > 0) {
+                    //         twd_num = twd_num + 1;
+                    //         var pdfData = pdf.output('datauristring');
+
+                    //         //#region 归档接口处理【和归档系统对接】
+                    //         //归档接口处理【和归档系统对接】
+                    //         var hisFromType = 33;    //His中的文书归档类别
+                    //         var fromTableName = fromInfoData.TableName;
+
+                    //         var pAllCode = fromInfoData.PatientCode.split(";")[1];
+                    //         var pCode = pAllCode;
+                    //         if (pAllCode.split("_").length > 1) {
+                    //             pCode = pAllCode.split("_")[0];
+                    //             fromTableName = "体温单（新生儿）";
+                    //         }
+
+                    //         var base64File = convertBase64ToFile(pdfData, pCode + "_" + hisFromType + "_1_" + fromTableName + twd_num);
+
+                    //         /**上传文件到医院档案系统并更改我们数据的归档状态 */
+                    //         let formData = new FormData();
+                    //         formData.append("file", base64File);
+                    //         formData.append("zyh", pCode);
+                    //         formData.append("xssx", 1);
+                    //         formData.append("fileType", "34");
+                    //         $.ajax({
+                    //             url: "http://192.168.14.146:40000/common/upload2",
+                    //             type: "post",
+                    //             async: true,
+                    //             data: formData,
+                    //             processData: false,
+                    //             contentType: false,
+                    //             async: false,    // 将请求设置为同步
+                    //             headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' },
+                    //             success: function (res) {
+                    //                 if (res.code == 200) {
+
+                    //                     tableGoNum = tableGoNum + 1;
+                    //                     goTempTableData(tableGoNum);
+
+                    //                 } else {
+                    //                     alert("【" + fromInfoData.TableName + "】归档报错，请在本次归档完成后重新对该文件进行归档！");
+                    //                     tableGoNum = tableGoNum + 1;
+                    //                     goTempTableData(tableGoNum);
+                    //                 }
+                    //             }
+                    //         });
+                    //         //#endregion
+
+                    //     }
+                    //     else {
+                    //         var canvasWrapperObj = temp_table_obj[tableGoNum];
+                    //         console.log($(canvasWrapperObj).html());
+                    //         $("#fromHtml").empty();
+                    //         var temp_table_html = '<link href="dist/static/css/app.css" rel="stylesheet" type="text/css"><div data-v-3197dc39="" id="app" class=""><div data-v-3197dc39="" class="tables">';
+                    //         temp_table_html += '<div data-v-3197dc39="" class="temp-table"><p class="title">体温单</p><p class="title">第' + parseInt(tableGoNum + 1) + '周</p>';
+                    //         temp_table_html += '</div></div></div>'
+                    //         $("#fromHtml").append(temp_table_html); //将html插入到 fromHtml 容器中
+                    //         //移除gOutHtml的宽度
+                    //         $("#gOutHtml").width("");
+
+                    //         html2canvas(canvasWrapperObj, {
+                    //             scrollX: window.pageXOffset,
+                    //             scrollY: window.pageYOffset,
+                    //             logging: true,
+                    //             useCORS: true,
+                    //             allowTaint: true,
+                    //             windowWidth: html2canvasWidth,
+                    //             windowHeight: document.documentElement.scrollHeight,
+                    //             scale: 2
+                    //         }).then(function (canvas) {
+                    //             var contentWidth = canvas.width;
+                    //             var contentHeight = canvas.height;
+
+                    //             // var a4_width = 577.28;
+                    //             // var a4_height = 821.89;
+                    //             var a4_width = 560.28;
+                    //             var a4_height = 800.89;
+
+                    //             //一页pdf显示html页面生成的canvas高度;
+                    //             var pageHeight = (contentWidth / a4_width * a4_height) - 90;
+                    //             /* var pageHeight = 2100;*/
+
+                    //             //未生成pdf的html页面高度
+                    //             var leftHeight = contentHeight;
+                    //             //页面偏移
+                    //             var position = 0;
+                    //             //a4纸的尺寸[595.28,841.89]，html页面生成的canvas在pdf中图片的宽高
+                    //             var imgWidth = a4_width;
+                    //             var imgHeight = a4_height;
+                    //             //var imgHeight = 2050;
+
+                    //             var pageData = canvas.toDataURL('image/jpeg', 1.0);
+
+                    //             //有两个高度需要区分，一个是html页面的实际高度，和生成pdf的页面高度(841.89)
+                    //             //当内容未超过pdf一页显示的范围，无需分页
+                    //             // if (leftHeight < pageHeight) {
+                    //             //     pdf.addImage(pageData, 'JPEG', 10, 0, imgWidth, imgHeight);
+                    //             // } else {
+                    //             //     while (leftHeight > 0) {
+                    //             //         pdf.addImage(pageData, 'JPEG', 10, position, imgWidth, imgHeight);
+                    //             //         leftHeight -= pageHeight;
+                    //             //         position -= 841.89;
+                    //             //         //避免添加空白页
+                    //             //         if (leftHeight > 0) {
+                    //             //             pdf.addPage();
+                    //             //         }
+                    //             //     }
+                    //             // }
+                    //             pdf.addImage(pageData, 'JPEG', 20, 20, imgWidth, imgHeight);
+                    //             if (tableGoNum < temp_table_obj_length - 1)
+                    //                 pdf.addPage();
+
+                    //             tableGoNum = tableGoNum + 1;
+                    //             goTempTableData(tableGoNum);
+                    //         });
+                    //     }
+                    // }
+
+                    // goTempTableData(0);
+                }
+                else {
+                    return lateralFromArchive(usingIndex, false);
+                }
+            }
+        } catch (e) {
+            var usingIndex = parseInt(localStorage.getItem("selectDataIndexWg"));
+            lateralFromArchive(usingIndex + 1, false);
+        }
+    }
+
+    /**
+     * 引入 体温单 vue 项目
+     */
+    function importVue(fromInfoData) {
+
+        var $tag = $('#canvasWrapper');
+        $.get('./form-vue-temperature.html', {}, function (ret) {
+            $tag.html(ret);
+        });
+        var paramter = {
+            PatientCode: fromInfoData.PatientCode,
+            type: 0,
+            OrgCode: fromInfoData.OrgCode
+        }
+
+        $.ajax({
+            url: $ajax.configNurseDocment.BLUE_API_URL + "/api/TempSign/GetNurseSign",
+            type: "POST",
+            mode: 'cors',
+            credentials: 'include',
+            headers: {
+                'Content-Type': 'application/json; charset=utf-8'
+            },
+            dataType: "json",
+            data: JSON.stringify(paramter),
+            async: false,    // 将请求设置为同步
+            success: function (ret) {
+                if (ret.Status == 1) {
+                    var SignData = [];
+                    if (ret.Data.length > 0)
+                        SignData = ret.Data;
+
+                    setTimeout(function () {
+                        //移除 app 容器中 样式名称为 temperature-order-list 的 max-height 样式
+                        var dd = $("#app");
+                        $(dd).removeClass("temperature-order-list")
+
+                        var ddg = $("#app .pagerUl");
+                        $(ddg).remove();
+
+                        $("#app").find(".temp-table").each(function () {
+                            var num = $(this).find(".footer").find(".pageNumTemperature").eq(0).find(".numFont").html();
+                            if ($(this).find("img").length < 1) {
+                                $(this).append("<div style='width:100%;height:50px;'><span style='float:left;font-size:24px;'>护士签字:</span><div style='width:130px;height:50px;position:relative;border-bottom:1px solid #000;float:left;'><input type='text' id='basephoto_" + num + "' style='width:130px;height:50px;border:none;outline:auto;line-height:50px;opacity:0;' value='' /><img src name='imagepath' style='margin-bottom:20px;position:absolute;left:0;top:0;'/></div></div>");
+                            }
+                            for (var k = 0; k < SignData.length; k++) {
+                                if (SignData[k].Cycle == $(this).find(".footer").find(".pageNumTemperature").eq(0).find(".numFont").html()) {
+                                    $("#basephoto_" + SignData[k].Cycle).val(SignData[k].basephoto);
+                                    $("#basephoto_" + SignData[k].Cycle).parent().find("img").attr("src", SignData[k].basephoto);
+                                }
+                            }
+                        })
+                    }, 2000);
+                }
+            }
+        });
+    }
+
+    // 方法 增添dayNumber天（整形），date：如果没传就使用今天（日期型）
+    function addDay(dayNumber, date) {
+        date = date ? date : new Date();
+        var ms = dayNumber * (1000 * 60 * 60 * 24)
+        var newDate = new Date(date.getTime() + ms);
+        return newDate;
+    }
+
+    //时间格式化
+    function getDateTime(date) {
+        var year = date.getFullYear();
+        var month = date.getMonth() + 1;
+        var day = date.getDate();
+        if (month < 10) {
+            month = "0" + month;
+        }
+        if (day < 10) {
+            day = "0" + day;
+        }
+        var nowDate = year + "-" + month + "-" + day;
+        return nowDate;
+    }
+
+    /**
+     * base64转换
+     * */
+    function convertBase64ToFile(urlData, filename) {
+        var arr = urlData.split('base64,');
+        var type = arr[0].match(/:(.*?);/)[1];
+        var fileExt = type.split('/')[1];
+        var bstr = atob(arr[1]);
+        var n = bstr.length;
+        var u8arr = new Uint8Array(n);
+        while (n--) {
+            u8arr[n] = bstr.charCodeAt(n);
+        }
+        return new File([u8arr], filename + "." + fileExt, {
+            type: type
+        });
+    }
+
+    /**
+     * 上传pdf至医院档案服务器并处理本地数据的状态
+     * fromInfoData：表单信息
+     * pdfData：pdf文件流数据
+     * usingIndex：当前执行第几个文档归档
+     * isMultiple：是否是多次归档。竖式表单填写多次的情况，同一个表单需要归档多次
+     * fromIndex：竖式表单填写多次的情况，带序号，避免名称重复
+     * */
+    function uploadPdf(fromInfoData, pdfData, usingIndex, isMultiple, fromIndex) {
+        var fromTableName = fromInfoData.TableName;
+        var fromTableCode = fromInfoData.TableCode.replace("dbo.", "");
+
+        var hisFromType = 0;    //His中的文书归档类别
+        if (fromTableCode == "twd") {   //体温单
+            hisFromType = 33;
+        } else {
+            if (fromTableName.indexOf("告知书") != -1) {
+                hisFromType = 75;
+            } else if (fromTableName.indexOf("量表") != -1) {
+                hisFromType = 76;
+            } else if (fromTableName.indexOf("评估") != -1) {
+                hisFromType = 42;
+            } else if (fromTableName.indexOf("知情同意书") != -1) {
+                hisFromType = 38;
+            } else {
+                hisFromType = 34;
+            }
+        }
+
+        var pAllCode = fromInfoData.PatientCode.split(";")[1];
+        var pCode = pAllCode;
+        if (pAllCode.split("_").length > 1) {
+            pCode = pAllCode.split("_")[0];
+            if (fromTableCode == "twd")   //体温单
+                fromTableName = "体温单（新生儿）";
+        }
+
+        //var pCode = fromInfoData.PatientCode.split(";")[1];
+
+
+        var base64File = convertBase64ToFile(pdfData, pCode + "_" + hisFromType + "_1_" + fromTableName + fromIndex);
+
+        /**上传文件到医院档案系统并更改我们数据的归档状态 */
+        let formData = new FormData();
+        formData.append("file", base64File);
+        formData.append("zyh", pCode);
+        formData.append("xssx", 1);
+        formData.append("fileType", "34");
+        $.ajax({
+            url: "http://192.168.14.146:40000/common/upload2",
+            type: "post",
+            async: true,
+            data: formData,
+            processData: false,
+            contentType: false,
+            async: false,    // 将请求设置为同步
+            headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' },
+            success: function (res) {
+                console.log(JSON.stringify(res));
+                if (res.code == 200) {
+                    console.log(JSON.stringify(res));
+                    /**修改数据的状态 */
+                    var gObjData = {
+                        "OrgCode": fromInfoData.OrgCode,
+                        "PatientCode": fromInfoData.PatientCode,
+                        "Status": 1,
+                        "TableCode": fromInfoData.TableCode
+                    };
+                    $.ajax({
+                        url: $ajax.configNurseDocment.BLUE_API_URL + "/api/FormClassify/SaveFileForm",
+                        type: "POST",
+                        mode: 'cors',
+                        credentials: 'include',
+                        headers: {
+                            'Content-Type': 'application/json; charset=utf-8'
+                        },
+                        data: JSON.stringify(gObjData),
+                        dataType: "json",
+                        async: false,    // 将请求设置为同步
+                        success: function (retObj) {
+                            return lateralFromArchive(usingIndex, isMultiple);
+                        },
+                        error: function () {
+                            return lateralFromArchive(usingIndex, isMultiple);
+                        }
+                    });
+                } else {
+                    alert("【" + fromInfoData.TableName + "】归档报错，请在本次归档完成后重新对该文件进行归档！");
+                    return lateralFromArchive(usingIndex, isMultiple);
+                }
+            }
+        });
+    }
+
+</script>

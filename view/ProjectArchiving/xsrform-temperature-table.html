@@ -1,0 +1,475 @@
+<!--体温单录入表格-->
+<h5 class="text-center">体温单录入</h5>
+<div>
+	<div style="float: left;">
+		<p class="blue-margin-b-15" id='inputData'>时间:2018年12月14日</p>
+	</div>
+	<div style="float: right;">
+		<p id='patientRecordTips' style="color: red;font-size: initial;"></p>
+	</div>
+</div>
+<button class="btn btn-primary btn-lg" data-toggle="modal" data-target="#myModal" style="display: none;">开始演示模态框</button>
+<!-- 模态框（Modal）
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+            </div>
+            <div class="modal-body">确认加载护理记录单中的生命体征吗？</div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                <button type="button" class="btn btn-primary" onclick="saveData()" data-dismiss="modal">确定</button>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+<!-- <table class="bootstrap-table table-editabal" id="temperatureTabel"></table> -->
+<!-- <table class="bootstrap-table table-editabal" style="width: 400px;" id="temperatureTabel"></table> -->
+<table class="TemperatureTable">
+	<thead>
+		<tr class="firstRow">
+			<td width="80" valign="middle" style="word-break: break-all;" align="center" class="">
+				
+			</td>
+			<td width="80" valign="middle" style="word-break: break-all;" align="center" class="">
+				时间
+			</td>
+			<td width="80" valign="middle" style="word-break: break-all;" align="center" class="">
+				体温
+			</td>
+			<td width="200" valign="middle" style="word-break: break-all;" align="center" class="selectTd">
+				降温方式
+			</td>
+			<td width="200" valign="middle" style="word-break: break-all;" align="center" class="selectTd">
+				测温方式
+			</td>
+			<td width="200" valign="middle" style="word-break: break-all;" align="center" class="selectTd">
+				突然发热
+			</td>
+			<td width="200" valign="middle" style="word-break: break-all;" align="center" class="selectTd">
+				未测原因
+			</td>
+		</tr>
+	</thead>
+    <tbody>
+        <!-- <tr>
+			<td width="100" valign="top" hidden>
+				<input type="text" title="Id" value="00000000-0000-0000-0000-000000000000" placeholder="" orgdesc="id" value="" leipiplugins="text" ref="text" orghide="0" isrequired="0" orgalign="left" orgwidth="100" orgheight="23" orgtype="text" style="text-align: left; width: 100px; height: 23px;"/>
+			</td>
+			<td width="100" valign="top">
+				<input type="checkbox" style="width: 20px;" />
+			</td>
+            <td width="100" valign="top">
+                <input type="time" title="TimeFrame" placeholder="" orgdesc="时间" value="" leipiplugins="text" ref="text" orghide="0" isrequired="0" orgalign="left" orgwidth="100" orgheight="23" orgtype="text" style="text-align: left; width: 100px; height: 23px;"/>
+            </td>
+            <td width="100" valign="top">
+                <input type="text" title="Temperature" placeholder="" orgdesc="体温" value="" leipiplugins="text" ref="text" orghide="0" isrequired="0" orgalign="left" orgwidth="100" orgheight="23" orgtype="text" style="text-align: left; width: 100px; height: 23px;"/>
+            </td>
+            <td width="200" valign="top">
+				<select name="CoolType" id="">
+					<option value=""></option>
+					<option value="冰帽">冰帽</option>
+					<option value="温水擦浴">温水擦浴</option>
+					<option value="乙醇擦浴">乙醇擦浴</option>
+					<option value="药物降温">药物降温</option>
+					<option value="冰毯">冰毯</option>
+					<option value="冰枕">冰枕</option>
+					<option value="冰敷">冰敷</option>
+				</select>
+            </td>
+            <td width="200" valign="top">
+				<select name="MeasureWay" id="">
+					<option value=""></option>
+					<option value="腋温">腋温</option>
+					<option value="额温">额温</option>
+					<option value="耳温">耳温</option>
+					<option value="口温">口温</option>
+					<option value="肛温">肛温</option>
+				</select>
+            </td>
+            <td width="200" valign="top">
+				<select name="IsSuddenFever" id="">
+					<option value="false">否</option>
+					<option value="true">是</option>
+				</select>
+            </td>
+            <td width="200" valign="top">
+				<select name="UnmeasuredCause" id="">
+					<option value="外出">外出</option>
+					<option value="拒测">拒测</option>
+					<option value="抱回">抱回</option>
+				</select>
+            </td>
+        </tr> -->
+    </tbody>
+</table>
+
+<h5 class="text-center blue-margin-t-15 blue-margin-b-15"></h5>
+<table class="bootstrap-table table-editabal" id="temperatureTabelRecord"></table>
+<style>
+	.hwclass .active{
+		background-color: #409eff;
+		color:white
+	}
+	.hwclass li{
+		float: left;
+		list-style: none;
+		padding: 6px 12px;
+		cursor: pointer;
+		background-color: #e0e3f3;
+		border-radius:5px;
+		margin:0px 5px;
+	}
+		.hwclass li:hover{
+		background-color: #409eff;
+		color:white
+	}
+	.TemperatureTable{
+		width: 1000px;
+		border-right: 1px solid;
+		border-bottom: 1px solid;
+		clear: both;
+	}
+	.TemperatureTable td{
+		border-left: 1px solid;
+		border-top: 1px solid;
+		text-align: center;
+		padding: 5px;
+	}
+	.TemperatureTable td input{
+		text-align: center; width: 30px; height: 23px;border:0
+	}
+	.firstRow td{
+		padding: 5px;
+		background-color: #EFF3FC;
+		font-size: 14px;
+	}
+	.selectTd{
+		width: 150px;
+	}
+	
+</style>
+<script type="text/javascript" src="../../js/lib/table-edit.temperature.js"></script>
+<script type="text/javascript" src="../../js/lib/dateAlert.js"></script>
+
+
+<script type="text/javascript">
+	var date = new Date();
+	var dd = [];
+	var tableCol = [{
+            Code: "RecordTime",
+			Name: "日期",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			ShowType: 4,
+			Width: 100
+        },{
+            Code: "Age",
+			Name: "时间",
+            ParentId: "00000000-0000-0000-0000-000000000000",
+            ShowType:4,
+			Width: 50
+        },{
+            Code: "Bath",
+			Name: "沐浴",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			ShowType: 1,
+			Width: 50
+        },{
+            Code: "UmbilicalCord",
+			Name: "脐带",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			ShowType: 1,
+			Width: 50
+        },{
+            Code: "Eye",
+			Name: "眼",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			ShowType: 1,
+			Width: 50
+        },{
+            Code: "OralCavity",
+			Name: "口腔",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			ShowType: 1,
+			Width: 50
+        },{
+            Code: "Nose",
+			Name: "鼻",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			ShowType: 1,
+			Width: 50
+        },{
+            Code: "Skin",
+			Name: "皮肤",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			ShowType: 1,
+			Width: 50
+        },{
+            Code: "Head",
+			Name: "头",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			ShowType: 1,
+			Width: 50
+        },{
+            Code: "Shit",
+			Name: "大便",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			ShowType: 1,
+			Width: 50
+        },{
+            Code: "Urine",
+			Name: "小便",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			ShowType: 1,
+			Width: 50
+        },{
+            Code: "Weight",
+			Name: "体重",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			Width: 50
+        },{
+            Code: "CreateUserId",
+			Name: "护士签名",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			Width: 50
+        },{
+            Code: "Notes",
+			Name: "备注",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			ShowType: 3,
+			Width: 150
+        }]
+	var d = date.getHours() + ":" + date.getMinutes();
+	let patientData = JSON.parse(localStorage.getItem("patientData"))
+	function saveData() {
+		var v = JSON.parse(sessionStorage.getItem('modalInfo'))
+		var index = JSON.parse(sessionStorage.getItem('index'))
+		if (v && index) {
+			var a = v.replace(" ", ',')
+			var thisval = a.split(',')
+			if (thisval[1]) {
+				$ajax.request({
+					host: $ajax.DOC_HOST,
+					type: 'get',
+					url: '/api/PatrolInfo/GetDataByDate?date=' + v + '&patientCode=' + onePatient.PatientCode + '&orgCode=' +
+						orgCode,
+					callback: function(ret) {
+						if (ret.Data != null) {
+							
+							$('#temperatureTabel').bootstrapTable('destroy');
+							$('#temperatureTabelRecord').bootstrapTable('destroy');
+								var parameter = {
+									TimeFrame: thisval[1],
+									Temperature: ret.Data[0].Temperature,
+									CreateUserId:$main.getLocalData().UserCode
+								}
+								for (var i in parameter) {
+									dd[index][i] = parameter[i]
+								}
+						}
+						tableInit(dd);
+					}
+				});
+			}
+		}
+	}
+	$(function() {
+		var ddd = $('#temperatureDate').val();
+		if (ddd === '') {
+			ddd = undefined;
+		}
+		$('#temperatureDate').val(new Date().format('yyyy-MM-dd'))
+		getTodayInfo(ddd);
+		getPatientRecordTips();//提示
+	});
+
+	function getPatientRecordTips() {
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'get',
+			url: '/api/PatrolInfo/PatientRecordTips?orgCode=' + orgCode + '&date=' + $('#temperatureDate').val() +
+				'&patientCode=' + onePatient.PatientCode,
+			callback: function(ret) {
+				if (ret.Message == '操作成功！') {
+					$('#patientRecordTips').text(ret.Data.Text);
+					// temperatureComponent()
+					//temperatureTable();
+				}
+			}
+		});
+	}
+
+	//获取今天所有的体温单记录
+	function getTodayInfo(data) {
+		dd = [];
+		ddList = []
+		var dateTime = getDateTime(new Date())
+		if (twdDateTime != undefined) {
+			dateTime = twdDateTime;
+			$('#temperatureDate').val(dateTime)
+			$('#temperatureDate').attr("input-date", dateTime)
+		} else if (data != undefined) {
+			dateTime = data;
+			$('#temperatureDate').val(data)
+			$('#temperatureDate').attr("input-date", data)
+		}
+		$('#inputData').text('时间:' + dateTime);
+
+		var timeFrameList = [
+			'02:00',
+			'06:00',
+			'10:00',
+			'14:00',
+			'18:00',
+			'22:00'
+		]
+		var data = {
+			PatientCode: onePatient.PatientCode,
+			TemperatureDate: dateTime,
+			TimeFrameList: timeFrameList
+		}
+		//获取2:00、6:00、10:00、14:00、18:00、22:00的体温信息
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'post',
+			url: '/api/PatrolInfo/GetChartByDateTime',
+			data: data,
+			callback: function(ret) {
+				timeConfig=ret.Data.TimeConfig;
+				
+				var time =  ret.Data.TimeConfig;
+				var len = ret.Data.PatrolInfo;
+				$(".TemperatureTable tbody").empty()
+				if (len.length < 1) {
+					for (let i = 0; i < ret.Data.TimeConfig.length; i++) {
+						$(".TemperatureTable tbody").append('<tr> <td width="100" valign="top"> <input type="checkbox" style="width: 20px;height:20px" /> </td><td width="80" valign="top" hidden><input type="text" title="Id" placeholder="" orgdesc="id" value="00000000-0000-0000-0000-000000000000" leipiplugins="text" ref="text" orghide="0" isrequired="0" orgalign="left" orgwidth="100" orgheight="23" orgtype="text" style="text-align: left; width: 100px; height: 23px;"/></td><td width="80" valign="top"><input type="time" title="TimeFrame" placeholder="" orgdesc="时间" value="'+ret.Data.TimeConfig[i]+'" leipiplugins="text" ref="text" orghide="0" isrequired="0" orgalign="left" orgwidth="100" orgheight="23" orgtype="text" style="text-align: left; width: 75px; height: 23px;border:0"/></td><td width="100" valign="top"><input type="text" title="Temperature" placeholder="" orgdesc="体温" value="" leipiplugins="text" ref="text" orghide="0" isrequired="0" orgalign="left" orgwidth="100" orgheight="23" orgtype="text" style="text-align: center; width: 30px; height: 23px;border:0"/></td><td width="200" valign="top"><select name="CoolType" id=""><option value=""></option><option value="冰帽">冰帽</option><option value="温水擦浴">温水擦浴</option><option value="乙醇擦浴">乙醇擦浴</option><option value="药物降温">药物降温</option><option value="冰毯">冰毯</option><option value="冰枕">冰枕</option><option value="冰敷">冰敷</option></select></td><td width="200" valign="top"><select name="MeasureWay" id=""><option value=""></option><option value="腋温">腋温</option><option value="额温">额温</option><option value="耳温">耳温</option><option value="口温">口温</option><option value="肛温">肛温</option></select></td><td width="200" valign="top"> <input type="checkbox" style="width: 20px;height:20px" name="IsSuddenFever" /></td><td width="200" valign="top"><select name="UnmeasuredCause" id=""><option value=""></option><option value="外出">外出</option><option value="拒测">拒测</option><option value="抱回">抱回</option></select></td></tr>')
+					}
+				}else{
+					for (let i = 0; i < len.length; i++) {
+						if (len[i].Temperature == null) {
+							len[i].Temperature = ""
+						}
+						$(".TemperatureTable tbody").append('<tr> <td width="100" valign="top"> <input type="checkbox" style="width: 20px;height:20px" /> </td><td width="80" valign="top" hidden><input type="text" title="Id" placeholder="" orgdesc="id" value="'+len[i].Id+'" leipiplugins="text" ref="text" orghide="0" isrequired="0" orgalign="left" orgwidth="100" orgheight="23" orgtype="text" style="text-align: left; width: 100px; height: 23px;"/></td><td width="80" valign="top"><input type="time" title="TimeFrame" placeholder="" orgdesc="时间" value="'+len[i].TimeFrame+'" leipiplugins="text" ref="text" orghide="0" isrequired="0" orgalign="left" orgwidth="100" orgheight="23" orgtype="text" style="text-align: left; width: 75px; height: 23px;border:0"/></td><td width="100" valign="top"><input type="text" title="Temperature" placeholder="" orgdesc="体温" value="'+len[i].Temperature+'" leipiplugins="text" ref="text" orghide="0" isrequired="0" orgalign="left" orgwidth="100" orgheight="23" orgtype="text" style="text-align: center; width: 30px; height: 23px;border:0"/></td><td width="200" valign="top"><select name="CoolType" id=""><option value=""></option><option value="冰帽">冰帽</option><option value="温水擦浴">温水擦浴</option><option value="乙醇擦浴">乙醇擦浴</option><option value="药物降温">药物降温</option><option value="冰毯">冰毯</option><option value="冰枕">冰枕</option><option value="冰敷">冰敷</option></select></td><td width="200" valign="top"><select name="MeasureWay" id=""><option value=""></option><option value="腋温">腋温</option><option value="额温">额温</option><option value="耳温">耳温</option><option value="口温">口温</option><option value="肛温">肛温</option></select></td><td width="200" valign="top"><input type="checkbox" style="width: 20px;height:20px" name="IsSuddenFever" /></td><td width="200" valign="top"><select name="UnmeasuredCause" id=""><option value=""></option><option value="外出">外出</option><option value="拒测">拒测</option><option value="抱回">抱回</option></select></td></tr>')
+						$(".TemperatureTable tbody tr").eq(i).children().find("select[name=CoolType] option[value="+len[i].CoolType+"]").attr("selected",true)
+						$(".TemperatureTable tbody tr").eq(i).children().find("select[name=MeasureWay] option[value="+len[i].MeasureWay+"]").attr("selected",true)
+						$(".TemperatureTable tbody tr").eq(i).children().find("select[name=UnmeasuredCause] option[value="+len[i].UnmeasuredCause+"]").attr("selected",true)
+						
+						if (len[i].IsSuddenFever) {
+							$(".TemperatureTable tbody tr").eq(i).children().find("input[name=IsSuddenFever]").prop("checked",true)
+						}else{
+							$(".TemperatureTable tbody tr").eq(i).children().find("input[name=IsSuddenFever]").prop("checked",false)
+						}
+					}
+				}
+				
+
+				$ajax.request({
+					host: $ajax.DOC_HOST,
+					type: 'get',
+					url: '/api/PatrolInfoInNewborn/GetPatrolInfoInNewborn?patientCode='+patientData.cstId+'&orgCode='+patientData.OrgCode+'&recordTime='+$('#temperatureDate').val(),
+					callback: function(ret) {
+						var objData = []
+						var itemArr = []
+						var oriArr = []
+						$.each(ret.Data,function (i,item) {
+							item['RecordTime'] = new Date(item['RecordTime']).format("yyyy-MM-dd")
+						})
+						ddList = ret.Data
+						if (ddList.length > 0) {
+							
+							$.each(ddList[0],function (k,v) {
+								oriArr[k] = ""
+							})
+							$.each(ddList,function (index,iItem) {
+								var objCol = {}
+								$.each(iItem,function (k,v) {
+									$.each(tableCol,function (i,item) {
+										if (k.indexOf(item.Code) != -1) {
+											if (iItem[k] != "") {
+												objCol[item.Code] = iItem[k]
+											}
+										}
+									})
+								})
+								objCol['PatientCode'] = iItem.PatientCode
+								objCol['Id'] = iItem.Id
+								itemArr.push(objCol)
+							})
+						}else{
+							var date = new Date();
+							var hour = date.getHours();
+							var minutes = date.getMinutes();
+							if (hour < 10) {
+								hour = "0" + hour;
+							}
+							if (minutes < 10) {
+								minutes = "0" + minutes;
+							}
+							var d = hour + ":" + minutes;
+							var patientData = JSON.parse(localStorage.getItem("patientData"))
+							
+							itemArr.push({"Id":"00000000-0000-0000-0000-000000000000","PatientCode":patientData.cstId,"OrgCode":patientData.OrgCode,"RecordTime":$("#temperatureDate").val(),"Age":d,"BathNurse":"","BathingBath":"","UmbilicalCordzc":"","UmbilicalCordcx":"","UmbilicalCordfy":"","UmbilicalCordtl":"","Eyezc":"","Eyehz":"","Eyefm":"","OralCavityzc":"","OralCavityhz":"","OralCavitybd":"","Nosezc":"","Nosebs":"","Skinzc":"","Skingz":"","SkinErythema":"","Skinhd":"","Skinnp":"","Skinhb":"","Headzc":"","Headcl":"","Headxz":"","Shitzc":"","Shitlb":"","Urinezc":"","Urinew":"","Weight":"","Autograph":"","CreateUserId":$main.getLocalData().UserName,"EditUserId":null,"Sort":0,"Notes":""})
+						}
+						objData.push(itemArr)
+						tableInit(dd)
+						tableListInit(objData.shift())
+					}
+				});
+			}
+		});
+	}
+
+	/**
+	 * tableEdit初始化
+	 */
+	function tableInit(data) {
+        
+		// bootstraptabel初始化(可编辑)
+        var newCol = [{
+			Code: "TimeFrame",
+			Name: "时段",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			ShowType: 5,
+			Width: 80
+		}, {
+			Code: "Temperature",
+			Name: "体温",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			ShowType: 5,
+			Width: 50
+		} ];
+	}
+
+	function tableListInit(ddList) {
+		$tableEdit.init({
+			el: '#temperatureTabelRecord',
+			rowCheck: true,
+			readOnly: ['RecordTime'],
+			columns: tableCol,
+			rowspan: 1,
+            data: ddList,
+			selectVal:selectVal,
+            afterOnBlur: function (obj, index) {
+				var thisval = $(obj.$element).find('.cell-text').html();
+				if (obj.field === 'TimeFrame') {
+					var temperatureDate = $('#temperatureDate').val();
+					if (temperatureDate === '') {
+						$alert.show({
+							type: "error",
+							text: "请选择时间！",
+							positions: "center",
+							duration: 300
+						});
+						return;
+					}
+					var date = temperatureDate + " " + thisval;
+					sessionStorage.setItem('modalInfo', JSON.stringify(date))
+					sessionStorage.setItem('index', JSON.stringify(index))
+					$('#myModal').modal('show')
+				}
+			}
+		})
+	}
+</script>

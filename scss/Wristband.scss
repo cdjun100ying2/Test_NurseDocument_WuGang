@@ -1,0 +1,56 @@
+@import './base-mixin.scss';
+
+.Wristband-con{
+	@include blue-box-content(left,top,column);
+	.con-header{
+		width: 100%;
+		font-size: 13px;
+		border-bottom: 1px solid #E0E3F3;
+		background-color: #fff;
+		line-height:34px;
+		.active{
+			color: #2273F2
+		}
+		span{
+			margin: 0 15px;
+			cursor: pointer;
+		}
+		.form-group{
+			margin-right: 10px
+		}
+	}
+	.con-body{
+		width: 100%;
+		flex: 1;
+		overflow: auto;
+		.row-con{
+			position: relative;
+			border: 1px solid #D4D7E1;
+			border-radius: 5px;
+			margin-top: 10px;
+			&:hover{
+				transform: scale(1.03,1.03);
+				box-shadow: 0 3px 12px rgba(125, 125, 126, 0.3);
+				transition: all 0.3s linear
+			}
+			.con-body{
+				border-bottom: 1px solid #D4D7E1;
+				p{
+					margin: 10px 0 !important;
+					font-size: 12px;
+				}
+			}
+			.con-footer{
+				p{
+					margin: 10px 0 !important;
+					font-size: 12px;
+				}
+			}
+			input{
+				position: absolute;
+				top: 10px;
+				right: 10px
+			}
+		}
+	}
+}

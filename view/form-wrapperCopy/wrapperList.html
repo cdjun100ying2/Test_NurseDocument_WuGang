@@ -1,0 +1,1204 @@
+﻿<style>
+	.fixed-table-body {
+		height: 95% !important
+	}
+	.formTitle{
+		display:none !important;
+	}
+</style>
+<head>
+	<meta charset="utf-8">
+	<title></title>
+	<link rel="stylesheet" type="text/css" href="../../css/wrapperList.css">
+	<style>
+		.wrapperList .con-body .table tbody td{
+			line-height: 24px;
+		}
+		.con-header button{
+			min-width: 50px;
+		}
+		.footerhlcs{
+			width: 100%;
+		}
+		.bootstrap-table .fixed-table-container.fixed-height .fixed-table-border{
+			border: none;
+		}
+		.table-bordered,.table-bordered > tbody > tr > td,.table-bordered > thead > tr > th{
+			border: 1px solid #555;
+		}
+		.bootstrap-table .fixed-table-container.fixed-height .table thead th{
+			border-bottom: 1px solid #555;
+		}
+	</style>
+</head>
+<body>
+	<div class="wrapperList" style="height:100%;">
+		<div class="con-header">
+			<form class="form-inline">
+				<div class="form-group">
+					<label for="startDate">开始时间</label>
+					<input id="startDate" type="text" inputType="date" class="form-control" aria-describedby="basic-addon1"
+					 placeholder="请选择日期" style="" input-date="" />
+				</div>
+				<div class="form-group">
+					<label for="endDate">结束时间</label>
+					<input id="endDate" type="text" inputType="date" class="form-control" aria-describedby="basic-addon1" placeholder="请选择日期"
+					 input-date="" />
+				</div>
+				<div class="form-group" id="zkks">
+					<label for="selectWrapper">转科科室</label>
+					<select id="organization" class="form-control" title="请选择科室" style="width: 100px;">
+					</select>
+				</div>
+				<div class="form-group">
+					<button type="button" class="btn btn-primary" onclick="btnSearch(0)">
+						查询
+					</button>
+				</div>
+			</form>
+		</div>
+		<div class="con-body">
+			<p class="info"></p>
+			<table class="bootstrap-table table-editabal" id="table"></table>
+			<div class="text-center blue-margin-t-15 text-gray nodata-text hide">暂无护理记录</br>请跳转到 系统设置-护理项设置 页面设置好相关护理项</div>
+		</div>
+		<div class="con-footer footerhlcs">
+			<div id='hlcsNotes'></div>
+		</div>
+	</div>
+</body>
+<script type="text/javascript" src="../../js/lib/dateAlert.js"></script>
+<script type="text/javascript" src="../../js/form/LodopFuncs.js"></script>
+<script type="text/javascript" src="../../js/lib/table-edit.js"></script>
+<script type="text/javascript">
+	//护理记录单&出入量统计
+	var pageType = '';
+	//表单分类:0 生命体征  1出入量统计
+	var screen = 0;
+	//table实例对象
+	var $table;
+	//table全局数据
+	var tableData = [];
+	var appendData; //护士签名
+	var prependData; //时间
+	var newCol; //护理措施备注
+	//table select组件 数据
+	var selectList = {};
+	var html // 标题
+	var info = JSON.parse(sessionStorage.getItem("info"))
+	var Diagenose = info.Diagenose; //诊断
+	var BedNo = info.BedNo; //床号
+	var otherDbField; //护理项双击弹出框其他field
+	var IsRescue = false;
+    var queryDate = '';
+	var Sex;
+	switch (info.Sex) {
+		case 1:
+			Sex = "男"
+			break;
+		case 0:
+			Sex = "其他"
+			break;
+		case 2:
+			Sex = "女"
+			break;
+		default:
+			break;
+	}
+	if (Diagenose == null) {
+		Diagenose = "无"
+	} else {
+		Diagenose = info.Diagenose
+	}
+	if (BedNo == null) {
+		BedNo = "无"
+	} else {
+		BedNo = info.BedNo
+	}
+	//点击查询使用
+	var btnnumber = 0;
+	$(function() {
+        getNursingRecords();
+
+        getOrganizationExchangeOrg();   //加载转科科室 及 病人信息绑定
+	});
+
+	function tableHeight() {
+		var h = $('.wrapperList').height() - 130;
+		return h;
+	}
+
+	function getNursingRecords() {
+        $table = $("#table");
+        pageType = location.href.split('?')[1].split('&')[0];
+        var locationLen = location.href.split('?')[1].split("&")
+		if (locationLen[0] == "hlws") {
+			$(".FormTitle").html("护理记录单");
+			html = "护理记录单"
+			tableScene(0);
+		}
+        else if (locationLen[0] === 'hlws') {
+			$(".FormTitle").html("护理记录单");
+			html = "护理记录单"
+			tableScene(0);
+		}
+        else if (locationLen[0] === 'crltj') {			
+			$(".FormTitle").html("出入量统计");
+			html = "出入量统计"
+			tableScene(1);
+		}
+	}
+	
+	function getOrganizationExchangeOrg() {
+		$ajax.request({
+			host: $ajax.DATA_HOST,
+			type: 'get',
+			url: '/Organization/GetOrganizationExchangeOrg?orgCode=' + JSON.parse(sessionStorage.getItem("info")).OrgCode + '&patientCode=' + sessionStorage.getItem("PatientCode"),
+			callback: function(ret) {
+				var option = '<option value="-1">请选择</option>';
+                if (ret.Data.ExchangeOrgItem&&ret.Data.ExchangeOrgItem.length > 0) {
+                    BedNo = ret.Data.BedNo;
+					$('#zkks').show();
+					var list = ret.Data.ExchangeOrgItem;
+					for (i = 0; i < list.length; i++) {
+						option += '<option value="' + list[i]['OrgCode'] + '">' + list[i]['OrgName'] + '</option>';
+					}
+				} else {
+					$('#zkks').hide();
+                }
+                loadPatientInfo();  //加载表头病人基本信息
+				$("#organization").html(option);
+			}
+		});
+    }
+
+    function loadPatientInfo() {
+        $(".info").html("入院时间：" + new Date(info.InHospatilDate).format("yyyy-MM-dd HH:mm") + 
+			"&emsp;住院号：" + info
+			.InpatientNo + "&emsp;科室：" + JSON.parse(sessionStorage.getItem("info")).OrgName + "&emsp;诊断：" + Diagenose)
+    }
+
+	/*
+	 *护理记录单查询事件
+	 */
+	function btnSearch(number) {
+		pageType = pageType.split("&")[0]
+		var begin = $('#startDate').val();
+		var end = $('#endDate').val();
+		hljldbeindate = begin;
+		hljldenddate = end;
+		btnnumber = number;
+		if (pageType === 'hlws' || pageType === undefined) {
+			tableScene(0);
+		} else if (pageType === 'crltj') {
+			tableScene(1);
+		}
+	}
+
+	function tableScene(type) {
+		if (type == 0) {
+			$('.addRescueData').show();
+		} else {
+			$('.addRescueData').hide();
+		}
+		var begin = $('#startDate').val();
+		var end = $('#endDate').val();
+
+		if (btnnumber == 1) {
+			begin = new Date(sessionStorage.getItem("InHospatilDate")).format('yyyy-MM-dd');
+			end = new Date().format('yyyy-MM-dd');
+			hljldbeindate = undefined;
+			hljldenddate = undefined;
+		} else {
+			if (hljldbeindate != undefined) {
+				begin = hljldbeindate;
+			}
+			if (hljldenddate != undefined) {
+				end = hljldenddate
+			}
+			if (begin == '') {
+				begin = new Date().format('yyyy-MM-dd'); //.addDays(-366)
+			}
+			if (end == '')
+				end = new Date().format('yyyy-MM-dd');
+		}
+		$('#startDate').val(begin)
+		$('#startDate').attr('input-date', begin)
+		$('#endDate').val(end)
+		$('#endDate').attr('input-date', end)
+		var searchDays = (new Date(end).getTime() - new Date(begin).getTime()) / 1000 / 3600 / 24;
+		$('#hljldks').hide();
+		var dd = $("#organization").val();
+
+
+		if (dd != "-1" && dd != null) {
+			$('.saveData').addClass('btn-disabled');
+			$('.saveData').attr('disabled', 'disabled');
+			$('.delData').addClass('btn-disabled');
+			$('.delData').attr('disabled', 'disabled');
+			$('.addData').addClass('btn-disabled');
+			$('.addData').attr('disabled', 'disabled');
+			$('#hljldks').text('选择其他科室不能新增、删除或保存数据！');
+			$('#hljldks').show();
+		} else {
+			if (searchDays > 2) {
+				$('.saveData').addClass('btn-disabled');
+				$('.saveData').attr('disabled', 'disabled');
+				$('#hljldTs').text('时间超过3天，不能保存！');
+				$('#hljldTs').show();
+			} else {
+				$('.saveData').removeClass('btn-disabled');
+				$('.saveData').removeAttr('disabled');
+				$('#hljldTs').hide();
+			}
+
+			$('.delData').removeClass('btn-disabled');
+			$('.delData').removeAttr('disabled');
+			$('.addData').removeClass('btn-disabled');
+			$('.addData').removeAttr('disabled');
+			$('#hljldks').hide();
+		}
+		if (type === 0) {
+			//生命体征
+			screen = 0;
+			init(function(ret) {
+				initCallBack(ret.Data);
+			});
+		} else {
+			//出入量统计
+			screen = 1;
+			init(function(ret) {
+				initCallBack(ret.Data);
+			});
+		}
+	}
+
+	function init(func) {
+		var dd = $("#organization").val();
+		var orgCode = $main.OrgIdOrgId().OrgCode;
+		if (dd != "-1" && dd != null) {
+			orgCode = dd;
+		}
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'get',
+			url: '/api/DepartmentNurseObject/GetAllList?orgId=' + JSON.parse(sessionStorage.getItem("info")).OrgCode + '&screen=' + screen,
+			callback: function(ret) {
+				typeof func === 'function' && func(ret);
+			}
+		});
+	}
+
+	function initCallBack(data) {
+		//获取下拉菜单的数据
+		getSlectList(data, function() {
+
+			//获取表格数据
+			getTableData(data);
+
+		});
+	}
+
+	function getSlectList(data, func) {
+		data.forEach(function(item, index) {
+			if (item.ShowType === 1) {
+				(function(e, i) {
+					//getDicInfo(e.Code);
+				})(item, index)
+			}
+		});
+		setTimeout(function() {
+			typeof func === 'function' && func();
+		}, 500);
+	}
+
+	/**
+	 * 获取下拉可选数据
+	 * @param {type} String 下拉菜单数据field
+	 */
+
+	function getDicInfo(type) {
+		var dd = [];
+		//获取字典基础信息
+		$ajax.request({
+			host: $ajax.Dic_HOST,
+			type: 'get',
+			url: '/api/systemCodeController/getCodeListByType?type=' + type,
+			callback: function(ret) {
+				if (ret.Data.length > 0) {
+					var len = ret.Data
+					for (var i = 0; i < len.length; i++) {
+						dd.push({
+							value: len[i].Name,
+							text: len[i].Name
+						});
+					}
+					selectList[type] = dd;
+				}
+			}
+		});
+	}
+
+	function getTableData(col) {
+		var begin = $('#startDate').val();
+		var end = $('#endDate').val();
+		var dd = $("#organization").val();
+		var orgCode = JSON.parse(sessionStorage.getItem("info")).OrgCode;
+		if (dd != "-1" && dd != null) {
+			orgCode = dd;
+		}
+		var data = {
+			"patientId": sessionStorage.getItem("PatientCode"),
+			"begin": begin,
+			"end": end,
+			"OrgId": orgCode,
+			"Screen": screen
+		}
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'post',
+			url: '/api/NurseRecords/QueryNurseRecords',
+			data: data,
+			callback: function(ret) {
+				tableData = ret.Data;
+
+				//bootstraptabel初始化(可编辑)
+				newCol = col.slice(0);
+				for (let i = 0; i < newCol.length; i++) {
+					if (i<6) {
+						newCol[i].Width = newCol[i].Width - newCol[i].Width / 3
+					}
+				}
+				prependData = [{
+					field: "RecordDate",
+					title: "时间",
+					valign: "middle",
+					width: "95px",
+					formatter: 'cellTextArea'
+				}];
+				appendData = [{
+					field: "InUserName",
+					title: "护士签名",
+					valign: "middle",
+					width: "100px",
+					formatter: 'cellEditable'
+				}];
+				$('.text-gray').remove();
+				getNursingMeasures(newCol); //获取护理措施备注
+				
+				tableInit(ret.Data);
+			},
+		});
+	}
+
+	/**
+	 * 初始化table
+	 * */
+	function tableInit(data) {
+		$tableEdit.init({
+			el: '#table',
+			rowCheck: false,
+			columns: newCol,
+			prependCol: prependData,
+			appendCol: appendData,
+			selectVal: selectList,
+			tableHeight: tableHeight(),
+			readOnly: ['Shit', 'byl', 'InUserName'],
+			data: data,
+			resizable: false,
+			nodata: '暂无护理项信息,请到 系统设置-护理项设置 中配置护理项',
+			dbClickModalComfirm: function(field, value, row, $element) {
+				if (field === 'Observation') {
+					dbClickModalObservation(function() {
+						var wholeData = $('#observationMeasureTable').bootstrapTable('getSelections');
+						if (wholeData.length < 1)
+							return [0].templateIntro
+						var val = wholeData[0].templateIntro;
+						$tableEdit.modalComfirm(field, value, row, $element, val);
+					});
+				} else if (field === 'RecordDate') {
+					editTime(field, value, row, $element, function() {
+
+					});
+				} else if (field === 'CatheterDrainage') {
+					//导管引流
+					dbClickModalCatheterDrainage(field, value, row, $element);
+				} else if (field === 'hlcs') {
+					//护理措施
+					dbClickModalhlcs(function() {
+						var wholeData = $('#observationMeasureTable').bootstrapTable('getSelections');
+						var val = '';
+						if (wholeData.length > 0) {
+							for (var i = 0; i < wholeData.length; i++) {
+								val += wholeData[i].keyWord + " "
+							}
+						}
+						$tableEdit.modalComfirm(field, value, row, $element, val);
+					});
+				} else if (field === 'xm') {
+					queryDate = row.RecordDate;
+					//临床用药名称
+					dbClickModalyymc(function() {
+						var wholeData = $('#medication-xm').bootstrapTable('getSelections');
+						var val = '';
+						var byl = '';
+						if (wholeData.length > 0) {
+							val = wholeData[0].OrderName;
+							byl = wholeData[0].Dose
+						}
+						var index = $element.parent().attr('data-index');
+
+						$element.parent().find(".cell-byl").html(byl)
+						$tableEdit.options.data[index]['byl'] = byl;
+						$tableEdit.modalComfirm(field, value, row, $element, val);
+					});
+				} else {
+					//其余的双击弹出可选项选择
+					otherDbField = field;
+					var colName;
+					newCol.forEach(function(item, index) {
+						if (item.Code === field) {
+							colName = item.Name;
+						}
+					});
+					dbClickModalother(colName, function() {
+						var listGroup = $('#otherDbField').find('.title.chekced');
+						var val = '';
+						listGroup.each(function(i, e) {
+							val += $(e).html() + ',';
+						});
+						var newVal = val.slice(0, val.length - 1);
+						$tableEdit.modalComfirm(field, value, row, $element, newVal);
+
+					});
+				}
+			},
+			afterOnBlur: function(obj, index) {
+				// var nurseName = $main.getLocalData().UserName;
+				// $tableEdit.options.data[index]['InUserName'] = nurseName;
+				// console.log(obj.$element.parent().find('td'));
+				// $(obj.$element.parent().find('td:last-child')).html(nurseName);
+				// var thisval = $(obj.$element).find('.cell-text').html();
+				if (obj.field === 'RecordDate' && screen == 0) {
+					onBlurRecordDate(obj.field, obj.value, obj.row, obj.$element, function() {
+
+					});
+				}
+			},
+			afterClickCell: function(field, value, row, $element) {
+				if (field === 'xm') {
+					var index = $element.parent().attr('data-index');
+					var tag = $element.find('.cell-select-modal');
+					var recordDate = row.RecordDate;
+					getMedication($tableEdit, recordDate, index, function(xmselectArr) {
+						var selectMenu = [];
+						xmselectArr.forEach(function(item) {
+							selectMenu.push({
+								value: item.OrderName,
+								text: item.OrderName,
+							});
+						});
+
+						var liHtml = '<li class="cell-select-item" data-type="">(空)</li>';
+						if (selectMenu instanceof Array && selectMenu.length > 0) {
+							selectMenu.forEach(function(item) {
+								liHtml += '<li class="cell-select-item" data-type="' + item.value + '">' + item.text + '</li>';
+							});
+						}
+
+						$(tag).html(liHtml);
+						$(tag).find('li').each(function(i, e) {
+							$(e).click(function() {
+								var tag = $element.find('ul li')[i];
+								selectMenuItem(tag, value, row, index, i, function($tdWrapper, k) {
+									var val = (k > 0) ? xmselectArr[k - 1].Dose : '';
+									$tdWrapper.find('.cell-byl').html(val);
+									$tableEdit.options.data[index]['byl'] = val;
+								});
+							});
+						});
+					});
+				}
+			},
+			beforeClickEditCell: function(field, value, row, $element) {
+				//确认护士签名
+				comfirmInUserName(field, value, row, $element);
+			}
+		});
+	}
+
+	/**
+	 * 弹出框 (病情观察模板)
+	 */
+	function dbClickModalObservation(func) {
+		$.get('./modal-observation-measure.html', {}, function(ret) {
+			var modalOpt = {
+				type: 'normal',
+				session: 'text',
+				title: '病情观察模板',
+				content: ret,
+				toggleModal: false
+			};
+			$modal.init(modalOpt, function(obj) {
+				if (obj.type === 'comfirm') {
+					$modal.toggle();
+					func();
+				}
+			});
+		});
+	}
+
+	/**
+	 * 弹出框 (护理措施)
+	 */
+	function dbClickModalhlcs(func) {
+		$.get('./modal-hlcs-measure.html', {}, function(ret) {
+			var modalOpt = {
+				type: 'normal',
+				session: 'text',
+				title: '护理措施模板',
+				content: ret,
+				toggleModal: false
+			};
+			$modal.init(modalOpt, function(obj) {
+				if (obj.type === 'comfirm') {
+					$modal.toggle();
+					func();
+				}
+			});
+		});
+	}
+
+	/**
+	 * 弹出框 (临床用药名称)
+	 */
+	function dbClickModalyymc(func) {
+		$.get('./model-medication-xm.html', {}, function(ret) {
+			var modalOpt = {
+				type: 'normal',
+				session: 'text',
+				title: '临床用药名称',
+				content: ret,
+				toggleModal: false
+			};
+			$modal.init(modalOpt, function(obj) {
+				if (obj.type === 'comfirm') {
+					$modal.toggle();
+					func();
+				}
+			});
+		});
+	}
+	/**
+	 * 弹出框 (其他)
+	 */
+	function dbClickModalother(colName, func) {
+		$.get('./modal-other-measure.html', {}, function(ret) {
+			var modalOpt = {
+				type: 'normal',
+				session: 'text',
+				title: colName,
+				content: ret,
+				toggleModal: false
+			};
+			$modal.init(modalOpt, function(obj) {
+				if (obj.type === 'comfirm') {
+					$modal.toggle();
+					func();
+				}
+			});
+		});
+	}
+
+	/**
+	 * 弹出框 (时间)
+	 */
+	function dbClickModalRecordDate(func) {
+		$.get('./modal-observation-measure.html', {}, function(ret) {
+			var modalOpt = {
+				type: 'normal',
+				session: 'text',
+				title: '时间',
+				content: ret,
+				toggleModal: false
+			};
+			$modal.init(modalOpt, function(obj) {
+				if (obj.type === 'comfirm') {
+					$modal.toggle();
+					func();
+				}
+			});
+		});
+	}
+
+	/**
+	 * 导管引流
+	 */
+	function dbClickModalCatheterDrainage(field, value, row, $element) {
+		$.get('./modal-catheter-drainage.html', {
+			param: 'luoshiyang'
+		}, function(ret) {
+			var modalOpt = {
+				type: 'normal',
+				session: 'text',
+				title: '导管引流',
+				content: ret,
+				toggleModal: false
+			};
+			$modal.init(modalOpt, function(obj) {
+				if (obj.type === 'comfirm') {
+					var dataGroup = $('.drainage-item');
+					var data = [];
+					dataGroup.each(function(i, e) {
+						var val = $(e).val();
+						var name = $(e).attr('data-name');
+						if (val) {
+							data.push(name + val);
+						}
+					});
+					$tableEdit.modalComfirm(field, value, row, $element, data.join(';'));
+					$modal.toggle();
+				}
+			});
+		});
+	}
+
+	/**
+	 * 获取用药分组
+	 */
+	function getMedication($tableEdit, recordDate, index, func) {
+		var parameter = {
+			QueryDate: new Date(recordDate).format('yyyy-MM-dd'),
+			PatientCode: sessionStorage.getItem("PatientCode"),
+			OrgCode: $main.OrgIdOrgId().OrgCode,
+			AppKey: '1111',
+			Sign: '1111',
+			TimeStamp: '20190531'
+		}
+		/*
+		 *获取用药分组
+		 */
+		$ajax.request({
+			host: $ajax.DATA_HOST,
+			type: 'Post',
+			 url: '/PatientInfo/GetPatientCurrentOrder',		//老的医嘱执行方案所调用的接口
+			//url: '/AdviceSchemeNew/GetPatientIntradayAdvice',	//新的医嘱执行方案所调用的接口（伍刚）
+			data: parameter,
+			callback: function(ret) {
+				var len = ret.Data
+				if (len.length > 0) {
+					typeof func === 'function' && func(len);
+				}
+			}
+		});
+	}
+
+	//保存
+	function saveData() {
+		var dd = [];
+		setTimeout(function() {
+			var wholeData = $table.bootstrapTable('getData');
+			if (wholeData.length < 1) {
+				$alert.show({
+					type: "error",
+					text: "请选择需要保存的数据！",
+					positions: "center",
+					duration: 2000
+				});
+				return;
+			}
+			if (wholeData.length > 0) {
+				var OutHospatilDate = ''
+				if (onePatient.OutHospatilDate != '' && onePatient.OutHospatilDate != null) {
+					OutHospatilDate = new Date(onePatient.OutHospatilDate).Format('yyyy-MM-dd HH:mm')
+				}
+				var InHospatilDate = new Date(onePatient.InHospatilDate).Format('yyyy-MM-dd HH:mm');
+
+				for (var i = 0; i < wholeData.length; i++) {
+					var item = wholeData[i];
+					var tempObj = {};
+					for (var k in item) {
+						if (k == "RecordDate" || k == "SysNo" || k == "InUserName" || k == 'IsRescue') {
+							continue;
+						}
+						//校验表格值的有效性
+						if (item[k] != '' && item[k] != null && m.checkCellVal(k, item[k])) {
+							return;
+						}
+						if (item[k] != undefined && item[k] != null && item[k] != '') {
+							var date = wholeData[i].RecordDate;
+							delete item[0];
+							delete item.strTime;
+							delete item.Id;
+							item.OrgCode = $main.OrgIdOrgId().OrgCode;
+							tempObj['SysNo'] = item.SysNo;
+							tempObj['Screen'] = screen;
+							tempObj['RecordDate'] = date;
+							tempObj['OrgId'] = $main.OrgIdOrgId().OrgCode;
+							tempObj['PatientId'] = onePatient.PatientCode;
+							tempObj['InUserId'] = onePatient.PatientCode;
+							tempObj['InUserName'] = item.InUserName;
+							tempObj['EditUserId'] = onePatient.PatientCode;
+							tempObj['EditUserName'] = item.InUserName;
+							tempObj['OutHospatilDate'] = OutHospatilDate;
+							tempObj['InHospatilDate'] = InHospatilDate;
+							//抢救补记
+							if ((item.SysNo === undefined || item.SysNo === '' || item.SysNo === null) && IsRescue && screen == 0) {
+								item.IsRescue = true;
+								tempObj['IsRescue'] = true;
+							} else if ((item.SysNo === undefined || item.SysNo === '' || item.SysNo === null) && !IsRescue && screen == 0) {
+								item.IsRescue = false;
+								tempObj['IsRescue'] = false;
+								tempObj['AfterRow'] = '1999-12-30 23:59';
+								item.AfterRow = '1999-12-30 23:59:00';
+							} else if ((item.SysNo === undefined || item.SysNo === '' || item.SysNo === null) && !IsRescue && screen == 1) {
+								item.IsRescue = false;
+								tempObj['IsRescue'] = false;
+								item.AfterRow = '1999-12-30 23:59:00';
+							}
+							tempObj['ColAndValues'] = item;
+						}
+					}
+
+					if (!$.isEmptyObject(tempObj)) {
+						var dt = new Date(tempObj['RecordDate']);
+						dd.push(tempObj);
+					} else {
+						$alert.show({
+							type: "error",
+							text: "数据保存中存在空数据！<br> 时间：" + item['RecordDate'],
+							positions: "center",
+							duration: 3000
+						});
+						return;
+					}
+				}
+			}
+			console.log(dd);
+			
+			$ajax.request({
+				host: $ajax.DOC_HOST,
+				url: '/api/NurseRecords/Maintain',
+				type: 'POST',
+				data: dd,
+				callback: function(ret) {
+					if (ret.Message == '操作成功！') {
+						$alert.show({
+							type: "success",
+							text: ret.Message,
+							positions: "center",
+							duration: 3000
+						});
+						getNursingRecords();
+					}
+				}
+			});
+		}, 300);
+	}
+
+	//删除护理记录
+	function delRow() {
+		var data = getSelections();
+		if (data.length < 1) {
+			$alert.show({
+				type: "error",
+				text: "请选择需要删除的数据！",
+				positions: "center",
+				duration: 2000
+			});
+			return;
+		}
+		var uniqueIdentity = [];
+		for (var i = 0; i < data.length; i++) {
+			uniqueIdentity.push({
+				SysNo: data[i].SysNo,
+				RecordDate: data[i].RecordDate
+			})
+		}
+
+		var parameter = {
+			PatientCode: onePatient.PatientCode,
+			HisOrgId: $main.OrgIdOrgId().OrgCode,
+			UniqueIdentity: uniqueIdentity,
+			Screen: screen
+		}
+
+		//获取html
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'post',
+			url: '/api/NurseRecords/DeleteListLogic',
+			data: parameter,
+			callback: function(ret) {
+				if (ret.Message == '操作成功！') {
+					$alert.show({
+						type: "success",
+						text: ret.Message,
+						positions: "center",
+						duration: 3000
+					});
+				}
+				gethljlHtml();
+			}
+		});
+	}
+
+	/**
+	 * 确认护士签名
+	 */
+	function comfirmInUserName(field, value, row, $element) {
+		var nurseName = $main.getLocalData().UserName;
+		var index = $element.parent().attr('data-index');
+
+		row[field] = nurseName;
+		$tableEdit.$table.bootstrapTable('updateRow', {
+			index: index,
+			row: row
+		})
+	}
+
+	/**
+	 * **********************************************************************************************************
+	 * **********************************************************************************************************
+	 * 新增行
+	 */
+	function addRow() {
+		IsRescue = false;
+		//获取字典基础信息
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'post',
+			url: '/api/FormTemplate/GetServerTime',
+			data: {},
+			callback: function(ret) {
+				var ddd = ret.Data.DateTime;
+				var exp = new Date(ddd).format('yyyy-MM-dd hh:mm');
+				getTemperatureInfo(exp, function(ret) {
+					var tt = ret.Data;
+					if (tt != null && confirm('确认加载体温单同一时刻数据吗？')) {
+						var newRow = $tableEdit.options.data[0];
+						var newObj = {};
+						for (var i in newRow) {
+							newObj[i] = '';
+						}
+						var dd = tt.ColAndValues;
+						newObj["Temperature"] = dd["Temperature"];
+						newObj["Pulse"] = dd["Pulse"];
+						newObj["HeartRate"] = dd["HeartRate"];
+						newObj["Breath"] = dd["Breath"];
+						newObj["BackPropagation"] = dd["BackPropagation"];
+						newObj["Pain"] = dd["Pain"];
+
+						newObj['RecordDate'] = exp;
+						newObj['InUserName'] = $main.getLocalData().UserName;
+
+						$tableEdit.options.data.push(newObj);
+						$tableEdit.$table.bootstrapTable('load', $tableEdit.options.data);
+					} else {
+						var newRow = $tableEdit.options.data[0];
+						var newObj = {};
+						for (var i in newRow) {
+							newObj[i] = '';
+						}
+						newObj['RecordDate'] = exp;
+						newObj['InUserName'] = $main.getLocalData().UserName;
+
+						$tableEdit.options.data.unshift(newObj); //改为添加数据到前面
+						$tableEdit.$table.bootstrapTable('load', $tableEdit.options.data);
+					}
+				});
+			}
+		});
+		// var exp = new Date();
+		// exp = exp.format('yyyy-MM-dd hh:mm');
+	}
+
+	/**
+	 * **********************************************************************************************************
+	 * **********************************************************************************************************
+	 * 新增行 抢救补记
+	 */
+	function addRescueRow() {
+		IsRescue = true;
+		//获取字典基础信息
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'post',
+			url: '/api/FormTemplate/GetServerTime',
+			data: {},
+			callback: function(ret) {
+				var ddd = ret.Data.DateTime;
+				var exp = new Date(ddd).format('yyyy-MM-dd hh:mm');
+				getTemperatureInfo(exp, function(ret) {
+					var tt = ret.Data;
+					if (tt != null && confirm('确认加载体温单同一时刻数据吗？')) {
+						var newRow = $tableEdit.options.data[0];
+						var newObj = {};
+						for (var i in newRow) {
+							newObj[i] = '';
+						}
+						var dd = tt.ColAndValues;
+						newObj["Temperature"] = dd["Temperature"];
+						newObj["Pulse"] = dd["Pulse"];
+						newObj["HeartRate"] = dd["HeartRate"];
+						newObj["Breath"] = dd["Breath"];
+						newObj["BackPropagation"] = dd["BackPropagation"];
+						newObj["Pain"] = dd["Pain"];
+
+						newObj['RecordDate'] = exp;
+						newObj['InUserName'] = $main.getLocalData().UserName;
+
+						$tableEdit.options.data.push(newObj);
+						$tableEdit.$table.bootstrapTable('load', $tableEdit.options.data);
+					} else {
+						var newRow = $tableEdit.options.data[0];
+						var newObj = {};
+						for (var i in newRow) {
+							newObj[i] = '';
+						}
+						newObj['RecordDate'] = exp;
+						newObj['InUserName'] = $main.getLocalData().UserName;
+
+						$tableEdit.options.data.unshift(newObj); //改为添加数据到前面
+						$tableEdit.$table.bootstrapTable('load', $tableEdit.options.data);
+					}
+				});
+			}
+		});
+		// var exp = new Date();
+		// exp = exp.format('yyyy-MM-dd hh:mm');
+	}
+
+	/**
+	 * 时间失去焦点
+	 * */
+	function onBlurRecordDate(field, value, row, $element, func) {
+		var data = row.RecordDate;
+		getTemperatureInfo(data, function(ret) {
+			var tt = ret.Data;
+			var thisIndex = $element.parent().attr('data-index');
+			if (tt != null && confirm('确认加载体温单同一时刻数据吗？会删除已有的数据！')) {
+
+				tableData = $('#table').bootstrapTable('getData');
+				$('#table').bootstrapTable('destroy');
+				var newRow = row;
+				var dd = tt.ColAndValues;
+				newRow["Temperature"] = dd["Temperature"];
+				newRow["Pulse"] = dd["Pulse"];
+				newRow["HeartRate"] = dd["HeartRate"];
+				newRow["Breath"] = dd["Breath"];
+				newRow["BackPropagation"] = dd["BackPropagation"];
+				newRow["Pain"] = dd["Pain"];
+				newRow["Shit"] = dd["Shit"];
+
+				newRow['RecordDate'] = data;
+				for (var i in newRow) {
+					tableData[thisIndex][i] = newRow[i]
+				}
+				tableInit(tableData);
+				// $tableEdit.options.data[thisIndex] = newRow;
+				// $tableEdit.$table.bootstrapTable('load', $tableEdit.options.data);
+			} else {
+
+			}
+			typeof func === 'function' && func(ret);
+		});
+	}
+
+	function editTime(field, value, row, $element, func) {
+		var _this = this;
+		var modalOpt = {
+			type: 'normal',
+			session: 'text',
+			title: '选择时间',
+			content: '<input type="text" style="width:100%" class="form-control table-time" inputType="date" input-time="true" placeholder="请选择日期" />',
+			toggleModal: false
+		};
+		$modal.init(modalOpt, function(obj) {
+			if (obj.type === 'comfirm') {
+				var val = $('.table-time').val();
+				if (val.trim() == '') {
+					$alert.show({
+						type: "error",
+						text: "请选择时间！",
+						positions: "center",
+						duration: 2000
+					});
+					return
+				}
+				var time = /^(\d{4})-(0\d{1}|1[0-2])-(0\d{1}|[12]\d{1}|3[01]) (0\d{1}|1\d{1}|2[0-3]):[0-5]\d{1}$/;
+				if (!time.test(val)) {
+					$alert.show({
+						type: "error",
+						text: "时间格式错误！",
+						positions: "center",
+						duration: 2000
+					});
+					return
+				}
+				$modal.toggle();
+				var data = val;
+				getTemperatureInfo(data, function(ret) {
+					// do something
+					var tt = ret.Data;
+					var thisIndex = $element.parent().attr('data-index');
+					if (tt != null && confirm('确认加载体温单同一时刻数据吗？会删除已有的数据！')) {
+						var newRow = row;
+						var dd = tt.ColAndValues;
+						newRow["Temperature"] = dd["Temperature"];
+						newRow["Pulse"] = dd["Pulse"];
+						newRow["HeartRate"] = dd["HeartRate"];
+						newRow["Breath"] = dd["Breath"];
+						newRow["BackPropagation"] = dd["BackPropagation"];
+						newRow["Pain"] = dd["Pain"];
+						newRow["Shit"] = dd["Shit"];
+
+						newRow['RecordDate'] = data;
+
+						$tableEdit.options.data[thisIndex] = newRow;
+						$tableEdit.$table.bootstrapTable('load', $tableEdit.options.data);
+					} else {
+						var strDate = data.split(" ").join('</br>');
+						$tableEdit.modalComfirm(field, value, row, $element, strDate);
+					}
+
+					typeof func === 'function' && func(ret);
+				});
+			}
+		});
+	}
+
+	/**
+	 * 获取当前时间体温单同步数据
+	 */
+	function getTemperatureInfo(data, func) {
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'get',
+			url: '/api/NurseRecords/LoadNurseRecordInfo?patientId=' + onePatient.PatientCode + '&date=' + data,
+			callback: function(ret) {
+				typeof func === 'function' && func(ret);
+			}
+		});
+	}
+
+	//定位到当前编辑人
+	function gethljlHtml() {
+		var code = location.href.split("?")[1]
+		if (code == "hlws" || code == 'crltj' || code == undefined) {
+			hljld()
+		} else {
+			//获取html
+			$ajax.request({
+				host: $ajax.DOC_HOST,
+				type: 'post',
+				url: '/api/FormTemplate/LoadDynamicForm?code=' + code + "&cstId=" + onePatient.PatientCode,
+				callback: function(ret) {
+					if (ret.Status == 1) {
+						sessionStorage.setItem("html", ret.Data.Template)
+						//获取患者基本信息
+						$ajax.request({
+							host: $ajax.DATA_HOST,
+							type: 'get',
+							url: '/PatientInfo/GetPatientDetailInfo?patientCode=' + onePatient.PatientCode,
+							callback: function(ret) {
+								if (ret.Status == 1) {
+									infoData = ret.Data;
+									sessionStorage.setItem("info", JSON.stringify(ret.Data))
+									formComponent()
+								}
+							}
+						});
+					}
+				}
+			});
+		}
+	}
+
+	/**
+	 * 保存表格表头宽度数据
+	 */
+	function saveColumns() {
+		var thead = $table.find('thead th');
+		var columnOptions = [];
+		thead.each(function(i, e) {
+			columnOptions.push({
+				HisOrgId: $main.OrgIdOrgId().OrgCode,
+				Code: $(e).attr('data-field'),
+				Width: Number($(e).css('width').split('p')[0]),
+			});
+		});
+		//Ajax
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'post',
+			url: '/api/DepartmentNurseObject/UpdateByWidth',
+			data: columnOptions,
+			callback: function(ret) {
+				if (ret.Message == '操作成功！') {
+					window.location.reload()
+				}
+			},
+		});
+	}
+
+	function GetQueryValue(queryName) {
+		var query = decodeURI(window.location.search.substring(1));
+		var vars = query.split("&");
+		for (var i = 0; i < vars.length; i++) {
+			var pair = vars[i].split("=");
+			if (pair[0] == queryName) { return pair[1]; }
+		}
+			return null;
+	}
+
+	//获取勾选行
+	function getSelections() {
+		var selectArr = $table.bootstrapTable('getSelections');
+		return selectArr;
+	}
+
+	/**
+	 * 获取护理措施备注
+	 * */
+	function getNursingMeasures(dd) {
+		//定义一个查询模型
+		var SerchModel = {
+			"Type": "",
+			"KeyWords": "",
+			"InterOrgId": JSON.parse(sessionStorage.getItem("info")).OrgCode,
+			"PageIndex": 1,
+			"PageSize": 100,
+			"Sort": "0",
+			"NursingType": 2
+		}
+		var IsExit = false;
+		if (dd.length > 0) {
+			for (var i = 0; i < dd.length; i++) {
+				if (dd[i].Code.indexOf("hlcs") >= 0) {
+					IsExit = true;
+					break;
+				}
+			}
+		}
+		if (IsExit) {
+			$ajax.request({
+				host: $ajax.DOC_HOST,
+				type: 'post',
+				url: '/api/IllnessInfo/GetDataByPageExtend',
+				data: SerchModel,
+				callback: function(ret) {
+					var len = ret.Data.rows;
+					var html = '';
+					if (len.length > 0) {
+						html += "护理措施备注： ";
+						for (var i = 0; i < len.length; i++) {
+							html += len[i].KeyWord + ":" + len[i].Content + "  ";
+						}
+					}
+					$('#hlcsNotes').html(html);
+				},
+			})
+		}
+	}
+</script>

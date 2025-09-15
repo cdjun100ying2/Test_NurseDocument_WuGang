@@ -1,0 +1,241 @@
+.title {
+  width: 100%;
+  min-height: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #ffffff;
+  font-size: 16px;
+  margin: 8px 0;
+}
+.wrapper {
+  width: 100%;
+  padding-top: 66px;
+  height: 100vh;
+  overflow: hidden;
+}
+.content {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  background: #ffffff;
+  padding: 6px 12px;
+  box-sizing: border-box;
+}
+.content .left {
+  height: 100%;
+}
+.content .left > .top {
+  display: flex;
+  width: 100%;
+  height: 40px;
+  align-items: center;
+}
+.content .left > .top > input {
+  outline: none;
+  border: 1px solid #eaeaea;
+  border-radius: 4px;
+}
+.content .left > .top > button {
+  margin-left: 2px;
+  min-width: 45px;
+  background: #ffffff;
+  border: 1px solid #eaeaea;
+  border-radius: 4px;
+}
+.content .left > .top > button:nth-of-type(2) {
+  min-width: 75px;
+  margin-left: 4px;
+}
+.content .left .illness-amount {
+  height: 43px;
+  background: #cccccc;
+  text-align: center;
+  line-height: 43px;
+  font-weight: bolder;
+}
+.content .left .illness-list {
+  width: 100%;
+  height: 80%;
+  border: 1px solid #eaeaea;
+  box-sizing: border-box;
+  padding-top: 6px;
+  overflow: auto;
+}
+.content .left .illness-list .every-rows {
+  height: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 6px;
+  border-bottom: 1px solid #eaeaea;
+  cursor: pointer;
+}
+.content .left .illness-list .every-rows .illness-name {
+  box-sizing: border-box;
+  width: 180px;
+  max-width: 180px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.content .left .illness-list .every-rows .selected {
+  box-sizing: border-box;
+  width: 180px;
+  max-width: 180px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: #6969f1;
+  color: #ffffff;
+  border-radius: 4px;
+}
+.content .left .illness-list .every-rows .funcs {
+  cursor: pointer;
+}
+.content .left .illness-list .every-rows .funcs > span {
+  display: inline-block;
+  padding: 2px;
+}
+.content .right {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  margin-left: 8px;
+}
+.content .right label {
+  font-weight: normal;
+  width: 100%;
+  user-select: none;
+  margin: 0;
+  line-height: 24px;
+}
+.content .right .quiz-selected {
+  background: rgba(58, 58, 241, 0.781);
+  color: #ffffff;
+  border-radius: 4px;
+}
+.content .right .first-in {
+  padding-left: 40px;
+  text-align: center;
+  height: 80px;
+  line-height: 80px;
+}
+.content .right .nurse-quiz {
+  min-width: 50%;
+}
+.content .right .nurse-quiz .infos {
+  flex: 1;
+  width: 100%;
+  height: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.content .right .nurse-quiz .infos .nurse-funcs {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.content .right .nurse-quiz .infos .nurse-funcs > button {
+  min-width: 50px;
+  border: 1px solid #eaeaea;
+  outline: none;
+  background: transparent;
+  border-radius: 5px;
+  margin: 0 4px;
+}
+.content .right .nurse-quiz .table .select {
+  width: 40px;
+}
+.content .right .nurse-quiz .table .ill-content {
+  text-align: center;
+}
+.content .right .info-manage {
+  margin-left: 8px;
+  width: 100%;
+  height: 100%;
+}
+.content .right .info-manage .info-selected {
+  background: rgba(58, 58, 241, 0.781);
+  color: #ffffff;
+  border-radius: 4px;
+}
+.content .right .info-manage .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.content .right .info-manage .top .manage-title {
+  width: 60%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+}
+.content .right .info-manage .top .manage-title .query-info {
+  border: 1px solid #eaeaea;
+  background: #6b6bff;
+  border-radius: 4px;
+  color: #ffffff;
+  margin-left: 4px;
+  text-align: center;
+}
+.content .right .info-manage .top .manage-title .selection {
+  margin-left: 6px;
+  height: 20px;
+  position: relative;
+}
+.content .right .info-manage .top .manage-title .selection .result {
+  width: 150px;
+  height: 20px;
+  border: 1px solid #eaeaea;
+  border-radius: 4px;
+  padding-left: 6px;
+  position: relative;
+}
+.content .right .info-manage .top .manage-title .selection .result .traingle {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  width: 0;
+  height: 0;
+  border: 5px solid red;
+  border-top-color: black;
+  border-bottom: none;
+  border-left-color: transparent;
+  border-right-color: transparent;
+}
+.content .right .info-manage .top .manage-title .selection .options {
+  display: none;
+}
+.content .right .info-manage .top .manage-title .selection .options > div {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #eaeaea;
+  border-top: none;
+  border-radius: 6px;
+}
+.content .right .info-manage .top .manage-title .selection .options > div > span {
+  display: block;
+  text-align: center;
+  line-height: 26px;
+  height: 26px;
+  cursor: pointer;
+}
+.content .right .info-manage .top .manage-funcs {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.content .right .info-manage .top .manage-funcs > button {
+  width: 50px;
+  border: 1px solid #eaeaea;
+  outline: none;
+  background: transparent;
+  border-radius: 5px;
+}
+.content .right .info-manage .top .manage-funcs > button:nth-of-type(2) {
+  margin: 0 8px;
+}

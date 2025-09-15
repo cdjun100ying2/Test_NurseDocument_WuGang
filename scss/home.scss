@@ -1,0 +1,273 @@
+@import './base-mixin.scss';
+
+html,body{
+	margin: 0;
+	padding: 0;
+	height: 100%
+}
+
+.con{
+	height: 100%;
+	min-width: 1170px;
+	.con-header{
+		margin: 10px 15px 0 15px;
+		background-color: #fff;
+		height: 50px;
+		line-height: 50px;
+		border-bottom: 1px solid #EFF3FC;
+		.header-left,.header-right{
+			float: left
+		}
+		.header-left{
+			.active{
+				color: #2273F2
+			}
+			span{
+				cursor: pointer
+			}
+		}
+		.header-right{
+			float: right;
+			.Refresh{
+				margin:0 10px 0 20px
+			}
+		}
+		span{
+			padding: 0 10px;
+			font-size: 13px
+		}
+	}
+	.con-footer{
+		height: 40px;
+		line-height: 40px;
+		font-size: 13px;
+		position: fixed;
+		bottom: 0;
+		left: 0;
+		width: 100%;
+		border-top: 1px solid #EFF3FC;
+		.footer-con{
+			background-color: #fff;
+			margin: 0 15px;
+			font-size: 13px;
+			span{
+				padding: 0 10px
+			}
+		}
+	}
+	.con-body{
+		background-color: #fff;
+		overflow-y: auto;
+		overflow-x: hidden;
+		margin: 0 15px;
+		padding: 10px 10px 0 10px;
+		.body-con{
+			width: 100%;
+			height: 180px;
+			border: 1px solid #E0E3F3;
+			margin-bottom: 10px;
+			&:hover{
+				transform: scale(1.03,1.03);
+				box-shadow: 0 3px 12px rgba(125, 125, 126, 0.3);
+				transition: all 0.3s linear
+			}
+			.bc-header{
+				width: 100%;
+				height: 40px;
+				line-height: 40px;
+				display: flex;
+				.number{
+					width: 40px;
+					line-height: 40px;
+					text-align: center;
+					display: inline-block;
+					color: #fff;
+					background-color: #A4A8B7;
+				}
+				.name{
+					width: 100%;
+					display: inline-block;
+					flex: 1;
+					border-bottom: 1px solid #E0E3F3;
+					text-align: center;
+				}
+				.super{
+					background-color: red;
+				}
+				.one{
+					background-color: red;
+				}
+				.two{
+					background-color: #ccc847;
+				}
+				.tree{
+					background-color: green;
+				}
+			}
+			.bc-body{
+				padding: 15px 10px 0 10px;
+				width: 100%;
+				p{
+					overflow: hidden;
+					white-space: nowrap;
+					text-overflow: ellipsis;
+				}
+			}
+		}
+		.dangerous{
+			position: relative;
+			&:after{
+				position: absolute;
+				bottom: -1px;
+				right: 0;
+				content:" ";
+				border-left: 45px solid rgba(255,255,255,0);
+				border-bottom: 45px solid #FE5959;
+				width: 0;
+				height: 0;
+			}
+			&:before{
+				position: absolute;
+				bottom: 3px;
+				right: 5px;
+				content:attr(data-con);
+				z-index: 10;
+				color: #fff;
+				
+			}
+		}
+		.new{
+			position: relative;
+			&:before{
+				position: absolute;
+				bottom: 6px;
+				right: 27px;
+				content: "新";
+				color: #218B00;
+			}
+		}
+		.noDarg{
+			position: relative;
+			&:after{
+				position: absolute;
+				bottom: -14px;
+				right: 0;
+				content:" ";
+				border-left: 45px solid rgba(255,255,255,0);
+				// border-bottom: 45px solid #62AF00;
+				width: 0;
+				height: 0;
+			}
+			&:before{
+				position: absolute;
+				bottom: -11px;
+				right: 5px;
+				content:" ";
+				z-index: 1000;
+				color: #fff;
+				
+			}
+		}
+	}
+}
+
+@media (min-width:1200px){
+	.col-lg-2 {
+	    width: 12.5%;
+	}
+}
+.t {
+  width: 7px;
+  height: 7px;
+  background-color: red;
+  border-radius: 50px;
+  margin: 0 5px 0 0;
+  vertical-align: middle; }
+
+.o {
+  width: 7px;
+  height: 7px;
+  background-color: red;
+  border-radius: 50px;
+  margin: 0 5px 0 0;
+  vertical-align: middle; }
+
+.tt {
+  width: 7px;
+  height: 7px;
+  background-color: #ccc847;
+  border-radius: 50px;
+  margin: 0 5px 0 0;
+  vertical-align: middle; }
+
+.th {
+  width: 7px;
+  height: 7px;
+  background-color: green;
+  border-radius: 50px;
+  margin: 0 5px 0 0;
+  vertical-align: middle; }
+.Popup{
+	width: 200px;
+	position: absolute;
+	top: 50px;
+	left: 50px;
+	padding: 10px;
+	background-color: #fff;
+	border-radius: 5px;
+	box-shadow: 0 3px 12px rgba(125, 125, 126, 0.3);
+	.line{
+		width: 100%;
+		height: 1px;
+		border-bottom:1px solid #E0E3F3;
+		margin: 10px 0
+	}
+	p{
+		margin: 0;
+		font-size: 13px
+	}
+	img{
+		position: absolute;
+	}
+	.left{
+		left:-10px;
+		top: 10px
+	}
+	.right{
+		right:-10px;
+		top: 10px
+	}
+	.bottom-left{
+		left:-10px;
+		bottom: 10px
+	}
+	.bottom-right{
+		right:-10px;
+		bottom: 10px
+	}
+}
+.rightClick{
+	position: absolute;
+	padding:0;
+	background-color: #fff;
+	border-radius: 5px;
+	box-shadow: 0 3px 12px rgba(125, 125, 126, 0.3);
+	min-width: 100px;
+	ul{
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		li{
+			padding: 5px;
+			border-bottom: 1px solid #F6F6F6;
+			font-size: 13px;
+			border-radius: 5px;
+			&:hover{
+				background-color: #F2F6FC
+			}
+			a{
+				color: #4A4A4A
+			}
+		}
+	}
+}

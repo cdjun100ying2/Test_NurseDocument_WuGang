@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta http-equiv="X-UA-Compatible" content="ie=edge">
+		<title>添加数据</title>
+	</head>
+	<div class="form-inline">
+		<div class="form-group">
+			<label for="exampleInputEmail1">关键字</label>
+			<input type="text" id='KeyWords' class="form-control" placeholder="请输入关键字">
+		</div>
+		<div class="form-group">
+			<label for="exampleInputEmail1">类别</label>
+			<select id='selectType' class="selectType form-control" title="请选择类别">
+
+			</select>
+		</div>
+		<div class="form-group">
+			<button id='btnTypeSearch' class="btn btn-normal blue-margin-r-15">查询</button>
+		</div>
+	</div>
+	<div class="blue-margin-t-15">
+		<table id="observationMeasureTable" class="observationMeasureTable" style="word-break:break-all; word-wrap:break-all;"></table>
+
+		<!-- <div id="bluePagination"></div> -->
+	</div>
+</html>
+<style>
+	.observationMeasureTable tbody {
+        display: block;
+        height: 400px;
+        overflow-y: scroll;
+      }
+      .observationMeasureTable thead {
+        display: table;
+        width: 100%;
+        table-layout: fixed;
+      }
+	  .observationMeasureTable tbody tr td:first-child {
+	    width: 37px;
+	  }
+      .observationMeasureTable thead { 
+        width: calc( 100% - 0em)
+      }
+</style>
+<script type="text/javascript" src="../../js/lib/loading.js"></script>
+<script type="text/javascript" src="../../js/lib/alert.js"></script>
+<script type="text/javascript" src="../../js/lib/time.js"></script>
+<script type="text/javascript" src="../../js/lib/pagination.js"></script>
+<script type="text/javascript">
+	$(function() {
+		var $table = $('#observationMeasureTable');
+		var isOne = true;
+		var PageSize = 100; //每页最大数
+		var cc = 0;
+		//获取类别
+		GetOrgUnitTypeList();
+		//查询病情观察模板
+		$('#btnTypeSearch').on('click', function() {
+			isOne = false
+			var keyWords = $('#KeyWords').val();
+			var selectType = $('.selectType').val();
+			var list = {
+				PageIndex: '1',
+				PageSize: PageSize,
+				Sort: '1',
+				KeyWords: keyWords,
+				Type: selectType,
+				InterOrgId: $main.OrgIdOrgId().OrgCode,
+				NursingType: 2
+			}
+			bqgc(list)
+		})
+		//分页器
+		// function pagination(pageNum) {
+		// 	if ($('#bluePagination').html() === '') {
+		// 		$pagination.init({
+		// 			el: 'bluePagination',
+		// 			count: pageNum
+		// 		}, function(index) {
+		// 			var dataAll = {
+		// 				PageIndex: index,
+		// 				PageSize: PageSize,
+		// 				Sort: '1',
+		// 				KeyWords: "",
+		// 				Type: '',
+		// 				InterOrgId: $main.OrgIdOrgId().OrgCode,
+		// 				NursingType: 2
+		// 			}
+		// 			bqgc(dataAll)
+		// 		});
+		// 	} else {
+		// 		$pagination.buildPageArr(pageNum);
+		// 	}
+		// }
+
+		//获取类别
+		function GetOrgUnitTypeList() {
+			$ajax.request({
+				host: $ajax.DOC_HOST,
+				type: 'get',
+				url: '/api/IllnessInfo/GetOrgUnitTypeList?orgUnitId=' + $main.OrgIdOrgId().OrgCode + "&nursingType=2",
+				callback: function(ret) {
+					var len = ret.Data
+					$("#selectType").append("<option value=''>---请选择---</option>")
+					if (len.length > 0) {
+						for (var i = 0; i < len.length; i++) {
+							$("#selectType").append("<option value='" + len[i] + "'>" + len[i] + "</option>")
+						}
+					}
+				}
+			});
+		}
+
+		//获取病情观察模板
+		var dataAll = {
+			PageIndex: '1',
+			PageSize: PageSize,
+			Sort: '1',
+			KeyWords: "",
+			Type: '',
+			InterOrgId: $main.OrgIdOrgId().OrgCode,
+			NursingType: 2
+		}
+		bqgc(dataAll)
+
+		function bqgc(data) {
+			$ajax.request({
+				host: $ajax.DOC_HOST,
+				type: 'post',
+				url: '/api/IllnessInfo/GetDataByPageExtend',
+				data: data,
+				callback: function(ret) {
+					//console.log(ret.Data.rows)
+					cc = ret.Data.total;
+					//pagination(ret.Data.total)
+					var dd = [];
+					var len = ret.Data.rows
+					if (len.length > 0) {
+						for (var i = 0; i < len.length; i++) {
+							dd.push({
+								keyWord: len[i].KeyWord,
+								type: len[i].Type,
+								templateIntro: len[i].Content
+							})
+						}
+						table(dd)
+						sessionStorage.setItem("isOne", false)
+					} else {
+						table(dd)
+					}
+				}
+			});
+		}
+
+		function table(data) {
+			$table.bootstrapTable("destroy");
+			$table.bootstrapTable({
+				data: data,
+				dataType: 'json',
+				//theadClasses: '',
+				classes: 'table table-bordered',
+				// pagination: true, //是否显示分页（*）pageNumber: 1, //初始化加载第一页，默认第一页
+				// pageSize: 100, //每页的记录行数（*）
+				// pageList: [10, 30, 50, 100], //可供选择的每页的行数（*）
+				//striped: true, //是否显示行间隔色
+				//idField: '',
+				//singleSelect: true, //单选还是多选
+				columns: [{
+						field: '',
+						checkbox: true,
+						title: '',
+						align: 'center'
+					},
+					{
+						field: 'keyWord',
+						title: '关键字',
+						width: '20%'
+					},
+					{
+						field: 'type',
+						title: '类型',
+						width: '20%'
+					},
+					{
+						field: 'templateIntro',
+						title: '模板简介',
+						width: '60%'
+					}
+				],
+				formatNoMatches: function() { // 没有匹配的结果
+					return '没有匹配到任何记录！';
+				}
+			});
+		}
+
+		// //分页器
+		// $pagination.init({
+		// 	el: 'bluePagination',
+		// 	count: cc
+		// }, function(index) {
+		// 	isOne = false
+		// 	var keyWords = $('#KeyWords').val();
+		// 	var selectType = $('.selectType').val();
+		// 	var list = {
+		// 		PageIndex: index,
+		// 		PageSize: PageSize,
+		// 		Sort: '1',
+		// 		KeyWords: keyWords,
+		// 		Type: selectType,
+		// 		InterOrgId: $main.OrgIdOrgId().OrgCode
+		// 	}
+		// 	bqgc(list)
+		// });
+
+		function getIndex(value, row, index) {
+			return index;
+		}
+
+		function textOverflow(value, row, index) {
+			return '<span class="templateIntro">' + value + '</span>';
+		}
+	})
+</script>

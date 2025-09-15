@@ -1,0 +1,20 @@
+.funcs label {
+  display: flex;
+  align-items: center;
+  margin-right: 8px;
+  font-weight: normal;
+}
+.funcs label > input {
+  margin-left: 4px;
+}
+.wrapper {
+  display: block;
+}
+.wrapper .wrapper-left {
+  width: auto;
+  margin-right: 0;
+}
+.wrapper .form-group {
+  display: flex;
+  align-items: center;
+}

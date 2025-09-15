@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>&nbsp;</title>
+    <style>
+        @media print {
+            @page {
+                size: A4 portrait;  /*A4纸，横向打印landscape*/
+                margin: 50px 0;/*去掉页边距*/
+            }
+        }
+        @page {
+                size: auto;  /*A4纸，横向打印landscape*/
+                margin:3mm;/*去掉页边距*/
+            }
+        header{
+            font-size: 18px;
+            text-align: center;
+            margin: 15px;
+        }
+        #printWrapper{
+            width: auto;
+            max-width: 842px;
+            /* max-width: 730px; */
+            /*老版体温单*/
+            /*margin: 0 auto;*/
+        }
+        #printWrapper img{
+            /**新版体温单*/
+             width: 100%;
+            height: auto; 
+        }
+    </style>
+</head>
+<body>
+    <section id="printWrapper">
+        <header>
+            体温单
+        </header>
+        <img src="" id="imgWrapper" alt="">
+    </section>
+</body>
+<script src="../../js/jquery.1.10.2.js"></script>
+<script src="../../js/jQuery.print.min.js" media="print"></script>
+<script type="text/javascript">
+    $(function(){
+        var svnImgUrl = window.opener.base64ImgUrl;
+        $('#imgWrapper').attr('src',svnImgUrl);
+
+        $("#myElementId").print({
+        	globalStyles: true,
+        	mediaPrint: false,
+        	stylesheet: null,
+        	noPrintSelector: ".no-print",
+        	iframe: true,
+        	append: null,
+        	prepend: null,
+        	manuallyCopyFormValues: true,
+        	timeout: 5000,
+        	title: null,
+        	doctype: '<!doctype html>',
+            deferred: $.Deferred().done(function(){
+                window.close();
+            }),
+        });
+        // setTimeout(function(){
+        //     window.print();
+		// 	window.close()
+        // }, 300);
+    });
+</script>
+</html>

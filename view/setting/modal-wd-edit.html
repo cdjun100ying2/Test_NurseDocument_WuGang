@@ -1,0 +1,79 @@
+<section class="frame-wrapper">
+	<form id="orgObjform" action="" method="post">
+		<input id='Id' name='Id' type="hidden" />
+		<div class="form-item">
+			<div class="form-name" style="width:100px;">模板名称</div>
+			<div class="form-value">
+				<input type="text" id="Name" name="Name" required="required" class="form-control" placeholder="模板名称">
+			</div>
+		</div>
+		<div class="form-item">
+			<div class="form-name" style="width:100px;">调用方法名称</div>
+			<div class="form-value">
+				<input required="required" type="text" class="form-control" id="UseFunction" name='UseFunction' placeholder="调用方法名称">
+			</div>
+		</div>
+		<div class="form-item">
+			<div class="form-name" style="width:100px;">按钮名称</div>
+			<div class="form-value">
+				<input name="ButName" id="ButName" class="form-control" required="required" placeholder="按钮名称" />
+			</div>
+		</div>
+		<div class="form-item " id="groupCodeInfo">
+			<div class="form-name" style="width:100px;">模板内容</div>
+			<div class="form-value">
+				<textarea id="Content" name="Content" class="form-control" required="required" placeholder="模板内容"></textarea>
+				<!-- <input id="Content" name="Content" class="form-control" required="required" placeholder="模板内容" /> -->
+			</div>
+		</div>
+		<div class="form-item " id='groupNameInfo'>
+			<div class="form-name" style="width:100px;">备注</div>
+			<div class="form-value">
+				<input name="Notes" id="Notes" class="form-control" placeholder="备注" />
+			</div>
+		</div>
+		<div class="form-item">
+			<div class="form-name" style="width:100px;">是否预览</div>
+			<div class="form-value">
+				<input type="checkbox" class="" id="IsView" name='IsView' placeholder="是否预览">
+			</div>
+			<div class="form-name" style="width:100px;">是否维护</div>
+			<div class="form-value">
+				<input type="checkbox" name="IsMainTain" id="IsMainTain" class="" placeholder="是否维护" />
+			</div>
+		</div>
+	</form>
+</section>
+<style>
+	textarea.form-control {
+    height: 200px;
+}
+</style>
+<script type="text/javascript">
+	$(function() {
+		getOrgObj()
+		$('#cate').selectpicker('refresh');
+		$('#type').selectpicker('refresh');
+	});
+
+	function getOrgObj() {
+		//根据code科室护理项
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'get',
+			url: '/api/PrintTemplate/GetPrintTemplateById?Id=' + sessionStorage.getItem("wdId"),
+			callback: function(ret) {
+				if (ret.Data != null) {
+					$('#Id').val(ret.Data.Id);
+					$('#Name').val(ret.Data.Name);
+					$('#UseFunction').val(ret.Data.UseFunction);
+					$('#ButName').val(ret.Data.ButName);
+					$('#IsView').attr("checked", ret.Data.IsView);
+					$('#IsMainTain').attr("checked", ret.Data.IsMainTain);
+					$('#Notes').val(ret.Data.Notes);
+					$('#Content').val(ret.Data.Content);
+				}
+			}
+		});
+	}
+</script>

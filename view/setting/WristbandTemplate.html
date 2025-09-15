@@ -1,0 +1,447 @@
+<section class="setting-1-wrapper">
+	<div class="panel panel-default">
+		<div class="panel-body">
+			<div class="row">
+				<div class="col-lg-10 col-md-10 col-sm-10">
+				</div>
+				<div class="col-lg-3 col-md-3 col-sm-3 text-right" style="float: right;">
+					<button class="btn btn-normal blue-margin-r-15" onclick="designTemplete();">设计</button>
+					<button class="btn btn-normal blue-margin-r-15" onclick="addTemplete();">添加</button>
+					<button class="btn btn-normal blue-margin-r-15" onclick="delTemplete();">删除</button>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="panel panel-default table-wrapper">
+		<div class="panel-body">
+			<table class="bootstrap-table" id="table"></table>
+			<div id="bluePagination" style="float: right;"></div>
+		</div>
+	</div>
+</section>
+<script type="text/javascript" src="../../js/form/LodopFuncs.js"></script>
+<script type="text/javascript">
+	var $table;
+	var tableData = [];
+	var PageSize = 10; //每页最大数
+	var cc = 0;
+	//定义一个查询模型
+	var SerchModel = {
+		"Type": "",
+		"KeyWords": "",
+		"InterOrgId": $main.OrgIdOrgId().OrgCode,
+		"PageIndex": 1,
+		"PageSize": PageSize,
+		"Sort": "0"
+	}
+
+	$(function() {
+		// console.log('登录的用户信息：'+JSON.stringify($main.getLocalData()))
+
+		$('#groupName').selectpicker('refresh');
+		// $('#nearseType').selectpicker('refresh');
+		RenderSelect(); //初始化下拉框
+		RenderTable(SerchModel);
+
+	});
+
+	//获取腕带打印模板信息
+	function RenderTable(data) {
+		tableData = [];
+		$ajax.request({
+			type: 'get',
+			url: '/api/PrintTemplate/GetDataByPageExtend?PageIndex=' + data.PageIndex + '&PageSize=' + data.PageSize,
+			host: $ajax.DOC_HOST,
+			callback: function(ret) {
+				var InesData = ret.Data.rows;
+				cc = ret.Data.total;
+				pagination(ret.Data.total);
+				if (ret.Status === 1) {
+					if (InesData.length > 0) {
+						for (var i = 0; i < InesData.length; i++) {
+							tableData.push({
+								"Id": InesData[i].Id,
+								"Name": InesData[i].Name,
+								"IsView": InesData[i].IsView,
+								"UseFunction": InesData[i].UseFunction,
+								"ButName": InesData[i].ButName,
+								"Content": InesData[i].Content,
+								"CreateUserId": InesData[i].CreateUserId,
+								"CreateDate": $main.returnDate(InesData[i].CreateDate, "yyyy-MM-dd HH:mm:ss"),
+								"EditDate": $main.returnDate(InesData[i].EditDate, "yyyy-MM-dd HH:mm:ss"),
+								"Sort": InesData[i].Sort,
+								"IsDel": InesData[i].IsDel,
+								"Notes": InesData[i].Notes
+							});
+						}
+					} else {
+						tableData = [];
+					}
+				}
+				tableInit(tableData);
+			}
+		});
+	}
+	//分页器
+	function pagination(pageNum) {
+		if ($('#bluePagination').html() === '') {
+			$pagination.init({
+				el: 'bluePagination',
+				count: pageNum
+			}, function(index) {
+				var dataAll = {
+					PageIndex: index,
+					PageSize: PageSize,
+					Sort: '1',
+					KeyWords: "",
+					Type: '',
+					InterOrgId: $main.OrgIdOrgId().OrgCode
+				}
+				RenderTable(dataAll)
+			});
+		} else {
+			$pagination.buildPageArr(pageNum);
+		}
+	}
+
+	/**
+	 * 添加模板
+	 * */
+	function addTemplete() {
+		$.get('./modal-wd-add.html', {}, function(ret) {
+			var modalOpt = {
+				type: 'normal',
+				session: 'text',
+				title: '腕带模板新增',
+				content: ret,
+				toggleModal: false
+			};
+			$modal.init(modalOpt, function(obj) {
+				if (obj.type === 'comfirm') {
+					if ($("body").myplugin()) {
+						$alert.show({
+							type: 'error',
+							text: "请完善模板信息！",
+							positions: "center",
+							duration: 1000
+						});
+						return;
+					}
+					var data = {
+						Name: $('#Name').val(),
+						UseFunction: $('#UseFunction').val(),
+						ButName: $('#ButName').val(),
+						Content: $('#Content').val(),
+						Notes: $('#Notes').val(),
+						IsView: $('#IsView').is(':checked'),
+						IsMainTain: $('#IsMainTain').is(':checked'),
+						CreateUserId: $main.getLocalData().UserName
+					}
+					$ajax.request({
+						type: 'post',
+						url: '/api/PrintTemplate/AddPrintTemplate',
+						host: $ajax.DOC_HOST,
+						data: data,
+						callback: function(ret) {
+							if (ret.Status === 1) {
+								$alert.show({
+									type: 'success',
+									text: "数据新增成功！",
+									positions: "center",
+									duration: 1000
+								});
+							} else {
+								$alert.show({
+									type: 'success',
+									text: "数据新增失败！",
+									positions: "center",
+									duration: 1000
+								});
+								return
+							}
+							$modal.toggle();
+							window.location.reload()
+						}
+					})
+				}
+			});
+		});
+	}
+	/**
+	 * 删除模板
+	 * */
+	function delTemplete() {
+		var data = $('#table').bootstrapTable('getSelections');
+		if (data.length < 1) {
+			$alert.show({
+				type: "error",
+				text: "请选择需要删除的数据！",
+				positions: "center",
+				duration: 300
+			});
+			return;
+		}
+		$ajax.request({
+			type: 'get',
+			url: '/api/PrintTemplate/DeletePrintTemplate?Id=' + data[0].Id,
+			host: $ajax.DOC_HOST,
+			callback: function(ret) {
+				$alert.show({
+					type: "success",
+					text: ret.Message,
+					positions: "center",
+					duration: 300
+				});
+				window.location.reload()
+			},
+		});
+	}
+	/**
+	 * 设计模板
+	 * */
+	var LODOP; //声明为全局变量
+	function designTemplete() {
+		LODOP.PRINT_INIT("0");
+		//LODOP.ADD_PRINT_SETUP_BKIMG("URL:http://m.nurse.com/images/wristbands/gls_cr_bg.jpg");
+		//LODOP.SET_SHOW_MODE("BKIMG_LEFT", 1);
+		// LODOP.SET_SHOW_MODE("BKIMG_TOP", 1);
+		// LODOP.SET_SHOW_MODE("BKIMG_WIDTH", "279.93mm");
+		// LODOP.SET_SHOW_MODE("BKIMG_HEIGHT", "29.9mm");
+		LODOP.PRINT_INIT("0");
+		LODOP.ADD_PRINT_TEXT(14, 13, 137, 20, "姓名：张三三之女");
+		LODOP.SET_PRINT_STYLEA(0, "FontSize", 12);
+		LODOP.ADD_PRINT_TEXT(12, 154, 75, 20, "性别：男");
+		LODOP.SET_PRINT_STYLEA(0, "FontSize", 12);
+		LODOP.ADD_PRINT_TEXT(39, 13, 95, 20, "年龄：00岁");
+		LODOP.SET_PRINT_STYLEA(0, "FontSize", 12);
+		LODOP.ADD_PRINT_TEXT(39, 149, 128, 20, "科室：科室XX");
+		LODOP.SET_PRINT_STYLEA(0, "FontSize", 12);
+		LODOP.ADD_PRINT_TEXT(64, 13, 95, 20, "床位：0000");
+		LODOP.SET_PRINT_STYLEA(0, "FontSize", 12);
+		LODOP.ADD_PRINT_TEXT(64, 148, 160, 20, "住院号：XXXXXXXXXX");
+		LODOP.SET_PRINT_STYLEA(0, "FontSize", 12);
+		LODOP.ADD_PRINT_IMAGE(17, 292, 55, 55, "../../images/csimg.png");
+		LODOP.SET_PRINT_STYLEA(0, "Stretch", 2);
+
+		LODOP.PRINT_DESIGN();
+	}
+
+	function tableInit(data) {
+		$table = $('#table');
+		$table.bootstrapTable('destroy'); //在重新加载表格之前，要将table销毁。
+		var rowOparation = {
+			'click .editItem': function(e, value, row, index) {
+				sessionStorage.setItem("wdId", row.Id)
+				$.get('./modal-wd-edit.html', {}, function(ret) {
+					var modalOpt = {
+						type: 'normal',
+						session: 'text',
+						title: '腕带模板编辑',
+						content: ret,
+						toggleModal: false
+					};
+					$modal.init(modalOpt, function(obj) {
+						if (obj.type === 'comfirm') {
+							if ($("body").myplugin()) {
+								return;
+							}
+
+							var data = {
+								Id: $('#Id').val(),
+								Name: $('#Name').val(),
+								UseFunction: $('#UseFunction').val(),
+								ButName: $('#ButName').val(),
+								Content: $('#Content').val(),
+								Notes: $('#Notes').val(),
+								IsView: $('#IsView').is(':checked'),
+								IsMainTain: $('#IsMainTain').is(':checked'),
+							}
+							$ajax.request({
+								type: 'post',
+								url: '/api/PrintTemplate/UpdatePrintTemplate',
+								host: $ajax.DOC_HOST,
+								data: data,
+								callback: function(ret) {
+									if (ret.Status === 1) {
+										$alert.show({
+											type: 'success',
+											text: "数据编辑成功！",
+											positions: "center",
+											duration: 1000
+										});
+									} else {
+										$alert.show({
+											type: 'success',
+											text: "数据编辑失败！",
+											positions: "center",
+											duration: 1000
+										});
+										return
+									}
+									$modal.toggle();
+									window.location.reload()
+								}
+							})
+						}
+					});
+				});
+			}
+		}
+		$table.bootstrapTable("destroy");
+		$table.bootstrapTable({
+			data: data,
+			dataType: 'json',
+			theadClasses: '',
+			classes: 'table table-bordered',
+			pagination: true, //是否显示分页（*）
+			pageNumber: 1, //初始化加载第一页，默认第一页
+			pageSize: 10, //每页的记录行数（*）
+			pageList: [10, 30, 50, 100], //可供选择的每页的行数（*）
+			striped: true, //是否显示行间隔色
+			singleSelect: true, //单选还是多选
+			columns: [{
+					field: '',
+					checkbox: true,
+					title: '',
+					align: 'center'
+				}, {
+					formatter: 'indexNum',
+					visible: false
+				},
+				{
+					field: "Id",
+					title: "Id",
+					width: "15%",
+					visible: false
+				},
+				{
+					field: 'Name',
+					title: '模板名称',
+					width: "15%",
+				},
+				{
+					field: 'UseFunction',
+					title: '调用方法',
+					width: "15%",
+				},
+				{
+					field: 'ButName',
+					title: '按钮名称',
+					width: "15%",
+				},
+				{
+					field: 'CreateUserId',
+					title: '创建者',
+					width: "15%",
+				},
+				{
+					field: 'CreateDate',
+					title: '创建时间',
+					width: "15%",
+				},
+				{
+					field: 'IsDel',
+					title: '是否删除',
+					width: "15%",
+					visible: false
+				},
+				{
+					field: 'Notes',
+					title: '备注',
+					width: "15%",
+				},
+				{
+					field: 'cz',
+					title: '操作',
+					formatter: 'operationBtn',
+					events: rowOparation
+				}
+			],
+			formatNoMatches: function() { // 没有匹配的结果
+				return '没有匹配到任何记录！';
+			}
+		});
+	}
+
+	//初始化下拉框
+	function RenderSelect() {
+		var org = $main.OrgIdOrgId().OrgCode;
+		if (org !== undefined || org !== '') {
+			$ajax.request({
+				type: 'get',
+				url: '/api/IllnessInfo/GetOrgUnitTypeList?orgUnitId=' + org,
+				host: $ajax.DOC_HOST,
+				callback: function(ret) {
+					var editData = ret.Data;
+					var html = '<option value="">--请选择--</option>';
+					if (ret.Status === 1) {
+						if (editData.length > 0) {
+							for (var i = 0; i < editData.length; i++) {
+								html += '<option value=' + editData[i] + '>' + editData[i] + '</option>';
+							}
+						}
+					}
+					$('#nearseType').append(html);
+				}
+			});
+		} else {
+			$alert.show({
+				type: 'success',
+				text: "请重写登录",
+				positions: "center",
+				duration: 1000
+			});
+		}
+
+	}
+
+	function indexNum(value, row, index) {
+		return '<span class="listIndex">' + (index + 1) + '</span>';
+	}
+
+
+	function operationBtn(value, row, index) {
+		return '<span class="text-blue editItem" style="cursor:pointer">编辑</span>';
+	}
+
+	//分页
+	// function pagination(pageNum) {
+	// 	if ($('#bluePagination').html() === '') {
+	// 		$pagination.init({
+	// 			el: 'bluePagination',
+	// 			count: pageNum
+	// 		}, function(index) {
+	// 			SerchModel.PageIndex = index;
+	// 			btnInssInfoSearch();
+	// 		});
+	// 	} else {
+	// 		$pagination.buildPageArr(pageNum);
+	// 	}
+	// }
+	//分页器
+	$pagination.init({
+		el: 'bluePagination',
+		count: cc
+	}, function(index) {
+		isOne = false
+		var keyWords = $('#KeyWords').val();
+		var selectType = $('.selectType').val();
+		var list = {
+			PageIndex: index,
+			PageSize: PageSize,
+			Sort: '1',
+			KeyWords: keyWords,
+			Type: selectType,
+			InterOrgId: $main.OrgIdOrgId().OrgCode
+		}
+		RenderTable(list)
+	});
+
+	function getIndex(value, row, index) {
+		return index;
+	}
+
+	function textOverflow(value, row, index) {
+		return '<span class="templateIntro">' + value + '</span>';
+	}
+</script>

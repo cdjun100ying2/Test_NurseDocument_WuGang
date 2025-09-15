@@ -1,0 +1,161 @@
+::-webkit-scrollbar {
+  width: 2px;
+  height: 12px;
+  background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 2px;
+  background-color: #2273F2;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+input[type=checkbox]:checked {
+  -webkit-appearance: none;
+  background: url("../../images/checked.png");
+  width: 20px;
+  height: 20px;
+  outline: none;
+}
+
+input[type=checkbox] {
+  -webkit-appearance: none;
+  background: url("../../images/nochecked.png");
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  outline: none;
+}
+
+.calendar-wrapper {
+  z-index: 1000000;
+}
+
+.modal-backdrop.in {
+  opacity: .3 !important;
+}
+
+.btn-primary {
+  background-color: #3B87FF;
+}
+
+.alert {
+  z-index: 10000 !important;
+}
+
+.navbar-right .bs3 {
+  width: 150px !important;
+}
+
+.row {
+  margin: 0;
+}
+
+.bedCard-con .con-header {
+  height: 50px;
+  line-height: 50px;
+  font-size: 13px;
+  border-bottom: 1px solid #E0E3F3;
+}
+
+.bedCard-con .con-header .active {
+  color: #2273F2;
+}
+
+.bedCard-con .con-header span {
+  margin: 0 15px;
+  cursor: pointer;
+}
+
+.bedCard-con .con-header .form-group {
+  margin-right: 10px;
+}
+
+.bedCard-con .con-body .conData {
+  overflow: auto;
+  width: 100%;
+}
+
+.bedCard-con .con-body .body-row {
+  font-size: 15px;
+  font-weight: 600;
+  border: 1px solid #D4D7E1;
+  border-radius: 4px;
+  margin-top: 10px;
+}
+
+.bedCard-con .con-body .body-row:hover {
+  transform: scale(1.03, 1.03);
+  box-shadow: 0 3px 12px rgba(125, 125, 126, 0.3);
+  transition: all 0.3s linear;
+}
+
+.bedCard-con .con-body .body-row .row-header {
+  text-align: center;
+  border-bottom: 1px solid #D4D7E1;
+  padding: 5px 10px;
+}
+
+.bedCard-con .con-body .body-row .row-body {
+  display: flex;
+  padding: 10px;
+  border-bottom: 1px dashed #D4D7E1;
+  color: #4A4A4A;
+}
+
+.bedCard-con .con-body .body-row .row-body .body-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.bedCard-con .con-body .body-row .row-body .body-content p {
+  width: 46%;
+}
+
+.bedCard-con .con-body .body-row .row-body .body-content p .border-text {
+  display: inline-block;
+  width: calc(100% - 75px);
+  border-bottom: 1px solid #000000;
+  text-align: center;
+}
+
+.bedCard-con .con-body .body-row .row-body .body-right {
+  flex: 1;
+  padding: 0 10px;
+}
+
+.bedCard-con .con-body .body-row .row-body .body-right p {
+  font-weight: normal;
+  font-size: 12px;
+  height: 25px;
+  margin: 0;
+  line-height: 25px;
+}
+
+.bedCard-con .con-body .body-row .row-footer {
+  padding: 10px;
+}
+
+.bedCard-con .con-body .body-row .row-footer .footer-content {
+  display: flex;
+  justify-content: space-between;
+}
+
+.bedCard-con .con-body .body-row .row-footer .footer-content .footer-left {
+  width: 60%;
+}
+
+.bedCard-con .con-body .body-row .row-footer .footer-con {
+  color: #4A4A4A;
+  font-weight: normal;
+  font-size: 12px;
+}
+
+.bedCard-con .con-body .body-row .row-footer .footer-con .body-right {
+  text-align: left;
+}
+
+.bedCard-con .con-body .body-row input {
+  float: right;
+}

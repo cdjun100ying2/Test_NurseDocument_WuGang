@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>医嘱执行单</title>
+		<link rel="stylesheet" type="text/css" href="../css/bootstrap.css">
+		<link rel="stylesheet" type="text/css" href="../css/iconfont.css">
+		<link rel="stylesheet" type="text/css" href="../css/main.css">
+		<link rel="stylesheet" type="text/css" href="../css/bootstrap-table.min.css">
+		<link rel="stylesheet" type="text/css" href="../css/bootstrap-editable.css">
+		<link rel="stylesheet" type="text/css" href="../css/doctorOrderFrom.css">
+		<link href="https://cdn.bootcss.com/bootstrap-table/1.14.2/bootstrap-table.min.css" rel="stylesheet">
+		<link rel="stylesheet" type="text/css" href="../css/bootstrap-datetimepicker.min.css">
+<script type="text/javascript" src="../js/lib/drop.js"></script>
+	</head>
+	<body>
+		<div class="con">
+			<div class="con-header">
+				<form class="form-inline">
+					<div class="form-group">
+					    <label for="selectWrapper">开始</label>
+						<input type="text" inputType="date" class="form-control" aria-describedby="basic-addon1" placeholder="请选择日期">
+					</div>
+					<div class="form-group">
+					    <label for="selectWrapper">结束</label>
+					    <input type="text" inputType="date" class="form-control" aria-describedby="basic-addon1" placeholder="请选择日期">
+					</div>
+					<div class="form-group">
+					    <label for="selectWrapper">途径</label>
+					    <div class="dropdown form-group" id="channel">
+					        <button class="btn btn-default btn-select" data-target="#selectWrapper" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+					            <span class="select-val blue-padded-r-15">请选择</span>
+					            <span class="caret"></span>
+					        </button>
+					        <ul class="dropdown-menu"></ul>
+					    </div>
+					</div>
+					<div class="form-group">
+					    <label for="selectWrapper">属性</label>
+					    <div class="dropdown form-group" id="attr">
+					        <button class="btn btn-default btn-select" data-target="#selectWrapper" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+					            <span class="select-val blue-padded-r-15">请选择</span>
+					            <span class="caret"></span>
+					        </button>
+					        <ul class="dropdown-menu"></ul>
+					    </div>
+					</div>
+						<button type="button" class="btn btn-primary">查询</button>
+					<div class="form-group" style="float: right;">
+						<a href="javascript:void(0)" onclick="location.reload()" class="btn btn-default">重置</a>
+						<button type="button" class="btn btn-primary">打印</button>
+					</div>
+				</form>
+			</div>
+			<table class="table" id="table">
+
+			</table>
+		</div>
+	</body>
+</html>
+<script type="text/javascript" src="../js/jquery.1.10.2.js"></script>
+<script type="text/javascript" src="../js/bootstrap.js"></script>
+<script type="text/javascript" src="../js/bootstrap-table.min.js"></script>
+<!-- 可编辑表格 -->
+<script type="text/javascript" src="../js/bootstrap-editable.min.js"></script>
+<script type="text/javascript" src="../js/bootstrap-table-editable.min.js"></script>
+
+<script type="text/javascript" src="../js/lib/calendar.js"></script>
+<!-- 日期弹窗 -->
+<script type="text/javascript" src="../js/lib/dateAlert.js"></script>
+<script>
+	$(function() {
+		$("#table").bootstrapTable({
+			columns: [{
+				checkbox: true
+			}, {
+				field: "content",
+				title: "内容",
+				width: "10%",
+				editable: {
+					type: 'text',
+					title: "内容",
+					validate: function(v) {
+						if (!v) return '用户名不能为空';
+					}
+				}
+			}, {
+				field: "id",
+				title: "系统编码",
+				width: "8%",
+				editable: {
+					type: 'select',
+					title: "系统编码",
+					source: [{
+						value: 1,
+						text: "阿萨德1"
+					}, {
+						value: 2,
+						text: "阿萨德2"
+					}],
+					disabled: false, //是否禁用编辑
+					emptytext: "空文本", //空值的默认文本
+					mode: "popup", //编辑框的模式：支持popup和inline两种模式，默认是popup
+				}
+			}, {
+				field: "px",
+				title: "排序",
+				width: "5%",
+				editable:{
+					type:"checklist",
+					separator:",",
+					source:[{
+						value: 'bsb', text: '篮球'
+					},{
+						value: '1', text: '篮球2'
+					},{
+						value: '2', text: '篮球3'
+					}]
+				}
+			}, {
+				field: "sm",
+				title: "说明",
+			}, {
+				field: "object",
+				title: "显示对象",
+				width: "7%"
+			}, {
+				field: "cz",
+				title: "操作",
+				formatter:cs,
+				width: "10%"
+			}],
+			data: [{
+				content: "层助理护士",
+				id: "01",
+				px: 5,
+				sm: "这是什么什么样的意思，选择则是什么意义",
+				object: "<a href='#' data-toggle='modal' data-target='#lookModal'>查看</a>",
+				cz:[{
+					name:"123"
+				}]
+			},{
+				content: "层助理护士",
+				id: "01",
+				px: 5,
+				sm: "这是什么什么样的意思，选择则是什么意义",
+				object: "<a href='#' data-toggle='modal' data-target='#lookModal'>查看</a>",
+				cz:[{
+					name:"123"
+				}]
+			}],
+			striped: true, //是否显示行间隔色
+			cache: false, //是否使用缓存，默认为true，所以一般情况下需要设置一下这个属性（*）
+			pagination: true, //是否显示分页（*）
+			sortable: false, //是否启用排序
+			sortOrder: "asc", //排序方式
+			sidePagination: "client", //分页方式：client客户端分页，server服务端分页（*）
+			pageNumber: 1, //初始化加载第一页，默认第一页
+			pageSize: 1, //每页的记录行数（*）
+			pageList: [10, 25, 50, 100], //可供选择的每页的行数（*）
+			search: false, //是否显示表格搜索，此搜索是客户端搜索，不会进服务端，所以，个人感觉意义不大
+			strictSearch: true,
+			showColumns: false, //是否显示所有的列
+			showRefresh: false, //是否显示刷新按钮
+			minimumCountColumns: 2, //最少允许的列数
+			clickToSelect: true, //是否启用点击选中行
+			// height: height - 10, //行高，如果没有设置height属性，表格自动根据记录条数觉得表格高度
+			uniqueId: "ID", //每一行的唯一标识，一般为主键列
+			showToggle: false, //是否显示详细视图和列表视图的切换按钮
+			cardView: false, //是否显示详细视图
+			detailView: false, //是否显示父子表
+			// 点击一行事件
+			onClickRow: function(row, element, field) {
+				console.log(row)
+			},
+			onDblClickRow: function(row, element, field) {
+				console.log(row)
+			},
+			onLoadSuccess: function(aa, bb, cc) {
+				console.log(aa)
+				$("#table .edit").editable({
+					type: 'text'
+				})
+			}
+		})
+	
+		function cs(value, row, index){
+			console.log(row.cz[0].name)
+			return row.cz[0].name
+		}
+	
+		//途径
+		new Drop({
+		    el:'channel',
+		    select: true,
+		    list:[{
+		        name: 'selector item 01',
+		        underLine: false
+		    },{
+		        name: 'selector item 02',
+		        underLine: false
+		    },{
+		        name: 'selector item 03',
+		        underLine: false
+		    },{
+		        name: 'selector item 04',
+		        underLine: false
+		    },{
+		        name: 'selector item 05',
+		        underLine: false
+		    }]
+		},function(data){
+		    console.log(data);
+		});
+		
+		//属性
+		new Drop({
+		    el:'attr',
+		    select: true,
+		    list:[{
+		        name: 'selector item 01',
+		        underLine: false
+		    },{
+		        name: 'selector item 02',
+		        underLine: false
+		    },{
+		        name: 'selector item 03',
+		        underLine: false
+		    },{
+		        name: 'selector item 04',
+		        underLine: false
+		    },{
+		        name: 'selector item 05',
+		        underLine: false
+		    }]
+		},function(data){
+		    console.log(data);
+		});
+	})
+</script>

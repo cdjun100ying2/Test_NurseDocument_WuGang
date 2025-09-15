@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, minimum-scale=1, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="renderer" content="webkit">
+    <!-- <link rel="stylesheet" type="text/css" href="../css/bootstrap.css"> -->
+    <link rel="stylesheet" type="text/css" href="../css/main.css">
+    <style>
+        .line{
+            width:100%;
+            height: 20px;
+        }
+        .small{
+            width:20px;
+            height: 20px;
+            background-color: #000;
+        }
+    </style>
+    <title>svg菜单</title>
+</head>
+<body>
+    <svg width="600" height="600" id="animeWrapper">
+        <circle cx='260' cy = '260' r='30' fill="#222222" class="circle-item"></circle>
+        <circle cx='260' cy = '260' r='30' fill="#222222" class="circle-item"></circle>
+        <circle cx='260' cy = '260' r='30' fill="#222222" class="circle-item"></circle>
+        <circle cx='260' cy = '260' r='30' fill="#222222" class="circle-item"></circle>
+        <circle cx='260' cy = '260' r='30' fill="#222222" class="circle-item"></circle>
+        <circle cx='260' cy = '260' r='30' fill="#222222" class="circle-item"></circle>
+        <circle cx='260' cy = '260' r='30' fill="#222222" class="circle-item"></circle>
+        <circle cx='260' cy = '260' r='30' fill="#222222" class="circle-item"></circle>
+        <circle cx='260' cy = '260' r='30' fill="#222222" class="circle-item"></circle>
+        <circle cx='260' cy = '260' r='30' fill="#222222" class="circle-item"></circle>
+        <g id="menuButton" onclick="menuShow()">
+            <circle cx='260' cy = '260' r='40' fill="#222222"></circle>
+            <!-- <text x="243" y="265" fill="#fff">Hello</text> -->
+        </g>
+        <path fill="none" stroke="none" d='M 230,230 L 0,0 Z' class="linePath"></path>
+    </svg>
+</body>
+<script type="text/javascript" src="../js/lib/anime.js"></script>
+<script type="text/javascript">
+
+    var menuStatus = 'show';
+    window.onload = function(){
+        // var path = anime.path('#animeWrapper path');
+    }
+
+    function animationConfig(){
+        this.animePath = anime({
+            targets: "#animeWrapper .circle-item",
+            direction: 'alternate', //reverse
+            translateX: function(el,i,l){
+                return cirleCoorX(i,l);
+            },
+            translateY: function(el,i,l){
+                return cirleCoorY(i,l);
+            },
+            delay: function(el,i,l){
+                return i*50
+            },
+            duration: 600,
+            loop: false,
+            autoplay: false,
+            easing: 'easeOutElastic(1, .8)'
+        });
+        this.animePath.play();
+    }
+    function animationConfigFinash(){
+        this.animePath = anime({
+            targets: "#animeWrapper .circle-item",
+            direction: 'normal', //reverse
+            translateX: 0,
+            translateY: 0,
+            delay: function(el,i,l){
+                return Number(l-i)*50
+            },
+            duration: 600,
+            loop: false,
+            autoplay: false,
+            easing: 'easeInElastic(1,.8)'
+        });
+        this.animePath.play();
+    }
+
+    // 横坐标计算公式 x =centerX +  radius * cos(angle * 3.14 / 180)
+    function cirleCoorX(index,length){
+        var perDeg = 360/(length*2);
+        var thisDeg = (2*index+1)*perDeg;
+        return 0 - 100 * Math.cos(thisDeg * 3.14 / 180);
+    }
+    // 纵坐标计算公式 y = centerY +radius * sin(angle *3.14 /180);
+    function cirleCoorY(index,length){
+        var perDeg = 360/(length*2);
+        var thisDeg = (2*index+1)*perDeg;
+        return 0 - 100 * Math.sin(thisDeg *3.14 /180);
+    }
+
+    function menuShow(){
+        if(menuStatus === 'show'){
+            menuStatus = 'hide';
+            animationConfig();
+        }else{
+            menuStatus = 'show';
+            animationConfigFinash();
+        }
+    }
+</script>
+</html>

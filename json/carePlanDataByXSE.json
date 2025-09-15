@@ -1,0 +1,171 @@
+{
+    "basicInfo": {
+        "fields": [
+             {
+                "label": "日期时间",
+                "type": "datetime",
+                "name": "jhShiJian",
+                "default": "now"
+            },
+            {
+                "label": "护理级别",
+                "type": "checkbox",
+                "name": "jhHuLiJiBie",
+                "options": [ "特级护理" ],
+                "default": [ "特级护理" ]
+            },
+            {
+                "label": "饮食护理",
+                "type": "text",
+                "name": "jhYinShiHuLi",
+                "options": ["禁食", "早产儿奶", "足月儿奶", "母乳", "腹泻奶", "特殊配方"],
+                "default": ""
+            },
+            {
+                "label": "卧位",
+                "type": "text",
+                "name": "jhWoWei",
+                "options": ["左侧卧位", "右侧卧位", "俯卧位", "头高足低位", "去枕平卧位"],
+                "default": ""
+            },
+            {
+                "label": "吸痰",
+                "type": "text",
+                "name": "XiTan",
+                "default": "",
+                "bindToTitle": "吸痰：$$$$$$",
+                "bindToNodeId": "node_XiTan"
+            },
+            {
+                "label": "雾化治疗",
+                "type": "text",
+                "name": "WuHuaZhiLiao",
+                "default": "",
+                "bindToTitle": "雾化治疗：$$$$$$",
+                "bindToNodeId": "node_WuHuaZhiLiao"
+            },
+            {
+                "label": "灌肠",
+                "type": "text",
+                "name": "Guanchang",
+                "default": "",
+                "bindToTitle": "灌肠：$$$$$$",
+                "bindToNodeId": "node_Guanchang"
+            },
+            {
+                "label": "检测血糖",
+                "type": "text",
+                "name": "JianCeXueTang",
+                "default": "",
+                "bindToTitle": "检测血糖：$$$$$$",
+                "bindToNodeId": "node_JianCeXueTang"
+            },
+            {
+                "label": "皮测胆红素",
+                "type": "text",
+                "name": "PiCeDanHongSu",
+                "default": "",
+                "bindToTitle": "皮测胆红素：$$$$$$",
+                "bindToNodeId": "node_PiCeDanHongSu"
+            },
+            {
+                "label": "其他内容1",
+                "type": "text",
+                "name": "DiseaseNote2",
+                "default": "",
+                "bindToTitle": "$$$$$$",
+                "bindToNodeId": "node_QiTaNeiRong1"
+            },
+            {
+                "label": "其他内容2",
+                "type": "text",
+                "name": "DiseaseNote3",
+                "default": "",
+                "bindToTitle": "$$$$$$",
+                "bindToNodeId": "node_QiTaNeiRong2"
+            }
+        ],
+        "fieldMapping": {
+            "jhShiJian": "date",
+            "jhHuLiJiBie": "HuLiJiBie",
+            "jhYinShiHuLi": "YinShiHuLi",
+            "jhWoWei": "WoWei"
+        }
+    },
+    "projectTree": [
+        {
+            "title": "所有计划项目",
+            "checked": false,
+            "spread": true,
+            "children": [
+                {
+                    "title": "心电监护",
+                    "spread": true,
+                    "children": [
+                        { "title": "心率，呼吸，SPO2" }
+                    ]
+                },
+                {
+                    "title": "病情观察",
+                    "spread": true,
+                    "children": [
+                        { "title": "体温，心率，呼吸q4h" },
+                        { "title": "皮肤黏膜颜色完整性" },
+                        { "title": "神经系统症状及体征" },
+                        { "title": "呼吸系统症状及体征" },
+                        { "title": "消化系统症状及体征" }
+                    ]
+                },
+                {
+                    "title": "基础护理",
+                    "spread": true,
+                    "children": [
+                        { "title": "沐浴" },
+                        { "title": "擦浴" },
+                        { "title": "口腔、脐部、臀部护理" },
+                        { "title": "眼部护理" }
+                    ]
+                },
+                {
+                    "title": "专科护理",
+                    "spread": true,
+                    "children": [
+                        { "title": "暖箱保暖" },
+                        { "title": "肺炎护理1、保持呼吸道通畅 2、防止呛奶、吐奶" },
+                        { "title": "光疗护理1、q2h翻身2、观察大便性状3、观察皮疹情况" },
+                        { "title": "胃管护理1、观察回抽胃内容物2、观察胃管位置" },
+                        { "title": "鼻导管吸氧（ L/分）" },
+                        { "title": "头罩吸氧（ L/分）" },
+                        { "title": "吸氧管每日更换一次" },
+                        { "title": "NCPAP使用护理：松解鼻塞q2h" },
+                        { "id": "node_XiTan", "title": "吸痰：$$$$$$" },
+                        { "id": "node_WuHuaZhiLiao", "title": "雾化治疗：$$$$$$" },
+                        { "id": "node_GuanChang", "title": "灌肠：$$$$$$" },
+                        { "id": "node_JianCeXueTang", "title": "检测血糖：$$$$$$" },
+                        { "id": "node_PiCeDanHongSu", "title": "皮测胆红素：$$$$$$" }
+                    ]
+                },
+                {
+                    "title": "其他",
+                    "spread": true,
+                    "children": [
+                        { 
+                            "id": "node_QiTaNeiRong1",
+                            "title": "$$$$$$" 
+                        },
+                        { 
+                            "id": "node_QiTaNeiRong1",
+                            "title": "$$$$$$" 
+                        },
+                        { 
+                            "id": "node_QiTaNeiRong2",
+                            "title": "$$$$$$" 
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "contentFieldName": "inJiHuaContent",
+    "contentFieldTitle": "护理计划内容"
+}

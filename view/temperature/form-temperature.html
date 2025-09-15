@@ -1,0 +1,902 @@
+<style type="text/css">
+	/* 出入院时间修改控件 */
+	.laydate-time-list {
+		padding-bottom: 0;
+		overflow: hidden
+	}
+
+	.laydate-time-list>li {
+		width: 50% !important;
+	}
+
+	.laydate-time-list>li:last-child {
+		display: none;
+	}
+</style>
+
+<style type="text/css">
+	.mask {
+		display: none;
+		width: 100%;
+		height: 100%;
+		position: fixed;
+		left: 0;
+		top: 0;
+		background-color: rgba(0, 0, 0, 0.5);
+		z-index: 998;
+	}
+
+	.dialog {
+		display: none;
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		transform: translate(-50%, -50%);
+		width: 910px;
+		min-height: 200px;
+		overflow: visible;
+		background-color: #fff;
+		padding: 0 20px 20px 20px;
+		box-sizing: border-box;
+		z-index: 999;
+	}
+
+	.dialog .btn-box {
+		margin-bottom: 0;
+	}
+
+	.dialog .dia-list {
+		height: 40px;
+		border: 1px solid #999;
+	}
+
+	.dialog .dia-list>li {
+		float: left;
+		width: 80px;
+		line-height: 30px;
+		height: 100%;
+		box-sizing: border-box;
+		padding: 5px;
+		text-align: center;
+		border-right: 1px solid #999;
+	}
+
+	.dialog .dia-list>li:nth-of-type(8) {
+		width: 90px;
+	}
+
+	.dialog .dia-list>li:first-of-type {
+		width: 210px;
+	}
+
+	.dialog .dia-list>li:last-of-type {
+		border-right: 0;
+	}
+
+	.dialog .dia-list-box {
+		max-height: 400px;
+		overflow-y: scroll;
+	}
+
+	.dialog h6 {
+		font-size: 16px;
+		text-align: center;
+		color: #000;
+	}
+
+	.dialog .del {
+		cursor: pointer;
+		color: #2273F2;
+	}
+
+	.dialog input {
+		border: 1px solid #ddd;
+		height: 26px;
+		width: 55px;
+		text-align: center;
+	}
+
+	.dialog input.rtime {
+		width: 190px;
+	}
+
+	.dialog.fenmian {
+		width: 400px;
+		min-height: 100px;
+		padding: 36px 0 0 64px;
+		box-sizing: border-box;
+	}
+
+	.dialog.fenmian input {
+		width: 200px;
+		border: 1px solid #ddd;
+	}
+
+	.dialog.fenmian .cls {
+		display: inline-block;
+		width: 30px;
+		height: 30px;
+		text-align: center;
+		line-height: 30px;
+		font-size: 24px;
+		position: absolute;
+		right: 5px;
+		top: 5px;
+		color: #666;
+		cursor: pointer;
+	}
+
+	.dialog.fenmian .cls:hover {
+		color: #000;
+	}
+
+	.dialog.fenmian .btn-box {
+		margin: 20px 20px 20px 0;
+	}
+
+	.panel-body {
+		height: inherit;
+	}
+</style>
+
+<!--右侧头部标题-->
+<div class="panel panel-default header-top">
+	<div class="panel-body text-center" style="padding: 6px 20px;">
+		<div class="row">
+			<div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 text-left">
+				<select id="beginWeek" class="selectks" title="开始时间" style="width: 165px;">
+				</select>
+				<select id="endWeek" class="selectks" title="结束时间">
+				</select>
+				<button class="btn btn-info" onclick="temperatureOK()">确定</button>
+				<button class="btn btn-warning" id="tempForm" onclick="temperatureAll()">全部</button>
+			</div>
+			<div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 text-right">
+				<button class="btn btn-normal" onclick="UpdatePatientDiagnose()">诊断修订</button>
+				<button class="btn btn-normal" onclick="PatientInfoDate()">出/入院/死亡调整</button>
+				<button class="btn btn-normal" onclick="IsDisplay()">编辑/显示</button>
+				<button class="btn btn-normal" onclick="inputTransTime()">新生儿转科</button>
+				<button class="btn btn-normal" onclick="temperatureInput()">录入</button>
+				<button class="btn btn-default emperatureBatch" onclick="temperatureBatchInput()">批量录入</button>
+				<!-- <button class="btn btn-normal" onclick="heatVolumeInput()">自定义出入量</button> -->
+				<button class="btn btn-default" onclick="printTemperature()">打印</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!--右侧内容区域-->
+<div class="header-content blue-margin-0">
+	<div class="panel panel-default" style="width:100%; height:100%; border-top:none;">
+		<div class="panel-body" style="height:inherit; overflow: scroll;" id="canvasWrapper">
+			<!-- <div id="app"></div> -->
+		</div>
+	</div>
+</div>
+
+<!--录入“转科时间”-->
+<div class="mask" id="transOrg"></div>
+<div class="dialog fenmian" id="tarnsOrgDate_div">
+	<span class="cls" onclick='clsTransTime()'>×</span>
+	<div>转科时间：<input class='blurSaveData' id='transOrgDate' type="datetime-local"></div>
+	<div class="btn-box">
+		<button class="btn btn-default" onclick='clsTransTime()'>返回</button>
+		<button class="btn btn-default" onclick='transSaveData(this);' close='true'>保存</button>
+	</div>
+</div>
+
+<!-- 模态框（患者出入院时间修改） -->
+<div class="modal fade" id="patientModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content" style="width: 380px;">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal" aria-hidden="true">
+					&times;
+				</button>
+				<h4 class="modal-title" id="myModalLabel">
+					患者信息修改
+				</h4>
+			</div>
+			<div class="modal-body">
+				<form class="form-horizontal" role="form">
+					<div class="form-group">
+						<label for="lastname" class="col-sm-3 control-label">入院时间</label>
+						<div class="col-sm-8">
+							<input type="text" class="layui-input" id="InHospatilDate" placeholder="点击-维护入院时间">
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="lastname" class="col-sm-3 control-label">出生时间</label>
+						<div class="col-sm-8">
+							<input type="text" class="layui-input" id="TimeOfBirth" placeholder="点击-维护出生时间">
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="firstname" class="col-sm-3 control-label">出院时间</label>
+						<div class="col-sm-8">
+							<input type="text" class="layui-input" id="OutHospatilDate" placeholder="点击-维护出院时间">
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="lastname" class="col-sm-3 control-label">死亡时间</label>
+						<div class="col-sm-8">
+							<input type="text" class="layui-input" id="DieDate" placeholder="点击-维护死亡时间">
+						</div>
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">关闭
+				</button>
+				<button type="button" class="btn btn-primary" id='btnOK'>
+					确定
+				</button>
+			</div>
+		</div><!-- /.modal-content -->
+	</div><!-- /.modal -->
+</div>
+
+
+<!-- 模态框（Modal） -->
+<div class="modal fade" id="updatePatientDiagnoseModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+	aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal" aria-hidden="true">
+					&times;
+				</button>
+				<h4 class="modal-title" id="myModalLabel">
+					修订诊断信息
+				</h4>
+			</div>
+			<div class="modal-body">
+				<form class="form-horizontal" role="form">
+					<div class="form-group">
+						<label for="lastname" class="col-sm-2 control-label">诊断信息</label>
+						<div class="col-sm-10">
+							<textarea class="form-control" rows="3" id="DiagnoseInfo"></textarea>
+						</div>
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">关闭
+				</button>
+				<button type="button" class="btn btn-primary" id='btnSubmitDiagonse'>
+					确定
+				</button>
+			</div>
+		</div><!-- /.modal-content -->
+	</div><!-- /.modal -->
+</div>
+
+<script type="text/javascript" src="../../js/lib/dom-to-image.min.js"></script>
+
+<link rel="stylesheet" type="text/css" href="../../js/layui/css/layui.css" media="all">
+<script src="../../js/layui/layui.js" charset="utf-8"></script>
+<script src="../../js/lib/xtxasyn.js"></script>
+<script>
+	layui.use('laydate', function () {
+		var laydate = layui.laydate;
+		//日期时间选择器
+		laydate.render({
+			elem: '#InHospatilDate',
+			type: 'datetime',
+			format: 'yyyy-MM-dd HH:mm',
+			trigger: 'click'
+		});
+		//日期时间选择器
+		laydate.render({
+			elem: '#TimeOfBirth',
+			type: 'datetime',
+			format: 'yyyy-MM-dd HH:mm',
+			trigger: 'click'
+		});
+		laydate.render({
+			elem: '#OutHospatilDate',
+			type: 'datetime',
+			format: 'yyyy-MM-dd HH:mm',
+			trigger: 'click'
+		});
+		laydate.render({
+			elem: '#DieDate',
+			type: 'datetime',
+			format: 'yyyy-MM-dd HH:mm',
+			trigger: 'click'
+		});
+	})
+</script>
+<script type="text/javascript">
+	var inHospatilDate = $.myTime.UnixToDate(onePatient.InHospatilDate / 1000);
+	var patientInDate = new Date(inHospatilDate);//患者入院时间
+	var beginTime;
+	var endTime;
+	var base64ImgUrl;
+	var timeSelect = 0;
+	temperatureInit();
+
+	function temperatureInit() {
+		var patientCode = onePatient.PatientCode;
+		//判断是否有值
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'get',
+			url: '/api/PatientExtendInfo/GetPatientInfoByPatientCode?patientCode=' + patientCode,
+			callback: function (ret) {
+				if (ret.Status == 1 && ret.Data) {
+					var data = ret.Data;
+					if (ret.Data.InHospatilDate != null && ret.Data.InHospatilDate.length > 0)
+						patientInDate = new Date(ret.Data.InHospatilDate);
+					if (ret.Data.OutHospatilDate != null && ret.Data.OutHospatilDate.length > 0)
+						onePatient.OutHospatilDate = new Date(ret.Data.OutHospatilDate);
+				}
+				//todo 处理产科新生儿科的新生儿体温单正常结束
+				if (patientCode.split("_").length == 2) //产科新生儿处理出院时间
+				{
+					if (ret.Status == 1 && ret.Data && ret.Data.TimeOfBirth != null && ret.Data.TimeOfBirth.length > 0)
+						patientInDate = new Date(ret.Data.TimeOfBirth);
+
+					//获取新生儿的转科特殊维护记录
+					$ajax.request({
+						host: $ajax.DOC_HOST,
+						type: 'get',
+						url: '/api/BadyInRoom/GetBadyInRoomDate?orgCode=' + onePatient.OrgCode + '&patientCode=' + patientCode,
+						callback: function (retBaby) {
+							if (retBaby.Status == 1 && retBaby.Data && retBaby.Data.TransOrgDate != null && retBaby.Data.TransOrgDate != "631152000000") {
+								var data = retBaby.Data;
+								onePatient.OutHospatilDate = data.TransOrgDate;
+							}
+
+							defaultTime();
+							initJumpWeekData();
+							InitSign();
+						}
+					})
+				}
+				else {
+					defaultTime();
+					initJumpWeekData();
+					InitSign();
+				}
+			}
+		})
+	}
+
+	/*新生儿转科业务--开始*/
+	function inputTransTime() {
+		$('#transOrg').show();
+		$('#tarnsOrgDate_div').show();
+	}
+
+	function clsTransTime() {
+		$('#transOrg').hide();
+		$('#tarnsOrgDate_div').hide();
+	}
+
+
+	/**
+	 * 转科时间保存或修改/删除
+	 * @param tag
+	 */
+	function transSaveData(tag) {
+		var transDate = new Date("1990-01-01");
+		if ($("#transOrgDate").val() == null || $("#transOrgDate").val() == '')
+			transDate = new Date("1990-01-01");
+		else
+			transDate = new Date($("#transOrgDate").val());
+
+		var params = {
+			"OrgCode": onePatient.OrgCode,
+			"PatientCode": onePatient.PatientCode,
+			"InRoomDate": new Date("1990-01-01"),
+			"TransOrgDate": transDate
+		}
+		// return;
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'post',
+			data: params,
+			url: '/api/BadyInRoom/AddOrUpdateTransOrgDate',
+			callback: function (ret) {
+				if ($(this).attr('close')) {
+					clsTransTime();
+					$.get('./form-temperature.html', {}, function (ret) {
+						$('.wrapper-right').html(ret);
+					});
+				}
+
+			}
+		});
+	}
+
+	//初始化 体温单下拉框 周选择
+	function initJumpWeekData() {
+		$(".selectks").html('');
+		var nowSystemDate = new Date();	//系统当前时间
+		//计算系统当前时间与患者入院时间相差的天数
+		var differenceDay = 0;
+		var startDate = Date.parse(patientInDate.format('yyyy-MM-dd'));
+		var endDate = Date.parse(nowSystemDate);
+		if (onePatient.OutHospatilDate != null) {
+			endDate = onePatient.OutHospatilDate;
+		}
+		if (patientInDate > nowSystemDate) {
+			differenceDay = 0;
+		}
+		if (startDate == endDate) {
+			differenceDay = 1;
+		}
+		differenceDay = (endDate - startDate) / (1 * 24 * 60 * 60 * 1000);
+
+		//计算病人在院共多少周
+		var inHospatilWeek = Math.ceil(differenceDay / 7);
+		if (inHospatilWeek == 0)
+			inHospatilWeek = 1;
+		//计算跳转周下拉列表的绑定值
+		var option = '<option value="">请选择</option>';
+		for (var i = 1; i <= inHospatilWeek; i++) {
+			var weekBeginDate = addDay(6 * (i - 1), patientInDate);
+			var weekEndDate = addDay(6 * i, patientInDate);
+			if (i != 1) {
+				weekBeginDate = addDay(7 * (i - 1), patientInDate);
+				weekEndDate = addDay(7 * i - 1, patientInDate);
+			}
+			var searchBeginValue = getDateTime(weekBeginDate);
+			var textBeginDate = (weekBeginDate.getMonth() + 1) + "." + weekBeginDate.getDate();
+			var textEndDate = (weekEndDate.getMonth() + 1) + "." + weekEndDate.getDate();
+			var optionText = "第" + i + "周(" + textBeginDate + " - " + textEndDate + ")";
+			var optineValue = searchBeginValue
+			option += '<option value="' + optineValue + '">' + optionText + '</option>';
+		}
+		$(".selectks").html(option);
+		$(".selectks").selectpicker('refresh');
+	}
+
+	$("#JumpToWeek").change(function () {
+		var jumpDateValue = $('#JumpToWeek').val();
+		var PatroInfoType = 6
+		beginTime = getDateTime(new Date(jumpDateValue));
+		endTime = getDateTime(addDay(6, new Date(beginTime)))
+
+		var patientData = {
+			cstId: onePatient.PatientCode,
+			begin: beginTime,
+			end: endTime,
+			PatroInfoType: PatroInfoType,
+			OrgCode: $main.OrgIdOrgId().OrgCode
+		};
+		localStorage.setItem('patientData', JSON.stringify(patientData));
+		importVue();
+	})
+
+	//保存护士签名
+	function SaveNurseSign() {
+		$("#app").find(".temp-table").each(function () {
+			var idstr = $(this).find("img").parent().find("input").attr("id");
+			var times = parseInt(idstr.split("_")[1]);
+			var photocode = $(this).find("img").attr("src");
+			if (photocode.indexOf("data:image/png;base64") == -1) {
+				photocode = "data:image/png;base64," + photocode;
+			}
+			var newjson = { "OrgCode": onePatient.OrgCode, "PatientCode": onePatient.PatientCode, "type": 0, "basephoto": photocode, "Cycle": times };
+			//var datajson = JSON.stringify(newjson);
+			$ajax.request({
+				host: $ajax.DOC_HOST,
+				url: "/api/TempSign/SaveNurseSign",
+				type: "post",
+				async: false,
+				data: newjson,
+				contentType: "application/json",
+				dataType: "json",
+				callback: function (res) {
+					if (res.Status == 1) {
+
+						//alert("保存成功!");
+					} else {
+						alert("保存失败");
+					}
+				}
+			})
+		})
+		Savetemp();
+	}
+
+	function Savetemp() {
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			url: "/api/FormIdentification/InsertTWDFormIdent?templateCode=dbo.twd&patientCode=" + onePatient.PatientCode + "&orgCode=" + onePatient.OrgCode,
+			type: "get",
+			contentType: "application/json",
+			dataType: "json",
+			callback: function (res) {
+				if (res.Status == 1) {
+					alert("签名成功!");
+				} else {
+					alert("保存失败");
+				}
+			}
+		})
+	}
+
+	//批量体温单确定事件
+	function temperatureOK() {
+		var begin = $('#beginWeek').val();
+		var end = $('#endWeek').val();
+		if (begin == '' && end == '') {
+			//都为空  默认当前周
+			defaultTime();
+			return;
+		}
+		var beginWeek = new Date(begin);
+		var endWeek = new Date(end);
+		if (begin == '' && end != '') {
+			endWeek = new Date(end);
+			beginWeek = addDay(0, endWeek)
+		}
+		if (begin != '' && end == '') {
+			beginWeek = new Date(begin)
+			endWeek = addDay(6, beginWeek);
+		}
+		if (endWeek < beginWeek) {
+			$alert.show({
+				type: "error",
+				text: "结束时间不能小于开始时间！",
+				positions: "center",
+				duration: 2000
+			});
+			return
+		}
+		var times = [];
+		while (beginWeek <= endWeek) {
+			beginTime = getDateTime(addDay(0, beginWeek));
+			endTime = getDateTime(endWeek)
+			times.push({
+				begin: beginTime, end: getDateTime(addDay(6, beginWeek))
+			})
+			beginWeek = addDay(7, beginWeek)
+		}
+		var patientData = {
+			cstId: onePatient.PatientCode,
+			PatroInfoType: 6,
+			OrgCode: $main.OrgIdOrgId().OrgCode,
+			times: times
+		};
+		localStorage.setItem('patientData', JSON.stringify(patientData));
+		importVue();
+
+	}
+	//全部体温单确定事件
+	function temperatureAll() {
+		debugger
+		var beginWeek = new Date($('#beginWeek option:eq(2)').val());
+		var endWeek = new Date($('#endWeek option:last').val());
+		var times = [];
+		while (beginWeek <= endWeek) {
+			beginTime = getDateTime(addDay(0, beginWeek));
+			endTime = getDateTime(endWeek)
+			times.push({
+				begin: beginTime, end: getDateTime(addDay(6, beginWeek))
+			})
+			beginWeek = addDay(7, beginWeek)
+		}
+		var patientData = {
+			cstId: onePatient.PatientCode,
+			PatroInfoType: 6,
+			OrgCode: $main.OrgIdOrgId().OrgCode,
+			times: times
+		};
+		localStorage.setItem('patientData', JSON.stringify(patientData));
+		importVue();
+
+
+	}
+
+
+	function timestampToTime(timestamp) {
+		var date = new Date(timestamp * 1000);//时间戳为10位需*1000，时间戳为13位的话不需乘1000
+		var Y = date.getFullYear() + '-';
+		var M = (date.getMonth() + 1 < 10 ? '0' + (date.getMonth() + 1) : date.getMonth() + 1) + '-';
+		var D = date.getDate() < 10 ? '0' + date.getDate() : date.getDate();
+		return Y + M + D;
+	}
+
+	/*跳转周 业务--结束 */
+
+	var patientData = JSON.parse(localStorage.getItem("patientData"))
+	// if (patientData.OrgCode == "0221") {
+	// 	$(".emperatureBatch").hide()
+	// }else{
+	$(".emperatureBatch").show()
+	// }
+	//体温单时间默认当前周
+	function defaultTime() {
+		debugger
+		var datatime = patientInDate;
+		var beginDate = datatime;
+		var endDate = addDay(6, beginDate);
+		var now = getDateTime(new Date());
+
+		if (onePatient.OutHospatilDate != null) {
+			now = timestampToTime(onePatient.OutHospatilDate / 1000);
+		}
+
+		var be = getDateTime(beginDate);
+		var en = getDateTime(endDate);
+		var PatroInfoType = 6
+		for (var i = 0; i < 1000; i++) {
+			if ((now >= be && now < en) ||
+				(now > be && now <= en)) {
+				break;
+			}
+			be = getDateTime(addDay(1, new Date(en)));
+			en = getDateTime(addDay(6, new Date(be)));
+			beginDate = addDay(1, new Date(endDate));
+			endDate = addDay(6, new Date(beginDate));
+		}
+		beginTime = getDateTime(beginDate);
+		endTime = getDateTime(endDate);
+		var patientData = {
+			cstId: onePatient.PatientCode,
+			PatroInfoType: PatroInfoType,
+			OrgCode: $main.OrgIdOrgId().OrgCode,
+			times: [
+				{ begin: beginTime, end: endTime }
+			]
+		};
+		localStorage.setItem('patientData', JSON.stringify(patientData));
+		importVue();
+	}
+
+	function templelen() {
+		var len = $(".tables").find(".temp-table").length;
+		return len;
+	}
+
+	function hrefGo() {
+		window.open("http://193.168.0.179:8081/viewhip-etyy/view/commView/layout.jsp?patientId=" + onePatient.PatientCode.split(
+			'_')[1] + "&patientSystemCode=NIS", "_blank")
+	}
+
+	// 方法 增添dayNumber天（整形），date：如果没传就使用今天（日期型）
+	function addDay(dayNumber, date) {
+		date = date ? date : new Date();
+		var ms = dayNumber * (1000 * 60 * 60 * 24)
+		var newDate = new Date(date.getTime() + ms);
+		return newDate;
+	}
+	//时间格式化
+	function getDateTime(date) {
+		var year = date.getFullYear();
+		var month = date.getMonth() + 1;
+		var day = date.getDate();
+		if (month < 10) {
+			month = "0" + month;
+		}
+		if (day < 10) {
+			day = "0" + day;
+		}
+		var nowDate = year + "-" + month + "-" + day;
+		return nowDate;
+	}
+	//时间修改显示
+	function PatientInfoDate() {
+		var patientCode = onePatient.PatientCode;
+		//判断是否有值
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'get',
+			url: '/api/PatientExtendInfo/GetPatientInfoByPatientCode?patientCode=' + patientCode,
+			callback: function (ret) {
+				if (ret.Status == 1 && ret.Data) {
+					var data = ret.Data;
+					var inHospatilDate = data.InHospatilDate;
+					var timeOfBirth = data.TimeOfBirth;
+					var outHospatilDate = data.OutHospatilDate;
+					var dieDate = data.DieDate;
+					$("#InHospatilDate").val(inHospatilDate == null ? null : inHospatilDate);
+					$("#TimeOfBirth").val(timeOfBirth == null ? null : timeOfBirth);
+					$("#OutHospatilDate").val(outHospatilDate == null ? null : outHospatilDate);
+					$("#DieDate").val(dieDate == null ? null : dieDate);
+				}
+				else {
+					$("#InHospatilDate").val('');
+					$("#TimeOfBirth").val('');
+					$("#OutHospatilDate").val('');
+					$("#DieDate").val('');
+				}
+				//弹出修改模态框，新增模态框
+				$('#patientModal').modal('show');
+			}
+		});
+	}
+	//保存维护的特殊时间
+	$('#btnOK').on('click', function () {
+		var inHospatilDate = $("#InHospatilDate").val();
+		var timeOfBirth = $("#TimeOfBirth").val();
+		var outHospatilDate = $("#OutHospatilDate").val();
+		var dieDate = $("#DieDate").val();
+		var param = {
+			"PatientCode": onePatient.PatientCode,
+			"InHospatilDate": inHospatilDate,
+			"TimeOfBirth": timeOfBirth,
+			"OutHospatilDate": outHospatilDate,
+			"DieDate": dieDate,
+		};
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'post',
+			url: '/api/PatientExtendInfo/MaintainPatientInfo',
+			data: param,
+			callback: function (ret) {
+				if (ret.Status === 1) {
+					$alert.show({
+						type: 'success',
+						text: "编辑成功！",
+						positions: "center",
+						duration: 1000
+					});
+					//关闭修改模态框
+					$('#patientModal').modal('hide');
+					window.location.reload();
+				}
+			}
+		});
+	});
+
+	//#region	修订病人诊断信息
+	function UpdatePatientDiagnose() {
+		//弹出修改模态框，新增模态框
+		$('#updatePatientDiagnoseModal').modal('show');
+	}
+
+	$('#btnSubmitDiagonse').on('click', function () {
+		var param = {
+			"PatientCode": onePatient.PatientCode,
+			"OrgCode": $main.OrgIdOrgId().OrgCode,
+			"DiagnoseInfo": $("#DiagnoseInfo").val()
+		};
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'post',
+			url: '/api/FormTemplate/AddOrUpdateDiagnosisInfo',
+			data: param,
+			callback: function (ret) {
+				if (ret.Status === 1) {
+					$alert.show({
+						type: 'success',
+						text: "编辑成功！",
+						positions: "center",
+						duration: 1000
+					});
+					//关闭修改模态框
+					$('#updatePatientDiagnoseModal').modal('hide');
+					window.location.reload();
+				}
+			}
+		});
+	});
+	//#endregion
+
+	function IsDisplay() {
+		$.get('./whether-display.html', {}, function (ret) {
+			var modalOpt = {
+				type: 'normal',
+				session: 'text',
+				title: '编辑/显示',
+				content: ret,
+				toggleModal: false
+			};
+			$modal.init(modalOpt, function (obj) {
+				if (obj.type === 'comfirm') {
+					var typeNumArr = []
+					var data = $("#table").bootstrapTable('getData');
+					$("#table .typrNum").each(function () {
+						typeNumArr.push($(this).val())
+					})
+					$.each(typeNumArr, function (i, item) {
+						if (item == 0) {
+							data[i]['IsDel'] = true
+						} else {
+							data[i]['IsDel'] = false
+						}
+
+					})
+					if (data.length <= 0) {
+						$alert.show({
+							type: "error",
+							text: '请选择需要保存的数据！',
+							positions: "center",
+							duration: 300
+						});
+					}
+					var parameter = [];
+					for (var i = 0; i < data.length; i++) {
+						if (data[i].IsDel) {
+							data[i].IsDel = 1
+						} else {
+							data[i].IsDel = 0
+						}
+						parameter.push({
+							TableName: data[i].TableName,
+							Id: data[i].Id,
+							IsDel: data[i].IsDel
+						})
+					}
+					//console.log(parameter);
+					//return;
+					//保存科室护理项
+					$ajax.request({
+						host: $ajax.DATA_HOST,
+						type: 'Post',
+						url: '/PatientInfo/UpdatePatientInfoByCode',
+						data: parameter,
+						callback: function (ret) {
+							$modal.toggle();
+							importVue();
+						}
+					});
+				}
+			});
+		});
+
+	}
+	//体温单录入
+	function temperatureInput() {
+		timeSelect = 1;
+		let patientData = JSON.parse(localStorage.getItem("patientData"))
+		// if (patientData.OrgCode == "0221") {
+		// 	$.get('./xsrform-temperature-input.html', {}, function(ret) {
+		// 		$('.wrapper-right').html(ret);
+		// 	});
+		// } else {
+		$.get('./form-temperature-input.html', {}, function (ret) {
+			$('.wrapper-right').html(ret);
+		});
+		// }
+	}
+	//体温单批量录入
+	function temperatureBatchInput() {
+		timeSelect = 2;
+		$.get('./form-temperrature-batch.html', {}, function (ret) {
+			$('.wrapper-right').html(ret);
+		});
+	}
+
+	//体温单出入量自定义项目值录入
+	function heatVolumeInput() {
+		timeSelect = 1;
+		let patientData = JSON.parse(localStorage.getItem("patientData"))
+		$.get('./heat-volume-object-item-input.html', {}, function (ret) {
+			$('.wrapper-right').html(ret);
+		});
+	}
+
+	/**
+	 * 引入 体温单 vue 项目
+	 */
+	function importVue() {
+		localStorage.setItem('ServerIP', $ajax.configNurseDocment.BLUE_API_URL);
+		var $tag = $('#canvasWrapper');
+		$.get('./form-vue-temperature.html', {}, function (ret) {
+			$tag.html(ret);
+		});
+	}
+
+	/**
+	 * 打印体温单
+	 */
+	function printTemperature() {
+		window.__printTempreture($ajax.HosTitel);
+	}
+
+</script>
+<style>
+	.panel-body {
+		padding: 10px;
+	}
+
+	#app {
+		margin: 0 auto;
+		width: 1400px;
+	}
+</style>

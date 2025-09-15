@@ -1,0 +1,100 @@
+{
+    "basicInfo": {
+        "fields": [
+            {
+                "label": "宣教时间",
+                "type": "datetime",
+                "name": "xjShiJian",
+                "default": "now"
+            },
+            {
+                "label": "宣教方式",
+                "type": "checkbox",
+                "name": "xjFangShi",
+                "options": [ "讲解", "示范", "书面", "图像" ],
+                "default": [ "讲解" ]
+            },
+            {
+                "label": "宣教对象",
+                "type": "checkbox",
+                "name": "xjDuiXiang",
+                "options": [ "病人", "家属" ],
+                "default": [ "病人" ]
+            },
+            {
+                "label": "宣教评价",
+                "type": "checkbox",
+                "name": "xjPingJia",
+                "options": [ "掌握", "知晓", "不能" ],
+                "default": [ "掌握" ]
+            }
+        ],
+        "fieldMapping": {
+            "xjShiJian": "date",
+            "xjFangShi": "FangShi",
+            "xjDuiXiang": "DuiXiang",
+            "xjPingJia": "PingJia"
+        }
+    },
+    "projectTree": [
+        {
+            "title": "所有健康宣教",
+            "checked": false,
+            "spread": true,
+            "children": [
+                {
+                    "title": "入院宣教",
+                    "spread": true,
+                    "children": [
+                        { "title": "介绍自己、护士长、主管医生" },
+                        { "title": "介绍病区环境和同室室友" },
+                        { "title": "介绍陪伴安全制度、作息时间" }
+                    ]
+                },
+                {
+                    "title": "各种检查指导",
+                    "spread": true,
+                    "children": [
+                        { "title": "各种检查名称、目的" },
+                        { "title": "指导检查前的准备与配合" },
+                        { "title": "特殊检查的地点，注意事项" },
+                        { "title": "其他" }
+                    ]
+                },
+                {
+                    "title": "用药治疗及特殊指导",
+                    "spread": true,
+                    "children": [
+                        { "title": "用药的名称、种类" },
+                        { "title": "药物的主要作用、不良反映、注意事项" },
+                        { "title": "特殊功能锻炼的方法与步骤" },
+                        { "title": "其他" }
+                    ]
+                },
+                {
+                    "title": "饮食卧位",
+                    "spread": true,
+                    "children": [
+                        { "title": "饮食种类及注意事项" },
+                        { "title": "卧位选择及注意事项" },
+                        { "title": "床上活动指导" },
+                        { "title": "其他" }
+                    ]
+                },
+                {
+                    "title": "出院指导",
+                    "spread": true,
+                    "children": [
+                        { "title": "出院后治疗用药的注意事项" },
+                        { "title": "建立良好的健康行为" },
+                        { "title": "功能锻炼类型、方法" },
+                        { "title": "出院随访的联系方式及注意事项" },
+                        { "title": "办理出院手续" }
+                    ]
+                }
+            ]
+        }
+    ],
+    "contentFieldName": "inXuanJiaoContent",
+    "contentFieldTitle": "宣教内容"
+}

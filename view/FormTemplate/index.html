@@ -1,0 +1,637 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta HTTP-EQUIV="pragma" content="no-cache">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap.css">
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap-select.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap-table.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/iconfont.css">
+    <link rel="stylesheet" type="text/css" href="../../css/form-wrapper.css">
+    <link rel="stylesheet" type="text/css" href="../../css/main.css">
+    <title>护理文书</title>
+</head>
+
+<body>
+    <div id="nav"></div>
+    <div class="wrapper container-fluid">
+        <!--左侧患者列表菜单区域-->
+        <div class="wrapper-left patient-wrapper"></div>
+
+        <!--右侧内容区域-->
+        <div class="wrapper-right">
+            <!--右侧功能操作区域-->
+            <div class="panel panel-default header-top" style="border-bottom-color:#ddd; border-top-color:#fff; border-right-color:#fff; border-left-color:#fff;">
+                <div class="panel-body text-center blue-padded-t-15 blue-padded-b-15" style="text-align:left;padding-top:5px;padding-bottom:5px;">
+                    <form class="form-inline">
+                        <div class="form-group startTime">
+                            <span>开始时间</span>
+                            <input class="form-control" inputType="date" id="beginTime" />
+                        </div>
+                        <div class="form-group endTime">
+                            <span>结束时间</span>
+                            <input class="form-control" inputType="date" id="endTime" />
+                        </div>
+                        <a href="javascript:;" id="search" class="btn btn-default" data-options="iconCls:'icon-save'">查询</a>
+                        <a href="javascript:;" id="btnSave" class="btn btn-default" onclick="bind_blur()" style="background-color: #3b87ff;color: white;">保存</a>
+                        <a href="javascript:;" id="addrow" class="btn btn-default" style="background-color: #3b87ff;color: white;" onclick="addTr()">新增</a>
+                        <a href="javascript:DynamicForm.Print(0)" id="printbtn" class="btn btn-default" data-options="iconCls:'icon-print'">打印</a>
+                        <a href="javascript:DynamicForm.Print(1)" class="btn btn-default" data-options="iconCls:'icon-print'">预览</a>
+                        <a id="delete" class="btn btn-default" data-options="iconCls:'icon-print'" style="background-color: #ff0000;color: white;">删除</a>
+                    </form>
+                </div>
+            </div>
+            <!--右侧自定义表单内容区域-->
+            <div class="header-content" style="background-color: #fff; margin-top:0px;">
+                <div style="width:2041px;" resolution_version="2.0">
+                    <style type="text/css">
+                        input[type=checkbox] {
+                            -webkit-appearance: checkbox;
+                        }
+
+                        .patient_context input {
+                            text-align: center;
+                            vertical-align: middle;
+                            height: 18px;
+                            border-bottom: 1px solid black;
+                            border-left: none;
+                            border-right: none;
+                            border-top: none;
+                            font-size: 16px;
+                        }
+
+                        .table_style {
+                            border-collapse: collapse;
+                            width: 2041px;
+                        }
+
+                            .table_style td {
+                                border: solid 1px #C0C0C0;
+                                width: 45px;
+                                text-align: center;
+                                vertical-align: middle;
+                            }
+
+                                .table_style td input {
+                                    text-align: center;
+                                    vertical-align: middle;
+                                    height: 16px;
+                                    border-bottom: 1px solid black;
+                                    border-left: none;
+                                    border-right: none;
+                                    border-top: none;
+                                    width: 95%;
+                                    font-size: 16px;
+                                }
+
+                        .table_heard {
+                            word-break: break-all;
+                            word-break: break-all;
+                            background-color: rgb(237, 245, 250);
+                            text-align: center;
+                            vertical-align: middle;
+                        }
+                    </style>
+                    <div id="ZhuangDing_Context">
+                        <div id="JianQieXian" style="text-align:center; border-bottom: dashed #000 2px; border-left:none; border-right:none; border-top: none; padding-bottom:8px; padding-top:20px;">剪切线</div>
+                    </div>
+                    <div id="YiYuanMingCheng" style="text-align:center; font-size:18px; font-weight:bold;">医院名称</div>
+                    <div id="BiaoDanMingCheng" style="text-align:center; font-size:18px; font-weight:bold;">住院病人精神护理观察量表（NOSIE）</div>
+                    <div id="middle" class="patient_context">
+                        <p>
+                            &nbsp;姓名：
+                            <input name="leipiNewField" type="text" title="Name" value="" style="width: 100px;" />
+                            &nbsp; &nbsp; 入院时间：
+                            <input name="leipiNewField" type="text" title="InHospitalDate" value="" style="width: 100px;" />
+                            性别：
+                            <input name="leipiNewField" type="text" title="Sex" value="" style="width: 40px;" />
+                            &nbsp; 年龄：
+                            <input name="leipiNewField" type="text" title="Age" value="" style="width: 40px; " />
+                            &nbsp; 床号：
+                            <input name="leipiNewField" type="text" title="HisBedId" value="" style="width: 50px;" />
+                            &nbsp; &nbsp;住院号：
+                            <input name="leipiNewField" type="text" title="InpatientNo" value="" style="width: 150px;" />
+                            &nbsp; 科室：
+                            <input name="leipiNewField" type="text" title="InterOrgName" value="" style="width: 150px;" />
+                            &nbsp;&nbsp;
+                        </p>
+                        <p style="display:none;">
+                            &nbsp;诊断：
+                            <input name="leipiNewField" type="text" title="DiagnoseVerdict" value="" style="width: 250px;" />
+                        </p>
+                    </div>
+                    <table id="DTtemplate" class="table_style">
+                        <thead>
+                            <tr>
+                                <td class="table_heard" rowspan="2" style="display:none"></td>
+                                <td class="table_heard" rowspan="2"></td>
+                                <td class="table_heard" rowspan="2" style="width:158px;"> 时间</td>
+                                <td class="table_heard" colspan="5">(1)社会能力</td>
+                                <td class="table_heard" rowspan="2">社会能力总分</td>
+                                <td class="table_heard" colspan="5">(2)社会兴趣</td>
+                                <td class="table_heard" rowspan="2">社会兴趣总分</td>
+                                <td class="table_heard" colspan="4">(3)个人整洁</td>
+                                <td class="table_heard" rowspan="2">个人整洁总分</td>
+                                <td class="table_heard" colspan="6">(4)激怒</td>
+                                <td class="table_heard" rowspan="2"> 激怒总分</td>
+                                <td class="table_heard" colspan="4">(5)精神病表现</td>
+                                <td class="table_heard" rowspan="2">精神病表现总分</td>
+                                <td class="table_heard" colspan="3">(6)迟缓</td>
+                                <td class="table_heard" rowspan="2">迟缓总分</td>
+                                <td class="table_heard" colspan="3">(7)抑郁</td>
+                                <td class="table_heard" rowspan="2">抑郁总分</td>
+                                <td class="table_heard" rowspan="2">积极因素总分</td>
+                                <td class="table_heard" rowspan="2">消极因素总分</td>
+                                <td class="table_heard" rowspan="2">总分</td>
+                                <td class="table_heard" rowspan="2">签名</td>
+                            </tr>
+                            <tr>
+                                <td class="table_heard">(13)有忘事情况</td>
+                                <td class="table_heard" score="25">(14)问而不答</td>
+                                <td class="table_heard">(21)要提醒才能做应该做的事</td>
+                                <td class="table_heard" score="15">(24)不能遵守医院规则</td>
+                                <td class="table_heard">(25)生活不能自理</td>
+                                <td class="table_heard">(4)对周围的活动表示感兴趣</td>
+                                <td class="table_heard">(9)对人友好</td>
+                                <td class="table_heard">(15)在听到笑话或见到好笑的事时便笑</td>
+                                <td class="table_heard">(17)能主动与人交谈</td>
+                                <td class="table_heard">(19)谈论他的爱好</td>
+                                <td class="table_heard">(8)衣着保持整洁</td>
+                                <td class="table_heard">(30)整洁</td>
+                                <td class="table_heard">(1)仪表不洁</td>
+                                <td class="table_heard">(16)进食时环境弄的很脏</td>
+                                <td class="table_heard">(2)不耐烦</td>
+                                <td class="table_heard">(6)容易生气</td>
+                                <td class="table_heard">(10)不如意便心烦</td>
+                                <td class="table_heard">(11)拒绝做希望他做的日常事情</td>
+                                <td class="table_heard">(12)爱发牢骚</td>
+                                <td class="table_heard">(29)易激怒</td>
+                                <td class="table_heard">(7)听到不存在的声音</td>
+                                <td class="table_heard">(20)看到不存在的东西</td>
+                                <td class="table_heard">(26)自言自语</td>
+                                <td class="table_heard">(28)无故发笑</td>
+                                <td class="table_heard">(5)独处，不主动参与活动</td>
+                                <td class="table_heard">(22)如不引导他活动就睡觉</td>
+                                <td class="table_heard">(27)行动缓慢</td>
+                                <td class="table_heard">(3)哭泣</td>
+                                <td class="table_heard">(18)自感到沮丧和忧郁</td>
+                                <td class="table_heard">(23)说自己什么都不好</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="blue_context_template">
+                                <td style="display:none">
+                                    <input name="leipiNewField" type="text" title="SysNo" blue_desc="数据唯一编号" value="" style="text-align: left;" />
+                                </td>
+                                <td>
+                                    <input type="checkbox" name="leipiNewField" blue_desc="复选框" value="" />
+                                </td>
+                                <td style="display:none;">
+                                    <input name="leipiNewField" type="text" title="date" value="" blue_data_filder="date" blue_desc="记录时间" blue_isremove="true" style="width: 190px; display:none;" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="DateYear" value="" blue_data_filder="DateYear" blue_desc="记录时间年" style="width: 38px;" />年
+                                    <input name="leipiNewField" type="text" title="DateMonth" value="" blue_data_filder="DateMonth" blue_desc="记录时间月" style="width: 20px;" />月
+                                    <input name="leipiNewField" type="text" title="DateDay" value="" blue_data_filder="DateDay" blue_desc="记录时间日" style="width: 20px;" />日
+                                    <input name="leipiNewField" type="text" title="DateHour" value="" blue_data_filder="DateHour" blue_desc="记录时间月" style="width: 20px;" />时
+                                    <input name="leipiNewField" type="text" title="DateMinute" value="" blue_data_filder="DateMinute" blue_desc="记录时间月" style="width: 20px;" />分
+                                </td>
+
+
+
+                                <td>
+                                    <input name="leipiNewField" type="text" title="ShnlOne" value="" blue_data_filder="ShnlOne" blue_desc="有忘事情况" blue_score="1" blue_group="shnl_group" blue_isradio="true" blue_formula="none" blue_ismust="false"  blue_isremove="true" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="ShnlTwo" value="" blue_data_filder="ShnlTwo" blue_desc="问而不答" blue_score="2" blue_group="shnl_group" blue_isradio="true" blue_formula="none" blue_ismust="false"  blue_isremove="true" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="ShnlThree" value="" blue_data_filder="ShnlThree" blue_desc="要提醒才能做应该做的事" blue_score="3" blue_group="shnl_group" blue_isradio="true" blue_formula="none" blue_ismust="false"  blue_isremove="true" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="ShnlFour" value="" blue_data_filder="ShnlFour" blue_desc="不能遵守医院规则" blue_score="4" blue_group="shnl_group" blue_isradio="true" blue_formula="none" blue_ismust="false"  blue_isremove="true" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="ShnlFive" value="" blue_data_filder="ShnlFive" blue_desc="生活不能自理" blue_score="5" blue_group="shnl_group" blue_isradio="true" blue_formula="none" blue_ismust="false"  blue_isremove="true" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="ShnlCountScore" value="" blue_data_filder="ShnlCountScore" blue_desc="社会能力总分" blue_score="0" blue_group="none" blue_isradio="true" blue_formula="[20-($ShnlOne$+$ShnlTwo$+$ShnlThree$+$ShnlFour$+$ShnlFive$)]*2" blue_ismust="false"  blue_isremove="true" />
+                                </td>
+
+
+
+
+                                <td>
+                                    <input name="leipiNewField" type="text" title="ShxqOne" value="" blue_data_filder="ShxqOne" blue_desc="对周围的活动表示感兴趣" blue_score="1" blue_group="shxq_group" blue_isradio="true" blue_formula="none" blue_ismust="false" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="ShxqTwo" value="" blue_data_filder="ShxqTwo" blue_desc="对人友好" blue_score="2" blue_group="shxq_group" blue_isradio="true" blue_formula="none" blue_ismust="false" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="ShxqThree" value="" blue_data_filder="ShxqThree" blue_desc="在听到笑话或见到好笑的事时便笑" blue_score="3" blue_group="shxq_group" blue_isradio="true" blue_formula="none" blue_ismust="false" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="ShxqFour" value="" blue_data_filder="ShxqFour" blue_desc="能主动与人交谈" blue_score="4" blue_group="shxq_group" blue_isradio="true" blue_formula="none" blue_ismust="false" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="ShxqFive" value="" blue_data_filder="ShxqFive" blue_desc="谈论他的爱好" blue_score="5" blue_group="shxq_group" blue_isradio="true" blue_formula="none" blue_ismust="false" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="ShxqCountScore" value="" blue_data_filder="ShxqCountScore" blue_desc="社会能力总分" blue_score="0" blue_group="none" blue_isradio="false" blue_formula="($ShxqOne$+$ShxqTwo$+$ShxqThree$+$ShxqFour$+$ShxqFive$)*2" blue_ismust="false" />
+                                </td>
+
+
+
+
+                                <td>
+                                    <input name="leipiNewField" type="text" title="GrzjOne" value="" blue_data_filder="GrzjOne" blue_desc="衣着保持整洁" blue_score="1" blue_group="grzj_group" blue_isradio="true" blue_formula="none" blue_ismust="false" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="GrzjTwo" value="" blue_data_filder="GrzjTwo" blue_desc="整洁" blue_score="2" blue_group="grzj_group" blue_isradio="true" blue_formula="none" blue_ismust="false" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="GrzjThree" value="" blue_data_filder="GrzjThree" blue_desc="仪表不洁" blue_score="3" blue_group="grzj_group" blue_isradio="true" blue_formula="none" blue_ismust="false" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="GrzjFour" value="" blue_data_filder="GrzjFour" blue_desc="进食时环境弄的很脏" blue_score="4" blue_group="grzj_group" blue_isradio="true" blue_formula="none" blue_ismust="false" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="GrzjCountScore" value="" blue_data_filder="GrzjCountScore" blue_desc="个人整洁总分" blue_score="0" blue_group="none" blue_isradio="false" blue_formula="[8+($GrzjOne$+$GrzjTwo$)-($GrzjThree$+$GrzjFour$)]*2" blue_ismust="false" />
+                                </td>
+
+
+
+
+                                <td>
+                                    <input name="leipiNewField" type="text" title="JnOne" value="" blue_data_filder="JnOne" blue_desc="不耐烦" blue_score="1" blue_group="jn_group" blue_isradio="true" blue_formula="none" blue_ismust="false" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="JnTwo" value="" blue_data_filder="JnTwo" blue_desc="容易生气" blue_score="2" blue_group="jn_group" blue_isradio="true" blue_formula="none" blue_ismust="false" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="JnThree" value="" blue_data_filder="JnThree" blue_desc="不如意便心烦" blue_score="3" blue_group="jn_group" blue_isradio="true" blue_formula="none" blue_ismust="false" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="JnFour" value="" blue_data_filder="JnFour" blue_desc="拒绝做希望他做的日常事情" blue_score="4" blue_group="jn_group" blue_isradio="true" blue_formula="none" blue_ismust="false" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="JnFive" value="" blue_data_filder="JnFive" blue_desc="爱发牢骚" blue_score="5" blue_group="jn_group" blue_isradio="true" blue_formula="none" blue_ismust="false" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="JnSix" value="" blue_data_filder="JnSix" blue_desc="易激怒" blue_score="6" blue_group="jn_group" blue_isradio="true" blue_formula="none" blue_ismust="false" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="JnCountScore" value="" blue_data_filder="JnCountScore" blue_desc="激怒总分" blue_score="0" blue_group="none" blue_isradio="false" blue_formula="($JnOne$+$JnTwo$+$JnThree$+$JnFour$+$JnFive$+$JnSix$)*2" blue_ismust="false" />
+                                </td>
+
+
+
+
+
+                                <td>
+                                    <input name="leipiNewField" type="text" title="JsbbxOne" value="" blue_data_filder="JsbbxOne" blue_desc="听到不存在的声音" blue_score="1" blue_group="jsbbx_group" blue_isradio="true" blue_formula="none" blue_ismust="false" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="JsbbxTwo" value="" blue_data_filder="JsbbxTwo" blue_desc="看到不存在的东西" blue_score="2" blue_group="jsbbx_group" blue_isradio="true" blue_formula="none" blue_ismust="false" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="JsbbxThree" value="" blue_data_filder="JsbbxThree" blue_desc="自言自语" blue_score="3" blue_group="jsbbx_group" blue_isradio="true" blue_formula="none" blue_ismust="false" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="JsbbxFour" value="" blue_data_filder="JsbbxFour" blue_desc="无故发笑" blue_score="4" blue_group="jsbbx_group" blue_isradio="true" blue_formula="none" blue_ismust="false" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="JsbbxCountScore" value="" blue_data_filder="JsbbxCountScore" blue_desc="精神病表现总分" blue_score="0" blue_group="none" blue_isradio="false" blue_formula="($JsbbxOne$+$JsbbxTwo$+$JsbbxThree$+$JsbbxFour$)*2" blue_ismust="false" />
+                                </td>
+
+
+
+
+                                <td>
+                                    <input name="leipiNewField" type="text" title="ChOne" value="" blue_data_filder="ChOne" blue_desc="独处，不主动参与活动" blue_score="1" blue_group="ch_group" blue_isradio="true" blue_formula="none" blue_ismust="false" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="ChTwo" value="" blue_data_filder="ChTwo" blue_desc="如不引导他活动就睡觉" blue_score="2" blue_group="ch_group" blue_isradio="true" blue_formula="none" blue_ismust="false" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="ChThree" value="" blue_data_filder="ChThree" blue_desc="行动缓慢" blue_score="3" blue_group="ch_group" blue_isradio="true" blue_formula="none" blue_ismust="false" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="ChCountScore" value="" blue_data_filder="ChCountScore" blue_desc="迟缓总分" blue_score="0" blue_group="none" blue_isradio="false" blue_formula="($ChOne$+$ChTwo$+$ChThree$)*2" blue_ismust="false" />
+                                </td>
+
+
+
+
+                                <td>
+                                    <input name="leipiNewField" type="text" title="YyOne" value="" blue_data_filder="YyOne" blue_desc="哭泣" blue_score="1" blue_group="yy_group" blue_isradio="true" blue_formula="none" blue_ismust="false" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="YyTwo" value="" blue_data_filder="YyTwo" blue_desc="自感到沮丧和忧郁" blue_score="2" blue_group="yy_group" blue_isradio="true" blue_formula="none" blue_ismust="false" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="YyThree" value="" blue_data_filder="YyThree" blue_desc="说自己什么都不好" blue_score="3" blue_group="yy_group" blue_isradio="true" blue_formula="none" blue_ismust="false" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="YyCountScore" value="" blue_data_filder="YyCountScore" blue_desc="抑郁总分" blue_score="0" blue_group="none" blue_isradio="false" blue_formula="($YyOne$+$YyTwo$+$YyThree$)*2" blue_ismust="false" />
+                                </td>
+
+
+
+                                <td>
+                                    <input name="leipiNewField" type="text" title="ActiveCountScore" value="" blue_data_filder="ActiveCountScore" blue_desc="积极因素总分" blue_score="0" blue_group="none" blue_isradio="true" blue_formula="$ShnlCountScore$+$ShxqCountScore$+$GrzjCountScore$" blue_ismust="false" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="PassiveCountScore" value="" blue_data_filder="PassiveCountScore" blue_desc="消极因素总分" blue_score="0" blue_group="none" blue_isradio="true" blue_formula="$JnCountScore$+$JsbbxCountScore$+$ChCountScore$+$YyCountScore$" blue_ismust="false" />
+                                </td>
+                                <td>
+                                    <input name="leipiNewField" type="text" title="CountScore" value="" blue_data_filder="CountScore" blue_desc="总分" blue_score="0" blue_group="none" blue_isradio="true" blue_formula="128+$ActiveCountScore$-$PassiveCountScore$" blue_ismust="false" />
+                                </td>
+
+
+
+
+                                <td>
+                                    <input name="leipiNewField" type="text" title="autograph" style="text-align: center; width: 70px;" blue_data_filder="autograph" blue_desc="护士签名" blue_score="0" blue_group="none" blue_isradio="true" blue_formula="none" blue_ismust="false" />
+                                </td>
+
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+<script type="text/javascript" src="../../js/jquery.1.10.2.js"></script>
+<script type="text/javascript" src="../../js/bootstrap.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-select.min.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-table.min.js"></script>
+<script type="text/javascript" src="../../js/lib/colResizable-1.6.min.js"></script>
+<script type="text/javascript" src="../../js/lib/drop.js"></script>
+<script type="text/javascript" src="../../js/lib/modal.js"></script>
+<script type="text/javascript" src="../../js/lib/alert.js"></script>
+<script type="text/javascript" src="../../js/lib/pagination.js"></script>
+<script type="text/javascript" src="../../js/lib/main.js"></script>
+<script type="text/javascript" src="../../js/lib/loading.js"></script>
+<script type="text/javascript" src="../../js/lib/host.js"></script>
+<script type="text/javascript" src="../../js/lib/calendar.js"></script>
+<script type="text/javascript" src="../../js/lib/dateAlert.js"></script>
+<script type="text/javascript" src="../../js/lib/patient-list.js"></script>
+<script type="text/javascript">
+    /*初始化菜单*/
+    $main.nav({
+        nav: '护理文书',
+        notice: {
+            link: '#'
+        },
+        branch: '../../images/logo.png',
+        el: '#nav'
+    });
+
+    //全部的患者（全局变量）
+    var allPatient = [];
+    //一个患者（全局变量）
+    var onePatient;
+
+    $(function () {
+        /*初始化左边患者菜单列表*/
+        $patientBar.init({
+            ele: '.patient-wrapper',
+            afterMounted: function () {
+                //获取全部患者数据
+                allPatient = $patientBar.allPatient;
+
+                //获取存在缓存中的历史记录患者信息
+                var historyIndex = localStorage.getItem('userIndex');
+                //判断是否有历史记录患者信息,没有就默认加载第一条
+                if (Number(historyIndex) > -1) {
+                    //全局患者对象赋值
+                    onePatient = allPatient[Number(historyIndex)];
+                    //列表定位到该患者
+                    $patientBar.chooseOne(Number(historyIndex));
+                } else {
+                    onePatient = $patientBar.oneItem();
+                }
+            },
+            onclickItem: function (item, ele) {
+                onePatient = item;
+                var thisIndex = $(ele).attr('data-index');
+                localStorage.setItem("userIndex", thisIndex);
+            }
+        });
+        $('#patientBox').height($(window).height() - 60 - 5 - 64 - 51 - 57)
+
+    });
+
+    /*动态添加表格行（Tr）*/
+    function addTr(isInit) {
+
+        var now_date = getLocalDate();  //获取当前客户端电脑系统时间
+
+
+        var context_tr_object = $("#DTtemplate tr[class='blue_context_template']");
+        var context_first_tr_object = context_tr_object[0];
+
+        $(context_first_tr_object).clone(true).find("input[blue_data_filder='SysNo']").attr("value", "").end()
+            .find("input[blue_data_filder='DateYear']").val(now_date.Year).end()
+            .find("input[blue_data_filder='DateMonth']").val(now_date.Month).end()
+            .find("input[blue_data_filder='DateDay']").val(now_date.Day).end()
+            .find("input[blue_data_filder='DateHour']").val(now_date.Hour).end()
+            .find("input[blue_data_filder='DateMinute']").val(now_date.Minute).end()
+            .prependTo($("table tbody"));    //将第一行数据复制并添加新行
+
+        /*新加的行是否需要清除复制数据值*/
+        var new_context_tr_object = $("#DTtemplate tr[class='blue_context_template']"); //获取添加tr后的样式为“blue_context_template”的所有对象
+        var new_context_first_tr_object = new_context_tr_object[0]; //获取添加tr后的第一行dom对象
+        var all_remove_object = $(new_context_first_tr_object).find("[blue_isremove]");
+        //清除对象下的vue值
+        for (var i = 0; i < all_remove_object.length; i++) {
+            var remove_value = $(all_remove_object[i]).attr("blue_isremove");
+            if (remove_value != undefined && remove_value == "true") {
+                $(all_remove_object[i]).val("");
+            }
+        }
+
+        bind_event();    //添加失去焦点动态事件
+    }
+
+    /*为 input - text 动态绑定控件事件*/
+    function bind_event() {
+
+        var now_date = getLocalDate();  //获取当前客户端电脑系统时间
+
+        var input_text_object = $("#DTtemplate input[type='text']");
+
+        for (var i = 0; i < input_text_object.length; i++) {
+            /*绑定失去焦点事件*/
+            $(input_text_object[i]).bind('blur', { index: i }, function (event) {
+                var now_input_text_object = input_text_object[event.data.index];
+
+                /*处理记录时间及时间基础验证*/
+                var data_filder = $(now_input_text_object).attr("blue_data_filder");    //获取字段
+                var val = $(now_input_text_object).val();   //获取当前控件的值
+                switch (data_filder) {  //处理记录时间验证
+                    case "DateYear":
+                        if (!isNumber(val) || val < 1990 || val > 2222) {
+                            alert("请填入有效的年份，系统已自动默认为当前年份！");
+                            $(now_input_text_object).val(now_date.Year);
+                        }
+                        break
+                    case "DateMonth":
+                        if (!isNumber(val) || val < 1 || val > 12) {
+                            alert("请填入有效的月份，系统已自动默认为当前月份！");
+                            $(now_input_text_object).val(now_date.Month);
+                        }
+                        break;
+                    case "DateDay":
+                        if (!isNumber(val) || val < 1 || val > 31) {
+                            alert("请填入有效的天数，系统已自动默认为当前天！");
+                            $(now_input_text_object).val(now_date.Day);
+                        }
+                        break;
+                    case "DateHour":
+                        if (!isNumber(val) || val < 0 || val > 23) {
+                            alert("请填入有效的小时，系统已自动默认为当前小时数！");
+                            $(now_input_text_object).val(now_date.Hour);
+                        }
+                        break;
+                    case "DateMinute":
+                        if (!isNumber(val) || val < 0 || val > 60) {
+                            alert("请填入有效的分钟，系统已自动默认为当前分钟数！");
+                            $(now_input_text_object).val(now_date.Minute);
+                        }
+                        break;
+                    default:
+                        break;
+                }
+            });
+
+            /*绑定键盘按下事件*/
+            $(input_text_object[i]).bind('keydown', { index: i }, function (event) {
+                var now_input_text_object = input_text_object[event.data.index];
+
+                // 兼容FF和IE和Opera
+                var theEvent = event || window.event;
+                var code = theEvent.keyCode || theEvent.which || theEvent.charCode;
+                if (code == 13) {
+                    writVal(now_input_text_object);
+                }
+            });
+
+            /*绑定单击事件*/
+            $(input_text_object[i]).bind('click', { index: i }, function (event) {
+                var now_input_text_object = input_text_object[event.data.index];
+
+                writVal(now_input_text_object);
+            });
+
+            /*绑定获取焦点事件*/
+            $(input_text_object[i]).bind('focus', { index: i }, function (event) {
+                var now_input_text_object = input_text_object[event.data.index];
+                var formula_val = $(now_input_text_object).attr("blue_formula");    //获取计算公式的值
+                if (formula_val != undefined && formula_val != "" && formula_val != "none") {
+                    //解析计算公式
+                    var formula = "";   //接收计算公式的变量
+                    var index = 1;  //标识 $ 是出现在偶数 还是 奇数位
+                    var isEnd = true;   //是否是偶数结尾 $ 动态字符，如果不是，则需要拼接完整的动态标识（用于找该动态标识对应的值）；如果是，则继续拼接计算公式
+                    var dynamic = ""; //动态标识接收（两个$之间的 字符串）
+                    for (var j = 0; j < formula_val.length; j++) {
+                        if (formula_val[j] == "$") {
+                            if (index % 2 != 0) {
+                                isEnd = false;
+                            }
+                            if (index % 2 == 0)
+                            {
+                                isEnd = true;
+                                var score = 0;  //该组当前动态参数元素对应的分数
+                                var val = $(now_input_text_object).parents("tr").find("[blue_data_filder='" + dynamic + "']").val();
+                                if (!isNumber(val))
+                                    score = 0;
+                                else
+                                    score = val;
+                                dynamic = "";   //$结尾后，表示改组动态值已经处理完毕，需要清空，准备下一组动态值接收
+                                formula = formula + score;
+                            }
+                            index++;
+                        }
+                        else if (!isEnd) {
+                            dynamic += formula_val[j];
+                            
+                        }
+                        else
+                            formula += formula_val[j];
+                    }
+                    $(now_input_text_object).val(eval(formula));
+                }
+            });
+        }
+    }
+
+    /**
+     * 为当前对象赋值自己所有拥有的分数
+     * @param 当前正在操作的对象
+     */
+    function writVal(now_input_text_object) {
+        var data_filder = $(now_input_text_object).attr("blue_data_filder");    //获取字段
+
+        var radio_attr_val = $(now_input_text_object).attr("blue_isradio");    //获取是否单选属性
+        if (radio_attr_val != undefined && radio_attr_val != "" && radio_attr_val) {    //如果是单选，则将当组其他元素的值清空
+            var group_attr_val = $(now_input_text_object).attr("blue_group");    //获取当前分组属性
+            if (group_attr_val != undefined && group_attr_val != "" && group_attr_val != "none") {
+                var tr_object = $(now_input_text_object).parents("tr"); //查找该元素的父级tr元素对象
+                var group_object = $(tr_object).find("[blue_group='" + group_attr_val + "']");  //获取该行下所有为这个组名的元素
+                for (var j = 0; j < group_object.length; j++) {
+                    var one_group_object = group_object[j];
+                    var group_data_filder = $(one_group_object).attr("blue_data_filder");    //获取字段
+                    if (group_data_filder != data_filder)
+                        $(one_group_object).val('');
+                }
+
+                $(now_input_text_object).val($(now_input_text_object).attr("blue_score"));  //为当前操作的项赋值
+            }
+        }
+
+        
+    }
+
+    /*获取当前客户端电脑系统时间，并拆分年、月、日 时、分*/
+    function getLocalDate() {
+        var result_date = {Year:"",Month:"",Day:"",Hour:"",Minute:""};
+
+        //获取当前客户端电脑系统时间，并拆分年、月、日 时、分
+        var local_date = new Date();             
+        var year=local_date.getFullYear();        //获取当前年
+        var month=local_date.getMonth()+1;   //获取当前月
+        var day=local_date.getDate();            //获取当前日
+        var hour=local_date.getHours();              //获取当前小时数(0-23)
+        var minute = local_date.getMinutes();          //获取当前分钟数(0-59)
+
+        result_date.Year = year;
+        result_date.Month = month;
+        result_date.Day = day;
+        result_date.Hour = hour;
+        result_date.Minute = minute;
+
+        return result_date;
+    }
+
+    /**
+     * 验证值是否为数字
+     * @param 需要验证的值
+     */
+    function isNumber(val) {
+        var ival = parseInt(val);//如果变量val是字符类型的数则转换为int类型 如果不是则ival为NaN
+
+        if (!isNaN(ival)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+</script>

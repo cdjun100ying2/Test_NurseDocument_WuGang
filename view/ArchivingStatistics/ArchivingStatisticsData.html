@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>护理系统归档时间统计</title>
+    <link href="../../css/gdtj/normalize.min.css" rel="stylesheet">
+    <link href="../../css/gdtj/choices.min.css" rel="stylesheet">
+    <style>
+        body,
+        html {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            background-color: #3B87FF;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            border-radius: 5px;
+            margin: 0;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            overflow: hidden;
+            /* 防止页面整体滚动 */
+        }
+
+        .content {
+            flex: 1;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            /* 防止页面整体滚动 */
+        }
+
+        .filter-section,
+        .table-section {
+            margin-bottom: 8px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+
+        .filter-section h2,
+        .table-section h2 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .filter-section {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            /* 使用gap属性来设置子元素之间的间距 */
+        }
+
+        .filter-section label {
+            margin-right: 4px;
+        }
+
+        .filter-section input[type="date"],
+        .filter-section button {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            flex: 1;
+            max-width: 140px;
+            /* 适合年月日的宽度 */
+        }
+
+        .filter-section .select-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+        }
+
+        .filter-section select {
+            width: 100%;
+        }
+
+        .filter-section button {
+            background-color: #3B87FF;
+            color: white;
+            cursor: pointer;
+            border: none;
+            margin-left: auto;
+        }
+
+        .filter-section button:hover {
+            background-color: #357ae8;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #3B87FF;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: #ddd;
+        }
+
+        .choices__inner {
+            min-height: 30px;
+            /* 使多选下拉框与其它控件高度一致 */
+            width: 97%;
+        }
+
+        .choices {
+            position: relative;
+            overflow: hidden;
+            font-size: 16px;
+            width: 80%;
+        }
+
+        .choices__list--multiple .choices__item {
+            padding: 0px 10px;
+        }
+
+        .choices[data-type*=select-multiple] .choices__button {
+            border-radius: 0px 20px 20px 0px;
+        }
+
+        .no-data {
+            text-align: center;
+            color: #999;
+        }
+
+        .table-section {
+            flex: 1;
+            overflow: auto;
+            /* 使表格部分可滚动 */
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>护理系统归档时间统计</h1>
+
+        <div class="content">
+            <div class="filter-section">
+                <label for="start-time">开始时间</label>
+                <input type="date" id="start-time" name="start-time">
+
+                <label for="end-time" style="margin-left: 16px;">结束时间</label>
+                <input type="date" id="end-time" name="end-time">
+
+                <div class="select-container">
+                    <label for="multi-select" style="margin-left: 16px;">选择科室</label>
+                    <select id="multi-select" name="multi-select" multiple></select>
+                </div>
+
+                <button type="button" id="query-button">查询</button>
+                <button type="button" class="export-button" id="export-button" style="margin-left: 20px;">导出
+                    Excel</button>
+            </div>
+
+            <div class="table-section">
+                <h2>护理系统归档时间统计明细表</h2>
+                <table id="data-table">
+                    <thead>
+                        <tr>
+                            <th>住院号</th>
+                            <th>患者姓名</th>
+                            <th>性别</th>
+                            <th>年龄</th>
+                            <th>入院科室</th>
+                            <th>出院科室</th>
+                            <th>入院时间</th>
+                            <th>出院时间</th>
+                            <th>护理系统完结时间</th>
+                            <th>归档时间</th>
+                            <th>归档天数</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <tr class="no-data">
+                            <td colspan="11">暂无数据</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/gdtj/choices.min.js"></script>
+    <script type="text/javascript" src="../../js/jquery.1.10.2.js"></script>
+    <script type="text/javascript" src="../../js/lib/host.js"></script>
+    <script src="../../js/gdtj/xlsx.full.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const choices = new Choices('#multi-select', {
+                removeItemButton: true,
+                searchEnabled: true,
+                placeholderValue: '选择科室...',
+            });
+
+            $.ajax({    //获取科室项目
+                url: $ajax.configDataCenter.BLUE_API_URL + "/Organization/GetOrganizationAll",
+                type: "GET",
+                mode: 'cors',
+                credentials: 'include',
+                headers: {
+                    'Content-Type': 'application/json; charset=utf-8'
+                },
+                dataType: "json",
+                async: false,    // 将请求设置为同步
+                success: function (ret) {
+                    if (ret.Status == 1) {
+                        var optionsData = ret.Data;
+                        // 动态添加选项到选择框
+                        optionsData.forEach(option => {
+                            choices.setChoices(
+                                [
+                                    {
+                                        value: option.OrgCode,
+                                        label: option.OrgName,
+                                        selected: false,
+                                        disabled: false
+                                    },
+                                ],
+                                'value',
+                                'label',
+                                false,
+                            );
+                        });
+                    }
+                }
+            });
+
+            // 设置默认日期
+            const startDateInput = document.getElementById('start-time');
+            const endDateInput = document.getElementById('end-time');
+
+            const now = new Date();
+            const lastMonth = now.getMonth() === 0 ? 11 : now.getMonth() - 1;
+            const lastMonthYear = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear();
+
+            const firstDayOfLastMonth = new Date(lastMonthYear, lastMonth, 1);
+            const lastDayOfLastMonth = new Date(lastMonthYear, lastMonth + 1, 0);
+
+            startDateInput.value = formatDate(firstDayOfLastMonth);
+            endDateInput.value = formatDate(lastDayOfLastMonth);
+
+            //获取时间范围内全院的归档数据
+            getArchivingData(startDateInput.value, endDateInput.value, '');
+
+            document.getElementById('query-button').addEventListener('click', function () {
+                const startTime = startDateInput.value;
+                const endTime = endDateInput.value;
+                const multiSelectValues = choices.getValue(true);
+
+                console.log('开始时间:', startTime);
+                console.log('结束时间:', endTime);
+                console.log('多选下拉框选择的值:', multiSelectValues);
+
+                if (multiSelectValues.length > 0) {
+                    let wg_orgcodes = "";
+                    for (let i_wg = 0; i_wg < multiSelectValues.length; i_wg++) {
+                        const element = multiSelectValues[i_wg];
+                        if (i_wg == multiSelectValues.length - 1) {
+                            wg_orgcodes = wg_orgcodes + element;
+                        } else {
+                            wg_orgcodes = wg_orgcodes + element + "|";
+                        }
+                    }
+
+                    getArchivingData(startTime, endTime, wg_orgcodes);
+                } else {
+                    getArchivingData(startTime, endTime, '');
+                }
+            });
+
+            document.getElementById('export-button').addEventListener('click', function () {
+                exportTableToExcel('data-table', '护理系统归档时间统计');
+            });
+
+
+
+            document.getElementById('export-button').addEventListener('click', function () {
+                const startDateInput = document.getElementById('start-time');
+                const endDateInput = document.getElementById('end-time');
+                const startTime = startDateInput.value;
+                const endTime = endDateInput.value;
+                const multiSelectValues = choices.getValue(true);
+
+                console.log('开始时间:', startTime);
+                console.log('结束时间:', endTime);
+                console.log('多选下拉框选择的值:', multiSelectValues);
+
+                if (multiSelectValues.length > 0) {
+                    let wg_orgcodes = "";
+                    for (let i_wg = 0; i_wg < multiSelectValues.length; i_wg++) {
+                        const element = multiSelectValues[i_wg];
+                        if (i_wg == multiSelectValues.length - 1) {
+                            wg_orgcodes = wg_orgcodes + element;
+                        } else {
+                            wg_orgcodes = wg_orgcodes + element + "|";
+                        }
+                    }
+
+                    getArchivingData(startTime, endTime, wg_orgcodes, function (archivingData) {
+                        exportTableToExcel(archivingData);
+                    });
+                } else {
+                    getArchivingData(startTime, endTime, '', function (archivingData) {
+                        exportTableToExcel(archivingData);
+                    });
+                }
+            });
+
+        });
+
+        function formatDate(date) {
+            const year = date.getFullYear();
+            const month = (date.getMonth() + 1).toString().padStart(2, '0');
+            const day = date.getDate().toString().padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function getArchivingData(beginDate, endDate, orgCodes) {
+            $.ajax({
+                url: $ajax.configNurseDocment.BLUE_API_URL + "/api/FormIdentification/GetArchivingStatisticsData?beginDate=" + beginDate + "&endDate=" + endDate + "&orgCode=" + orgCodes,
+                type: "GET",
+                mode: 'cors',
+                credentials: 'include',
+                headers: {
+                    'Content-Type': 'application/json; charset=utf-8'
+                },
+                dataType: "json",
+                async: false,
+                success: function (ret) {
+                    if (ret.Status == 1) {
+                        var archivingData = ret.Data;
+
+                        const tableBody = document.getElementById('table-body');
+                        tableBody.innerHTML = '';
+
+                        if (archivingData.length === 0) {
+                            tableBody.innerHTML = '<tr class="no-data"><td colspan="11">暂无数据</td></tr>';
+                        } else {
+                            archivingData.forEach(row => {
+                                const tr = document.createElement('tr');
+                                tr.innerHTML = `<td>${row.AD}</td><td>${row.PatientName}</td><td>${row.Sex}</td><td>${row.Age}</td><td>${row.OrgName}</td><td>${row.OutOrgName}</td><td>${row.InHospatilDate}</td><td>${row.OutHospatilDate}</td><td>${row.FilingOverDate}</td><td>${row.FilingDate}</td><td>${row.DifferDay}</td>`;
+                                tableBody.appendChild(tr);
+                            });
+                        }
+                    }
+                }
+            });
+        }
+
+        function exportTableToExcel(tableID, filename = '', options = {}) {
+            const table = document.getElementById(tableID);
+            const ws = XLSX.utils.table_to_sheet(table);
+            const wb = XLSX.utils.book_new();
+
+            // 设置各列的宽度
+            const columnWidths = [18, 18, 8, 8, 40, 40, 20, 20, 20, 20, 10];
+            ws['!cols'] = columnWidths.map(width => ({ wch: width }));
+
+            XLSX.utils.book_append_sheet(wb, ws, "Sheet1");
+            XLSX.writeFile(wb, filename ? `${filename}.xlsx` : 'excel_data.xlsx');
+        }
+    </script>
+</body>
+
+</html>

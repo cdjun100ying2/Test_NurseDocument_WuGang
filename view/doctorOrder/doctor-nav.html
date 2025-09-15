@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap-select.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap-table.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap-editable.css">
+    <link rel="stylesheet" type="text/css" href="../../css/iconfont.css">
+    <link rel="stylesheet" type="text/css" href="../../css/doctor-nav.css">
+    <link rel="stylesheet" type="text/css" href="../../css/main.css">
+
+    <title>医嘱执行</title>
+</head>
+
+<body>
+    <div id="webWrapper" style="height: 100vh;">
+        <div id="nav"></div>
+        <div class="content" style="padding-top: 62px; padding-bottom: 4px;">
+            <div class="title">
+                <div class="tab-select" id="menuTab"></div>
+            </div>
+            <div class="body">
+
+                <div class="wrapper-left patient-wrapper" style="width: 286px;"></div>
+
+                <div class="wrapper-right">
+                    <div id="componentWrapper" style="height:100%;"></div>
+                    <!-- <div role="tabpanel" class="tab-pane" id="bedCard">入院评估</div>
+						<div role="tabpanel" class="tab-pane" id="Wristband">护理记录</div>
+						<div role="tabpanel" class="tab-pane" id="doctorOrderForm">菜单管理</div>
+						<div role="tabpanel" class="tab-pane" id="doctorOrder">菜单管理</div> -->
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
+<script type="text/javascript" src="../../js/jquery.1.10.2.js"></script>
+<script type="text/javascript" src="../../js/bootstrap.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-select.min.js"></script>
+<!--树形表格css-->
+<script type="text/javascript" src="../../js/lib/jquery.treegrid.min.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-table.min.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-table-treegrid.min.js"></script>
+<script type="text/javascript" src="../../js/lib/tab.js"></script>
+<script type="text/javascript" src="../../js/lib/modal.js"></script>
+<script type="text/javascript" src="../../js/lib/jquery.ztree.core.js"></script>
+<script type="text/javascript" src="../../js/lib/jquery.ztree.excheck.min.js"></script>
+<script type="text/javascript" src="../../js/lib/drop.js"></script>
+<script type="text/javascript" src="../../js/lib/collapse.js"></script>
+<script type="text/javascript" src="../../js/lib/tree-menu.js"></script>
+<script type="text/javascript" src="../../js/lib/main.js"></script>
+<script type="text/javascript" src="../../js/lib/host.js"></script>
+<script type="text/javascript" src="../../js/lib/patient-list.js"></script>
+<script type="text/javascript" src="../../js/lib/loading.js"></script>
+<script type="text/javascript" src="../../js/lib/time.js"></script>
+<script type="text/javascript" src="../../js/lib/alert.js"></script>
+<script type="text/javascript" src="../../js/lib/doT.min.js"></script>
+<script type="text/javascript" src="../../js/lib/calendar.js"></script>
+<script type="text/javascript" src="../../js/lib/dateAlert.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-table.min.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-editable.min.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-table-editable.min.js"></script>
+<script type="text/javascript">
+    //全部的患者
+    var allPatient = [];
+    //一个患者
+    var onePatient;
+    var htmltag = null;
+    var GetAuthority;
+
+    //页面是否是第一次加载状态,默认true为第一次
+    var pageStatus = true;
+
+    $(function () {
+        $main.nav({
+            nav: '医嘱执行',
+            notice: {
+                link: '#'
+            },
+            branch: '../../images/logo.png',
+            el: '#nav'
+        }, function (menus) {
+            GetAuthority = new GetAuthority('医嘱执行', menus);
+            $patientBar.init({
+                ele: '.patient-wrapper',
+                afterMounted: function () {
+                    //获取全部患者数据
+                    allPatient = $patientBar.allPatient;
+
+                    //获取存在缓存中的历史记录患者信息
+                    var historyIndex = localStorage.getItem('userIndex');
+                    //判断是否有历史记录患者信息,没有就默认加载第一条
+                    if (Number(historyIndex) > -1) {
+                        //全局患者对象赋值
+                        onePatient = allPatient[Number(historyIndex)];
+                        //列表定位到该患者
+                        $patientBar.chooseOne(Number(historyIndex));
+                    } else {
+                        onePatient = $patientBar.oneItem();
+                    }
+                },
+                onclickItem: function (item, ele) {
+                    onePatient = item;
+                    var thisIndex = GetAuthority.thisIndex;
+                    var thisType = GetAuthority.thisType;
+                    GetAuthority.tabMenu.active(thisIndex);
+                    GetAuthority.componentsShow(thisType);
+                    pageStatus = false;
+
+                    localStorage.setItem("onePatientCode", JSON.stringify(item));
+                    var thisIndexUser = $(ele).attr('data-index');
+                    localStorage.setItem("userIndex", thisIndexUser);
+                }
+            });
+        });
+    })
+</script>

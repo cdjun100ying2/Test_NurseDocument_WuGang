@@ -1,0 +1,214 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport"
+		  content="width=device-width, initial-scale=1.0, maximum-scale=1, minimum-scale=1, user-scalable=no">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<meta name="renderer" content="webkit">
+	<link rel="stylesheet" type="text/css" href="./css/bootstrap.css">
+	<link rel="stylesheet" type="text/css" href="./css/iconfont.css">
+	<link rel="stylesheet" type="text/css" href="./css/main.css">
+	<title>系统准备中，请稍后...</title>
+	<style type="text/css">
+		h1 {
+			margin-top: 100px;
+			margin-bottom: 0;
+		}
+
+		#inputSvg {
+			position: relative;
+		}
+
+			#inputSvg svg {
+				position: absolute;
+				left: 0;
+				top: 10px;
+				z-index: 1;
+			}
+
+		.input-dash {
+			stroke-dasharray: 340px 1000px;
+			stroke-dashoffset: 0px;
+		}
+
+		.input-group .form-control {
+			width: 295px;
+		}
+
+		.input-group {
+			width: 339px;
+			border-bottom: 1px solid #D4D7E1;
+		}
+
+		input:-webkit-autofill {
+			-webkit-box-shadow: 0 0 0 1000px white inset !important;
+		}
+	</style>
+</head>
+
+<body class="login-bg">
+	<div class="loginButtom"></div>
+	<div class="login-wrapper">
+		<div class="login-img">
+			<img src="../images/login-pic.png" alt="">
+		</div>
+		<div class="login-wrap">
+			<h1 style="margin-top:230px;">系统准备中，请稍后...</h1>
+		</div>
+	</div>
+</body>
+<script type="text/javascript" src="./js/jquery.1.10.2.js"></script>
+<script type="text/javascript" src="./js/bootstrap.js"></script>
+<script type="text/javascript" src="./js/lib/main.js"></script>
+<script type="text/javascript" src="./js/lib/host.js"></script>
+<script type="text/javascript" src="./js/lib/drop.js"></script>
+<script type="text/javascript" src="./js/lib/anime.js"></script>
+<script type="text/javascript" src="./js/lib/alert.js"></script>
+<script type="text/javascript" src="./js/lib/loading.js"></script>
+<script type="text/javascript" src="./js/lib/authorize.js"></script>
+<script type="text/javascript" src="./login.js"></script>
+<script type="text/javascript">
+	$(function () {
+		//http://139.9.249.232:3000/systemTransfer.html?UserCode=2068&OrgCode=0213&Port=8078
+		$('#inputAdmin').focus();
+		$loginAnimateBg.init();
+		$main.clearLocalData();
+		login();
+	});
+
+	function login() {
+		//console.log(getQueryVariable("UserCode"), getQueryVariable("OrgCode"), getQueryVariable("PatientCode"), "wwwwwwwwww");
+		//alert(getQueryVariable("UserCode") + ">>><<<" + getQueryVariable("OrgCode") + ">>><<<" + getQueryVariable("PatientCode"));
+		var port = getQueryVariable("Port");
+		var orgCode = getQueryVariable("OrgCode");
+		var username = getQueryVariable("UserCode");
+		var patientCode = getQueryVariable("PatientCode");
+		var formCode = getQueryVariable("formCode");
+		if (username == undefined || username == '' || username.length < 1) {
+			$alert.show({
+				type: "error",
+				text: "用户信息有误，请重新登录！",
+				positions: "center",
+				duration: 2000
+			});
+			window.location.href = '../../login.html';
+			return;
+		}
+		var userpsw = 'bestlay' + username;
+		var location = window.location;
+		var url = location.origin;
+		var urlPort = location.port;
+		//需要跳转的地址
+		var newUrl = './view/home/home.html';
+		if (urlPort != port) {
+			//模板 http://139.9.249.232:8078/nav
+			newUrl = location.protocol + '//' + location.hostname + ':' + port + '/nav';
+		}
+
+		sessionStorage.setItem("hold_wg_old_patient_code","");
+		sessionStorage.setItem("hold_wg_old_form_code","");
+		sessionStorage.setItem("hold_wg_page","");
+
+		localStorage.setItem('HispatientCode', '');
+		localStorage.setItem('HisOrgCode', '');
+		var param = {
+			UserName: username,
+			Password: userpsw,
+			IsPassword: true
+		};
+		$ajax.request({
+			host: $ajax.LOGIN_HOST,
+			type: 'post',
+			url: '/api/user/signIn',
+			data: param,
+			callback: function (ret) {
+				localStorage.setItem('HisOrgCode', orgCode);
+				localStorage.setItem('', getQueryVariable("PatientCode"));
+				var isOperation = ret.Data.UserType == 1 ? true : false;
+				localStorage.setItem('IsOperation', isOperation);
+
+				var wg_user_type = ret.Data.UserType;
+				//配置系统权限
+				$auth.init(ret, function () {
+					if (patientCode != "" && patientCode != undefined) {
+						$ajax.request({
+							host: $ajax.DATA_HOST,
+							type: 'get',
+							url: '/PatientInfo/GetPatientDetailInfo?patientCode=' + getQueryVariable("PatientCode"),
+							callback: function (ret) {
+								console.log(JSON.stringify(ret), "wwwwwwwwww");
+								//alert(JSON.stringify(ret));
+								localStorage.setItem("onePatientCode", JSON.stringify(ret.Data));
+								if(ret.Data.OutHospatilDate != null && ret.Data.OutHospatilDate != "")
+									localStorage.setItem("HospatilSearchType",1);
+								else
+									localStorage.setItem("HospatilSearchType",0);
+								setTimeout(function () {
+									if(formCode != ""){
+
+										//如果是医生，跳转到体温单
+										window.location.href = './view/form-wrapper/form-wrapper.html?' + formCode;
+									}
+									else{
+										if(wg_user_type == 1){
+										//如果是医生，跳转到体温单
+										window.location.href = './view/temperature/form-wrapper.html';
+										}
+										else{
+											//跳转到护理记录单
+											window.location.href = './view/form-wrapper/form-wrapper.html';
+										}
+									}
+									
+								}, 100);
+							}
+						})
+					}
+					else {
+						setTimeout(function () {
+							//跳转到首页
+							window.location.href = newUrl;
+						}, 100);
+					}
+
+				});
+			}
+		});
+	}
+	//获取url后的参数
+	function getQueryVariable(variable) {
+		var query = window.location.search.substring(1);
+		var vars = query.split("&");
+		for (var i = 0; i < vars.length; i++) {
+			var pair = vars[i].split("=");
+			if (pair[0] == variable) { return pair[1]; }
+		}
+		return ("");
+	}
+
+	function animation(type) {
+		var strokeDashOffset = null;
+		switch (type) {
+			case 'act':
+				strokeDashOffset = 0;
+				break;
+			case 'psw':
+				strokeDashOffset = -442;
+				break;
+		}
+		var animation = anime({
+			targets: 'path',
+			strokeDashoffset: {
+				value: strokeDashOffset,
+				duration: 700,
+				easing: 'easeOutQuart'
+			},
+			autoplay: true,
+			loop: false
+		});
+	}
+</script>
+
+</html>

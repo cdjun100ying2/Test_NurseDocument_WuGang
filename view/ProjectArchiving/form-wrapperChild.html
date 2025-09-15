@@ -1,0 +1,204 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta http-equiv="X-UA-Compatible" content="ie=edge">
+		<link rel="stylesheet" type="text/css" href="../../css/bootstrap.css">
+		<link rel="stylesheet" type="text/css" href="../../css/bootstrap-select.min.css">
+		<link rel="stylesheet" type="text/css" href="../../css/bootstrap-table.min.css">
+		<link rel="stylesheet" type="text/css" href="../../css/bootstrap-editable.css">
+		<link rel="stylesheet" type="text/css" href="../../css/iconfont.css">
+		<link rel="stylesheet" type="text/css" href="../../css/form-wrapper.css">
+		<link rel="stylesheet" type="text/css" href="../../css/main.css">
+		<!--旧版体温单canvas-->
+		<!-- <link href='dist/css/app.css' rel=preload as=style>
+		<link href='dist/css/chunk-vendors.css' rel=preload as=style>
+		<link href='dist/js/app.js' rel=preload as=script>
+		<link href='dist/js/chunk-vendors.js' rel=preload as=script>
+		<link href='dist/css/chunk-vendors.css' rel=stylesheet>
+		<link href='dist/css/app.css' rel=stylesheet> -->
+		<!-- 新版体温单 -->
+		<link href='distChild/static/css/app.css'  rel="stylesheet" type="text/css">
+
+		<title>体温单</title>
+	</head>
+
+	<body>
+		<div id="nav"></div>
+		<div class="wrapper container-fluid">
+			<!--左侧导航栏-->
+			<div class="wrapper-left">
+				<!--头部 搜索, tab, radio-->
+				<div class="header-top">
+					<div class="panel panel-default blue-margin-b-0">
+						<div class="panel-body">
+							<form class="form-inline">
+								<div class="form-group">
+									<div class="input-group">
+										<input type="text" id='userNameCard' class="form-control" placeholder="姓名/住院号">
+										<div id='btnSearch' class="input-group-addon">查询</div>
+									</div>
+								</div>
+							</form>
+						</div>
+						<div class="panel-body border-top-1px">
+							<div class="container-fluid">
+								<div id='divclick' class="row text-center tab-select">
+									<div class="col-lg-4 col-md-4 col-sm-4 blue-padded-0">全部</div>
+									<div class="col-lg-4 col-md-4 col-sm-4 blue-padded-0">转入</div>
+									<div class="col-lg-4 col-md-4 col-sm-4 blue-padded-0">转出</div>
+								</div>
+							</div>
+						</div>
+						<div class="panel-body border-top-1px">
+							<div class="form-inline text-center">
+								<label for="hospital">
+									<input type="radio" name="hispital" value="在院" checked />
+									<span>在院</span>
+								</label>
+								<label for="hospital" class="blue-margin-l-15">
+									<input type="radio" name="hispital" value="出院" />
+									<span>出院</span>
+								</label>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!--患者信息列表-->
+				<div class="header-content">
+					<ul class="sicker-list container-fluid">
+						<!-- <li class="active"><span class="sicker-bed">1床</span><span class="blue-margin-l-15 sicker-name">晴雯</span></li> -->
+					</ul>
+				</div>
+			</div>
+			<!--右侧内容区域-->
+			<div class="wrapper-right">
+
+			</div>
+		</div>
+	</body>
+	<script type="text/javascript" src="../../js/jquery.1.10.2.js"></script>
+	<script type="text/javascript" src="../../js/bootstrap.js"></script>
+	<script type="text/javascript" src="../../js/bootstrap-select.min.js"></script>
+	<script type="text/javascript" src="../../js/bootstrap-table.min.js"></script>
+	<script type="text/javascript" src="../../js/bootstrap-editable.min.js"></script>
+	<script type="text/javascript" src="../../js/bootstrap-table-editable.min.js"></script>
+	<script type="text/javascript" src="../../js/lib/drop.js"></script>
+	<script type="text/javascript" src="../../js/lib/modal.js"></script>
+	<script type="text/javascript" src="../../js/lib/alert.js"></script>
+	<script type="text/javascript" src="../../js/lib/pagination.js"></script>
+	<script type="text/javascript" src="../../js/lib/main.js"></script>
+	<script type="text/javascript" src="../../js/lib/host.js"></script>
+	<script type="text/javascript" src="../../js/lib/loading.js"></script>
+	<script type="text/javascript" src="../../js/lib/time.js"></script>
+	<script src="distChild/static/js/manifest.js"></script>
+	<script src="distChild/static/js/vendor.js"></script>
+    <script type="text/javascript" src="../../js/lib/patient-list.js"></script>
+	<script type="text/javascript">
+		var twdDateTime;
+		$main.nav({
+			nav: '体温单',
+			notice: {
+				link: '#'
+			},
+			branch: '../../images/logo.png',
+			el: '#nav'
+		});
+		//科室Id
+		var orgCode = $main.OrgIdOrgId().OrgCode
+		//全部的患者
+		var allPatient = [];
+		//一个患者
+		var onePatient;
+
+        $(function () {
+            $patientBar.init({
+                ele: '.patient-wrapper',
+                afterMounted: function () {
+                    //获取全部患者数据
+                    allPatient = $patientBar.allPatient;
+
+                    //获取存在缓存中的历史记录患者信息
+                    var historyIndex = localStorage.getItem('userIndex');
+                    //判断是否有历史记录患者信息,没有就默认加载第一条
+                    if (Number(historyIndex) > -1) {
+                        //全局患者对象赋值
+                        onePatient = allPatient[Number(historyIndex)];
+                        //列表定位到该患者
+                        $patientBar.chooseOne(Number(historyIndex));
+                        //渲染该患者的相关表单页面
+                        temperatureComponent();
+                    } else {
+                        onePatient = $patientBar.oneItem();
+                        temperatureComponent();
+                    }
+                },
+                onclickItem: function (item, ele) {
+                    onePatient = item;
+                    localStorage.setItem("onePatientCode", JSON.stringify(item));
+                    var thisIndex = $(ele).attr('data-index');
+                    localStorage.setItem("userIndex", thisIndex);
+                    temperatureComponent();
+                }
+            });
+            temperatureComponent();
+            $('#patientBox').height($(window).height() - 60 - 5 - 64 - 51 - 57)
+        });
+
+		//体温单
+		function temperatureComponent() {
+			$.get('./form-temperatureChild.html', {}, function(ret) {
+				$('.wrapper-right').html(ret);
+			});
+		}
+
+		/**
+		 * 数据字典获取值
+		 */
+		function getDicInfo(type) {
+			var dd = [];
+			dd.push({
+				value: '',
+				text: ''
+			})
+			$('#temperatureTabel').bootstrapTable('destroy');
+			//获取字典基础信息
+			$ajax.request({
+				host: $ajax.Dic_HOST,
+				type: 'get',
+				url: '/api/systemCodeController/getCodeListByType?type=' + type,
+				callback: function(ret) {
+					if (ret.Data.length > 0) {
+						var len = ret.Data
+						for (var i = 0; i < len.length; i++) {
+							dd.push({
+								value: len[i].Name,
+								text: len[i].Name
+							})
+						}
+						switch (type) {
+							case 'MeasureWay': //测温方式
+								window.localStorage.setItem('MeasureWay', JSON.stringify(dd));
+								break;
+							case 'Pain': //疼痛
+								window.localStorage.setItem('Pain', JSON.stringify(dd));
+								break;
+							case 'CoolType': //降温方式
+								window.localStorage.setItem('CoolType', JSON.stringify(dd));
+								break;
+							case 'UnmeasuredCause': //未测原因
+								window.localStorage.setItem('UnmeasuredCause', JSON.stringify(dd));
+								break;
+							default:
+								break;
+						}
+
+					}
+				}
+			});
+		}
+	</script>
+
+</html>

@@ -1,0 +1,122 @@
+<section class="frame-wrapper">
+	<table class="bootstrap-table" id="table"></table>
+</section>
+<script type="text/javascript">
+	var $table;
+	$(function() {
+		var patientCode = onePatient.PatientCode;
+		if (patientCode == undefined || patientCode == "" || patientCode == null) {
+			$alert.show({
+				type: "error",
+				text: '请选择患者！',
+				positions: "center",
+				duration: 300
+			});
+		}
+		//console.log(patientCode)
+		//return;
+
+		$ajax.request({
+			host: $ajax.DATA_HOST,
+			type: 'get',
+			url: '/PatientInfo/GetPatientInfoByCode?patientCode=' + patientCode,
+			callback: function(ret) {
+				$table = $('#table');
+				var data = ret.Data;
+				//console.log(data);
+				//return
+				$table.bootstrapTable({
+					data: data,
+					dataType: 'json',
+					theadClasses: '',
+					classes: 'table table-bordered',
+					pagination: false, //是否显示分页（*）
+					pageNumber: 1, //初始化加载第一页，默认第一页
+					pageSize: 10, //每页的记录行数（*）
+					pageList: [10, 30, 50, 100], //可供选择的每页的行数（*）
+					striped: true, //是否显示行间隔色
+					columns: [{
+							checkbox: true,
+						},
+						{
+							field: "Id",
+							title: "Id",
+							width: "40px",
+							visible: false
+						},
+						{
+							field: 'PatientCode',
+							title: '患者唯一标识',
+							width: "120px",
+							visible: false
+						},
+						{
+							field: 'PatientName',
+							title: '患者名称',
+							width: "160px",
+						},
+						{
+							field: 'Type',
+							title: '显示类型',
+							width: "160px",
+						},
+						{
+							field: 'HappenDate',
+							title: '发生时间',
+							width: "600px",
+						},
+						{
+							field: 'IsDel',
+							title: '是否显示',
+							//formatter: 'operationBtn',
+							width: "60px",
+							formatter: project_status
+							//events: rowOparation
+						}
+					],
+					formatNoMatches: function() { // 没有匹配的结果
+						return '没有匹配到任何记录！';
+					},
+					onLoadSuccess: function() {
+						initSwitch();
+					},
+				});
+			}
+		});
+
+		function project_status(value, row, index) {
+			var check = value == false ? 'checked' : '';
+			var isCheck = value == false ? 1 : 0
+			var result = "";
+			result += "<input type='checkbox' id='project_status'>";
+			//return "<div class='switch' id='mySwitch'><input type='checkbox'  id='project_status_switch' name='mycheck' " + check + "></div>";
+			return "<input type='checkbox' id='project_status_switch' name='mycheck' " + check + "><input class='typrNum' style='display:none' value="+isCheck+" />";
+		}
+
+		$(document).on('change','input[name=mycheck]',function () {
+			if ($(this).prop("checked")) {
+				$(this).siblings().val("1")
+			}else{
+				$(this).siblings().val("0")
+			}
+		})
+
+		function initSwitch() {
+			$('#project_status_switch').bootstrapSwitch({
+				onText: "启用", // 设置ON文本  
+				offText: "禁用", // 设置OFF文本  
+				onColor: "success", // 设置ON文本颜色(info/success/warning/danger/primary)  
+				offColor: "warning", // 设置OFF文本颜色 (info/success/warning/danger/primary)  
+				size: "small", // 设置控件大小,从小到大  (mini/small/normal/large)  
+				// 当开关状态改变时触发  
+				onSwitchChange: function(event, state) {
+					if (state == true) {
+						alert("ON");
+					} else {
+						alert("OFF");
+					}
+				}
+			})
+		}
+	});
+</script>

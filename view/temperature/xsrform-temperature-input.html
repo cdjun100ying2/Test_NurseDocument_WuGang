@@ -1,0 +1,565 @@
+<!--右侧头部标题-->
+<div class="panel panel-default header-top">
+	<div class="panel-body text-center blue-padded-t-15 blue-padded-b-15">
+		<div class="row">
+			<div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 text-left">
+				<div class="form-inline">
+					<div class="form-group">
+						<label for="exampleInputEmail1">日期</label>
+						<input type="text" id='temperatureDate' inputType="date" class="form-control" aria-describedby="basic-addon1"
+						 placeholder="请选择日期" input-date="">
+					</div>
+					<!-- <button class="btn btn-normal" onclick="btnSearch();">查询</button> -->
+					<button class="btn btn-default" onclick="addRow();">加测体温</button>
+					<button class="btn btn-default" onclick="addListRow();">加测列表数据</button>
+					<button class="btn btn-default" onclick="delTemperature()">删除体温数据</button>
+					<button class="btn btn-default" onclick="delList()">删除列表数据</button>
+					<!-- <button class="btn btn-default" onclick="addproModal();">新增项目</button> -->
+				</div>
+			</div>
+			<div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 text-right">
+				<button class="btn btn-default" onclick="javascript:temperatureComponent()">返回</button>
+				<button class="btn btn-normal" onclick="InputSave();">保存体温数据</button>
+				<button class="btn btn-normal" onclick="ListSave();">保存列表数据</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!--右侧内容区域-->
+<div class="header-content blue-margin-0">
+	<div class="panel panel-default mb100" style="width:100%; border-top:none;margin-bottom: 100px;">
+		<div class="panel-body" id="inputWrapper">
+
+		</div>
+	</div>
+</div>
+<style>
+	.mb100{
+		margin-bottom: 100px !important;
+	}
+	.bootstrap-table .fixed-table-container .fixed-table-body{
+		min-height:500px;
+	}
+</style>
+<script type="text/javascript" src="../../js/lib/calendar.js"></script>
+<script type="text/javascript">
+    var timeConfig = [];
+    var arrAll = []
+	var objAll = {}
+    var selectVal = {
+		Bath:[{
+			value:'BathNurse',
+			text:'护理'
+		},{
+			value:'BathingBath',
+			text:'水浴'
+		}],
+		UmbilicalCord:[{
+			value:'UmbilicalCordzc',
+			text:'正常'
+		},{
+			value:'UmbilicalCordcx',
+			text:'出血'
+		},{
+			value:'UmbilicalCordfy',
+			text:'发炎'
+		},{
+			value:'UmbilicalCordtl',
+			text:'脱落'
+		}],
+		Eye:[{
+			value:'Eyezc',
+			text:'正常'
+		},{
+			value:'Eyehz',
+			text:'红肿'
+		},{
+			value:'Eyefm',
+			text:'分泌'
+		}],
+		OralCavity:[{
+			value:'OralCavityzc',
+			text:'正常'
+		},{
+			value:'OralCavityhz',
+			text:'红肿'
+		},{
+			value:'OralCavitybd',
+			text:'白点'
+		}],
+		Nose:[{
+			value:'Nosezc',
+			text:'正常'
+		},{
+			value:'Nosebs',
+			text:'鼻塞'
+		}],
+		Skin:[{
+			value:'Skinzc',
+			text:'正常'  
+		},{
+			value:'Skingz',
+			text:'干燥'  
+		},{
+			value:'SkinErythema',
+			text:'红斑'  
+		},{
+			value:'Skinhd',
+			text:'黄疸'  
+		},{
+			value:'Skinnp',
+			text:'脓包'  
+		},{
+			value:'Skinhb',
+			text:'红臂'  
+		}],
+		Head:[{
+			value:'Headzc',
+			text:'正常'  
+		},{
+			value:'Headcl',
+			text:'产瘤'  
+		},{
+			value:'Headxz',
+			text:'血肿'  
+		}],
+		Shit:[{
+			value:'Shitzc',
+			text:'正常' 
+		},{
+			value:'Shitlb',
+			text:'绿便' 
+		}],
+		Urine:[{
+			value:'Urinezc',
+			text:'正常' 
+		},{
+			value:'Urinew',
+			text:'无' 
+		}]
+	}
+    let patientData = JSON.parse(localStorage.getItem("patientData"))
+    // if (patientData.OrgCode == "0221") {
+        temperatureTablexsr()
+    // } else {
+        // temperatureTable()
+    // }
+	// //体温单录入
+	// function temperatureTable() {
+	// 	$.get('./form-temperature-table.html', {}, function(ret) {
+	// 		// console.log(ret);
+	// 		$('#inputWrapper').html(ret);
+	// 	});
+	// }
+	//新生儿体温单录入
+	function temperatureTablexsr() {
+		$.get('./xsrform-temperature-table.html', {}, function(ret) {
+			// console.log(ret);
+			$('#inputWrapper').html(ret);
+		});
+	}
+
+	/**
+	 *体温单查询
+	 */
+	function btnSearch() {
+		var date = $('#temperatureDate').val();
+		twdDateTime = date;
+		getTodayInfo(date)
+	}
+	//日期选择回调
+	function calendarCallback(param) {
+		//console.log(timeSelect)
+		if (timeSelect == 1) {
+			btnSearch();
+			getPatientRecordTips();
+		}
+	}
+	/*
+	 *保存体温单
+	 */
+	function InputSave() {
+  
+		var inhospital = new Date(onePatient.InHospatilDate).format("yyyy-MM-dd HH:mm:ss");
+		setTimeout(function() {
+			// var data = $('#temperatureTabel').bootstrapTable('getData');
+			
+			var temperatureDate = $('#temperatureDate').val();
+			$('#temperatureDate').val(temperatureDate);
+            var screenData = [];
+
+			$(".TemperatureTable tr").each(function () {
+				var obj = {}
+				if ($(this).attr("class") != "firstRow") {
+					for (let i = 0; i < $(this).children().find("input[type=text]").length; i++) {
+						var key = $(this).children().find("input[type=text]").eq(i).attr("title")
+						var val = $(this).children().find("input[type=text]").eq(i).val()
+						obj[key] = val
+					}
+					for (let i = 0; i < $(this).children().find("input[type=time]").length; i++) {
+						var key = $(this).children().find("input[type=time]").eq(i).attr("title")
+						var val = $(this).children().find("input[type=time]").eq(i).val()
+						obj[key] = val
+					}
+					for (let i = 0; i < $(this).children().find("select").length; i++) {
+						var key = $(this).children().find("select").eq(i).attr("name")
+						var val = $(this).children().find("select").eq(i).val()
+						obj[key] = val
+					}
+					for (let i = 0; i < $(this).children().find("input[type=checkbox]").length; i++) {
+						var key = $(this).children().find("input[type=checkbox]").eq(i).attr("name")
+						var val = $(this).children().find("input[type=checkbox]").eq(i).prop("checked")
+						if (key != undefined) {
+							obj[key] = val
+						}
+					}
+					obj["CreateUserId"] = $main.getLocalData().UserCode;
+					obj["EditUserId"] = $main.getLocalData().UserName;
+					screenData.push(obj)
+				}
+			})
+			var isExceed = false
+			screenData.forEach(el => {
+				if (parseInt(el.Temperature) > 43) {
+					isExceed = true
+                }
+
+			})
+			if (isExceed) {
+				$alert.show({
+					type: "error",
+					text: "体温不能大于43",
+					positions: "center",
+					duration: 300
+				});
+				return
+			}
+			// return
+			var Model = {
+				PatientCode: onePatient.PatientCode,
+				TemperatureDate: temperatureDate,
+				PatrolInfoPass: screenData,
+				HisOrgId: orgCode
+            }
+
+			$ajax.request({
+				host: $ajax.DOC_HOST,
+				type: 'post',
+				url: '/api/PatrolInfo/BatchEntryChart',
+				data: Model,
+				callback: function(ret) {
+					$alert.show({
+						type: "success",
+						text: ret.Message,
+						positions: "center",
+						duration: 300
+					});
+					if (ret.Message == '操作成功！') {
+						// temperatureComponent()
+						// if (patientData.OrgCode == "0221") {
+                            temperatureTablexsr()
+                        // } else {
+                        //     temperatureTable()
+                        // }
+					}
+				}
+			});
+		}, 300);
+	}
+    	/*
+	 *保存体温单
+	 */
+	function ListSave() {
+		var inhospital = new Date(onePatient.InHospatilDate).format("yyyy-MM-dd HH:mm:ss");
+		setTimeout(function() {
+			var data = $('#temperatureTabelRecord').bootstrapTable('getData');
+			var tableData = []
+			$.each(data,function (i,item) {
+				var tableObj = {}
+				filterObjAll(arrAll)
+				$.each(item,function (key,val) {
+					if (key != 0) {
+						tableObj = filterAllArr(key,val,item)
+						tableObj["PatientCode"] = onePatient.PatientCode
+						tableObj["OrgCode"] = orgCode
+						tableObj["Temperature"] = null
+					}
+				})
+				if (item.id == "") {
+					tableObj["id"] = "00000000-0000-0000-0000-000000000000"
+				}else{
+					tableObj["id"] = item.Id
+				}
+				
+				tableObj["Age"] = item.Age
+				tableObj["Notes"] = item.Notes
+				tableObj["RecordTime"] = item.RecordTime
+				tableObj["CreateUserId"] = item.CreateUserId
+				tableObj["Weight"] = item.Weight
+				tableData.push(tableObj)
+			})
+			var temperatureDate = $('#temperatureDate').val();
+			if (temperatureDate == '') {
+				$alert.show({
+					type: "error",
+					text: "请选择时间！",
+					positions: "center",
+					duration: 1000
+				});
+				return;
+			}
+			if (tableData.length < 1) {
+				$alert.show({
+					type: "error",
+					text: "请选择需要保存的数据！",
+					positions: "center",
+					duration: 1000
+				});
+				return;
+			}
+			$('#temperatureDate').val(temperatureDate);
+			$.each(tableData,function (i,item) {
+				item['RecordTime'] = temperatureDate +'T00:00:00'
+				$.each(item,function (k,v) {
+					if (item[k] == undefined) {
+						item[k] = ""
+					}
+				})
+			})
+
+			console.log(tableData);
+			// return
+			
+			$ajax.request({
+				host: $ajax.DOC_HOST,
+				type: 'post',
+				url: '/api/PatrolInfoInNewborn/MaintainPatrolInfoInNewborn',
+				data: tableData,
+				callback: function(ret) {
+					$alert.show({
+						type: "success",
+						text: ret.Message,
+						positions: "center",
+						duration: 300
+					});
+					// if (patientData.OrgCode == "0221") {
+						temperatureTablexsr()
+					// } else {
+					// 	temperatureTable()
+					// }
+				}
+			});
+		}, 300);
+	}
+    setAllArr()
+    function setAllArr() {
+        var allArr = []
+        
+        $.each(selectVal,function (i,item) {
+            $.each(item,function (a,aitem) {
+                allArr.push(aitem)
+            })
+        })
+        arrAll = allArr
+    }
+
+    function filterAllArr(dataKey,dataVal,tableArr) {
+		var arr = []
+		$.each(tableArr,function (index,iItem) {
+			$.each(arrAll,function (i,item) {
+				if (item.value.indexOf(dataKey) != -1) {
+					if (dataVal == item.text) {
+						objAll[item.value] = item.text
+					}else{
+						objAll[item.value] = ""
+					}
+				}
+			})
+		})
+        
+		objAll["Age"] = tableArr.Age
+		objAll["Notes"] = tableArr.Notes
+		objAll["RecordTime"] = tableArr.RecordTime
+		objAll["CreateUserId"] = tableArr.CreateUserId
+		
+        return objAll
+    }
+    // filterObjAll(arrAll)
+	function filterObjAll(arr) {
+		var obj = {}
+		
+		$.each(arrAll,function (i,item) {
+			obj[item.value] = ""
+		})
+		objAll = obj
+	}
+
+    /**
+	 * 删除体温单的数据
+	 * */
+	function delTemperature() {
+		var timeFrameList = []
+		var temperatureDate = $('#temperatureDate').val();
+		if (temperatureDate == '') {
+			$alert.show({
+				type: "error",
+				text: "请选择时间！",
+				positions: "center",
+				duration: 300
+			});
+			return;
+		}
+		$(".TemperatureTable tr").each(function () {
+				if ($(this).attr("class") != "firstRow") {
+					var checked = $(this).children().find("input[type=checkbox]").prop("checked")
+					if (checked) {
+						var val = $(this).children().find("input[title=TimeFrame]").val()
+						timeFrameList.push(val)
+					}
+				}
+			})
+		var Model = {
+			PatientCode: onePatient.PatientCode,
+			TemperatureDate: temperatureDate,
+			TimeFrameList: timeFrameList
+		}
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'post',
+			url: '/api/PatrolInfo/DeletePatrol',
+			data: Model,
+			callback: function(ret) {
+				$alert.show({
+					type: "success",
+					text: ret.Message,
+					positions: "center",
+					duration: 300
+				});
+				if (ret.Message == '操作成功！') {
+					// temperatureComponent()
+					// if (patientData.OrgCode == "0221") {
+                        temperatureTablexsr()
+                    // } else {
+                    //     temperatureTable()
+                    // }
+				}
+			}
+		});
+	}
+
+	function delList() {
+		var data = $('#temperatureTabelRecord').bootstrapTable('getSelections');
+		var Model = []
+
+		if (data.length < 1) {
+			$alert.show({
+				type: "error",
+				text: "请选择需要删除的数据！",
+				positions: "center",
+				duration: 300
+			});
+			return;
+		}
+		
+		$.each(data,function (i,item) {
+			Model.push(item.Id)
+		})
+		console.log(data);
+		
+		// return
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'post',
+			url: '/api/PatrolInfoInNewborn/DeletePatrolInfoInNewborn',
+			data: Model,
+			callback: function(ret) {
+				$alert.show({
+					type: "success",
+					text: ret.Message,
+					positions: "center",
+					duration: 300
+				});
+				if (ret.Message == '操作成功！') {
+					// if (patientData.OrgCode == "0221") {
+                        temperatureTablexsr()
+                    // } else {
+                    //     temperatureTable()
+                    // }
+				}
+			}
+		});
+		
+	}
+
+	//新增项目
+	function addproModal() {
+		var html = '<div class="form-group blue-margin-l-10">' +
+			'<label for="exampleInputEmail1">项目</label>' +
+			'<select class="selectpicker blue-margin-l-15" title="请选择体征">' +
+			'<option value="新增项目01">新增项目01</option>' +
+			'<option value="新增项目02">新增项目02</option>' +
+			'<option value="新增项目03">新增项目03</option>' +
+			'</select>' +
+			'</div>';
+		$modal.init({
+			type: 'normal',
+			session: 'text',
+			title: '新增项目',
+			content: html,
+			hideBtn: false,
+		}, function(ret) {
+			if (ret.type === 'comfirm') {
+				// do something
+				var data = $('.selectpicker').val();
+				addpro(data);
+			}
+		});
+		setTimeout(function() {
+			//刷新select组件
+			$('.selectpicker').selectpicker('refresh');
+		}, 200);
+	}
+
+	function addpro(data) {
+		$bsTable.addPro(data, 'test');
+	}
+	/*
+	 *体温单录入新增行
+	 * */
+	function addRow() {
+		var date = new Date();
+		var hour = date.getHours();
+		var minutes = date.getMinutes();
+		if (hour < 10) {
+			hour = "0" + hour;
+		}
+		if (minutes < 10) {
+			minutes = "0" + minutes;
+		}
+		var d = hour + ":" + minutes;
+		$(".TemperatureTable tbody").append('<tr> <td width="100" valign="top"> <input type="checkbox" style="width: 20px;height:20px" /> </td><td width="100" valign="top" hidden><input type="text" title="Id" placeholder="" orgdesc="id" value="00000000-0000-0000-0000-000000000000" leipiplugins="text" ref="text" orghide="0" isrequired="0" orgalign="left" orgwidth="100" orgheight="23" orgtype="text" style="text-align: left; width: 100px; height: 23px;"/></td><td width="100" valign="top"><input type="time" title="TimeFrame" placeholder="" orgdesc="时间" value="'+d+'" leipiplugins="text" ref="text" orghide="0" isrequired="0" orgalign="left" orgwidth="100" orgheight="23" orgtype="text" style="text-align: left; width: 75px; height: 23px;"/></td><td width="100" valign="top"><input type="text" title="Temperature" placeholder="" orgdesc="体温" value="" leipiplugins="text" ref="text" orghide="0" isrequired="0" orgalign="left" orgwidth="100" orgheight="23" orgtype="text" style="text-align: center; width: 100px; height: 23px;"/></td><td width="200" valign="top"><select name="CoolType" id=""><option value=""></option><option value="冰帽">冰帽</option><option value="温水擦浴">温水擦浴</option><option value="乙醇擦浴">乙醇擦浴</option><option value="药物降温">药物降温</option><option value="冰毯">冰毯</option><option value="冰枕">冰枕</option><option value="冰敷">冰敷</option></select></td><td width="200" valign="top"><select name="MeasureWay" id=""><option value=""></option><option value="腋温">腋温</option><option value="额温">额温</option><option value="耳温">耳温</option><option value="口温">口温</option><option value="肛温">肛温</option></select></td><td width="200" valign="top"><input type="checkbox" style="width: 20px;height:20px" name="IsSuddenFever" /></td><td width="200" valign="top"><select name="UnmeasuredCause" id=""><option value=""></option><option value="外出">外出</option><option value="拒测">拒测</option><option value="抱回">抱回</option></select></td></tr>')
+		
+	}
+	
+	function addListRow() {
+		var date = new Date();
+		var hour = date.getHours();
+		var minutes = date.getMinutes();
+		if (hour < 10) {
+			hour = "0" + hour;
+		}
+		if (minutes < 10) {
+			minutes = "0" + minutes;
+		}
+		var d = hour + ":" + minutes;
+		$('#temperatureTabelRecord').bootstrapTable('insertRow', {
+			index: $tableEdit.options.data.length,
+			row: {
+				Age: d,
+				RecordTime: $('#temperatureDate').val(),
+				CreateUserId :$main.getLocalData().UserName
+			}
+		})
+	}
+
+</script>

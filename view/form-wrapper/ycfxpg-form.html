@@ -1,0 +1,115 @@
+<!--表单头部-->
+<div class="panel panel-default form-header">
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-lg-9 col-md-9 col-sm-9 text-left">
+                <form class="form-inline">
+                    <div class="form-group">
+                        <label for="exampleInputEmail1">开始</label>
+                        <input type="text" class="form-control" placeholder="请选择日期">
+                    </div> 
+                    <div class="form-group">
+                        <label for="exampleInputEmail1">结束</label>
+                        <input type="text" class="form-control" placeholder="请选择日期">
+                    </div>
+                    <button class="btn btn-normal blue-margin-r-15">查询</button>
+                    <button class="btn btn-default">删除</button>
+                    <button class="btn btn-default">新增</button>
+                </form>
+            </div>
+            <div class="col-lg-3 col-md-3 col-sm-3 text-right">
+                <button class="btn btn-default">打印</button>
+                <button class="btn btn-normal">保存</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--表单内容区域-->
+<div class="form-content panel panel-default" style="border-top:none;">
+    <button class="btn btn-default" onclick="prevMeasures()">预防措施</button>
+    <button class="btn btn-default" onclick="help()">帮助</button>
+    <button class="btn btn-default" onclick="pressureSore()">压疮评估</button>
+    <p>1</p>
+    <p>1</p>
+    <p>1</p>
+    <p>1</p>
+    <p>1</p>
+    <p>1</p>
+    <p>1</p>
+    <p>1</p>
+    <p>1</p>
+    <p>1</p>
+    <p>1</p>
+    <p>1</p>
+    <p>1</p>
+    <p>1</p>
+    <p>1</p>
+    <p>1</p>
+    <p>1</p>
+    <p>1</p>
+    <p>1</p>
+    <p>1</p>
+    <p>1</p>
+    <p>1</p>
+    <p>1</p>
+    <p>1</p>
+    <p>1</p>
+    <p>1</p>
+    <p>1</p>
+    <p>1</p>
+    <p>1</p>
+    <p>1</p>
+</div>
+<script type="text/javascript">
+    //预防措施
+    function prevMeasures(){
+        $.get('./modal-prev-measure.html',{},function(result){
+            $modal.init({
+                type: 'normal',            
+                session: 'text',            
+                title: '病情观察及措施',            
+                content: result,
+                hideBtn: false,
+            },function(ret){
+                //console.log(ret);
+                if(ret.type === 'comfirm'){
+                    // do something
+                }
+            });
+        });
+    }
+    //帮助
+    function help(){
+        $.get('./modal-help.html',{},function(result){
+            $modal.init({
+                type: 'normal',            
+                session: 'text',            
+                title: '帮助',            
+                content: result,
+                hideBtn: true,
+            },function(ret){
+                console.log(ret);
+                if(ret.type === 'comfirm'){
+                    // do something
+                }
+            });
+        });
+    }
+    //压疮评估
+    function pressureSore(){
+        $.get('./modal-pressure-sore.html',{},function(result){
+            $modal.init({
+                type: 'normal',            
+                session: 'text',            
+                title: '压疮评估',            
+                content: result,
+                hideBtn: false,
+            },function(ret){
+                console.log(ret);
+                if(ret.type === 'comfirm'){
+                    // do something
+                }
+            });
+        });
+    }
+</script>

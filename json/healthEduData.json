@@ -1,0 +1,155 @@
+{
+    "basicInfo": {
+        "fields": [
+            {
+                "label": "宣教时间",
+                "type": "datetime",
+                "name": "xjShiJian",
+                "default": "now"
+            },
+            {
+                "label": "宣教方式",
+                "type": "checkbox",
+                "name": "xjFangShi",
+                "options": [ "讲解", "书面", "示范" ],
+                "default": [ "讲解" ]
+            },
+            {
+                "label": "宣教对象",
+                "type": "checkbox",
+                "name": "xjDuiXiang",
+                "options": [ "患者", "家属" ],
+                "default": [ "患者" ]
+            },
+            {
+                "label": "宣教评价",
+                "type": "checkbox",
+                "name": "xjPingJia",
+                "options": [ "掌握", "知晓", "不能" ],
+                "default": [ "掌握" ]
+            },
+            {
+                "label": "入院宣教其他内容",
+                "type": "text",
+                "name": "OtherNote1",
+                "default": "",
+                "bindToTitle": "其他：$$$$$$"
+            },
+            {
+                "label": "疾病知识指导内容",
+                "type": "text",
+                "name": "DiseaseNote1",
+                "default": "",
+                "bindToTitle": "$$$$$$疾病知识指导"
+            },
+            {
+                "label": "疾病康复知识指导内容",
+                "type": "text",
+                "name": "DiseaseNote2",
+                "default": "",
+                "bindToTitle": "$$$$$$疾病康复知识指导"
+            },
+            {
+                "label": "特殊检查注意事项指导内容",
+                "type": "text",
+                "name": "DiseaseNote3",
+                "default": "",
+                "bindToTitle": "$$$$$$特殊检查注意事项指导"
+            },
+            {
+                "label": "术前准备知识内容",
+                "type": "text",
+                "name": "PreOpNote",
+                "default": "",
+                "bindToTitle": "介绍$$$$$$手术术前准备知识（饮食、术前皮肤准备、术前辅助检查、术前休息等）"
+            }
+        ],
+        "fieldMapping": {
+            "xjShiJian": "date",
+            "xjFangShi": "FangShi",
+            "xjDuiXiang": "DuiXiang",
+            "xjPingJia": "PingJia"
+        }
+    },
+    "projectTree": [
+        {
+            "title": "所有健康宣教",
+            "checked": false,
+            "spread": true,
+            "children": [
+                {
+                    "title": "入院宣教",
+                    "spread": true,
+                    "children": [
+                        { "title": "入院宣教、入院须知" },
+                        { "title": "住院环境、科室主任、科室护士长、主管医生" },
+                        { "title": "血标本、大小便标本等采集方法" },
+                        { "title": "戒烟知识指导" },
+                        { "title": "其他：$$$$$$" }
+                    ]
+                },
+                {
+                    "title": "疾病知识",
+                    "spread": true,
+                    "children": [
+                        { "title": "$$$$$$疾病知识指导" },
+                        { "title": "$$$$$$疾病康复知识指导" },
+                        { "title": "$$$$$$特殊检查注意事项指导" }
+                    ]
+                },
+                {
+                    "title": "安全指导",
+                    "spread": true,
+                    "children": [
+                        { "title": "介绍呼叫器使用" },
+                        { "title": "压力性损伤预防措施指导" },
+                        { "title": "跌倒/坠床预防措施指导" },
+                        { "title": "静脉血栓预防措施指导" },
+                        { "title": "导管脱落预防措施指导" },
+                        { "title": "约束带使用指导" }
+                    ]
+                },
+                {
+                    "title": "术前术后知识指导",
+                    "spread": true,
+                    "children": [
+                        { "title": "介绍$$$$$$手术术前准备知识（饮食、术前皮肤准备、术前辅助检查、术前休息等）" },
+                        { "title": "指导患者进行术前适应性训练：深呼吸、排痰、有效咳嗽、床上大小便等" },
+                        { "title": "指导术后注意事项（体位管理、口腔护理、早期活动等）" },
+                        { "title": "指导术后功能锻炼方式、目的、注意事项" }
+                    ]
+                },
+                {
+                    "title": "饮食",
+                    "spread": true,
+                    "children": [
+                        { "title": "疾病饮食的种类、目的" },
+                        { "title": "疾病饮食的注意事项" }
+                    ]
+                },
+                {
+                    "title": "药物与治疗",
+                    "spread": true,
+                    "children": [
+                        { "title": "介绍主要治疗药物的名称、作用、副作用、注意事项" },
+                        { "title": "介绍治疗的目的、注意事项" }
+                    ]
+                },
+                {
+                    "title": "出院指导",
+                    "spread": true,
+                    "children": [
+                        { "title": "出院后饮食、休息指导" },
+                        { "title": "出院后活动指导" },
+                        { "title": "出院后生活、工作注意事项" },
+                        { "title": "出院后药物指导" },
+                        { "title": "出院后康复、功能锻炼指导" },
+                        { "title": "出院后随访指导" }
+                    ]
+                }
+            ]
+        }
+    ],
+    "contentFieldName": "inXuanJiaoContent",
+    "contentFieldTitle": "宣教内容"
+}

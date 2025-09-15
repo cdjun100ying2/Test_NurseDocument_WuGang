@@ -1,0 +1,103 @@
+<section class="frame-wrapper">
+	<form id="orgObjform" action="" method="post">
+		<input id='HisOrgId' name='HisOrgId' value='' type="hidden" />
+		<input id='ObjectId' name='ObjectId' value='' type="hidden" />
+		<div class="form-item">
+			<div class="form-name" style="width:100px;">代码</div>
+			<div class="form-value">
+				<input type="text" id="Code" name="Code" class="form-control" placeholder="代码" readonly="readonly">
+			</div>
+		</div>
+		<div class="form-item">
+			<div class="form-name" style="width:100px;">护理项名称</div>
+			<div class="form-value">
+				<input type="text" class="form-control" id="Name" name='Name' placeholder="护理项名称" readonly="readonly">
+			</div>
+		</div>
+		<div class="form-item">
+			<div class="form-name" style="width:100px;">类别</div>
+			<div class="form-value">
+				<select id="ShowType" class="form-control" title="类别" disabled="disabled">
+					<option value="0">文本框</option>0：文本框；1：下拉框;2 ：复选框;3:双击弹出
+					<option value="1">下拉框</option>
+					<option value="2">复选框</option>
+					<option value="3">双击弹出框</option>
+				</select>
+				<!-- <input id="ShowType" name="ShowType" class="form-control" placeholder="类别" readonly="readonly" /> -->
+			</div>
+		</div>
+		<div class="form-item">
+			<div class="form-name" style="width:100px;">组名</div>
+			<div class="form-value">
+				<input name="Notes" id="Notes" class="form-control" placeholder="组名" />
+			</div>
+		</div>
+		<div class="form-item">
+			<div class="form-name" style="width:100px;">护理项类型</div>
+			<div class="form-value">
+				<select id="Type" class="form-control" title="护理项类型" disabled="disabled">
+					<option value="0">生命体征</option>
+					<option value="1">出入量</option>
+					<option value="10">其它</option>
+				</select>
+			</div>
+		</div>
+		<div class="form-item " id="groupCodeInfo">
+			<div class="form-name" style="width:100px;">分组编号</div>
+			<div class="form-value">
+				<input id="GroupCode" name="GroupCode" class="form-control" placeholder="分组编号"  disabled="disabled" />
+			</div>
+		</div>
+		<div class="form-item " id='groupNameInfo'>
+			<div class="form-name" style="width:100px;">分组名称</div>
+			<div class="form-value">
+				<input name="GroupName" id="GroupName" class="form-control" placeholder="分组名称"  disabled="disabled" />
+			</div>
+		</div>
+		<div class="form-item">
+			<div class="form-name" style="width:100px;">排序编号</div>
+			<div class="form-value">
+				<input name="Sort" id="Sort" class="form-control" placeholder="排序编号" />
+			</div>
+		</div>
+	</form>
+</section>
+<script type="text/javascript">
+	function getOrgObj() {
+		if (code != undefined && code != '') {
+			//根据code科室护理项
+			$ajax.request({
+				host: $ajax.DOC_HOST,
+				type: 'get',
+				url: '/api/DepartmentNurseObject/GetDataByCode?orgId=' + $main.OrgIdOrgId().OrgCode + '&code=' + code,
+				callback: function(ret) {
+					if (ret.Data != null) {
+						if (ret.Data.Type != 1) {
+							$('#groupNameInfo').hide()
+							$('#groupCodeInfo').hide()
+						} else {
+							$('#groupNameInfo').show()
+							$('#groupCodeInfo').show()
+						}
+						$('#HisOrgId').val(ret.Data.HisOrgId);
+						$('#ObjectId').val(ret.Data.ObjectId);
+						$('#Code').val(ret.Data.Code);
+						$('#Name').val(ret.Data.Name);
+						$('#ShowType').val(ret.Data.ShowType);
+						$('#Notes').val(ret.Data.Notes);
+						$('#Type').val(ret.Data.Type);
+						$('#Sort').val(ret.Data.Sort);
+						$('#GroupName').val(ret.Data.GroupName);
+						$('#GroupCode').val(ret.Data.GroupCode);
+					}
+				}
+			});
+		}
+	}
+
+	$(function() {
+		getOrgObj()
+		$('#cate').selectpicker('refresh');
+		$('#type').selectpicker('refresh');
+	});
+</script>

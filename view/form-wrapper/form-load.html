@@ -1,0 +1,146 @@
+<div id="form-loadHtml">
+	
+</div>
+<script>
+	//获取url后面的参数
+	var code = location.href.split("?")[1]
+	$ajax.request({
+		host: $ajax.DOC_HOST,
+		type: 'get',
+		url: '/api/FormTemplate/GetDataByTemplateName?TemplateCode=' + code,
+		callback: function(ret) {
+			sessionStorage.setItem("formInfo", JSON.stringify(ret.Data))
+			if (ret.Status == 1) {
+				$(".FormTitle").html(ret.Data.TemplateName)
+				var html = ret.Data.Template.replace(/{\|-/g, ' ')
+				html = html.replace(/-\|}/g, ' ')
+				$("#form-loadHtml").html(sessionStorage.getItem("html"))
+				$("input[type=checkbox]").each(function() {
+					var check = $(this).is(':checked')
+					if (check) {
+						$(this).prop("checked", false)
+					}
+				})
+				$("input[title=date]").attr("type", "datetime-local")
+				$("input[title=Date]").attr("type", "datetime-local")
+				$("input[title=Name]").val(JSON.parse(sessionStorage.getItem("info")).PatientName)
+				var sexValue
+				switch (JSON.parse(sessionStorage.getItem("info")).Sex) {
+					case 0:
+						sexValue = '未知'
+						break;
+					case 1:
+						sexValue = '男'
+						break;
+					case 2:
+						sexValue = '女'
+						break;
+					default:
+						break;
+				}
+	
+				$("input[title=Sex]").val(sexValue)
+				$("input[title=Age]").val(JSON.parse(sessionStorage.getItem("info")).Age)
+				$("input[title=InpatientNo]").val(JSON.parse(sessionStorage.getItem("info")).InpatientNo)
+				$("input[title=InterOrgName]").val(JSON.parse(sessionStorage.getItem("info")).OrgName)
+				$("input[title=DiagnoseVerdict]").val(JSON.parse(sessionStorage.getItem("info")).Diagenose)
+	
+				$('body').on('click', '.toggle', function() {
+					$(".extractHtml").empty()
+					var TemplateCode = $(this).attr("data-target")
+					var title = $(this).html()
+					//获取html
+					$ajax.request({
+						host: $ajax.DOC_HOST,
+						type: 'get',
+						url: '/api/FormTemplate/GetDataByTemplateName?TemplateCode=' + TemplateCode.split("#")[1],
+						callback: function(ret) {
+							if (ret.Status == 1) {
+								if (ret.Status == 1) {
+									var html = ret.Data.Template
+									$(".extractHtml").append(html)
+									var list = []
+									var indexLen = 0; //重第几个元素开始
+									var RadioName = "Radio"
+									var readIndex = 0
+									$("*[header]").each(function() {
+										var index = $(this).attr("colspan")
+										readIndex = parseInt($(this).attr("colspan")) + parseInt(readIndex)
+										var check = []
+										for (var i = 0; i < index; i++) {
+											check.push({
+												title: $(".firstRow_1 td").eq(indexLen).html(),
+												number: $(".firstRow_1 td").eq(indexLen).attr("score"),
+												row: "col-xs-6"
+											})
+											indexLen++
+										}
+										list.push({
+											title: $(this).html(),
+											name: RadioName + readIndex,
+											row: "col-xs-9",
+											type: "radio",
+											list: check
+										})
+									})
+	
+									var ycData = {
+										title: title,
+										id: TemplateCode.split("#")[1],
+										list: list
+									}
+									var dataJson = []
+									dataJson.push(ycData)
+									var tpl = doT.template($("#ycpg").html())
+									$("#dialogModel").append(tpl(dataJson))
+								}
+							}
+						}
+					});
+				})
+	
+	
+				var width = $("table").width()
+				$("#middle>p").css("width", width)
+				$("#middle").css("width", width)
+				$("#form-loadHtml").css("width", width)
+				$("#autograph").attr("readonly", "readonly")
+				if ($("#autograph").val() != "") {
+	
+				} else {
+					$("#autograph").val($main.getLocalData().UserName)
+				}
+				for (var i = 0; i < $("input[title=Date]").length; i++) {
+					if ($("input[title=Date]").eq(i).val() == "") {
+						var time = new Date().Format("yyyy-MM-dd HH:mm")
+						$("#Date").val(time.split(" ")[0] + "T" + time.split(" ")[1])
+					}
+				}
+				for (var i = 0; i < $("input[title=date]").length; i++) {
+					if ($("input[title=date]").eq(i).val() == "") {
+						var time = new Date().Format("yyyy-MM-dd HH:mm")
+						$("#date").val(time.split(" ")[0] + "T" + time.split(" ")[1])
+					}
+				}
+				//var time = new Date().Format("yyyy-MM-dd HH:mm")
+				//$("#date").val(time.split(" ")[0] + "T" + time.split(" ")[1])
+				//$("#Date").val(time.split(" ")[0] + "T" + time.split(" ")[1])
+				var formName = location.href.split('?')[0].split("/")[5]
+	
+				if (formName == "AdmissionAssessment") {
+	
+				} else {
+					$("#score").attr("readonly", "readonly")
+				}
+				$("td[isgou=GOU] input").css("border", "0")
+				// $("#form-loadHtml").on("click", "td[isgou=GOU]", function() {
+				// 	if ($(this).children().val() == "√") {
+				// 		$(this).children().val("")
+				// 	} else {
+				// 		$(this).children().val("√")
+				// 	}
+				// })
+			}
+		}
+	});
+</script>

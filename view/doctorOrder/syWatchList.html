@@ -1,0 +1,300 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>护理巡视</title>
+    <meta HTTP-EQUIV="pragma" content="no-cache">
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap.css" />
+    <link rel="stylesheet" type="text/css" href="../../css/iconfont.css" />
+    <link rel="stylesheet" type="text/css" href="../../css/main.css" />
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap-table.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap-editable.css" />
+    <link rel="stylesheet" type="text/css" href="../../css/doctorOrderFrom.css" />
+    <link href="../../css/bootstrap-table.min.css" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap-datetimepicker.min.css" />
+    <script type="text/javascript" src="../../js/lib/drop.js"></script>
+</head>
+<body>
+    <div class="con">
+        <div class="con-header">
+            <form class="form-inline">
+                <div class="form-group">
+                    <label for="startDate">开始时间</label>
+                    <input id="startDate" type="text" inputType="date" class="form-control" aria-describedby="basic-addon1"
+                           placeholder="请选择日期" style="" input-date="" />
+                </div>
+                <div class="form-group">
+                    <label for="endDate">结束时间</label>
+                    <input id="endDate" type="text" inputType="date" class="form-control" aria-describedby="basic-addon1" placeholder="请选择日期"
+                           input-date="" />
+                </div>
+                <button type="button" class="btn btn-primary" onclick="myFunc.QueryData()">
+                    查询
+                </button>
+                <div class="form-group" style="float: right;">
+                    <a href="javascript:void(0)" onclick="myFunc.ResetQuery()" class="btn btn-default">重置</a>
+                    <!-- <button type="button" class="btn btn-primary" onclick="printNurse(0)">打印</button>
+                    <button type="button" class="btn btn-default" onclick="printNurse(1)">打印预览</button> -->
+                </div>
+            </form>
+        </div>
+        <div class="con-body">
+            <table class="table" id="syWatchTable"></table>
+        </div>
+    </div>
+</body>
+</html>
+<script type="text/javascript" src="../../js/lib/calendar.js"></script>
+<script type="text/javascript" src="../../js/lib/dateAlert.js"></script>
+<script type="text/javascript" src="../../js/lib/bootstrap-table-resizeble.js"></script>
+<script type="text/javascript" src="../../js/form/LodopFuncs.js"></script>
+<script type="text/javascript">
+    var orderType = -1;
+    var approach = "";
+    $table = $("#syWatchTable");
+    var typeselect, cycletype;
+    var myFunc = {
+        init: function () {
+            var height = $(document).height();
+            var storageBeginDate = sessionStorage.getItem("syWatchBeginDate")
+            var storageEndDate = sessionStorage.getItem("syWatchEndDate");
+
+            console.log(storageBeginDate, storageEndDate);
+            if (storageBeginDate != null && storageBeginDate != '1970-01-01')
+                $("#startDate").val(new Date(storageBeginDate).format('yyyy-MM-dd'));
+            else
+                $("#startDate").val(new Date().format('yyyy-MM-dd'));
+
+            if (!storageEndDate != null && storageEndDate != '1970-01-01')
+                $("#endDate").val(new Date(storageEndDate).format('yyyy-MM-dd'));
+            else
+                $("#endDate").val(new Date().format('yyyy-MM-dd'));
+            //         var date = new Date().format('yyyy-MM-dd');
+            //$("#startDate").val(date);
+            //$("#endDate").val(date);
+            $table.bootstrapTable("destroy");
+            $table.bootstrapTable({
+                columns: [
+                    [
+                        {
+                            field: "PatrolDate",
+                            title: "巡视时间",
+                            width: "80px",
+                            align: "center",
+                            formatter: function (value, row, index) {
+                                return new Date(value).format('yyyy-MM-dd hh:mm:ss');
+                            }
+                        },
+                        {
+                            field: "Status",
+                            title: "输液状态",
+                            width: "80px",
+                            align: "center",
+                            formatter: function (value, row, index) {
+                                switch (value) {
+                                    case 0:
+                                        return "开始";
+                                        break;
+                                    case 1:
+                                        return "执行中";
+                                        break;
+                                    case 2:
+                                        return "结束";
+                                        break;
+                                }
+                            }
+                        },
+                        {
+                            field: "DropSpeedStatus",
+                            title: "滴速状态",
+                            width: "80px",
+                            align: "center",
+                            formatter: function (value, row, index) {
+                                switch (value) {
+                                    case 0:
+                                        return "正常";
+                                        break;
+                                    case 1:
+                                        return "暂停";
+                                        break;
+                                }
+                            }
+                        },
+                        {
+                            field: "DropSpeedValue",
+                            title: "滴速值",
+                            width: "80px",
+                            align: "center",
+                            formatter: function (value, row, index) {
+                                var unit = "";
+                                switch (row.DropSpeedUnit) {
+                                    case "0":
+                                        unit = "ml/h";
+                                        break;
+                                    case "1":
+                                        unit = "滴/分"
+                                        break;
+                                }
+                                if (row.DropSpeedValue != null && row.DropSpeedValue != "")
+                                    return row.DropSpeedValue + "(" + unit + ")";
+                            }
+                        },
+                        {
+                            field: "UserName",
+                            title: "巡视人",
+                            width: "80px",
+                            align: "center"
+                        },
+                        {
+                            field: "PatrolExplain",
+                            title: "医嘱详情",
+                            width: "350px",
+                            align: "center"
+                        }
+                    ]
+                ],
+                striped: true, //是否显示行间隔色
+                cache: false, //是否使用缓存，默认为true，所以一般情况下需要设置一下这个属性（*）
+                pagination: false, //是否显示分页（*）
+                sortable: false, //是否启用排序
+                sortOrder: "asc", //排序方式
+                sidePagination: "client", //分页方式：client客户端分页，server服务端分页（*）
+                pageNumber: 1, //初始化加载第一页，默认第一页
+                pageSize: 10, //每页的记录行数（*）
+                pageList: [10, 25, 50, 100], //可供选择的每页的行数（*）
+                search: false, //是否显示表格搜索，此搜索是客户端搜索，不会进服务端，所以，个人感觉意义不大
+                strictSearch: true,
+                showColumns: false, //是否显示所有的列
+                showRefresh: false, //是否显示刷新按钮
+                minimumCountColumns: 2, //最少允许的列数
+                clickToSelect: true, //是否启用点击选中行
+                // height: height - 61, //行高，如果没有设置height属性，表格自动根据记录条数觉得表格高度
+                uniqueId: "Id", //每一行的唯一标识，一般为主键列
+                showToggle: false, //是否显示详细视图和列表视图的切换按钮
+                cardView: false, //是否显示详细视图
+                detailView: false, //是否显示父子表
+                // 点击一行事件
+                onClickRow: function (row, element, field) { },
+                onCheck: function (row, element) { },
+                onUnCheck: function (row, element) { },
+                onDblClickRow: function (row, element, field) { },
+                onLoadSuccess: function (aa, bb, cc) { }
+            });
+        },
+        ResetQuery: function () { //重置
+            //时间
+            var date = new Date().format('yyyy-MM-dd');
+            $("#startDate").val(date);
+            $("#endDate").val(date);
+            myFunc.QueryData();
+        },
+        QueryData: function () {
+            //console.log(onePatient)
+            //if (!onePatient || !onePatient.PatientCode) {
+            //	$alert.show({
+            //		type: "error",
+            //		text: "请选择患者！",
+            //		positions: "center",
+            //		duration: 300
+            //	});
+            //	return;
+            //         }
+            var beginDate = $("#startDate").val();
+            var endDate = $("#endDate").val();
+            sessionStorage.setItem("syWatchBeginDate", beginDate);
+            sessionStorage.setItem("syWatchEndDate", endDate);
+            if (beginDate === '' || beginDate === null || beginDate === undefined || endDate === '' || endDate === null || endDate === undefined) {
+                $alert.show({
+                    type: "error",
+                    text: "请选择时间！",
+                    positions: "center",
+                    duration: 300
+                });
+                return;
+            }
+            $ajax.request({
+                type: "get",
+                url: '/api/NursingPatrol/GetDataList?beginDate=' + beginDate + '&endDate=' + endDate + '&patientCode=' + onePatient.PatientCode + '&patrolType=1',
+                async: true,
+                host: 3,
+                callback: function (ret) {
+                    var data = {
+                        rows: ret.Data,
+                        total: ret.Total
+                    };
+
+                    $table.bootstrapTable("load", data);
+                }
+            });
+        }
+    };
+
+    /**
+     * @param {Object} number打印、打印预览
+     * number :0 打印  1 预览
+     */
+    function printNurse(number) {
+        var beginDate = $("#startDate").val();
+        var endDate = $("#endDate").val();
+        sessionStorage.setItem("syWatchBeginDate", beginDate);
+        sessionStorage.setItem("syWatchEndDate", endDate);
+        var LODOP; //声明为全局变量
+        var prnhtml = ''; //需要打印的html
+
+        //$("#syWatchTable thead tr th").eq(0).hide()
+        //$("#syWatchTable tbody tr").each(function () {
+        //    $(this).children().eq(0).hide()
+        //})
+        $("#syWatchTable").attr("border", "1px solid #ddd")
+        $("#syWatchTable").attr("cellspacing", "0")
+        $("#syWatchTable").attr("cellpadding", "0")
+        $("#syWatchTable thead tr th").css({
+            "border": "1px solid #ddd",
+            "margin": "0",
+            "padding": "0"
+        })
+        $("#syWatchTable tbody tr td").css({
+            "border": "1px solid #ddd",
+            "margin": "0",
+            "padding": "0"
+        })
+        $("#syWatchTable").css({
+            "width": "100%"
+        })
+        $("#syWatchTable").wrap("<div class='tableDY'></div>")
+        var table1 = "<p style='text-align:center'>输液巡视单 | " + onePatient.PatientName + 
+            "</p>";
+        prnhtml = $(".tableDY").prop("outerHTML")
+        if (number == 0) {
+            LODOP = getLodop();
+            LODOP.PRINT_INIT("");
+            LODOP.SET_PRINT_PAGESIZE(2, 0, 0, "A4");
+            LODOP.ADD_PRINT_HTM(5, "1%", "100%", 109, table1);
+            LODOP.SET_PRINT_STYLEA(0, "ItemType", 1);
+            LODOP.SET_PRINT_STYLEA(0, "LinkedItem", 1);
+            LODOP.ADD_PRINT_HTM(35, "1%", "100%", "95%", prnhtml);
+            LODOP.SET_PRINT_STYLEA(0, "Vorient", 3);
+            LODOP.SET_PRINT_MODE("PRINT_PAGE_PERCENT", "Full-Width");
+            LODOP.PRINT(); //ֱ直接打印
+            myFunc.init();
+            myFunc.QueryData();
+        } else {
+            LODOP = getLodop();
+            LODOP.PRINT_INIT("");
+            LODOP.SET_PRINT_PAGESIZE(2, 0, 0, "A4");
+            LODOP.ADD_PRINT_HTM(5, "1%", "100%", 109, table1);
+            LODOP.SET_PRINT_STYLEA(0, "ItemType", 1);
+            LODOP.SET_PRINT_STYLEA(0, "LinkedItem", 1);
+            LODOP.ADD_PRINT_HTM(35, "1%", "100%", "95%", prnhtml);
+            LODOP.SET_PRINT_STYLEA(0, "Vorient", 3);
+            LODOP.SET_PRINT_MODE("PRINT_PAGE_PERCENT", "Full-Width");
+            LODOP.PREVIEW(); //打印预览
+            myFunc.init();
+            myFunc.QueryData();
+
+        }
+    }
+
+    myFunc.init();
+    myFunc.QueryData();
+</script>

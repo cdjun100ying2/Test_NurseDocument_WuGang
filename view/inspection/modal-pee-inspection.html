@@ -1,0 +1,94 @@
+<h5 id="checkDate"></h5>
+<table class="bootstrap-table" id="peeTable"></table>
+<script type="text/javascript">
+
+    var pbs;
+    var peedata =[];
+
+    $(function(){
+        $('#checkDate').html('检验时间:'+localStorage.getItem('CurrentCheckDate'))
+        
+        RenderDataTable(peedata);
+    });
+
+    function peeTableInit(data){
+        pbs = $('#peeTable');
+        pbs.bootstrapTable('destroy');//在重新加载表格之前，要将table销毁。
+        pbs.bootstrapTable({
+            data: data,
+            dataType: 'json',
+            theadClasses: '',
+            classes: 'table table-bordered',
+            // //这里是标志id  和 parentIdField有关系
+            // idField: '',
+            // //在哪一列展开树形
+            // treeShowField: '',
+            // //指定父id列
+            // parentIdField: '',
+            columns: [
+                {field: 'OrgCode',align: 'left',title: '组织部门编码',visible: false,},
+                {field: 'PatientCode',align: 'left',title: '病人编码',visible: false,},
+                {field: 'CheckoutCode',align: 'left',title: '检验信息编码',visible: false,},
+                {field: 'ItemCode',align: 'left',title: '检验明细编码',visible: false,},
+                {field: 'ItemName',align: 'left',title: '检验明细名称'},
+                {field: 'Unit',align: 'left',title: '检验明细单位'},
+                {field: 'ReferenceValue',align: 'left',title: '检验明细参考值范围'},
+                {field: 'CheckoutValue',align: 'left',title: '检验结果'},
+                {field: 'HighLowFlag',align: 'left',title: '高低标识（H：偏高；L：偏低）',formatter: signIcon},
+                {field: 'ItemCodeName',align: 'left',title: '检验明细代码'},
+            ]
+        });
+    }
+
+    function signIcon(value, row, index){
+        var html = null;
+        // console.log('<span class="glyphicon glyphicon-arrow-up text-green">'+value+'</span>');
+        if(value === 'H'){
+            // console.log(value+'<span class="glyphicon glyphicon-arrow-up text-green"></span>');
+            html ='<span class="glyphicon glyphicon-arrow-up text-green"></span>';
+        }else if(value === 'L'){
+            html ='<span class="glyphicon glyphicon-arrow-down text-red"></span>';
+        }
+        return html;
+    }
+
+    function RenderDataTable(data){
+        peedata=[];
+        var CheckoutCode=localStorage.getItem('CheckoutCode');
+        if(CheckoutCode!==null||CheckoutCode!==''){
+            $ajax.request({
+				type:'get',
+				url:'/Api/PatientCheckout/GetPatientCheckoutItemByCondition?CheckoutCode='+CheckoutCode,
+				host:$ajax.DATA_HOST,
+				callback:function(ret){
+					//如果有数据
+                    var Datas=ret.Data;
+					//如果操作成功，并且有数据时
+					if(ret.Status === 1){
+						if(Datas.length>0){
+							// console.log(Datas);
+							for(var i=0;i<Datas.length;i++){
+                                peedata.push({"OrgCode":Datas[i].OrgCode
+                                ,"PatientCode":Datas[i].PatientCode
+                                ,"CheckoutCode":Datas[i].CheckoutCode
+                                ,"ItemCode":Datas[i].ItemCode
+                                ,"ItemName":Datas[i].ItemName
+                                ,"Unit":Datas[i].Unit
+                                ,"ReferenceValue":Datas[i].ReferenceValue
+                                ,"CheckoutValue":Datas[i].CheckoutValue
+                                ,"HighLowFlag":Datas[i].HighLowFlag
+                                ,"ItemCodeName":Datas[i].ItemCodeName});
+							}
+							}else{
+								peedata=[];
+							}
+					}else{
+						peedata=[];
+                    }
+                    peeTableInit(peedata)
+				}
+            });
+        }
+        
+    }
+</script>

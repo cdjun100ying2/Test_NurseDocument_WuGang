@@ -1,0 +1,173 @@
+{
+    "basicInfo": {
+        "fields": [
+            {
+                "label": "宣教时间",
+                "type": "datetime",
+                "name": "xjShiJian",
+                "default": "now"
+            },
+            {
+                "label": "教育方式",
+                "type": "checkbox",
+                "name": "xjFangShi",
+                "options": [ "讲解", "示范", "演示" ],
+                "default": [ "讲解" ]
+            },
+            {
+                "label": "告知对象",
+                "type": "checkbox",
+                "name": "xjDuiXiang",
+                "options": [ "患者", "家属" ],
+                "default": [ "患者" ]
+            },
+            {
+                "label": "效果评价",
+                "type": "checkbox",
+                "name": "xjPingJia",
+                "options": [ "复述", "演示" ],
+                "default": [ "复述" ]
+            },
+            {
+                "label": "术前准备知识内容",
+                "type": "text",
+                "name": "PreOpNote",
+                "default": "",
+                "bindToTitle": "介绍$$$$$$手术术前准备知识（饮食、术前皮肤准备、术前辅助检查、术前休息等）"
+            }
+        ],
+        "fieldMapping": {
+            "xjShiJian": "date",
+            "xjFangShi": "FangShi",
+            "xjDuiXiang": "DuiXiang",
+            "xjPingJia": "PingJia"
+        }
+    },
+    "projectTree": [
+        {
+            "title": "所有健康宣教",
+            "checked": false,
+            "spread": true,
+            "children": [
+                {
+                    "title": "入院宣教",
+                    "spread": true,
+                    "children": [
+                        { "title": "病区环境、探视、留陪规章制度" },
+                        { "title": "科室主任、护士长、主管医生及自我介绍" },
+                        { "title": "腕带佩戴的目的" },
+                        { "title": "功能设施的使用方法" }
+                    ]
+                },
+                {
+                    "title": "疾病知识",
+                    "spread": true,
+                    "children": [
+                        { "title": "所患疾病的有关知识（诱因、原因、主要症状等）" },
+                        { "title": "好转与加重的表现" },
+                        { "title": "并发症的预防" },
+                        { "title": "保持良好心理、精神状态的重要意义" },
+                        { "title": "避免用力排便的重要意义" }
+                    ]
+                },
+                {
+                    "title": "饮食指导",
+                    "spread": true,
+                    "children": [
+                        { "title": "饮食的种类、目的及注意事项" },
+                        { "title": "禁食的目的及注意事项" }
+                    ]
+                },
+                {
+                    "title": "改善生活方式",
+                    "spread": true,
+                    "children": [
+                        { "title": "戒烟、限酒" },
+                        { "title": "控制体重" },
+                        { "title": "规律作息" }
+                    ]
+                },
+                {
+                    "title": "检查知识指导",
+                    "spread": true,
+                    "children": [
+                        { "title": "指导患者正确留取标本及放置地点" },
+                        { "title": "介绍各种检查准备、配合、目的及注意事项" },
+                        { "title": "专科特殊检查（动态心电图、动态血压监测）的目的及注意事项" },
+                        { "title": "冠脉造影检查的目的、方式、检查前的准备" },
+                        { "title": "冠脉造影检查后的观察及注意事项" }
+                    ]
+                },
+                {
+                    "title": "药物知识",
+                    "spread": true,
+                    "children": [
+                        { "title": "所用药物的主要作用与用法" },
+                        { "title": "药物可能发生的副作用" },
+                        { "title": "服用药物的注意事项：①饭前服药与饭后服药②服用强心利尿药物，观察心率、尿量的目的③应用降压、讲堂药物观察血压、血糖的目的" },
+                        { "title": "静脉输液（输血）速度调节的目的及注意事项" }
+                    ]
+                },
+                {
+                    "title": "主要医疗护理知识",
+                    "spread": true,
+                    "children": [
+                        { "title": "心电监护的目的及注意事项" },
+                        { "title": "吸氧目的及注意事项" },
+                        { "title": "吸痰的目的及注意事项" },
+                        { "title": "监测血糖的目的及注意事项" },
+                        { "title": "出入量记录的目的及注意事项" },
+                        { "title": "功能锻炼的意义及方法（卧位、深呼吸、咳嗽、踝泵运动等）" }
+                    ]
+                },
+                {
+                    "title": "术前术后知识指导",
+                    "spread": true,
+                    "children": [
+                        { "title": "介绍$$$$$$手术术前准备知识（饮食、术前皮肤准备、术前辅助检查、术前休息等）" },
+                        { "title": "指导患者进行术前适应性训练：深呼吸、排痰、有效咳嗽、床上大小便等" },
+                        { "title": "指导术后注意事项（体位管理、口腔护理、早期活动等）" }
+                    ]
+                },
+                {
+                    "title": "安全指导",
+                    "spread": true,
+                    "children": [
+                        { "title": "介绍呼叫器使用" },
+                        { "title": "压力性损伤预防措施指导" },
+                        { "title": "跌倒/坠床预防措施指导" },
+                        { "title": "静脉血栓预防措施指导" },
+                        { "title": "导管脱落预防措施指导" },
+                        { "title": "约束带使用指导" },
+                        { "title": "防走失预防措施指导" },
+                        { "title": "防窒息/误吸预防措施指导" },
+                        { "title": "防自杀、自伤预防措施指导" }
+                    ]
+                },
+                {
+                    "title": "心理支持",
+                    "spread": true,
+                    "children": [
+                        { "title": "提供心理调适的建议，如放松技巧、心理咨询等，鼓励患者积极面对困难" }
+                    ]
+                },
+                {
+                    "title": "出院指导",
+                    "spread": true,
+                    "children": [
+                        { "title": "出院后饮食、休息指导" },
+                        { "title": "出院后活动指导" },
+                        { "title": "出院后生活、工作注意事项" },
+                        { "title": "出院后药物指导" },
+                        { "title": "出院后康复、功能锻炼指导" },
+                        { "title": "病情自我监测指导" },
+                        { "title": "照顾者指导" },
+                        { "title": "出院后随访指导" }
+                    ]
+                }
+            ]
+        }
+    ],
+    "contentFieldName": "inXuanJiaoContent",
+    "contentFieldTitle": "宣教内容"
+}

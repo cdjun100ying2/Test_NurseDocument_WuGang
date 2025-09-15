@@ -1,0 +1,966 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta HTTP-EQUIV="pragma" content="no-cache">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap.css">
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap-select.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap-table.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/iconfont.css">
+    <link rel="stylesheet" type="text/css" href="../../css/form-wrapper.css">
+    <link rel="stylesheet" type="text/css" href="../../css/main.css">
+	<link rel="stylesheet" type="text/css" href="../../css/jindutiao.css">
+    <title>护理文书</title>
+
+    <style>
+        .input-group {
+            margin-top: 5px;
+        }
+
+        .input-group {
+            margin-top: 2px;
+        }
+
+        .panel-body {
+            padding: 5px;
+        }
+
+        .wrapper .wrapper-left .tab-select .active::after {
+            position: absolute;
+            width: auto;
+            height: 2px;
+            background-color: #2273F2;
+            bottom: -10px;
+            left: 5px;
+            right: 5px;
+            content: "";
+        }
+
+        .input-group-order {
+            cursor: pointer;
+            border: none;
+            margin-left: 5px;
+        }
+
+        .order-span {
+            width: 50px;
+        }
+
+        .order-title {
+        }
+    </style>
+</head>
+
+<body>
+	
+    <div id="nav"></div>
+    <div class="wrapper container-fluid">
+        <div class="wrapper-left patient-wrapper"></div>
+
+        <!--右侧内容区域-->
+        <div class="bingli-right" style="z-index:1;">
+             <iframe id="zonghe" src="" style="width:2000px;height:800px;"></iframe>
+        </div>
+    </div>
+	
+	
+	<div id="contet"></div>
+</body>
+<script type="text/javascript" src="../../js/jquery.1.10.2.js"></script>
+<script type="text/javascript" src="../../js/bootstrap.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-select.min.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-table.min.js"></script>
+<!-- <script type="text/javascript" src="../../js/lib/jquery.resizableColumns.min.js"></script> -->
+<!-- <script type="text/javascript" src="../../js/lib/bootstrap-table-resizeble.js"></script> -->
+<script type="text/javascript" src="../../js/lib/colResizable-1.6.min.js"></script>
+<script type="text/javascript" src="../../js/lib/drop.js"></script>
+<script type="text/javascript" src="../../js/lib/modal.js"></script>
+<script type="text/javascript" src="../../js/lib/alert.js"></script>
+<script type="text/javascript" src="../../js/lib/pagination.js"></script>
+<script type="text/javascript" src="../../js/lib/main.js"></script>
+<script type="text/javascript" src="../../js/lib/loading.js"></script>
+<script type="text/javascript" src="../../js/lib/host.js"></script>
+<script type="text/javascript" src="../../js/lib/calendar.js"></script>
+<script type="text/javascript" src="../../js/lib/dateAlert.js"></script>
+<script type="text/javascript" src="../../js/lib/patient-list.js"></script>
+<script type="text/javascript" src="../../js/lib/canvas.js"></script>
+<script type="text/javascript" src="../../js/lib/jspdf.min.js"></script>
+<script type="text/javascript" src="../../js/lib/html5.js"></script>
+<script type="text/javascript">
+    var infoData;
+    var hljldbeindate;
+    var hljldenddate
+    var userIndex;
+    var Frequency = 0;
+    $main.nav({
+        nav: '护理文书',
+        notice: {
+            link: '#'
+        },
+        branch: '../../images/logo.png',
+        el: '#nav'
+    });
+    //全部的患者
+    var allPatient = [];
+    //一个患者
+    var onePatient;
+    var dd = -1;
+
+    $(function () {
+        $patientBar.init({
+            ele: '.patient-wrapper',
+            afterMounted: function () {
+                //获取全部患者数据
+                allPatient = $patientBar.allPatient;
+
+                //获取存在缓存中的历史记录患者信息
+                var historyIndex = localStorage.getItem('userIndex');
+                //判断是否有历史记录患者信息,没有就默认加载第一条
+                if (Number(historyIndex) > -1) {
+                    //全局患者对象赋值
+                    onePatient = allPatient[Number(historyIndex)];
+                    //列表定位到该患者
+                    $patientBar.chooseOne(Number(historyIndex));
+                    //渲染该患者的相关表单页面
+                    chooseItem();
+                } else {
+                    onePatient = $patientBar.oneItem();
+                    chooseItem();
+                }
+				
+				func.QueryData(onePatient);
+            },
+            onclickItem: function (item, ele) {
+			    window.$main.updateHuLiMenu();
+                onePatient = item;
+                localStorage.setItem("onePatientCode", JSON.stringify(item));
+                var thisIndex = $(ele).attr('data-index');
+                localStorage.setItem("userIndex", thisIndex);
+                chooseItem();
+				$(".info").html("");
+				debugger
+				patientDetail(onePatient);
+				func.QueryData(onePatient);
+            }
+        });
+        formComponent();
+		
+		//patientDetail();
+        $('#patientBox').height($(window).height() - 60 - 5 - 64 - 51 - 57)
+		<!-- setTimeout(function(){ -->
+		     <!-- bianju(); -->
+        <!-- },1000); -->
+        //func.init();
+		//$("#jindu").css("display","none");
+    });
+
+     function bianju(){
+	   var kd = $("#patientBox").scrollTop();
+	   $("#patientBox").find("li").each(function(i,val){
+	     if($(this).attr("class") == "active"){
+		   if(i - 26 >0){
+		      $("#patientBox").animate ({scrollTop:(i-26) * 35 + 300},500);
+		   }
+		   
+		 }
+	   })
+	 }
+	 
+	 function addFunctionAlty(value, row, index) {
+        return [
+            '<button id="bind" type="button" class="btn btn-default">查看</button>',
+        ].join('');
+    }
+	 
+	  window.operateEvents = {
+		'click #bind': function (e, value, row, index) {
+			if (row.TableCode == "dbo.NurseRecords") {
+				window.open("/view/form-wrapper/form-wrapper.html?hlws");
+			}else if(row.TableCode == "dbo.twd"){
+			    window.open("/view/temperature/form-wrapper.html");
+			}else {
+				var biaodan = row.TableCode.split('.')[1];
+				window.open("/view/form-wrapper/form-wrapper.html?" + biaodan);
+			}
+		}
+    };
+	
+	
+	function SaveFormFile(json) {
+        $ajax.request({
+		    host: $ajax.DOC_HOST,
+            url: "/api/FormClassify/SaveFileForm",
+            type: "post",
+            async: true,
+            data: json,
+            contentType: "application/json",
+            dataType: "json",
+            callback: function (res) {
+                if (res.Status == 1) {
+                } else {
+
+                }
+            }
+        })
+    }
+	 
+    var $table = $("#BingLiTabletable");
+    var func = {
+        init: function () {
+            var height = $(document).height();
+            $table.bootstrapTable({
+                columns: [{
+                    field: "",
+                    checkbox: true,
+                    title: '',
+                },
+                {
+                    field: "TableCode",
+                    title: "表单编码",
+                    width: "80px",
+                    align: "center",
+                    visible: false
+                },
+                {
+                    field: "TypeName",
+                    title: "类型",
+                    width: "80px",
+                    align: "center"
+                },
+                {
+                    field: "TableName",
+                    title: "表单名称",
+                    width: "150px",
+                    align: "center"
+                },
+                {
+                    field: "FilingDate",
+                    title: "归档时间",
+                    width: "80px",
+                    align: "center"
+                },
+                {
+                    field: "Status",
+                    title: "状态",
+                    width: "80px",
+                    align: "center"
+                },
+                {
+                    field: "chakan",
+                    title: "操作",
+                    width: "80px",
+                    align: "center",
+                    events: operateEvents,
+                    formatter: addFunctionAlty//表格中增加按钮
+                },
+                ],
+                striped: true, //是否显示行间隔色
+                cache: false, //是否使用缓存，默认为true，所以一般情况下需要设置一下这个属性（*）
+                pagination: false, //是否显示分页（*）
+                sortable: false, //是否启用排序
+                sortOrder: "asc", //排序方式
+                sidePagination: "client", //分页方式client客户端分页，server服务端分页（*）
+                pageNumber: 1, //初始化加载第一页，默认第一页
+                pageSize: 10, //每页的记录行数（*）
+                pageList: [10, 25, 50, 100], //可供选择的每页的行数（*）
+                search: false, //是否显示表格搜索，此搜索是客户端搜索，不会进服务端，所以，个人感觉意义不大
+                strictSearch: true,
+                showColumns: false, //是否显示所有的列
+                showRefresh: false, //是否显示刷新按钮
+                minimumCountColumns: 2, //最少允许的列数
+                clickToSelect: true, //是否启用点击选中行
+                height: 700, //行高，如果没有设置height属性，表格自动根据记录条数觉得表格高度
+                uniqueId: "ExecuteCode", //每一行的唯一标识，一般为主键列
+                rowStyle: function (row, index) {
+                    return {
+                        css: {
+                            background: row.ExecuteTimes == "1/1" ? "#00ba83" : '',
+                        },
+                    }
+                },
+                showToggle: false, //是否显示详细视图和列表视图的切换按钮
+                cardView: false, //是否显示详细视图
+                detailView: false, //是否显示父子表
+                // 点击一行事件
+                onClickRow: function (row, element, field) {
+                    func.CheckOneGroup(
+                        row,
+                        $(element)
+                            .find("input")
+                            .prop("checked")
+                    );
+                },
+                onDblClickRow: function (row, element, field) {
+                },
+                onLoadSuccess: function (aa, bb, cc) { }
+            });
+        },
+        CheckOneGroup: function (row, flag) {
+            var allTableData = $table.bootstrapTable("getData"); //获取表格的所有内容行
+            var rowindex = 0;
+
+            allTableData.forEach(e => {
+                if (
+                    row.LabelCode == e.LabelCode &&
+                    e.GroupOrderCode == row.GroupOrderCode &&
+                    row.ExecuteCode != e.ExecuteCode
+                ) {
+                    if (flag == false) $table.bootstrapTable("check", rowindex);
+                    else $table.bootstrapTable("uncheck", rowindex);
+                }
+                rowindex++;
+            });
+        },
+        /**数组根据数组对象中的某个属性值进行排序的方法
+         * 使用例子：newArray.sort(sortByArr(['number'],false)) //表示根据number属性降序排列;若第二个参数不传递，默认表示升序排序
+         * @param attr 排序的属性 ['name','sex'...],根据一个字段或者多个字段排序
+         * @param rev true表示升序排列，false降序排序
+         * */
+        SortByArr: function (arr, rev) {
+            if (rev == undefined) {
+                rev = 1;
+            } else {
+                rev = (rev) ? 1 : -1;
+            }
+            return function (a, b) {
+                for (var i = 0; i < arr.length; i++) {
+                    let attr = arr[i]
+                    if (a[attr] != b[attr]) {
+                        if (a[attr] > b[attr]) {
+                            return rev * 1;
+                        } else {
+                            return rev * -1;
+                        }
+                    }
+                }
+            }
+        },
+        Sort: function (list) {
+            if (list == null) {
+                return [];
+            }
+            //list = list.sort(func.SortByArr(['GroupOrderCode']));
+            if (list.length < 1) {
+                return [];
+            }
+            var GroupOrderCodes = [];
+            var LabelCodes = [];
+            list.forEach(e => {
+                GroupOrderCodes.push(e.GroupOrderCode);
+                LabelCodes.push(e.LabelCode);
+            });
+            var groups = GroupOrderCodes.reduce((o, k) => {
+                k in o ? o[k]++ : (o[k] = 1);
+                return o;
+            }, {});
+            var Labels = LabelCodes.reduce((o, k) => {
+                k in o ? o[k]++ : (o[k] = 1);
+                return o;
+            }, {});
+            var newlist = [];
+            var GroupOrderCode = list[0].GroupOrderCode;
+            var LabelCode = list[0].LabelCode;
+            var status = 0;
+            var count = 0;
+            var pushstatus = [];
+            list.forEach(e => {
+                var newobj = e;
+                var CurrentGroupOrderCode = e.GroupOrderCode;
+                var CurrentLabelCode = e.LabelCode;
+                if (count >= 1 && count <= list.length - 2) {
+                    var nexttGroupOrderCode = list[count + 1].GroupOrderCode;
+                    var nextlabelCode = list[count + 1].LabelCode;
+                    if (GroupOrderCode == CurrentGroupOrderCode && CurrentGroupOrderCode == nexttGroupOrderCode) {
+                        if (LabelCode == CurrentLabelCode && nextlabelCode == CurrentLabelCode) {
+                            newobj["DisplayStatus"] = "2";
+                        } else if (LabelCode == CurrentLabelCode && nextlabelCode != CurrentLabelCode) {
+                            newobj["DisplayStatus"] = "3";
+                        } else if (LabelCode != CurrentLabelCode && nextlabelCode == CurrentLabelCode) {
+                            newobj["DisplayStatus"] = "1";
+                        }
+                    } else if (GroupOrderCode == CurrentGroupOrderCode && CurrentGroupOrderCode != nexttGroupOrderCode) {
+                        newobj["DisplayStatus"] = "3";
+                    } else if (GroupOrderCode != CurrentGroupOrderCode && CurrentGroupOrderCode != nexttGroupOrderCode) {
+                        newobj["DisplayStatus"] = "0";
+                    } else if (GroupOrderCode != CurrentGroupOrderCode && CurrentGroupOrderCode == nexttGroupOrderCode) {
+                        newobj["DisplayStatus"] = "1";
+                    }
+                } else if (count == list.length - 1) {
+                    if (GroupOrderCode == CurrentGroupOrderCode) {
+                        if (LabelCode == CurrentLabelCode && nextlabelCode == CurrentLabelCode) {
+                            newobj["DisplayStatus"] = "2";
+                        } else if (LabelCode == CurrentLabelCode && nextlabelCode != CurrentLabelCode) {
+                            newobj["DisplayStatus"] = "3";
+                        } else if (LabelCode != CurrentLabelCode && nextlabelCode == CurrentLabelCode) {
+                            newobj["DisplayStatus"] = "1";
+                        }
+                    } else {
+                        newobj["DisplayStatus"] = "0";
+                    }
+                } else {
+                    newobj["DisplayStatus"] = "1";
+                    pushstatus.push("1");
+                }
+                GroupOrderCode = CurrentGroupOrderCode;
+                LabelCode = CurrentLabelCode;
+                newlist.push(newobj);
+                count++;
+            });
+            newlist.forEach(e => {
+                if (groups[e.GroupOrderCode] == 1) {
+                    e.DisplayStatus = "0";
+                } else {
+                    if (Labels[e.LabelCode] == 1) {
+                        e.DisplayStatus = "0";
+                    }
+                }
+            });
+            return newlist;//.sort(func.SortByArr(['GroupOrderCode']));
+        },
+        QueryData: function (onePatient) {
+            $ajax.request({
+			    host: $ajax.DOC_HOST,
+                url: "/api/FormIdentification/GetIdcationNameByCode?patientCode="+onePatient.PatientCode+"&orgCode="+$main.OrgIdOrgId().OrgCode,
+                type: "GET",
+                //data: {patientCode: onePatient.PatientCode, orgCode: $main.OrgIdOrgId().OrgCode },
+                //contentType: "application/json",
+                //dataType: "json",
+                callback: function (ret) {
+                    var newdata = func.Sort(ret.Data);
+                    if (ret.Status == 1) {
+                        var data = {
+                            rows: newdata,
+                            total: ret.Data.length
+                        };
+                        $table.bootstrapTable("load", data);
+                        // 合并行 start
+                        let i = 0;
+                        data.rows.forEach((el, index) => {
+                            if (index >= i) {
+                                i = index + 1;
+                                $table.bootstrapTable('mergeCells', { index, field: 'Checkbox', colspan: 1, rowspan: 1 });
+                                $table.bootstrapTable('mergeCells', { index, field: 'TypeName', colspan: 1, rowspan: 1 });
+                                $table.bootstrapTable('mergeCells', { index, field: 'FormName', colspan: 1, rowspan: 1 });
+                            }
+                        });
+                        // 合并行end
+                    } else {
+                        $alert.show({
+                            type: ret.Status == 1 ? "success" : "error",
+                            text: "" + ret.Message,
+                            positions: "center",
+                            duration: 300
+                        });
+
+                        $table.bootstrapTable("load", []);
+                    }
+                }
+            })
+
+        },
+        // 数据整理
+        DataSorting(data) {
+            let num = -1;
+            data.rows.map((el, index) => {
+                let findIndex = this.findLastIndex(data.rows, (ele, i) => ele.LabelCode === el.LabelCode && ele.GroupOrderCode === el.GroupOrderCode && index < i);
+                if (findIndex >= 0) (el['rowSpan'] = findIndex - index), (num = findIndex);
+                else if (index <= num) el['rowSpan'] = 0;
+                if (index > num) num = -1;
+            });
+            return data;
+        },
+        findLastIndex(arr, callback, thisArg) {
+            for (let index = arr.length - 1; index >= 0; index--) {
+                const value = arr[index];
+                if (callback.call(thisArg, value, index, arr)) {
+                    return index;
+                }
+            }
+            return -1;
+        }
+
+    };
+	
+	//撤销归档
+	function RevokeArchive(){
+	    debugger
+	    var selectData = $("#BingLiTabletable").bootstrapTable("getAllSelections");
+		if(selectData.length > 1){
+		    $alert.show({
+                type: "error",
+                text: "一次只可以取消一条数据",
+                positions: "center",
+                duration: 300
+            });
+            return;
+		}
+        if (selectData.length < 1) {
+            $alert.show({
+                type: "error",
+                text: "未有选中行，请先选择要打印的记录！",
+                positions: "center",
+                duration: 300
+            });
+            return;
+        }
+	   
+	   var json = { "OrgCode": onePatient.OrgCode, "PatientCode": onePatient.PatientCode, "Status": 0, "TableCode": selectData[0].TableCode};
+       //var jsondata = JSON.stringify(json);
+	   $ajax.request({
+	        host: $ajax.DOC_HOST,
+            url: "/api/FormClassify/RevokeFileForm",
+            type: "post",
+            data: json,
+            contentType: "application/json",
+            dataType: "json",
+            callback: function (res) {
+                if (res.Status == 1) {
+				   alert("撤销归档成功");
+                } else {
+                   alert("撤销归档失败");
+                }
+            }
+        })
+	}
+	
+	function wsgd() {
+	    debugger
+        var selectData = $("#BingLiTabletable").bootstrapTable("getAllSelections");
+        if (selectData.length < 1) {
+            $alert.show({
+                type: "error",
+                text: "未有选中行，请先选择要打印的记录！",
+                positions: "center",
+                duration: 300
+            });
+            return;
+        }
+        
+		for(var h = 0;h< selectData.length;h++){
+		  if (selectData[h].Status == "已归档") {
+				//$(".loader").css("display", "none");
+				//$("#zhezhaoceng").css("display", "none");
+				$alert.show({
+					type: "error",
+					text: "含有已经归档的病历，不能再次提交",
+					positions: "center",
+					duration: 300
+				});
+				return;
+			}
+		}
+		
+		var datastr = JSON.stringify(selectData);
+		
+		if(datastr.indexOf("dbo.NurseRecords") != -1 && selectData.length > 1){
+		   $alert.show({
+				type: "error",
+				text: "护理记录单不能和其他表单一起提交",
+				positions: "center",
+				duration: 300
+			});
+			return;
+		}
+		
+		if(datastr.indexOf("dbo.twd") != -1 && selectData.length > 1){
+		   $alert.show({
+				type: "error",
+				text: "体温单不能和其他表单一起提交",
+				positions: "center",
+				duration: 300
+			});
+			return;
+		}
+		
+        //$(".loader").css("display", "block");
+        //$("#zhezhaoceng").css("display", "block");
+        var newArray = new Array();
+        var k = 0;
+		
+		if(datastr.indexOf("dbo.NurseRecords") != -1){
+		    //hljld(selectData[b].TableName, selectData[b].TableCode,0);
+			//sessionStorage.setItem("tablename",selectData[0].TableName);
+			//sessionStorage.setItem("tablecode",selectData[0].TableCode);
+			//sessionStorage.setItem("index",0);			
+			window.open("http://192.168.14.65:8070/view/ProjectArchiving/form-wrapperHljld.html");
+			//synchljld();
+		}else if(datastr.indexOf("dbo.twd") != -1){
+		    window.open("http://192.168.14.65:8070/view/ProjectArchiving/form-wrapperTemp.html");			
+		}else{
+		    $("#jindu").css("display","block");
+		    sessionStorage.setItem("newArray", JSON.stringify(selectData));
+			//zidingyiForm(selectData[b].TableCode.split(".")[1]);
+			//window.location.reload();
+			clickUsing();
+		}
+		
+		
+        <!-- for (var b = 0; b < selectData.length; b++) { -->
+            <!-- //var json = { "OrgCode": selectData[b].OrgCode, "PatientCode": selectData[b].PatientCode, "Status": 1, "TableCode": selectData[b].TableCode }; -->
+            <!-- //var jsondata = JSON.stringify(json); -->
+            <!-- if (selectData[b].TableCode == "dbo.NurseRecords") { -->
+			    <!-- //处理等于护理记录单时 -->
+				
+				<!-- //var test = '{"patientId":"Pa;00358108","begin":"2023-08-07","end":"2023-08-21","OrgId":"0176","Screen":0}'; -->
+				<!-- //var hljson = {"patientId":selectData[b].PatientCode,"OrgId":selectData[b].OrgCode,"begin":new Date(onePatient.InHospatilDate).format("yyyy-MM-dd"),"end":new Date().format("yyyy-MM-dd"),"Status": 1,"Screen":0}; -->
+				<!-- //var jsondata = JSON.stringify(hljson);			 -->
+				<!-- hljld(selectData[b].TableName, selectData[b].TableCode,0); -->
+                
+            <!-- }else if(selectData[b].TableCode == "dbo.twd"){ -->
+			    <!-- window.open("http://192.168.14.65:55570/view/ProjectArchiving/form-wrapperTemp.html"); -->
+            <!-- }			 -->
+			<!-- else  -->
+			<!-- { -->
+			    
+                <!-- <!-- var json = {"code":selectData[b].TableCode.split(".")[1],"cstId":selectData[b].PatientCode.split(";")[1],"channel":0,"beginDate":new Date(onePatient.InHospatilDate).format("yyyy-MM-dd"),"endData":new Date().format("yyyy-MM-dd"),"Frequency":0,"OrgCode":selectData[b].OrgCode}   --> -->
+                
+				<!-- <!-- let p = new Promise((resolve,reject)=>{ //1状态为pendding --> -->
+					<!-- <!-- //执行一些任务 --> -->
+					<!-- <!-- requestData(json); --> -->
+					<!-- <!-- //resolve()  2//执行resolve()，状态为resolved --> -->
+					<!-- <!-- //reject() 	 --> -->
+				<!-- <!-- }) --> -->
+				<!-- <!-- p.then(  //3执行回调函数 --> -->
+				<!-- <!-- (res)=>{ --> -->
+					<!-- <!-- console.log("success")  //4执行成功的回调 --> -->
+				<!-- <!-- }, --> -->
+				<!-- <!-- (res)=>{ --> -->
+					<!-- <!-- console.warn("fail") --> -->
+				<!-- <!-- }) --> -->
+				
+				
+				<!-- <!-- var p = new Promise(function(resolve, reject){ --> -->
+					<!-- <!-- //做一些异步操作 --> -->
+					
+					<!-- <!-- console.log('执行完成'); --> -->
+					<!-- <!-- resolve('随便什么数据'); --> -->
+				<!-- <!-- }); --> -->
+				<!-- <!-- newArray.push(JSON.stringify(json));				 --> -->
+				
+				<!-- sessionStorage.setItem("newArray", JSON.stringify(selectData)); -->
+				<!-- zidingyiForm(selectData[b].TableCode.split(".")[1]); -->
+				
+            <!-- } -->
+
+            <!-- //SaveFormFile(jsondata); -->
+        <!-- } -->
+		
+
+    }
+	
+	//护理记录单
+    function zidingyiForm(tablecode) {
+        $.get('./form-wrapper.html?'+tablecode, {}, function (ret) {
+            $('.wrapper-right .header-content').html(ret);
+        });
+    }
+	
+	<!-- function hulijidan(TableName,TableCode,index){ -->
+	    <!-- sessionStorage.setItem("tablename",TableName); -->
+	    <!-- sessionStorage.setItem("tablecode",TableCode); -->
+	    <!-- sessionStorage.setItem("index",index); -->
+	<!-- } -->
+	
+	function costuForm(jsondata){
+	   //获取html
+        <!-- $ajax.request({ -->
+            <!-- type: 'post', -->
+            <!-- url: 'http://192.168.14.65:55592/api/FormTemplate/LoadDynamicForm', -->
+            <!-- data: jsondata, -->
+			<!-- async: true, -->
+			<!-- contentType: "application/json", -->
+			<!-- dataType: "json", -->
+            <!-- success: function (ret) { -->
+			    <!-- debugger -->
+                <!-- if (ret.Status == 1) { -->
+                    <!-- sessionStorage.setItem("html", ret.Data.Template) -->
+                    <!-- sessionStorage.setItem("formId", ret.Data.FormID) -->
+                    <!-- //获取患者基本信息 -->
+                    <!-- $ajax.request({ -->
+                        <!-- host: $ajax.DATA_HOST, -->
+                        <!-- type: 'get', -->
+                        <!-- url: '/PatientInfo/GetPatientDetailInfo?patientCode=' + onePatient.PatientCode, -->
+                        <!-- callback: function (ret) { -->
+                            <!-- if (ret.Status == 1) { -->
+                                <!-- infoData = ret.Data; -->
+                                <!-- sessionStorage.setItem("info", JSON.stringify(ret.Data)) -->
+                                <!-- formComponent() -->
+                            <!-- } -->
+                        <!-- } -->
+                    <!-- }); -->
+                <!-- } -->
+            <!-- } -->
+        <!-- }); -->
+		
+		$ajax.request({
+		    host: $ajax.DOC_HOST,
+            url: "/api/FormTemplate/LoadDynamicForm",
+            type: "post",
+            async: true,
+            data: jsondata,
+            contentType: "application/json",
+            dataType: "json",
+            callback: function (res) {
+                if (res.Status == 1) {
+				   sessionStorage.setItem("html", res.Data.Template)
+				   sessionStorage.setItem("formId", res.Data.FormID)
+				   
+                } else {
+
+                }
+            }
+        })
+		
+	}
+	
+	
+    //获取次数
+    function getFrequency(code, onePatient, beginDate, endData, Frequency) {
+        $ajax.request({
+            host: $ajax.DOC_HOST,
+            type: 'get',
+            url: '/api/FormTemplate/GetDynamicFormCount?code=' + code + '&patientCode=' + sessionStorage.getItem('PatientCode') + '&channel=0',
+            success: function (ret) {
+			    debugger
+                Frequency = ret.Data
+                requertLoadForm(code, onePatient, beginDate, endData, Frequency);
+            }
+        })
+    }
+
+    function chooseItem() {
+	    debugger
+        var exp = new Date(onePatient.InHospatilDate);
+        exp = exp.format('yyyy-MM-dd');
+        sessionStorage.setItem("PatientCode", onePatient.PatientCode);
+        sessionStorage.setItem("InHospatilDate", exp);
+		
+		var information = JSON.parse(sessionStorage.getItem("info"));
+		var patientCode= information.PatientCode;
+		var orgCode = information.OrgCode;
+		$("#zonghe").attr("src","http://192.168.14.65:8075/webroot/decision/view/form?viewlet=doc%252FForm6.frm&patientCode="+patientCode+"&orgCode="+orgCode);
+		
+        var locationData = location.href.split("?")[1];
+        var code = ''
+        var isTable = ''
+        if (locationData == undefined) {
+            code = 'hlws';
+            isTable = ''
+        } else {
+            code = locationData.split("&")[0];
+            isTable = locationData.split("&")[1]
+        }
+        if (code == "hlws" || code == "crltj" || code == undefined) {
+            //console.log('=====++++')
+            $ajax.request({
+                host: $ajax.DATA_HOST,
+                type: 'get',
+                url: '/PatientInfo/GetPatientDetailInfo?patientCode=' + onePatient.PatientCode,
+                callback: function (ret) {
+                    if (ret.Status == 1) {
+					    debugger
+                        infoData = ret.Data;
+                        sessionStorage.setItem("info", JSON.stringify(ret.Data))
+						//patientDetail(onePatient);
+						loadPatientInfo(infoData);
+                        //hljld()
+                    }
+                }
+            });
+        } else if (code == "birth_record") {
+            birthRecord()
+        } else if (code == "seal") {
+            matherSonSeal()
+        } else if (code == 'newbornRecord') {
+            $(".FormTitle").html("新生儿记录单")
+            newbornRecord()
+        } else {
+            var beginDate
+            var endData
+            if (isTable != "1") {
+                beginDate = $("#beginTime").val()
+                endData = $("#endTime").val()
+                requertLoadForm(code, onePatient, beginDate, endData, Frequency);
+            } else {
+                beginDate = "";
+                endData = "";
+                //调用表单共有多少次数据（针对表单多条数据情况）
+                getFrequency(code, onePatient, beginDate, endData, Frequency);
+            }
+        }
+    }
+
+    function requertLoadForm(code, onePatient, beginDate, endData, Frequency) {
+		var selectName = $("#orgSelect").attr("title");
+        var orgCode;
+        $("#orgSelect").children().each(function () {
+            if ($(this).html() == selectName) {
+                orgCode = $(this).attr("value");
+                return;
+            }
+
+        })
+        var paramter = {
+            code: code,
+            cstId: onePatient.PatientCode,
+            channel: 0,
+            beginDate: beginDate,
+            endData: endData,
+            Frequency: Frequency
+        }
+		if (Frequency == undefined) {
+            paramter["OrgCode"] = orgCode;
+        }
+
+        //获取html
+        $ajax.request({
+            host: $ajax.DOC_HOST,
+            type: 'post',
+            url: '/api/FormTemplate/LoadDynamicForm',
+            data: paramter,
+			contentType:"application/json",
+            dataType:"json",
+            callback: function (ret) {
+                if (ret.Status == 1) {
+                    sessionStorage.setItem("html", ret.Data.Template)
+                    sessionStorage.setItem("formId", ret.Data.FormID)
+                    //获取患者基本信息
+                    $ajax.request({
+                        host: $ajax.DATA_HOST,
+                        type: 'get',
+                        url: '/PatientInfo/GetPatientDetailInfo?patientCode=' + onePatient.PatientCode,
+                        callback: function (ret) {
+                            if (ret.Status == 1) {
+                                infoData = ret.Data;
+                                sessionStorage.setItem("info", JSON.stringify(ret.Data))
+								
+                            }
+                        }
+                    });
+                }
+            }
+        });
+
+    }
+	
+	function patientDetail(onePatient)
+	{
+	    $ajax.request({
+			host: $ajax.DATA_HOST,
+			type: 'get',
+			url: '/PatientInfo/GetPatientDetailInfo?patientCode=' + onePatient.PatientCode,
+			callback: function (ret) {
+				if (ret.Status == 1) {
+					infoData = ret.Data;
+					sessionStorage.setItem("info", JSON.stringify(ret.Data))
+					loadPatientInfo(ret.Data)
+				}
+			}
+		});
+	}
+	
+	function loadPatientInfo(ret) {
+	    debugger
+        var Diagenose = ret.Diagenose; //诊断
+        var BedNo = ret.BedNo; //床号
+        var OutTime;
+        var Sex;
+        switch (ret.Sex) {
+            case 1:
+                Sex = "男"
+                break;
+            case 0:
+                Sex = "其他"
+                break;
+            case 2:
+                Sex = "女"
+                break;
+            default:
+                break;
+        }
+        if (Diagenose == null) {
+            Diagenose = "无"
+        } else {
+            Diagenose = ret.Diagenose
+        }
+        if (BedNo == null) {
+            BedNo = "无"
+        } else {
+            BedNo = ret.BedNo
+        }
+
+        if (BedNo == null) {
+            BedNo = "无"
+        } else {
+            BedNo = ret.BedNo
+        }
+
+        if (ret.OutHospatilDate == null) {
+            OutTime = "无"
+        } else {
+            OutTime = ret.OutHospatilDate
+        }
+
+        $(".info").html("入院时间：" + new Date(ret.InHospatilDate).format("yyyy-MM-dd HH:mm") + "&emsp;姓名：" + ret.PatientName +
+            "&emsp;性别：" + Sex + " &emsp;床号：" + BedNo + "&emsp;年龄：" + ret.Age +
+            "&emsp;住院号：" + ret
+                .InpatientNo + "&emsp;出院时间：" + OutTime + "&emsp;科室：" + $main.OrgIdOrgId().OrgName + "&emsp;诊断：" + Diagenose)
+    }
+
+    function formComponent() {
+        $.get('./form-con.html', {}, function (ret) {
+            $('.wrapper-right .header-content').html(ret);
+			
+        });
+    }
+
+    //护理记录单
+    function hljld(TableName,TableCode,dex) {
+        $.get('./wrapperList.html', {}, function (ret) {
+            $('.wrapper-right .header-content').html(ret);
+			//hulijidan(selectData[b].TableName, selectData[b].TableCode,0);	
+			sessionStorage.setItem("tablename",TableName);
+			sessionStorage.setItem("tablecode",TableCode);
+			sessionStorage.setItem("index",dex);			
+			window.open("http://192.168.14.65:8070/view/ProjectArchiving/form-wrapperHljld.html");
+			//hljldajax(TableName, TableCode, dex);
+        });
+    }
+    //护理记录单
+    function newbornRecord() {
+        $.get('./form-newbornRecord.html', {}, function (ret) {
+            $('.wrapper-right .header-content').html(ret);
+        });
+    }
+    //入院评估单
+    function rypgComponent() {
+        $.get('./rypg-form.html', {}, function (ret) {
+            // console.log(ret);
+            $('.wrapper-right .header-content').html(ret);
+        });
+    }
+    //压疮风险评估
+    function ycfxpgComponent() {
+        $.get('./ycfxpg-form.html', {}, function (ret) {
+            // console.log(ret);
+            $('.wrapper-right .header-content').html(ret);
+        });
+    }
+    //出入量统计
+    function crltjComponent() {
+        $.get('./crltj-form.html', {}, function (ret) {
+            // console.log(ret);
+            $('.wrapper-right .header-content').html(ret);
+        });
+    }
+
+    //日期选择回调
+    function calendarCallback(param) {
+
+    }
+</script>
+
+</html>

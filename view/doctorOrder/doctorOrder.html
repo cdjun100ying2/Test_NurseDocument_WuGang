@@ -1,0 +1,904 @@
+﻿<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title>医嘱执行</title>
+		<meta HTTP-EQUIV="pragma" content="no-cache">
+		<link rel="stylesheet" type="text/css" href="../../css/bootstrap.css" />
+		<link rel="stylesheet" type="text/css" href="../../css/iconfont.css" />
+		<link rel="stylesheet" type="text/css" href="../../css/main.css" />
+		<link href="../../css/bootstrap-select.min.css" rel="stylesheet" />
+		<script type="text/javascript" src="../../js/bootstrap-select.min.js"></script>
+		<link rel="stylesheet" type="text/css" href="../../css/bootstrap-table.min.css" />
+		<link rel="stylesheet" type="text/css" href="../../css/bootstrap-editable.css" />
+		<link rel="stylesheet" type="text/css" href="../../css/doctorOrderFrom.css" />
+		<link href="https://cdn.bootcss.com/bootstrap-table/1.14.2/bootstrap-table.min.css" rel="stylesheet" />
+		<link rel="stylesheet" type="text/css" href="../../css/bootstrap-datetimepicker.min.css" />
+		<script type="text/javascript" src="../../js/lib/drop.js"></script>
+	</head>
+	<body>
+		<div class="con">
+			<div class="con-header">
+				<form class="form-inline">
+					<div class="form-group">
+						<label for="QueryDate">查询日期</label>
+						<input id="QueryDate" type="text" inputType="date" class="form-control" aria-describedby="basic-addon1" placeholder="请选择日期" />
+					</div>
+					<div class="form-group">
+						<label for="selectWrapper">用药途径类型</label>
+						<div class="dropdown form-group" id="channel">
+							<button class="btn btn-default btn-select" data-target="#selectWrapper" data-toggle="dropdown"
+								aria-haspopup="true" aria-expanded="false">
+								<span class="select-val blue-padded-r-15">输液类</span>
+								<span class="caret"></span>
+							</button>
+							<ul class="dropdown-menu"></ul>
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="attr">属性</label>
+						<select id="attr" class="selectks form-control" title="医嘱属性">
+							<option value="-1" selected>全部</option>
+							<option value="0">长期医嘱</option>
+							<option value="1">临时医嘱</option>
+						</select>
+						<!-- 						<label for="attr">医嘱属性</label>
+                    <div class="dropdown form-group" id="attr">
+                        <button class="btn btn-default btn-select" data-target="#selectWrapper" data-toggle="dropdown" aria-haspopup="true"
+                         aria-expanded="false">
+                            <span class="select-val blue-padded-r-15">全部</span>
+                            <span class="caret"></span>
+                        </button>
+                        <ul class="dropdown-menu"></ul>
+                    </div> -->
+					</div>
+					<div class="form-group">
+						<label for="selectWrapper">医嘱状态</label>
+						<div class="dropdown form-group" id="state">
+							<button class="btn btn-default btn-select" data-target="#selectWrapper" data-toggle="dropdown"
+								aria-haspopup="true" aria-expanded="false">
+								<span class="select-val blue-padded-r-15">全部</span>
+								<span class="caret"></span>
+							</button>
+							<ul class="dropdown-menu"></ul>
+						</div>
+					</div>
+					<button type="button" class="btn btn-primary" onclick="func.QueryData()">
+						查询
+					</button>
+					<button type="button" class="btn btn-primary" onclick="yzSign()">
+						护士签名
+					</button>
+					<button type="button" class="btn btn-primary" onclick="SaveyzSign()">
+						保存签名
+					</button>
+					<div class="form-group" style="float: right;">
+					    <a class="btn btn-default" onclick="func.ShowDialog()">修改最后执行时间</a>
+						<a class="btn btn-default" onclick="func.ChangeRecord(1)">取消最后执行时间</a>
+						<button type="button" class="btn btn-primary" onclick="func.Execute()">
+							执行
+						</button>
+					</div>
+				</form>
+			</div>
+			<div class="con-body">
+				<table class="table" id="tableDoctorOrder"></table>
+				<div style="width:100%;height:50px;position:absolute;bottom:0;">
+				   <span style="float:left;font-size:24px;">核对者签名:</span>
+				   <div style="width:130px;height:50px;position:relative;float:left;border-bottom:1px solid #000;">
+						<input type="text" id="yizhu" value="" style="width:130px;height:50px;opacity:0;" /><img src name='imagepath' style='margin-bottom:20px;position:absolute;left:0;top:0;'/>
+				   </div>
+				</div>
+			</div>
+			
+		</div>
+		<div class="pop">
+			<div class="modal fade" id="lastDate" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+				<div class="modal-dialog" role="document">
+					<div class="modal-content">
+						<div class="modal-header">
+							<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+								<span aria-hidden="true">&times;</span>
+							</button>
+							<h4 class="modal-title" id="exampleModalLabel">
+								修改最后执行时间
+							</h4>
+						</div>
+						<div class="modal-body">
+							<form class="form-horizontal">
+								<div class="form-group">
+									<label for="lastDateTime" class="col-sm-3 control-label required">最后执行时间</label>
+									<div class="col-sm-8">
+										<input id="lastDateTime" type="text" inputType="date" input-time="true" class="form-control" aria-describedby="basic-addon1"
+										 placeholder="请选择时间" />
+									</div>
+								</div>
+							</form>
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="btn btn-default" data-dismiss="modal">
+								关闭
+							</button>
+							<button type="button" class="btn btn-primary" onclick="func.ChangeRecord(0)">
+								保存
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>
+<style>
+	#lastDateTime {
+		width: 240px;
+	}
+</style>
+<!-- mxg修改有时候点击弹不出日期控件 -->
+<script type="text/javascript" src="../../js/lib/calendar.js"></script>
+<script type="text/javascript" src="../../js/lib/dateAlert.js"></script>
+<script>
+	var orderType = -1;
+	var state = 0;
+	var approach = "1";
+	var $table = $("#tableDoctorOrder");
+	var statetype, typeselect;
+	var func = {
+		init: function() {
+			var height = $(document).height();
+			$table.bootstrapTable({
+				columns: [{
+						field: "",
+						checkbox: true,
+						title: '',
+					},
+					{
+						field: "OrderType",
+						title: "医嘱类别",
+						width: "80px",
+						align: "center"
+					},
+					{
+						field: "CycleType",
+						title: "属性",
+						width: "60px",
+						align: "center"
+					},
+					{
+						field: "OrderName",
+						title: "名称",
+						// width: "140px",
+						width: "120px",
+						align: "center"
+					},
+					 {
+					 	field: "DisplayStatus",
+					 	title: "",
+					 	width: "30px",
+					 	align: "center",
+					 	formatter: function(value, row, index) {
+					 		switch (value) {
+					 			case "1":
+					 				return "┓";
+					 				break;
+					 			case "2":
+					 				return "┃";
+					 				break;
+					 			case "3":
+					 				return "┛";
+					 				break;
+					 			case "0":
+					 				return "";
+					 				break;
+					 		}
+					 	}
+					 },
+					{
+						field: "Dose",
+						title: "用量",
+						width: "110px",
+						align: "center"
+					},
+					{
+						field: "DoseUnit",
+						title: "单位",
+						width: "50px",
+						align: "center"
+					},
+					{
+						field: "Frequency",
+
+						// title: "用药频次",
+						title: "频次",
+						// width: "80px",
+						width: "50px",
+						align: "center"
+					},
+					{
+						field: "Approach",
+						title: "用药途径",
+						// width: "90px",
+						width: "80px",
+						align: "center"
+					},
+					{
+						field: "ExecuteTimes",
+						title: "执行次数",
+						width: "80px",
+						align: "center"
+					},
+
+					{
+						field: "MedicineSpec",
+						title: "规格",
+						// width: "120px",
+						width: "100px",
+						align: "center"
+					},
+					{
+						field: "EnterDate",
+						title: "开单时间",
+						// width: "120px",
+						width: "100px",
+						align: "center"
+					},
+					{
+						field: "StopDate",
+						title: "停止日期",
+						width: "120px",
+						width: "100px",
+						align: "center"
+					},
+					{
+						field: "ExecuteDateTime",
+						title: "最后执行时间",
+						width: "130px",
+						align: "center"
+					},
+					{
+						field: "ExecuteNurseName",
+						title: "最后执行人",
+						width: "100px",
+						align: "center"
+					},
+					{
+						field: "ReNurseName",
+						title: "复核人",
+						width: "70px",
+						align: "center"
+					},
+					{
+						field: "LabelCode",
+						title: "瓶标签",
+						visible: false,
+						align: "center"
+					},
+					{
+						field: "GroupOrderCode",
+						title: "分组编码",
+						visible: false,
+						align: "center"
+					},
+					{
+						field: "OrderCode",
+						title: "医嘱编码",
+						visible: false,
+						align: "center"
+					},
+					{
+						field: "ExecuteSerial",
+						title: "当天执行序号",
+						visible: false,
+						align: "center"
+					},
+					{
+						field: "OrgCode",
+						title: "组织机构编码",
+						visible: false,
+						align: "center"
+					},
+					{
+						field: "PatientCode",
+						title: "病人编码",
+						visible: false,
+						align: "center"
+					},
+					{
+						field: "SkinTestResult",
+						title: "皮试结果",
+						width: "150px",
+						align: "center"
+					},
+					{
+						field: "Notes",
+						title: "说明",
+						width: "130px",
+						align: "center"
+					},
+				],
+				striped: true, //是否显示行间隔色
+				cache: false, //是否使用缓存，默认为true，所以一般情况下需要设置一下这个属性（*）
+				pagination: false, //是否显示分页（*）
+				sortable: false, //是否启用排序
+				sortOrder: "asc", //排序方式
+				sidePagination: "client", //分页方式client客户端分页，server服务端分页（*）
+				pageNumber: 1, //初始化加载第一页，默认第一页
+				pageSize: 10, //每页的记录行数（*）
+				pageList: [10, 25, 50, 100], //可供选择的每页的行数（*）
+				search: false, //是否显示表格搜索，此搜索是客户端搜索，不会进服务端，所以，个人感觉意义不大
+				strictSearch: true,
+				showColumns: false, //是否显示所有的列
+				showRefresh: false, //是否显示刷新按钮
+				minimumCountColumns: 2, //最少允许的列数
+				clickToSelect: true, //是否启用点击选中行
+				height: height - 189, //行高，如果没有设置height属性，表格自动根据记录条数觉得表格高度
+				uniqueId: "ExecuteCode", //每一行的唯一标识，一般为主键列
+				rowStyle: function (row, index) {
+          			return {
+           				 css: {
+          					    background: row.ExecuteTimes == "1/1" ? "#00ba83" : row.StopDate != null ?"#ea7676":"",
+           					  },
+         					}
+     					   },
+				showToggle: false, //是否显示详细视图和列表视图的切换按钮
+				cardView: false, //是否显示详细视图
+				detailView: false, //是否显示父子表
+				// 点击一行事件
+				onClickRow: function(row, element, field) {
+					func.CheckOneGroup(
+						row,
+						$(element)
+						.find("input")
+						.prop("checked")
+					);
+				},
+				onDblClickRow: function(row, element, field) {
+				},
+				onLoadSuccess: function(aa, bb, cc) {}
+			});
+		},
+		CheckOneGroup: function(row, flag) {
+			var allTableData = $table.bootstrapTable("getData"); //获取表格的所有内容行
+			var rowindex = 0;
+			allTableData.forEach(e => {
+				if (
+					row.LabelCode == e.LabelCode &&
+					e.GroupOrderCode == row.GroupOrderCode &&
+					row.ExecuteCode != e.ExecuteCode
+				) {
+					if (flag == false) $table.bootstrapTable("check", rowindex);
+					//$table.find("tr input").eq(rowindex).prop("checked","checked")
+					else $table.bootstrapTable("uncheck", rowindex);
+
+					//$table.find("tr input").eq(rowindex).removeAttr("checked")
+				}
+				rowindex++;
+			});
+		},
+		ShowDialog: function() {
+			var data = $table.bootstrapTable("getAllSelections");
+			if (data.length == 0) {
+				$alert.show({
+					type: "error",
+					text: "未有选中行，请先选择要操作的记录！",
+					positions: "center",
+					duration: 300
+				});
+			} else {
+				$("#lastDate").modal("show");
+			}
+		},
+		BindData: function() {
+			// 医嘱执行状态
+			statetype = new Drop({
+				el: "state",
+				select: true,
+				list: [{
+					name: "全部",
+					underLine: false,
+					tag: 0
+				},
+				{
+					name: "未执行",
+					underLine: false,
+					tag: 1
+				},
+				{
+					name: "已执行",
+					underLine: false,
+					tag: 2
+				}
+				]
+			},
+				function (data) {
+					state = data.tag;
+					console.log(data);
+				}
+			);
+			//用药途径
+			typeselect = new Drop({
+				el: "channel",
+				select: true,
+				list: [{
+					name: "全部",
+					underLine: false,
+					tag: ""
+				},
+				{
+					name: "输液类",
+					underLine: false,
+					tag: "1"
+				},
+				{
+					name: "注射类",
+					underLine: false,
+					tag: "2"
+				},
+				{
+					name: "口服类",
+					underLine: false,
+					tag: "3"
+				},
+				{
+					name: "雾化类",
+					underLine: false,
+					tag: "5"
+				},
+				{
+					name: "其他",
+					underLine: false,
+					tag: "4"
+				}
+				]
+			},
+				function (data) {
+					approach = data.tag;
+					console.log(data);
+				}
+			);
+			//开始时间与结束时间
+			var date = new Date().format('yyyy-MM-dd');
+			$("#QueryDate").val(date);
+			//查询医嘱
+			func.QueryData();
+		},
+		/**数组根据数组对象中的某个属性值进行排序的方法
+		 * 使用例子：newArray.sort(sortByArr(['number'],false)) //表示根据number属性降序排列;若第二个参数不传递，默认表示升序排序
+		 * @param attr 排序的属性 ['name','sex'...],根据一个字段或者多个字段排序
+		 * @param rev true表示升序排列，false降序排序
+		 * */
+		SortByArr: function(arr, rev) {
+			if (rev == undefined) {
+				rev = 1;
+			} else {
+				rev = (rev) ? 1 : -1;
+			}
+			return function(a, b) {
+				for (var i = 0; i < arr.length; i++) {
+					let attr = arr[i]
+					if (a[attr] != b[attr]) {
+						if (a[attr] > b[attr]) {
+							return rev * 1;
+						} else {
+							return rev * -1;
+						}
+					}
+				}
+			}
+		},
+		Sort: function(list) {
+            
+			if(list == null){
+			   return [];
+			}
+			//list = list.sort(func.SortByArr(['GroupOrderCode']));
+			if (list.length >= 1) {
+				var GroupOrderCodes = [];
+				var LabelCodes = [];
+				list.forEach(e => {
+					GroupOrderCodes.push(e.GroupOrderCode);
+					LabelCodes.push(e.LabelCode);
+				});
+				var groups = GroupOrderCodes.reduce((o, k) => {
+					k in o ? o[k]++ : (o[k] = 1);
+					return o;
+				}, {});
+				var Labels = LabelCodes.reduce((o, k) => {
+					k in o ? o[k]++ : (o[k] = 1);
+					return o;
+				}, {});
+				var newlist = [];
+				var GroupOrderCode = list[0].GroupOrderCode;
+				var LabelCode = list[0].LabelCode;
+				var status = 0;
+				var count = 0;
+				var pushstatus = [];
+				list.forEach(e => {
+					var newobj = e;
+
+					var CurrentGroupOrderCode = e.GroupOrderCode;
+					var CurrentLabelCode = e.LabelCode;
+					if (count >= 1 && count <= list.length - 2) {
+						var nexttGroupOrderCode = list[count + 1].GroupOrderCode;
+						var nextlabelCode = list[count + 1].LabelCode;
+						if (GroupOrderCode == CurrentGroupOrderCode && CurrentGroupOrderCode == nexttGroupOrderCode) {
+							if (LabelCode == CurrentLabelCode && nextlabelCode == CurrentLabelCode) {
+								//newobj["DisplayStatus"] = "mid";
+								newobj["DisplayStatus"] = "2";
+							} else if (LabelCode == CurrentLabelCode && nextlabelCode != CurrentLabelCode) {
+								newobj["DisplayStatus"] = "3";
+							} else if (LabelCode != CurrentLabelCode && nextlabelCode == CurrentLabelCode) {
+								newobj["DisplayStatus"] = "1";
+							}
+						} else if (GroupOrderCode == CurrentGroupOrderCode && CurrentGroupOrderCode != nexttGroupOrderCode) {
+							newobj["DisplayStatus"] = "3";
+						} else if (GroupOrderCode != CurrentGroupOrderCode && CurrentGroupOrderCode != nexttGroupOrderCode) {
+							newobj["DisplayStatus"] = "0";
+						} else if (GroupOrderCode != CurrentGroupOrderCode && CurrentGroupOrderCode == nexttGroupOrderCode) {
+							newobj["DisplayStatus"] = "1";
+						}
+					} else if (count == list.length - 1) {
+						if (GroupOrderCode == CurrentGroupOrderCode) {
+							if (LabelCode == CurrentLabelCode && nextlabelCode == CurrentLabelCode) {
+								newobj["DisplayStatus"] = "2";
+							} else if (LabelCode == CurrentLabelCode && nextlabelCode != CurrentLabelCode) {
+								newobj["DisplayStatus"] = "3";
+							} else if (LabelCode != CurrentLabelCode && nextlabelCode == CurrentLabelCode) {
+								newobj["DisplayStatus"] = "1";
+							}
+						} else {
+							newobj["DisplayStatus"] = "0";
+						}
+					} else {
+						newobj["DisplayStatus"] = "1";
+						pushstatus.push("1");
+					}
+					GroupOrderCode = CurrentGroupOrderCode;
+					LabelCode = CurrentLabelCode;
+					newlist.push(newobj);
+					count++;
+				});
+				newlist.forEach(e => {
+					if (groups[e.GroupOrderCode] == 1) {
+						e.DisplayStatus = "0";
+					} else {
+						if (Labels[e.LabelCode] == 1) {
+							e.DisplayStatus = "0";
+						}
+					}
+				});
+				return newlist;//.sort(func.SortByArr(['GroupOrderCode']));
+			} else {
+				return [];
+			}
+		},
+		Execute: function() {
+			var user = $main.getLocalData();
+			console.log(user);
+			var datavalid = true;
+			var hasExec = false;
+			var stopflag = false;
+			var requstData = $table.bootstrapTable("getAllSelections").map(e => {
+				var re = {
+					OrgCode: e.OrgCode,
+					GroupOrderCode: e.GroupOrderCode,
+					PatientCode: e.PatientCode,
+					LabelCode: e.LabelCode,
+					ExecuteSerial: e.ExecuteSerial,
+					ExecuteDate: e.ExecuteDate,
+					OrderCode: e.OrderCode,
+					ExecuteCode: e.ExecuteCode,
+					ExecuteNurseCode: user.UserCode,
+					ExecuteNurseName: user.UserName,
+                    ExecuteDateTime: new Date(),
+                    Approach: e.Approach
+				};
+				if (e.Approach != null) {
+					if (e.Approach.indexOf("皮试") >= 0) {
+						datavalid = false;
+					}
+				}
+				if (e.ExecuteDateTime != null) {
+					hasExec = true;
+				}
+				if (e.StopDate != null && new Date(e.StopDate) <= new Date()) {
+					stopflag = true;
+				}
+				return re;
+			});
+			if (requstData.length == 0) {
+				$alert.show({
+					type: "error",
+					text: "未有选中行，请先选择要操作的记录！",
+					positions: "center",
+					duration: 300
+				});
+				return;
+			}
+			if (stopflag) {
+				$alert.show({
+					type: "error",
+					text: "选中行含有已停止的医嘱！",
+					positions: "center",
+					duration: 300
+				});
+			    return;
+		    }
+			if (hasExec) {
+				$alert.show({
+					type: "error",
+					text: "选中行含有已执行的医嘱，请选择未执行的医嘱执行！",
+					positions: "center",
+					duration: 300
+				});
+				return;
+			}
+			if (datavalid == false) {
+				$alert.show({
+					type: "error",
+					text: "选中行含有皮试医嘱，请在敏试任务中执行这些医嘱！",
+					positions: "center",
+					duration: 300
+				});
+				return;
+			}
+			$ajax.request({
+				type: "post",
+				url: "/PatientInfo/RecordExcuteLog",
+				data: requstData,
+				callback: function(ret) {
+					if (ret.Status == 1) {
+						func.QueryData();
+					}
+					$alert.show({
+						type: ret.Status == 1 ? "success" : "error",
+						text: "" + ret.Message,
+						positions: "center",
+						duration: 300
+					});
+				}
+			});
+		},
+		ChangeRecord: function(flag) {
+			var ExecuteCodes = $table
+				.bootstrapTable("getAllSelections")
+				.map(e => e.ExecuteCode);
+
+			if (ExecuteCodes.length == 0) {
+				$alert.show({
+					type: "error",
+					text: "未有选中行，请先选择要操作的记录！",
+					positions: "center",
+					duration: 300
+				});
+				return;
+			}
+			var status = false;
+			$table.bootstrapTable("getAllSelections").forEach(e => {
+				if (!e.ExecuteDateTime) {
+					status = true;
+				}
+			});
+			if (flag == 0 && status) {
+				$alert.show({
+					type: "error",
+					text: "选中行中含有未执行的记录！",
+					positions: "center",
+					duration: 300
+				});
+				return;
+			}
+			var user = $main.getLocalData();
+			if (!user || !user.UserCode) {
+				$alert.show({
+					type: "error",
+					text: "未获取到执行人，请刷新页面或者重新登录！",
+					positions: "center",
+					duration: 300
+				});
+				return;
+			}
+
+			var requstData = {
+				flag: flag,
+				UserCode: user.UserCode,
+				ChangeDate: $("#lastDateTime").val(),
+				ExecuteCodes: ExecuteCodes
+			};
+			$ajax.request({
+				type: "post",
+				url: "/PatientInfo/ChangeExecRecord",
+				data: requstData,
+				async: true,
+				callback: function(ret) {
+					$("#lastDate").modal("hide");
+					$alert.show({
+						type: ret.Status == 1 ? "success" : "error",
+						text: "" + ret.Message,
+						positions: "center",
+						duration: 300
+					});
+					func.QueryData();
+				}
+			});
+		},
+		QueryData: function() {
+			let _this = this;
+			orderType = $('#attr').val();
+			setTimeout(function() {
+				if (!onePatient || !onePatient.PatientCode) {
+					$alert.show({
+						type: "error",
+						text: "请选择患者！",
+						positions: "center",
+						duration: 300
+					});
+					return;
+				}
+				var requstData = {
+					Sign: "111",
+					AppKey: "111",
+					TimeStamp: "20190505",
+					QueryDate: $("#QueryDate").val(),
+					OrderType: orderType,
+					Approach: approach,
+					Status: state,
+					PatientCode: onePatient.PatientCode,
+					PatientStatus: Number(localStorage.getItem('HospatilSearchType') || 0),
+					PageIndex: 1,
+					PageSize: 10,
+			        OrgCode: $main.OrgIdOrgId().OrgCode,
+					ApproachType:-1
+				};
+				if (requstData.QueryDate === '' || requstData.QueryDate === null || requstData.QueryDate === undefined) {
+					$alert.show({
+						type: "error",
+						text: "请选择时间！",
+						positions: "center",
+						duration: 300
+					});
+					return;
+				}
+				$ajax.request({
+					type: "post",
+					url: "/PatientInfo/GetPatientExec",
+					data: requstData,
+					async: true,
+					callback: function(ret) {
+					    //去除小数点后面的0
+						if(ret.Data.length > 0){
+						  for(var h=0;h<ret.Data.length;h++){
+						    if(ret.Data[h].Dose != ""){
+							   ret.Data[h].Dose = parseFloat(ret.Data[h].Dose).toString();
+							   if(ret.Data[h].CycleType == "临时医嘱"){
+							      ret.Data[h].StopDate = null;
+							   }
+							}
+						    
+						  }
+						}
+						
+						var newdata = func.Sort(ret.Data);
+						console.log(newdata)
+						if (ret.Status == 1) {
+							var regShuxing = /医嘱/,
+								regPoint = /./;
+							var data = {
+								rows: newdata,
+								total: ret.Total
+							};
+							_this.DataSorting(data);
+							debugger
+							$table.bootstrapTable("load", data);
+							
+							// 合并行 start
+						    let i = 0;
+                        data.rows.forEach((el, index) => {
+                            if (el.rowSpan && index >= i) {
+                                i = index + el.rowSpan + 1;
+                                $table.bootstrapTable('mergeCells', { index, field: 'Checkbox', colspan: 1, rowspan: el.rowSpan + 1 });
+								$table.bootstrapTable('mergeCells', { index, field: 'OrderType', colspan: 1, rowspan: el.rowSpan + 1 });
+								$table.bootstrapTable('mergeCells', { index, field: 'CycleType', colspan: 1, rowspan: el.rowSpan + 1 });
+								$table.bootstrapTable('mergeCells', { index, field: 'GroupOrderCode', colspan: 1, rowspan: el.rowSpan + 1 });
+								$table.bootstrapTable('mergeCells', { index, field: 'PatientName', colspan: 1, rowspan: el.rowSpan + 1 });
+								$table.bootstrapTable('mergeCells', { index, field: 'Frequency', colspan: 1, rowspan: el.rowSpan + 1 });
+								$table.bootstrapTable('mergeCells', { index, field: 'Approach', colspan: 1, rowspan: el.rowSpan + 1 });
+								//$table.bootstrapTable('mergeCells', { index, field: 'ExecuteTimes', colspan: 1, rowspan: el.rowSpan + 1 });
+								$table.bootstrapTable('mergeCells', { index, field: 'EnterDate', colspan: 1, rowspan: el.rowSpan + 1 });
+								$table.bootstrapTable('mergeCells', { index, field: 'ExecuteDateTime', colspan: 1, rowspan: el.rowSpan + 1 });
+								$table.bootstrapTable('mergeCells', { index, field: 'ExecuteNurseName', colspan: 1, rowspan: el.rowSpan + 1 });
+								$table.bootstrapTable('mergeCells', { index, field: 'Notes', colspan: 1, rowspan: el.rowSpan + 1 });
+								$table.bootstrapTable('mergeCells', { index, field: 'MedicineSpec', colspan: 1, rowspan: el.rowSpan + 1 });
+								$table.bootstrapTable('mergeCells', { index, field: 'StopDate', colspan: 1, rowspan: el.rowSpan + 1 });
+								$table.bootstrapTable('mergeCells', { index, field: 'ReNurseName', colspan: 1, rowspan: el.rowSpan + 1 });
+								$table.bootstrapTable('mergeCells', { index, field: 'SkinTestResult', colspan: 1, rowspan: el.rowSpan + 1 });
+							 }
+                        });
+                        // 合并行end
+						} else {
+							$alert.show({
+								type: ret.Status == 1 ? "success" : "error",
+								text: "" + ret.Message,
+								positions: "center",
+								duration: 300
+							});
+							$table.bootstrapTable("load", []);
+						}
+					}
+				});
+			}, 1000)
+		},
+		// 数据整理
+		DataSorting(data) {
+			let num = -1;
+			data.rows.map((el, index) => {
+				let findIndex = this.findLastIndex(data.rows, (ele, i) => ele.LabelCode === el.LabelCode && ele.GroupOrderCode === el.GroupOrderCode && index < i);
+				if (findIndex >= 0) (el['rowSpan'] = findIndex - index), (num = findIndex);
+				else if (index <= num) el['rowSpan'] = 0;
+				if (index > num) num = -1;
+			});
+			return data;
+		},
+		findLastIndex(arr, callback, thisArg) {
+		  for (let index = arr.length - 1; index >= 0; index--) {
+		    const value = arr[index];
+		    if (callback.call(thisArg, value, index, arr)) {
+		      return index;
+		    }
+		  }
+		  return -1;
+		}
+	};
+	//去除数字后面多余的0
+	function cutZero(old){
+		 //拷贝一份 返回去掉零的新串
+		 newstr=old;
+		 //循环变量 小数部分长度
+		 var leng = old.length-old.indexOf(".")-1
+		 //判断是否有效数
+		 if(old.indexOf(".")>-1){
+			//循环小数部分
+			for(i=leng;i>0;i--){
+				 //如果newstr末尾有0
+				 if(newstr.lastIndexOf("0")>-1 && newstr.substr(newstr.length-1,1)==0){
+					 var k = newstr.lastIndexOf("0");
+					 //如果小数点后只有一个0 去掉小数点
+					 if(newstr.charAt(k-1)=="."){
+						 return  newstr.substring(0,k-1);
+					 }else{
+					 //否则 去掉一个0
+						 newstr=newstr.substring(0,k);
+					 }
+				 }else{
+				 //如果末尾没有0
+					 return newstr;
+				 }
+			 }
+		 }
+		 return old;
+	  }
+	//比较日期大小
+	function compare(st, ed) {
+		var oDate1 = new Date(st);
+		var oDate2 = new Date(ed);
+		if (oDate1.getTime() > oDate2.getTime()) {
+			$alert.show({
+				type: "error",
+				text: "开始日期不应该大于结束日期！",
+				positions: "center",
+				duration: 300
+			});
+			return false;
+		} else {
+			return true;
+		}
+	}
+	
+	$(function() {
+		func.init();
+		func.BindData();
+		setTimeout(function(){
+		   InitSign();
+		},2000);
+	});
+</script>

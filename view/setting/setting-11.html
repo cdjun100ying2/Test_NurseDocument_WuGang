@@ -1,0 +1,475 @@
+<div class="doctor-wrapper">
+    <div class="wrapper-left">
+        <div class="panel panel-default header-top">
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-lg-8 col-md-8 col-sm-8 col-xs-8 text-blue nearse-title">
+                        <span class="blue-padded-l-10">房间号</span>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4 text-blue text-right blue-margin-r-0">
+                        <div class="add-btn" title="新增房间" onclick="addTemplete();">+</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="panel panel-default header-content" style="border-top:none;background-color: white;">
+            <div class="panel-body blue-padded-0">
+                <ul class="group-content" id='roomInfo'>
+                    <!-- <li>
+						泌尿外科护理组
+						<div class="hover-badge">
+							<span class="glyphicon glyphicon-edit blue-margin-r-15"></span>
+							<span class="glyphicon glyphicon-trash"></span>
+						</div>
+					</li> -->
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="wrapper-right">
+        <div class="panel panel-default header-top">
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-lg-8 col-md-8 col-xs-8 col-sm-8">床位列表</div>
+                    <div class="col-lg-4 col-md-4 col-xs-4 col-sm-4 text-right">
+                        <div id="edit" class=""><button class="btn btn-normal" style="margin-right: 10px;"
+                                onclick="printRoom();">打印房间二维码</button><button class="btn btn-normal"
+                                onclick="edit();">编辑</button></div>
+                        <div id="save" class="hide">
+                            <div class="form-inline">
+                                <strong class="blue-margin-r-15" onclick="checkAll(this);">全选</strong>
+                                <button class="btn btn-normal" onclick="save();">保存</button>
+                                <button class="btn btn-default" onclick="cancel();">取消</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="panel panel-default header-content" style="background-color: white;">
+            <div class="panel-body" id='bedInfo'>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 模态框（Modal） -->
+<div class="modal fade" id="updateModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">
+                    &times;
+                </button>
+                <h4 class="modal-title" id="myModalLabel">
+                    添加房间信息
+                </h4>
+            </div>
+            <div class="modal-body">
+                <form class="form-horizontal" role="form">
+                    <div class="form-group">
+                        <label for="lastname" class="col-sm-2 control-label">房间名称</label>
+                        <div class="col-sm-10">
+                            <input class="form-control" id="RoomName" />
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">关闭
+                </button>
+                <button type="button" class="btn btn-primary" id='btnOK'>
+                    确定
+                </button>
+            </div>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal -->
+</div>
+<style>
+    .doctor-wrapper .wrapper-left {
+        background-color: white;
+    }
+
+    .doctor-wrapper .wrapper-right {
+        background-color: white;
+    }
+
+    .doctor-wrapper .wrapper-right .header-content .panel-body .form-item {
+        width: 300px;
+        height: 40px;
+        line-height: 40px;
+        text-align: center;
+        background-color: #F6F9FE;
+        border: 1px solid #E0E3F3;
+        color: #4A4A4A;
+        margin: 7.5px;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .doctor-wrapper .wrapper-right .header-content .panel-body .form-item.active {
+        background-color: #2273F2;
+        border: none;
+        color: #fff;
+    }
+</style>
+
+<script type="text/javascript" src="../../js/pqprint/js/CreateControl.js"></script>
+<script type="text/javascript" src="../../js/pqprint/js/GRInstall.js"></script>
+<script type="text/javascript" src="../../js/pqprint/js/ReportGeneral.js"></script>
+
+<script type="text/javascript">
+    //全部的床位数据
+    var allForm = [];
+    //编辑前原始选中数据
+    var beforeEditData = [];
+    //编辑后选中的床位数据
+    var checkedForm = [];
+    //选择的房间
+    var roomCode = '';
+    var roomName = '';
+
+    getOrgRooms();
+
+    var data = {
+        "PageIndex": 1,
+        "PageSize": 5000,
+        "Channel": -1,
+        "Status": 2
+    }
+    //获取科室所有的床位信息
+    $ajax.request({
+        host: $ajax.DATA_HOST,
+        type: 'get',
+        url: '/BedInfo/GetAllBed?orgCode=' + $main.OrgIdOrgId().OrgCode,
+        callback: function (ret) {
+            if (ret.Status == 1) {
+                console.log(ret)
+                if (ret.Data.length > 0) {
+                    allForm = ret.Data;
+                    for (var i = 0; i < ret.Data.length; i++) {
+                        $('#bedInfo').append('<div class="form-item" style="width:60px;" data-index="' + i + '" data-value=' + ret.Data[i].BedCode + '>' +
+                            ret.Data[i].BedNo +
+                            '</div>')
+                    }
+                    //$('#bedInfo').html(dd)
+                }
+            }
+        }
+    });
+
+    // 打印房间二维码
+    function printRoom() {
+        if (roomCode == '' || roomName == '') {
+            $alert.show({
+                type: "error",
+                text: "请选择需要打印的房间！",
+                positions: "center",
+                duration: 2000
+            });
+            return;
+        }
+
+        CreateReport("Report");
+        //载入模板
+        SyncReportLoad(Report, urlAddRandomNo("../../../../js/pqprint/grf/RoomInfo.grf"));
+        //循环打印开始时调用。grpgsAll 3 生成报表所有数据。		
+        var success = Report.BeginLoopPrint(3, true);
+        if (!success) {
+            location.reload()
+            return;
+        }
+
+        let roomInfoObj = {
+            RoomName : roomName,
+            RoomQRCode:'FJXS_' + roomCode
+        }
+
+        let roomInfoPrintObj = {
+            BaseData:roomInfoObj,
+            ListData:[]
+        }
+        Report.LoadDataFromXML(JSON.stringify(roomInfoPrintObj));
+        Report.LoopPrint(true); //执行一次循环打印
+        Report.EndLoopPrint(); //循环打印结束时调用
+        
+        location.reload();
+    }
+
+    function getOrgRooms() {
+        //获取科室所有的房间
+        $ajax.request({
+            host: $ajax.DOC_HOST,
+            type: 'get',
+            url: '/api/CarePlan/GetOrgRooms?orgCode=' + $main.OrgIdOrgId().OrgCode,
+            callback: function (ret) {
+                var len = ret.Data;
+                $('#roomInfo').empty();
+                if (len.length > 0) {
+                    for (var i = 0; i < len.length; i++) {
+                        var roomHtmlLi = '<li data-value=' + len[i].Id + ' onclick="chooseItem(this)">' + len[i].RoomName +
+                            '<div class="hover-badge"></div></li>'
+                        $('#roomInfo').append(roomHtmlLi)
+                    }
+                }
+            }
+        });
+    }
+
+    //新增房间信息模态框
+    function addTemplete() {
+        $('#myModalLabel').text('新增房间信息')
+        $("#RoomName").val('');
+        //弹出修改模态框，新增模态框
+        $('#updateModal').modal('show');
+    }
+
+    //保存房间信息
+    $("#btnOK").on('click', function () {
+        //alert($('#organization').selectpicker('val'))
+        var param = {
+            "RoomName": $("#RoomName").val(),
+            "OrgCode": $main.OrgIdOrgId().OrgCode,
+        }
+        $ajax.request({
+            type: 'post',
+            data: param,
+            url: '/api/CarePlan/AddRoomInfo',
+            host: $ajax.DOC_HOST,
+            callback: function (ret) {
+                if (ret.Status === 1) {
+                    $alert.show({
+                        type: 'success',
+                        text: "添加成功！",
+                        positions: "center",
+                        duration: 1000
+                    });
+                    $('#updateModal').modal('hide')
+                    getOrgRooms();
+                }
+            }
+        });
+    })
+
+    /**
+     * 床位选择事件
+     */
+    function bedItemClick() {
+        var listGroup = $('.header-content').find('.form-item');
+        listGroup.each(function (i, e) {
+            $(e).click(function () {
+                var hasCls = $(this).hasClass('active');
+                var thisIndex = $(this).attr('data-index');
+                //在所有床位数据中取到该床位数据
+                var thisData = allForm[thisIndex];
+                if (hasCls) {
+                    $(this).removeClass('active');
+                    //该床位数据在已选择的数据里的索引值
+                    var checkedIndex = checkedForm.indexOf(thisData);
+                    checkedForm.splice(checkedIndex, 1);
+                } else {
+                    $(this).addClass('active');
+                    checkedForm.push(thisData);
+                }
+            });
+        });
+    }
+
+    /**
+     * 移除床位选择事件
+     */
+    function bedItemClickUnbind() {
+        var listGroup = $('.header-content').find('.form-item');
+        listGroup.each(function (i, e) {
+            $(e).unbind('click');
+        });
+    }
+
+    /**
+     * 房间选择事件
+     */
+    function chooseItem(obj) {
+        activeCls(obj);
+    }
+
+    /**
+     * 科室列表选中CSS样式 
+     */
+    function activeCls(obj) {
+        var listGruop = $('#roomInfo').find('li');
+        listGruop.each(function (i, e) {
+            $(e).removeClass('active');
+        });
+        $(obj).addClass('active');
+        roomCode = obj.getAttribute('data-value');
+        roomName = $(obj).text();
+
+        //根据操作员获取所有的床位
+        $ajax.request({
+            host: $ajax.DOC_HOST,
+            type: 'get',
+            url: '/api/CarePlan/GetOrgRoomBedUnion?roomId=' + roomCode,
+            data: data,
+            callback: function (ret) {
+                //console.log(ret.Data)
+                activeClsClick(ret.Data)
+            }
+        });
+    }
+
+    /**
+     * 点击操作员 床位选择 事件
+     */
+    function activeClsClick(data) {
+        checkedForm = [];
+        var listGroup = $('.header-content').find('.form-item');
+        listGroup.removeClass('active');
+        if (data.length > 0) {
+            for (var j = 0; j < data.length; j++) {
+                listGroup.each(function (i, e) {
+                    var dd = $(e).context.dataset.value
+                    var thisIndex = $(this).attr('data-index');
+                    //在所有床位数据中取到该床位数据
+                    var thisData = allForm[thisIndex];
+                    if (data[j].BedCode == dd) {
+                        $(this).addClass('active');
+                        checkedForm.push(thisData);
+                    }
+                });
+            }
+        }
+    }
+
+    /**
+     *  编辑
+     */
+    function edit() {
+        bedItemClick();
+        beforeEdit();
+        $('#edit').toggleClass('hide');
+        $('#save').toggleClass('hide');
+    }
+
+    /**
+     * 获取编辑前数据
+     */
+    function beforeEdit() {
+        //初始化 全局变量 编辑前数据,和选中的数据
+        beforeEditData = [];
+        checkedForm = [];
+        $('#bedInfo').find('.active').each(function (i, e) {
+            var thisIndex = $(e).attr('data-index');
+            beforeEditData.push(allForm[thisIndex]);
+        });
+        checkedForm = beforeEditData.slice(0);
+    }
+
+    /**
+     *  保存
+     */
+    function save() {
+        if (roomCode == '') {
+            $alert.show({
+                type: "error",
+                text: "请选择需要操作的房间号！",
+                positions: "center",
+                duration: 2000
+            });
+            return;
+        }
+        var data = [];
+
+        if (checkedForm.length > 0) {
+            for (var i = 0; i < checkedForm.length; i++) {
+                data.push(checkedForm[i].BedCode)
+            }
+        } else {
+            data.push('')
+        }
+
+        var submitData = {
+            "OrgCode": $main.OrgIdOrgId().OrgCode,
+            "RoomId": roomCode,
+            "BedCodes": data,
+        }
+
+        //-科室-自定义表单管理(增加)
+        $ajax.request({
+            host: $ajax.DOC_HOST,
+            type: 'post',
+            url: '/api/CarePlan/AddRoomBedUnion',
+            data: submitData,
+            callback: function (ret) {
+                //console.log(ret.Message)
+                $alert.show({
+                    type: "success",
+                    text: ret.Message,
+                    positions: "center",
+                    duration: 1000
+                });
+            }
+        });
+        bedItemClickUnbind();
+        $('#edit').toggleClass('hide');
+        $('#save').toggleClass('hide');
+
+    }
+
+    /**
+     * 取消 
+     */
+    function cancel() {
+        bedItemClickUnbind();
+        $('#edit').toggleClass('hide');
+        $('#save').toggleClass('hide');
+        recoveryCheckedData();
+    }
+
+    /**
+     * 点击取消按钮,恢复数据到编辑前的状态
+     */
+    function recoveryCheckedData() {
+        var listGroup = $('#bedInfo .form-item');
+        listGroup.removeClass('active');
+        beforeEditData.forEach(function (item) {
+            var thisIndex = allForm.indexOf(item);
+            $(listGroup[thisIndex]).addClass('active');
+        });
+        checkedForm = beforeEditData.slice(0);
+    }
+
+    /**
+     *  全选
+     */
+    function checkAll(e) {
+        var text = $(e).html();
+        var listGroup = $('#bedInfo').find('.form-item');
+        if (text === '全选') {
+            //全选
+            $(e).html('取消全选');
+            selectAllForm(listGroup, 'select');
+            checkedForm = [];
+            checkedForm = allForm.slice(0);
+        } else {
+            //取消全选
+            $(e).html('全选');
+            selectAllForm(listGroup, 'remove');
+            checkedForm = [];
+        }
+    }
+
+    /**
+     * 选中所有床位 
+     */
+    function selectAllForm(obj, type) {
+        if (type === 'select') {
+            obj.each(function (i, e) {
+                $(e).addClass('active');
+            });
+        } else if (type === 'remove') {
+            obj.each(function (i, e) {
+                $(e).removeClass('active');
+            });
+        }
+    }
+</script>

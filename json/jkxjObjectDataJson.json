@@ -1,0 +1,1611 @@
+﻿[
+    {
+        "title": "通用版健康宣教",
+        "spread": false,
+        "checked": false,
+        "children": [
+            {
+                "title": "入院宣教",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "勤洗手",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "避免接触医疗物品",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "病区环境",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "主管医护人员",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "探视与陪伴制度",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "请假制度",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "电铃使用方法",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "生活休息时间",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "患者的权利与义务",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "腕带的作用",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "私人物品保管",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "生活物品准备",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "沟通渠道",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+            {
+                "title": "孕产妇入院宣教",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "分娩先兆及注意事项",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "左侧卧位和自数胎动的重要性",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "24小时母婴同室，按需哺乳，实行母婴皮肤早接触、早吸吮",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "介绍无痛分娩及导乐分娩的好处",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "我院是爱婴医院，禁带三奶（奶瓶、奶粉、奶嘴）",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+            {
+                "title": "心理支持",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "安抚",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "劝慰",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "鼓励",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "疏导",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "认可",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "赞同",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+            {
+                "title": "相关疾病知识",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "健康疾病知识",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+            {
+                "title": "饮食指导",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "普食",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "低盐",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "低脂",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "禁食",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "高蛋白",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "清淡",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "母乳",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "流食",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "无渣",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "半流质",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "糖尿病",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "混合",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "低碘",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "低嘌呤",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+            {
+                "title": "体位与活动",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "定时翻身",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "半卧位",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "肢体主动被动活动",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "早期下床活动",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "自动体位",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+            {
+                "title": "用药指导",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "给药目的",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "给药时间",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "给药方法",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "药物作用与副作用",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "不良反应的观察",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+            {
+                "title": "自理药物用药指导",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "给药目的",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "给药时间",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "给药方法",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "药物作用与副作用",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "不良反应的观察",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+            {
+                "title": "高危跌倒",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "穿合适裤子及防滑鞋",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "床栏使用",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "床边呼叫器能触及家属陪护",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "改变体位时宜缓慢",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "挂防跌标示",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "行走时出现不适立即停止并下蹲和呼救",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+            {
+                "title": "高危压疮",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "皮肤护理",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "体位与活动",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "用辅助用品",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "辅料使用",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "合理营养支持",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+            {
+                "title": "疼痛宣教",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "数字疼痛评分方法",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "放松技巧（深呼吸，听音乐等）",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "止痛泵使用注意事项",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "疼痛管理的目的和意义",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "指导患者主动参与疼痛管理",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+            {
+                "title": "管道宣教",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "管道的作用与意义",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "保护管道方法",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "避免折叠、牵拉",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "有异常（滑脱、断管等）及时告知",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+            {
+                "title": "胸部物理疗法",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "扣背",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "体位引流",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+            {
+                "title": "特殊操作治疗与检查",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "禁食",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "禁尿",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "禁水",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "带水",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "家属陪同",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "带药",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "去除金属物品",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "肠道准备",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+            {
+                "title": "术前配合方法",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "床上排便",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "有效咳嗽",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "体位训练",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "术前禁食",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+            {
+                "title": "伤口管理",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "伤口部位避免淋浴或盆浴",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "保持伤口清洁",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "敷料干燥",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "患肢抬高",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "局部避免受压",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "有异常（渗液、渗血明显等）及时联系医护人员",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+            {
+                "title": "康复与功能训练",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "患肢伸指",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "患肢握拳",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "患肢肘关节屈伸",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "患肢抬臂",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "耸肩",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "患肢踝泵",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "患肢肌肉收缩",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "患肢伸膝",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "患肢屈膝",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "患肢屈髋",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "腰背肌锻炼",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "扩胸运动",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "被动活动",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "直腿抬高",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "良肢位摆放",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "向健侧翻身",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "搭桥活动",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "吞咽功能训练",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "言语功能训练",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "穿丁字鞋",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "张口训练",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "肢体康复训练指导",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "高压氧治疗",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "间歇导尿",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "电动起立床训练",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+            {
+                "title": "出院宣教",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "心理与康复的关系",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "饮食及注意事项",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "继续药物治疗的注意事项",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "后续治疗",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "带管",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "功能锻炼",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "家属与陪护的照护教育",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "腹膜透析",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "PICC",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "造口护理",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "胰岛素笔注射",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "使用助行器上下楼梯",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "复查时间",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "出现异常情况随时复诊等",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "按医嘱复查血常规、肝肾等",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "按药物说明正确保存药物",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "少去热闹场所避免感冒等",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "家庭氧疗",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "无创呼吸机",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "鼻饲",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "产后性生活相关知识指导",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "产后避孕的方法",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "婴儿沐浴时的注意事项",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "植入物",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "纯母乳喂养的时间",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "上班后母乳喂养的方法及注意事项",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+            {
+                "title": "造口宣教",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "正常造口颜色的判断",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "造口袋更换程序",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "造口清洗方法",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "常见并发症预防与处理",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "造口患者日常生活指导",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "造口袋储存方法",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "出院后造口门诊随诊",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+            {
+                "title": "化疗宣教",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "化疗期间宜多饮水",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "饮食注意事项",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "预防感冒等",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "药物不良反应表现",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+            {
+                "title": "产后宣教",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "母乳不足、乳头疼痛处理等",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "正确的婴儿含接姿势及母乳喂养等",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "母婴分离时如何保持泌乳",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "挤奶的目的与手法",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+            {
+                "title": "介入宣教",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "术后禁食、禁水6小时",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "术后6小时后多喝水",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "术后患肢制动6小时",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "卧床休息24小时",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+            {
+                "title": "静脉血栓栓塞症（VTE）",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "讲解VTE的原因、危险因素等",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "不能起床者床上勤翻身",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "避免久站或坐位时交叉双腿",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "术后早期功能锻炼",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "尽早下床活动",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "饮食宜清淡、避免高脂饮食",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "劝戒烟、戒酒",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "禁止按摩或搔抓患肢局部",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "避免患肢受压",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "坐位时抬高患肢",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "出现胸痛、呼吸困难及时联系医护人员",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "每天离床活动至少3次",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+            {
+                "title": "CVC置管宣教",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "患者及家属每天观察穿刺处有无红、痛、肿、渗血渗液等",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "保持局部清洁干燥",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "固定良好",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "管道无反折",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "导管已滑出体外部分禁止移入体内",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "每周维护2次",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+            {
+                "title": "PICC置管宣教",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "患者及家属每天观察穿刺处有无红、痛、肿、渗血渗液等",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "保持局部清洁干燥",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "固定良好",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "管道无反折",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "导管已滑出体外部分禁止移入体内",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "每周维护1次",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+            {
+                "title": "新生儿入院宣教",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "探视制度",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "确保联系方式通畅",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "母乳喂养须知",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "喂养相关知识",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "外出检查须知",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "疫苗接种知识",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "医保报销须知",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "病情了解方式",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "主管医护人员",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "病区环境",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "腕带的作用",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "沟通渠道",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "患者的权利与义务",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+            {
+                "title": "新生儿出院宣教",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "提倡母乳喂养",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "保持室内空气新鲜",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "注意保暖",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "注意脐部护理",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "不能给宝宝挑马牙",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "挤宝宝乳头",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "按时预防接种",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "在医生指导下及时添加辅食、补钙",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "如有疑问请到当地医院进行咨询或拨打我科电话",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "结账所需材料",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+            {
+                "title": "术前宣教",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "床上排便",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "有效咳痰",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "体位训练",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "术前禁食",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "术前更换宽松棉质衣裤",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "排空大小便",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "注意休息",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "避免感冒",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+            {
+                "title": "术后宣教",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "讲解留置导管的目的及注意事项",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "翻身、拍背、卧位的目的及方法",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "早期下床活动",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "功能锻炼等",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "其它",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+            {
+                "title": "入院宣教(精神科)",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "介绍科室相关人员及住院病人告知书",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "安全教育",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "家属指导:探视、陪伴规定",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "危险物品管理制度",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "吸烟史病员戒烟督导",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+            {
+                "title": "出院宣教(精神科)",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "如何预防复发",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "服药时间与方法",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "复发先兆",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "咨询方法",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "指导家属相关事项",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "出院访视相关事项告知",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+            {
+                "title": "住院宣教(精神科)",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "根据患者心理问题，并给予相应的心理疏导",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "让患者安心住院",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "配合治疗",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "讲解药物治疗的目的",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "服药与复发的关系",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "药物副作用与应对",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "应对失眠、自杀、自伤、焦虑的方法",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "MECT术前指导及注意事项",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "MECT术后注意事项",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "告知各种检查名称、目的及准备事项",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "讲解康复活动的意义及指导",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+        ]
+    },
+    {
+        "title": "检查检验",
+        "spread": false,
+        "checked": false,
+        "children": [
+            {
+                "title": "检验、检查",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "X线检查宣教",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "增强CT检查宣教",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "MRI检查宣教",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "肠镜检查",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "灌肠宣教",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "胃镜检查",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "肺功能检查中的注意事项",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "纤维支气管镜检查",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "超声(肝胆胰脾、肾上腺、腹主动脉旁)",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "超声(泌尿系统检查)",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "超声(甲状腺或颈动脉检查)",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "超声(妇产科检查)",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "超声(双下肢动静脉检查)",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "超声(心超检查)",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "心电图检查",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "尿常规",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "24小时尿蛋白定量",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "尿培养",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "粪便常规检查标本采集方法",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "痰液标本采集",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "血标本采集",
+                        "spread": false,
+                        "checked": false
+                    },
+                    {
+                        "title": "CT检查宣教",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+            {
+                "title": "专科检查宣教",
+                "spread": false,
+                "checked": false,
+                "children": [
+                    {
+                        "title": "专科检查宣教",
+                        "spread": false,
+                        "checked": false
+                    },
+                ]
+            },
+        ]
+    },
+    {
+        "title": "入院健教中心健康宣教",
+        "spread": false,
+        "checked": false,
+        "children": [
+            {
+                "title": "健康宣教",
+                "spread": false,
+                "checked": false,
+            }
+        ]
+    }
+]

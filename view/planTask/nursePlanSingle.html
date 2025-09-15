@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>护理计划单</title>
+  <link rel="stylesheet" type="text/css" href="../../css/bootstrap.css" />
+  <link rel="stylesheet" type="text/css" href="../../css/bootstrap-select.min.css" />
+  <link rel="stylesheet" type="text/css" href="../../css/iconfont.css" />
+  <link rel="stylesheet" type="text/css" href="../../css/main.css" />
+  <link rel="stylesheet" type="text/css" href="../../css/home.css" />
+  <link rel="stylesheet" type="text/css" href="../../css/loadinghome.css" />
+  <link rel="stylesheet" type="text/css" href="../../css/form-wrapper.css">
+  <style type="text/css">
+    @import url('./css/nuesePlan.css');
+    @import url('./css/nursePlanSingle.css');
+  </style>
+</head>
+
+<body>
+  <div class="wrapper">
+    <div id="nav"></div>
+    <div class="title">护理计划单</div>
+    <!-- 左侧筛选查询 -->
+    <div class="content">
+      <div class="left" style="width: 200px; margin-right: 7px;">
+        <div class="wrapper-left patient-wrapper"></div>
+      </div>
+      <!-- 右侧表格展示  -->
+      <div class="right">
+        <div class="funcs">
+          <label>开始<input type="text" id="startDate" type="text" inputType="date" class="form-control"
+              aria-describedby="basic-addon1" placeholder="请选择日期"></label>
+          <label>结束<input type="text" id="endDate" inputType="date" class="form-control" aria-describedby="basic-addon1"
+              placeholder="请选择日期" input-date=""></label>
+          <button onclick="getRangeInfo()">查询</button>
+          <button onclick="updateLine('save')">保存</button>
+        </div>
+        <div class="patient-info"></div>
+        <table class="table table-bordered table-striped">
+          <thead style="position: sticky;">
+            <tr class="t-head">
+              <th style="width: 40px;"><input type="checkbox" id="check-all-nurse-plan-single"
+                  onclick="checkAllNursePlanSigle(this)"></th>
+              <th class="start">开始时间</th>
+              <th class="quiz">护理问题</th>
+              <th class="targe">护理目标</th>
+              <th class="deal">护理措施</th>
+              <th class="nurse-plan">计划护士</th>
+              <th class="end-time">停止时间</th>
+              <th class="stop-nurse">停止护士</th>
+              <th class="rate">护理评价</th>
+              <th class="rate-nurse">评价护士</th>
+              <th class="rate-time">评价时间</th>
+            </tr>
+          </thead>
+          <tbody class="t-body">
+            <tr style="text-align: center;">
+              <td style="line-height: 60px;" colspan="10">请先选择患者和时间</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title">护理评价</h4>
+          </div>
+          <div class="modal-body">
+            <div class="table-responsive">
+              <table class="table table-hover table-bordered">
+                <thead>
+                  <tr>
+                    <th style="width: 40px;display: table-cell;"><input onclick="checkAll(this)" id="check-all"
+                        type="checkbox" style="vertical-align: middle;"></th>
+                    <th>护理评价</th>
+                  </tr>
+                </thead>
+                <tbody class="rate-tbody">
+                  <tr>
+                    <td></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+            <button type="button" class="btn btn-primary" onclick="updateLine()">确定</button>
+          </div>
+        </div><!-- /.modal-content -->
+      </div><!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+  </div>
+  <script type="text/javascript" src="../../js/lib/loading.js"></script>
+  <script type="text/javascript" src="../../js/jquery.1.10.2.js"></script>
+  <script type="text/javascript" src="../../js/bootstrap.js"></script>
+  <script type="text/javascript" src="../../js/bootstrap-select.min.js"></script>
+  <script type="text/javascript" src="../../js/lib/main.js"></script>
+  <script type="text/javascript" src="../../js/lib/host.js"></script>
+  <script type="text/javascript" src="../../js/lib/authorize.js"></script>
+  <script type="text/javascript" src="../../js/lib/drop.js"></script>
+  <script type="text/javascript" src="../../js/lib/patient-list.js"></script>
+  <script type="text/javascript" src="../../js/lib/calendar.js"></script>
+  <script type="text/javascript" src="../../js/lib/dateAlert.js"></script>
+  <script type="text/javascript" src="../../js/lib/alert.js"></script>
+  <script>
+    var GetAuthority;
+    var allPatient = [];
+    //一个患者
+    var onePatient;
+    var htmltag = null;
+    var GetAuthority;
+
+    //页面是否是第一次加载状态,默认true为第一次
+    var pageStatus = true;
+    $main.nav({
+        nav: "护理知识库",
+        notice: {
+          link: "#"
+        },
+        branch: "../../images/logo.png",
+        el: "#nav"
+      },
+      function (menus) {
+        GetAuthority = new GetAuthority("护理知识库", menus);
+        $patientBar.init({
+          ele: ".patient-wrapper",
+          afterMounted: function () {
+            //获取全部患者数据
+            allPatient = $patientBar.allPatient;
+
+            //获取存在缓存中的历史记录患者信息
+            var historyIndex = localStorage.getItem('userIndex');
+            //判断是否有历史记录患者信息,没有就默认加载第一条
+            if (Number(historyIndex) > -1) {
+              //全局患者对象赋值
+              onePatient = allPatient[Number(historyIndex)];
+              //列表定位到该患者
+              $patientBar.chooseOne(Number(historyIndex));
+              //渲染该患者的相关表单页面
+              getRangeInfo();
+            } else {
+              onePatient = $patientBar.oneItem();
+              getRangeInfo();
+            }
+            GetAuthority.tabInit();
+          },
+          onclickItem: function (item, ele) {
+            onePatient = item;
+            var thisIndex = GetAuthority.thisIndex;
+            var thisType = GetAuthority.thisType;
+            GetAuthority.tabMenu.active(thisIndex);
+            GetAuthority.componentsShow(thisType);
+            pageStatus = false;
+            getRangeInfo();
+          }
+        });
+      }
+    );
+
+    function timeFormat(time) {
+      let y = new Date(time).getFullYear();
+      let m = new Date(time).getMonth() + 1;
+      let d = new Date(time).getDate();
+      let h = new Date(time).getHours();
+      let min = new Date(time).getMinutes();
+      return `${y}-${m < 10 ? '0' + m : m}-${d < 10 ? '0' + d : d}  ${h < 10 ? '0' + h : h}:${min < 10 ? '0' + min : min}`
+    }
+
+    function getpationtInfo() {
+      $ajax.request({
+        host: $ajax.DATA_HOST,
+        type: 'get',
+        url: '/PatientInfo/GetPatientDetailInfo?patientCode=' + onePatient.PatientCode,
+        callback: function (ret) {
+          if (ret.Status == 1) {
+            $('.patient-info').children().remove()
+            sessionStorage.setItem("info", JSON.stringify(ret.Data))
+            let str = `
+              <span>入院时间：  ${timeFormat(ret.Data.InHospatilDate)}</span>
+              <span>姓名： ${ret.Data.PatientName}</span>
+              <span>性别： ${ret.Data.Sex == 1 ? '男' : '女'}</span>
+              <span>床号： ${ret.Data.BedNo}</span>
+              <span>年龄： ${ret.Data.Age}</span>
+              <span>住院号： ${ret.Data.InpatientNo}</span>
+              <span>科室： ${ret.Data.OrgName}</span>
+              <span>诊断： ${ret.Data.Diagenose}</span>
+            `
+            $('.patient-info').append(str)
+          }
+        }
+      });
+    }
+
+    //日期选择回调
+    // var startTime
+    function calendarCallback(param) {
+      // let y = new Date(param).getFullYear();
+      // let m = new Date(param).getMonth() + 1;
+      // let d = new Date(param).getDate();
+      // startTime = `${y}/${m < 10 ? '0' + m : m}/${d < 10 ? '0' + d : d}`
+    }
+    var startTime
+    var endTime
+    var param = new Date().toLocaleDateString()
+    let y = new Date(param).getFullYear();
+    let m = new Date(param).getMonth() + 1;
+    let d = new Date(param).getDate();
+    startTime = `${y}-${m < 10 ? '0' + m : m}-${d < 10 ? '0' + d : d}`
+    endTime = `${y}-${m < 10 ? '0' + m : m}-${d < 10 ? '0' + d : d}`
+    $('#startDate').val(startTime)
+    $('#endDate').val(endTime)
+
+    // 获取选中患者选中时间段内的护理计划单
+    var loginUser = $main.getLocalData().UserName;
+    var singleLength = 0
+
+    function getRangeInfo() {
+      getpationtInfo()
+      startTime = $('#startDate').val()
+      endTime = $('#endDate').val()
+      let params = {
+        BeginDate: startTime,
+        EndDate: endTime,
+        PatientCode: onePatient.PatientCode,
+        OrgCode: $main.OrgIdOrgId().OrgCode
+      }
+      $ajax.request({
+        host: $ajax.DOC_HOST,
+        type: 'post',
+        url: '/api/CarePlan/GetPlanRecordData',
+        data: params,
+        callback: function (res) {
+          if (res.Status == 1) {
+            $('.t-body').empty()
+            let arr = res.Data
+            singleLength = arr.length
+            if (arr.length == 0) {
+              let str = `<tr><td style="text-align: center; line-height: 60px" colspan="11">暂无数据</td></tr>`
+              $('.t-body').append(str)
+            }
+            for (let i in arr) {
+              let str =
+                `<tr><td style="text-align: center;width:40px"><input type="checkbox" onclick="selectPlan(this, '${arr[i].Id}')" class="select-plan" value="${arr[i].Id}"></td><td class="start">${arr[i].RecordDate }</td><td class="quiz">${arr[i].NursingProblem}</td><td class="targe">${arr[i].NursingObjective }</td><td class="deal">${arr[i].NursingMeasure }</td><td class="nurse-plan">${arr[i].PlanNurse }</td><td class="end-time">${arr[i].StopDate }</td><td class="stop-nurse">${arr[i].StopNurse }</td><td class="rate control-rate" name="${arr[i].CreateUserId}"><div class="show-content" style="user-select: none" contenteditable='${arr[i].CreateUserId == loginUser && !arr[i].StopDate ? true : false}' name="${arr[i].Id}" ondblclick="changeRate(this,'${arr[i].ProblemIdList}','${arr[i].Id}','${arr[i].CreateUserId}','${arr[i].StopDate}')">${arr[i].NursingEvaluat}</div></td><td class="rate-nurse">${arr[i].EvaluatNurse }</td><td class="rate-time">${arr[i].EvaluatDate}</td></tr>`
+              $('.t-body').append(str)
+            }
+          }
+        }
+      })
+    }
+
+    var resultArr = [];
+    var resultStr = '';
+    var contentLength = 0;
+    var chooseLength = 0;
+    var lineId = '';
+    var stopDate = '';
+
+    function changeRate(e, list, line, user, stop) {
+      // if(user != loginUser ) {
+      //   $alert.show({
+      //     type: "error",
+      //     text: "你不能维护不属于你的数据",
+      //     positions: "center",
+      //     duration: 2000
+      //   });
+      //   return
+      // }
+      if (stop) {
+        $alert.show({
+          type: "error",
+          text: "该计划已经停止",
+          positions: "center",
+          duration: 2000
+        });
+        return
+      }
+      stopDate = stop
+      list = list.split(',');
+      lineId = line
+      let params = {
+        ProblemId: list,
+        ProblemType: 3
+      }
+      $ajax.request({
+        host: $ajax.DOC_HOST,
+        type: 'post',
+        url: '/api/CarePlan/GetProblemDetailInfoByIds',
+        data: params,
+        callback: function (res) {
+          if (res.Status == 1) {
+            $('.rate-tbody').children().remove()
+            let arr = res.Data
+            contentLength = arr.length
+            for (let i in arr) {
+              let str =
+                `<tr><td><input class="every-rate" type="checkbox" value="${arr[i].Content}" onclick="chooseRate(this,'${arr[i].Content}')" ></td><td>${arr[i].Content}</td></tr>`
+              $('.rate-tbody').append(str)
+            }
+            $('#myModal').modal('show')
+          }
+        }
+      })
+    }
+
+    var checkedLength = 0
+    var chooseParams = []
+    var date = new Date().format('yyyy-MM-dd hh:mm');
+
+    function checkAllNursePlanSigle(e) {
+      if ($(e).prop('checked')) {
+        checkedLength = singleLength
+        $('.select-plan').each(function (index, el) {
+          $(el).prop('checked', true)
+        })
+        $('.show-content').each(function (index, el) {
+          let time = $(el).parent().next().next().text()
+          chooseParams.push({
+            Id: $(el).attr("name"),
+            NursingEvaluat: $(el).text(),
+            EvaluatNurse: loginUser,
+            EvaluatDate: time == '' ? date : time
+          })
+        })
+      } else {
+        checkedLength = 0
+        chooseParams = []
+        $('.select-plan').each(function (index, el) {
+          $(el).prop('checked', false)
+        })
+      }
+    }
+
+    function selectPlan(e) {
+      if ($(e).prop('checked')) {
+        checkedLength += 1
+        if (checkedLength == singleLength) $('#check-all-nurse-plan-single').prop('checked', true)
+        let contents = $(e).parents('tr').find('.control-rate').children()
+        let time = $(contents).parent().next().next().text()
+        chooseParams.push({
+          Id: $(contents).attr("name"),
+          NursingEvaluat: $(contents).text(),
+          EvaluatNurse: loginUser,
+          EvaluatDate: time == '' ? date : time
+        })
+      } else {
+        if (checkedLength != 0) checkedLength -= 1
+        if ($('#check-all-nurse-plan-single').prop('checked')) $('#check-all-nurse-plan-single').prop('checked', false)
+        let deleteIndex = chooseParams.findIndex(v => v.Id == $(e).val())
+        if (deleteIndex != -1) chooseParams.splice(deleteIndex, 1)
+      }
+    }
+
+    function checkAll(e) {
+      if ($(e).prop('checked')) {
+        chooseLength = 2
+        $('.every-rate').each(function (index, el) {
+          $(el).prop('checked', true)
+          resultArr.push($(el).val())
+        })
+        resultStr = resultArr.join(',')
+      } else {
+        chooseLength = 0
+        $('.every-rate').each(function (index, el) {
+          $(el).prop('checked', false)
+        })
+        resultArr = []
+        resultStr = ''
+      }
+    }
+
+    function chooseRate(e, word) {
+      if ($(e).prop('checked')) {
+        chooseLength += 1
+        resultArr.push(word)
+        if (chooseLength == contentLength) $('#check-all').prop('checked', true)
+      } else {
+        chooseLength -= 1
+        $('#check-all').prop('checked', false)
+        let deletIndex = resultArr.findIndex(index => index == resultArr.find(item => item == word))
+        if (deletIndex != -1) resultArr.splice(deletIndex, 1)
+      }
+      resultStr = resultArr.join(',')
+    }
+
+    function updateLine(type) {
+      let params
+      if (type == 'save') {
+        params = chooseParams
+        if (chooseParams.length == 0) {
+          $alert.show({
+            type: "error",
+            text: "请先选择需要保存的项",
+            positions: "center",
+            duration: 2000
+          });
+          return;
+        }
+      } else {
+        params = [{
+          Id: lineId,
+          NursingEvaluat: resultStr,
+          EvaluatNurse: loginUser,
+          EvaluatDate: stopDate == '' ? date : stopDate
+        }]
+      }
+      $ajax.request({
+        host: $ajax.DOC_HOST,
+        type: 'post',
+        url: '/api/CarePlan/MaintainNursePlanInfo',
+        data: params,
+        callback: function (res) {
+          if (res.Status == 1) {
+            $alert.show({
+              type: "success",
+              text: "保存成功！",
+              positions: "center",
+              duration: 2000
+            });
+            $('#myModal').modal('hide')
+            getRangeInfo()
+          }
+        }
+      })
+    }
+  </script>
+</body>
+
+</html>

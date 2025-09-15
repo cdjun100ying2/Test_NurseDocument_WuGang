@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, minimum-scale=1, user-scalable=no">
+		<meta http-equiv="X-UA-Compatible" content="ie=edge">
+		<meta name="renderer" content="webkit">
+		<link rel="stylesheet" type="text/css" href="./css/bootstrap.css">
+		<link rel="stylesheet" type="text/css" href="./css/iconfont.css">
+		<link rel="stylesheet" type="text/css" href="./css/main.css">
+		<title>登录</title>
+		<style type="text/css">
+			h1 {
+				margin-top: 100px;
+				margin-bottom: 0;
+			}
+
+			#inputSvg {
+				position: relative;
+			}
+
+			#inputSvg svg {
+				position: absolute;
+				left: 0;
+				top: 10px;
+				z-index: 1;
+			}
+
+			.input-dash {
+				stroke-dasharray: 340px 1000px;
+				stroke-dashoffset: 0px;
+			} 
+
+			.input-group .form-control {
+				width: 295px;
+			}
+
+			.input-group {
+				width: 339px;
+				border-bottom: 1px solid #D4D7E1;
+			}
+
+			input:-webkit-autofill {
+				-webkit-box-shadow: 0 0 0 1000px white inset !important;
+			}
+		</style>
+	</head>
+
+	<body class="login-bg">
+		<div class="loginButtom"></div>
+		<div class="login-wrapper">
+			<div class="login-img">
+				<img src="../images/login-pic.png" alt="">
+			</div>
+			<div class="login-wrap">
+				<h1>护理综合管理平台</h1>
+				<form class="form-wrapper" id="inputSvg">
+					<div class="form-group">
+						<div class="input-group">
+							<div class="input-group-addon">
+								<span class="iconfont iconyonghu"></span>
+							</div>
+							<input type="text" class="form-control" autocomplete="off" id="inputAdmin" onfocus="animation('act')"
+							 placeholder="请输入用户名">
+						</div>
+						<div class="input-group">
+							<div class="input-group-addon">
+								<span class="iconfont iconguanlijiaose"></span>
+							</div>
+							<input type="password" class="form-control" autocomplete="off" id="inputPsw" onfocus="animation('psw')"
+							 placeholder="请输入密码">
+						</div>
+					</div>
+					<svg width="380px" height="98px">
+						<defs>
+							<linearGradient inkscape:collect="always" id="linearGradient" x1="13" y1="193.49992" x2="307" y2="193.49992"
+							 gradientUnits="userSpaceOnUse">
+								<stop style="stop-color:#754ada;" offset="0" id="stop876" />
+								<stop style="stop-color:#1e40ff;" offset="1" id="stop878" />
+							</linearGradient>
+						</defs>
+						<path d="M -2,33 L 340,33 C 385,33 385,93 340,93 L -2,93 L -2,33" fill="rgba(255,255,255,0)" stroke="url(#linearGradient)"
+						 stroke-width="4" class="input-dash"></path>
+						<!-- <rect x="-2" y="33" height="60" width="380" fill="rgba(255,255,255,0)" stroke="url(#linearGradient)" stroke-width="4" class="input-dash" /> -->
+					</svg>
+				</form>
+				<!-- <form class="form-inline remember-psw">
+                <div class="checkbox">
+                    <label for="weight">
+                       <input type="checkbox" id="weight" checked style='top:6px;'>
+                       <span>记住密码</span>
+                    </label>
+                </div>
+            </form> -->
+				<div class="text-red blue-padded-t-15" id="failMsg"></div>
+				<!-- <form class="form-inline select-section">
+                <div class="form-group">
+                    <label for="selectWrapper">选择平台</label>
+                    <div class="dropdown form-group" id="selectWrapper">
+                        <button class="btn btn-default btn-select" data-target="#selectWrapper" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <span class="select-val blue-padded-r-15">请选择平台</span>
+                            <span class="caret"></span>
+                        </button>
+                        <ul class="dropdown-menu"></ul>
+                    </div>
+                </div>
+            </form> -->
+				<button class="btn btn-normal" onclick="login();">登录</button>
+			</div>
+		</div>
+	</body>
+	<script type="text/javascript" src="./js/jquery.1.10.2.js"></script>
+	<script type="text/javascript" src="./js/bootstrap.js"></script>
+	<script type="text/javascript" src="./js/lib/main.js"></script>
+	<script type="text/javascript" src="./js/lib/host.js"></script>
+	<script type="text/javascript" src="./js/lib/drop.js"></script>
+	<script type="text/javascript" src="./js/lib/anime.js"></script>
+	<script type="text/javascript" src="./js/lib/alert.js"></script>
+	<script type="text/javascript" src="./js/lib/loading.js"></script>
+	<script type="text/javascript" src="./js/lib/authorize.js"></script>
+	<!-- <script type="text/javascript" src="./js/lib/update-browser.js"></script> -->
+	<script type="text/javascript" src="./login.js"></script>
+	<script type="text/javascript">
+		$(function() {
+			$('#inputAdmin').focus();
+			$loginAnimateBg.init();
+			document.onkeydown = returnKey;
+		});
+
+		function returnKey(e) {
+			var $userFrom = $('#inputAdmin');
+			var $pswFrom = $('#inputPsw');
+			var currKey = 0,
+				e = e || event;
+			currKey = e.keyCode || e.which || e.charCode; //支持IE、FF 
+			if (currKey === 13) {
+				if ($userFrom.val() !== '' && $pswFrom.val() === '') {
+					$pswFrom.focus();
+					$userFrom.blur();
+				} else if ($userFrom.val() !== '' && $pswFrom.val() !== '') {
+					login();
+				}
+			}
+		}
+
+		function login() {
+			var username = $('#inputAdmin').val();
+			var userpsw = $('#inputPsw').val();
+			if (!username) {
+				$alert.show({
+					type: "error",
+					text: "用户名不能为空",
+					positions: "center",
+					duration: 2000
+				});
+				return;
+			}
+			if (!userpsw) {
+				$alert.show({
+					type: "error",
+					text: "密码不能为空",
+					positions: "center",
+					duration: 2000
+				});
+				return;
+			}
+			localStorage.setItem('HisOrgCode', '');
+			localStorage.setItem('HispatientCode', '');
+			localStorage.setItem('HisOrgCode', '');
+			$ajax.request({
+				host: $ajax.LOGIN_HOST,
+				type: 'post',
+				url: '/api/user/signIn',
+				data: {
+					UserName: username,
+					Password: userpsw
+				},
+				callback: function(ret) {
+					//配置系统权限
+					$auth.init(ret, function() {
+						setTimeout(function() {
+							//跳转到首页
+							window.location.href = './view/home/home.html';
+						}, 100);
+					});
+				}
+			});
+		}
+
+		function animation(type) {
+			var strokeDashOffset = null;
+			switch (type) {
+				case 'act':
+					strokeDashOffset = 0;
+					break;
+				case 'psw':
+					strokeDashOffset = -442;
+					break;
+			}
+			var animation = anime({
+				targets: 'path',
+				strokeDashoffset: {
+					value: strokeDashOffset,
+					duration: 700,
+					easing: 'easeOutQuart'
+				},
+				autoplay: true,
+				loop: false
+			});
+		}
+	</script>
+
+</html>

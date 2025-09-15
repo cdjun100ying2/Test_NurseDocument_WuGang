@@ -1,0 +1,985 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>首页</title>
+    <meta HTTP-EQUIV="pragma" content="no-cache">
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap.css">
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap-select.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/iconfont.css">
+    <link rel="stylesheet" type="text/css" href="../../css/main.css">
+    <link rel="stylesheet" type="text/css" href="../../css/home.css">
+    <link rel="stylesheet" type="text/css" href="../../css/loadinghome.css">
+</head>
+
+<body style="height:100vh;">
+    <div class="con">
+        <div id="nav"></div>
+        <div style="width:100%;height:100%; padding-top:52px; padding-bottom:50px; overflow:scroll;">
+            <div class="con-header">
+                <div class="header-left"></div>
+                <div class="header-right">
+				    <div class="btn-group" id="btnType" role="group" aria-label="...">
+					    <!-- <button type="button" class="btn btn-primary" id='downxsscj'>下载信手书插件</button> -->
+                        <!-- <button type="button" class="btn btn-default" id='TubeBed'>管床</button> -->
+                    </div>
+                    <div class="btn-group" id="btnType" role="group" aria-label="...">
+                        <button type="button" class="btn btn-primary" id='NoTubeBed'>全科</button>
+                        <!-- <button type="button" class="btn btn-default" id='TubeBed'>管床</button> -->
+                    </div>
+                    <button type="button" class="btn btn-default Refresh" id="Refresh">刷新</button>
+                </div>
+            </div>
+            <div class="con-body"
+                 style="width:100%; margin: 0; padding:0 15px; box-sizing: border-box; background: transparent;">
+                <div class="container-fluid blue-padded-t-15 blue-padded-b-15" style="background:#fff;">
+                    <div class="row"></div>
+                </div>
+            </div>
+        </div>
+        <div class="con-footer">
+            <div class="footer-con">
+                <span id='inNumber'>今日入院(100)</span>
+                <span id='outHospatilCount'>今日出院(100)</span>
+                <span><label class="t"></label>特级护理</span>
+                <span><label class="o"></label>一级护理</span>
+                <span><label class="tt"></label>二级护理</span>
+                <span><label class="th"></label>三级护理</span>
+                <span class="zbry" style="float: right;"></span>
+            </div>
+        </div>
+    </div>
+</body>
+<div class="Popup" hidden="hidden">
+
+</div>
+<div class="rightClick">
+
+</div>
+<!-- 模态框(his医生跳转过来选择需要查看的项目) -->
+<div class="modal fade" id="projectModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">
+                    &times;
+                </button>
+                <h4 class="modal-title" id="myModalLabel">
+                    请选择需要操作的项目
+                </h4>
+            </div>
+            <div class="modal-body">
+                <div class="div-child-container" id='customerForm'>
+                    <label onclick="goUrl('体温单')">
+                        <span>体温单</span>
+                    </label>
+                    <label onclick="goUrl('护理记录单')">
+                        <span>护理记录单</span>
+                    </label>
+                    <label onclick="goUrl('出入量统计')">
+                        <span>出入量统计</span>
+                    </label>
+                </div>
+                <!-- <ul>
+                        <li>体温单</li>
+                        <li>护理记录单</li>
+                        <li>腕带打印</li>
+                    </ul> -->
+            </div>
+        </div>
+    </div>
+</div>
+
+</html>
+<style>
+    .div-child-container > label {
+        width: 100%;
+        height: 50px;
+        text-align: center;
+        line-height: 50px;
+        margin: 0;
+        border-bottom: 1px solid #F6F7FC;
+        font-weight: normal;
+        display: flex;
+        cursor: pointer;
+        justify-content: center;
+    }
+
+        .div-child-container > label:hover {
+            background-color: #3291FF;
+            color: #fff
+        }
+
+        .div-child-container > label:last-child {
+            border-bottom-left-radius: 4px;
+            border-bottom-right-radius: 4px
+        }
+
+    .div-child-container img {
+        width: 20px;
+        margin: 0 20px 0 40px
+    }
+
+    .div-child-container span {
+        font-size: 16px;
+        vertical-align: middle
+    }
+
+    /* 新功能样式 start */
+    .content-type {
+        width: calc(100% + 2px);
+        height: 41px;
+        display: flex;
+        flex-wrap: wrap;
+        border: 1px solid #E0E3F3;
+        justify-content: flex-start;
+        position: absolute;
+        left: -1px;
+        bottom: -44px;
+    }
+
+        .content-type.new-type {
+            /*bottom: -1px;*/
+            left: -1px;
+        }
+
+    .content-type-item {
+        width: calc(100% / 8);
+        text-align: center;
+        height: 20px;
+        border-right: 1px solid #E0E3F3;
+        border-bottom: 1px solid #E0E3F3;
+        color: #E0E3F3;
+    }
+
+    .content-type-item-error {
+        color: #fff;
+        background-color: #f00;
+    }
+
+    .content-type-item:nth-child(8n) {
+        border-right: none;
+    }
+
+    .bc-body p {
+        margin-bottom: 5px;
+    }
+
+    /* 新功能样式 end */
+</style>
+<!-- 患者列表 -->
+<script type="text/x-dot-template" id="conHtml">
+    {{ for(var i = 0;i < it.length;i++) { }}
+    <div class="col-lg-2 col-md-2 col-sm-2" style="padding-right:0px;" PatientCode="{{= it[i].PatientCode}}">
+        {{? it[i].isDangerous == true}}
+        <div class="body-con" style="height:220px;" >
+            <div class="bc-header">
+                <span class="number {{= it[i].hl}}">{{= it[i].bedId}}</span>
+                <span class="name" style="">{{= it[i].name}}&nbsp;|&nbsp;{{= it[i].sex}}&nbsp;|&nbsp;{{= it[i].age}}</span>
+            </div>
+            <!-- 是否新入院 -->
+            {{? it[i].isNew == true}}
+            <div class="bc-body new">
+                {{??}}
+                <div class="bc-body new">
+                    {{?}}
+                    <p>{{= it[i].age}} / {{= it[i].day}}天</p>
+                    <p>住院号: {{= it[i].hisNumber}}</p>
+                    <p>入院时间: {{= it[i].InHospatilDate}}</p>
+                    <p>诊断: {{= it[i].zd}}</p>
+                    <p>医生: {{= it[i].doctor}}</p>
+                    <!-- 新功能 start -->
+                    <div class="content-type new-type">
+                        {{? it[i].isContent == true}}
+                        <span class="content-type-item content-type-item-error">{{= it[i].content}}</span>
+                        {{?? }}
+                        <span class="content-type-item">{{= it[i].content}}</span>
+                        {{? }}
+                        {{? it[i].isNew == true}}
+                        <span class="content-type-item" style="background-color: #218B00; color: #fff">新</span>
+                        {{??}}
+                        <span class="content-type-item">新</span>
+                        {{? }}
+                        {{ for(var j = 0; j < it[i].PatientExtendInfo.length; j++) { }}
+                        {{? it[i].PatientExtendInfo[j].IsCheck == true}}
+                        <span class="content-type-item content-type-item-error">{{= it[i].PatientExtendInfo[j].Name }}</span>
+                        {{?? }}
+                        <span class="content-type-item">{{= it[i].PatientExtendInfo[j].Name }}</span>
+                        {{? }}
+                        {{}}}
+                    </div>
+                    <!-- 新功能 end -->
+                </div>
+            </div>
+            {{??}}
+            <div class="body-con" style="height:220px;">
+                <div class="bc-header">
+                    <span class="number {{= it[i].hl}}">{{= it[i].bedId}}</span>
+                    <span class="name">{{= it[i].name}}&nbsp;|&nbsp;{{= it[i].sex}}&nbsp;|&nbsp;{{= it[i].age}}</span>
+                </div>
+                <div class="bc-body noDarg">
+                    <p>住院号: {{= it[i].hisNumber}}</p>
+                    <p>入院时间: {{= it[i].InHospatilDate}}</p>
+                    <p> 住院天数： {{= it[i].day}}天</p>
+                    <p>诊断: {{= it[i].zd}}</p>
+                    <p>医生: {{= it[i].doctor}}</p>
+                    <div class="content-type">
+                        {{? it[i].isContent == true}}
+                        <span class="content-type-item content-type-item-error">{{= it[i].content}}</span>
+                        {{?? }}
+                        <span class="content-type-item">{{= it[i].content}}</span>
+                        {{? }}
+                        {{? it[i].isNew == true}}
+                        <span class="content-type-item" style="background-color: #218B00; color: #fff">新</span>
+                        {{??}}
+                        <span class="content-type-item">新</span>
+                        {{? }}
+                        {{ for(var j = 0; j < it[i].PatientExtendInfo.length; j++) { }}
+                        {{? it[i].PatientExtendInfo[j].IsCheck == true}}
+                        <span class="content-type-item content-type-item-error">{{= it[i].PatientExtendInfo[j].Name }}</span>
+                        {{?? }}
+                        <span class="content-type-item">{{= it[i].PatientExtendInfo[j].Name }}</span>
+                        {{? }}
+                        {{}}}
+                    </div>
+                </div>
+            </div>
+            {{?}}
+        </div>
+    </div>
+    {{ } }}
+</script>
+<!-- 患者信息 -->
+<script type="text/x-dot-template" id="infoHtml">
+    <img src="../../images/left.png">
+    <p>床号: {{= it.bedId}}</p>
+    <p>住院号: {{= it.number}}</p>
+    <p>姓名:&ensp;{{= it.name}}&ensp;|&ensp;{{= it.age}}&ensp;|&ensp;{{= it.sex}}</p>
+    <p>身份证号: {{= it.infoId}}</p>
+    <p>联系电话: {{= it.iphone}}</p>
+    <div class="line"></div>
+    <p>入院日期: {{= it.inDate}}</p>
+    <p>诊断: {{= it.zd}}</p>
+    <p>临床科室: {{= it.ks}}</p>
+    <p>主治医生: {{= it.doctor}}</p>
+    <p>饮食: {{= it.sw}}</p>
+    <p>护理等级: {{= it.dj}}</p>
+    <p>过敏史: {{= it.gms}}</p>
+    <div class="line"></div>
+    <p>住址: {{= it.address}}</p>
+    <div class="line"></div>
+    <p>医保类型: {{= it.type}}</p>
+    <p>预交金额: {{= it.yjMoney}}</p>
+    <p>已使用费用: {{= it.hj}}</p>
+    <p>自付费用: {{= it.zfMoney}}</p>
+</script>
+<script type="text/x-dot-template" id="ksHtml">
+    <span value='0' class="active">全部({{= it.all}})</span>
+    <span value='1'>新入({{= it.new}})</span>
+    <span value='2'>一般({{= it.yb}})</span>
+    <span value='3'>病危({{= it.bw}})</span>
+    <span value='4'>病重({{= it.bz}})</span>
+    <span value='5'>特级({{= it.tj}})</span>
+    <span value='6'>一级({{= it.one}})</span>
+    <span value='7'>二级({{= it.two}})</span>
+    <span value='8'>三级({{= it.three}})</span>
+</script>
+<script type="text/x-dot-template" id="rightHtml">
+    <ul>
+        {{ for(var i = 0;i < it.length;i++){ }}
+            <li><a href="{{= it[i]['href']}}">{{= it[i]['title']}}</a></li>
+        {{ } }}
+    </ul>
+</script>
+<script type="text/javascript" src="../../js/jquery.1.10.2.js"></script>
+<script type="text/javascript" src="../../js/bootstrap.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-select.min.js"></script>
+<script type="text/javascript" src="../../js/lib/drop.js"></script>
+<script type="text/javascript" src="../../js/lib/doT.min.js"></script>
+<script type="text/javascript" src="../../js/lib/loading.js"></script>
+<script type="text/javascript" src="../../js/lib/loadinghome.js"></script>
+<script type="text/javascript" src="../../js/lib/alert.js"></script>
+<script type="text/javascript" src="../../js/lib/modal.js"></script>
+<script type="text/javascript" src="../../js/lib/time.js"></script>
+<script type="text/javascript" src="../../js/lib/main.js"></script>
+<script type="text/javascript" src="../../js/lib/host.js"></script>
+<script type="text/javascript" src="../../js/lib/authorize.js"></script>
+
+
+<script type="text/javascript">
+    function goUrl(projectName) {
+        location.href = projectName;
+        // switch (projectName) {
+        // 	case '体温单':
+        // 		location.href = '../temperature/form-wrapper.html'
+        // 		break;
+        // 	case '护理记录单':
+        // 		location.href = '../temperature/form-wrapper.html'
+        // 		break;
+        // 	case '体温单':
+        // 		location.href = '../temperature/form-wrapper.html'
+        // 		break;
+        // 	case '体温单':
+        // 		location.href = '../temperature/form-wrapper.html'
+        // 		break;
+        // 	case '体温单':
+        // 		location.href = '../temperature/form-wrapper.html'
+        // 		break;
+        // 	case '体温单':
+        // 		location.href = '../temperature/form-wrapper.html'
+        // 		break;
+        // 	default:
+        // 		break;
+        // }
+    }
+    var unbindItem = null;
+    var patientList = [];
+    var IsbeBed = '';
+    $(function () {
+        console.log("版本:0.0.1");
+
+        if (!$main.OrgIdOrgId() || $main.OrgIdOrgId().OrgCode == '') { //cookie乱码token登录
+            var UserInfo = $main.getCookie('UserInfo'),
+                token = UserInfo && JSON.parse(UserInfo).Token;
+            $ajax.request({
+                host: $ajax.LOGIN_HOST,
+                type: 'post',
+                url: '/api/user/getUserInfoByTokenPost?token=' + encodeURIComponent(token),
+                callback: function (ret) {
+                    console.log(ret);
+
+                    //配置系统权限
+                    $auth.init(ret, function () {
+                        location.reload();
+                    });
+                    removeLoading('nocookie');
+                }
+            });
+        }
+        var width = $(document).width() //屏幕宽度
+        //禁用右键菜单
+        $(document).bind("contextmenu", function (e) {
+            return false;
+        });
+        $main.nav({
+            nav: '首页',
+            notice: {
+                link: '#'
+            },
+            branch: '../../images/logo.png',
+            el: '#nav'
+        });
+
+        $("#btnType > button").click(function () {
+            $(this).addClass("btn-primary").removeClass("btn-default").siblings().addClass("btn-default").removeClass(
+                "btn-primary")
+
+        })
+        var queryStatus = 0;
+        /*
+         *默认全科所有的患者
+         */
+        GetPationList(false)
+        getPatientTypeNum(false);
+        /*
+         *点击全科按钮
+         */
+        $('#NoTubeBed').on('click', function () {
+            queryStatus = 0;
+            IsbeBed = '';
+            TubeBed(IsbeBed)
+            bb = [];
+            getPatientTypeNum(false);
+        })
+		
+		/*
+         *点击下载信手书插件
+         */
+		$('#downxsscj').on('click', function () {
+            window.open("http://192.168.14.65:8070/xsscj/信手书插件版_V2.9.1.0_广元第四人民医院手写数字签名应用项目_M0.exe");
+        })
+        /*
+         *点击管床按钮
+         */
+        $('#TubeBed').on('click', function () {
+            queryStatus = 0;
+            IsbeBed = 'gc';
+            TubeBed(IsbeBed);
+            getPatientTypeNum(true);
+        })
+        /*
+         *点击刷新按钮
+         */
+        $('#Refresh').on('click', function () {
+            queryStatus = 0;
+            TubeBed(IsbeBed)
+        })
+
+        $('.header-left').on('click', 'span', function () {
+            queryStatus = $(this).attr('value');
+            TubeBed(IsbeBed)
+        })
+        /*
+         *全科、管床按钮事件
+         */
+        function TubeBed(value) {
+            var dd = [];
+            if (IsbeBed === 'gc') {
+                GetPationList(true);
+            } else {
+                GetPationList(false);
+            }
+        }
+
+        getSetPrint()
+        //是否双面打印
+        function getSetPrint() {
+            $ajax.request({
+                host: $ajax.Dic_HOST,
+                type: 'get',
+                url: '/api/systemCodeController/getSysCodeByCode?code=PrintType',
+                callback: function (ret) {
+                    if (ret.Data && ret.Data.Name && ret.Data.Name == "Duplex") {
+                        $main.Setcookie('isPrint', "true");
+                    } else {
+                        $main.Setcookie('isPrint', "false");
+                    }
+
+                }
+            });
+        }
+
+        /*
+         *查询患者
+         */
+        function GetPationList(Isbed) {
+            var userCode = $main.getLocalData().LoginName;
+            //查询患者参数
+            var data = {
+                Sign: '111',
+                AppKey: '111',
+                TimeStamp: '20190505',
+                QueryStatus: queryStatus,
+                OrgCode: $main.OrgIdOrgId().OrgCode,
+                HospatilSearchType: 0,
+                ExchangeSearchType: -1,
+                IsTubeBed: Isbed,
+                BedCodes: [],
+                UserCode: userCode,
+                IsSyncPatient: 1,	//是否同步一次患者数据
+            }
+            //患者信息
+            $ajax.request({
+                host: $ajax.DATA_HOST,
+                type: 'Post',
+                url: '/PatientInfo/GetHomePatientList',
+                data: data,
+                callback: async function (ret) {
+                    var ddpationt = [];
+                    var all = 0;
+                    var inNumber = 0;
+                    var outHospatilCount = 0;
+                    var newPationNumber = 0; //新入
+                    var commonlyNumber = 0; //一般
+                    var criticallyIllNumber = 0; //病危
+                    var beCriticallyIllNumber = 0; //病重
+                    var superNumber = 0; //特级
+                    var oneNumber = 0; //一级
+                    var secondNumber = 0; //二级
+                    var threeNumber = 0; //三级
+                    if (ret.Data.length > 0) {
+                        patientList = [];
+                        outHospatilCount = ret.Data[0].OutHospatilCount;
+                        // 新功能 start
+                        let patientCode = [];
+                        ret.Data.forEach(el => patientCode.push(el.PatientCode))
+                        let data = await GetPatientExtendInfo(patientCode);
+                        // 新功能 end
+
+                        for (var i = 0; i < ret.Data.length; i++) {
+                            let dataFormStatus = JSON.parse(JSON.stringify(data.FormStatus));
+                            if (ret.Data[i].BedNo == null) {
+                                ret.Data[i].BedNo = '(空)';
+                            }
+                            patientList.push(ret.Data[i])
+                            all += 1;
+                            var Isnew = false;
+                            var day = $ajax.hosts[$ajax.DATA_HOST].BLUE_InHospatilDate;
+                            var date1 = new Date($.myTime.UnixToDate(ret.Data[i].InHospatilDate / 1000));
+                            var date2 = new Date();
+                            var s1 = date1.getTime();
+                            var s2 = date2.getTime();
+                            var total = (s2 - s1) / 1000;
+                            var days = parseInt(total / (24 * 60 * 60)); //计算入院整数天数
+							
+							var todate = new Date(new Date().toDateString()).getTime();//当天零点时间戳
+							var tomorrowdate = new Date(new Date().toDateString()).getTime()+(24 * 60 * 60 * 1000);
+                            if (days == 0) {
+                                inNumber += 1;
+                            }
+                            if (todate <= s1 && s1 <= tomorrowdate) {
+                                Isnew = true;
+                                newPationNumber += 1;
+                            }
+                            var sex = ret.Data[i].Sex;
+                            var sexValue = '';
+                            switch (sex) {
+                                case 0:
+                                    sexValue = '未知'
+                                    break;
+                                case 1:
+                                    sexValue = '男'
+                                    break;
+                                case 2:
+                                    sexValue = '女'
+                                    break;
+                                default:
+                                    break;
+                            }
+
+                            var Ill = ret.Data[i].IllnessStatus; //病情状态
+                            var IllValue = '';
+                            var isDangerous
+                            switch (Ill) {
+                                case 0:
+                                    IllValue = '重';
+                                    commonlyNumber += 1;
+                                    isDangerous = false;
+                                    break;
+                                case 1:
+                                    IllValue = '危';
+                                    isDangerous = true
+                                    beCriticallyIllNumber += 1;
+                                    break;
+                                case 2:
+                                    IllValue = '重';
+                                    isDangerous = true
+                                    criticallyIllNumber += 1;
+                                    break;
+                                default:
+                                    break;
+                            }
+                            var nurseLevel = ret.Data[i].NurseLevel; //护理等级
+                            var nurseLevelValue = '';
+                            switch (nurseLevel) {
+                                case -1:
+                                    nurseLevelValue = ''
+                                    break;
+                                case 1:
+                                    nurseLevelValue = 'one';
+                                    oneNumber += 1;
+                                    break;
+                                case 2:
+                                    nurseLevelValue = 'two';
+                                    secondNumber += 1;
+                                    break;
+                                case 3:
+                                    nurseLevelValue = 'tree';
+                                    threeNumber += 1;
+                                    break;
+                                case 4:
+                                    nurseLevelValue = 'super';
+                                    superNumber += 1;
+                                    break;
+                                default:
+                                    break;
+                            }
+                            let isExists = data.PatientFormStatus.find(el => el.PatientCode == ret.Data[i].PatientCode)
+                            if (isExists) {
+                                let form = [...dataFormStatus]
+                                form.map(el => {
+                                    if (isExists.FormStatus && isExists.FormStatus.length) {
+                                        let find = isExists.FormStatus.find(ele => ele.Key === el.Value);
+                                        if (find) el["IsCheck"] = true;
+                                        else el["IsCheck"] = false;
+                                    }
+                                })
+                                dataFormStatus = form;
+                            }
+                            ddpationt.push({
+                                bedId: ret.Data[i].BedNo, //床号
+                                name: ret.Data[i].PatientName,
+                                sex: sexValue,
+                                age: ret.Data[i].Age == null ? '' : ret.Data[i].Age,
+                                day: days, //天数
+                                hisNumber: ret.Data[i].InpatientNo, //住院号
+                                zd: ret.Data[i].Diagenose == null ? '无' : ret.Data[i].Diagenose, //诊断
+                                doctor: ret.Data[i].DutyDoctorName == null ? '无' : ret.Data[i].DutyDoctorName, //医生
+                                isDangerous: isDangerous,
+                                content: IllValue, //病危 病重
+                                isContent: Ill > 0 ? true : false,
+                                hl: nurseLevelValue, //几级护理 super one two tree
+                                isNew: Isnew, //是否是新入院
+                                paIndex: i, //是否是新入院
+                                PatientCode: ret.Data[i].PatientCode,
+                                InHospatilDate: new Date(ret.Data[i].InHospatilDate).format('yyyy-MM-dd HH:mm'),
+                                PatientExtendInfo: dataFormStatus
+                            })
+                        }
+
+                    }
+                    var tpl = doT.template($("#conHtml").html())
+                    $(".row").html(tpl(ddpationt));
+                    //hover事件
+                    hoveEvent(ret.Data);
+                    //鼠标右键事件
+                    //rightMouseEvent();
+                    $('#inNumber').text('今日入院(' + inNumber + ')'); //今日入院
+                    $('#outHospatilCount').text('今日出院(' + outHospatilCount + ')'); //今日出院
+                    $(".body-con").click(function () {
+                        var currentPatientCode = $(this).parent().attr("patientcode");
+                        var current = patientList.filter((item, i, arr) => {
+                            return item.PatientCode == currentPatientCode;
+                        })[0];
+                        localStorage.setItem("onePatientCode", JSON.stringify(current));
+                        window.location.href = "../form-wrapper/form-wrapper.html";
+                    });
+                    $(".content-type-item").click(function (e) {
+                        if (e.stopPropagation) {
+                            e.stopPropagation();
+                        } else {
+                            e.cancelBubble = true;
+                        }
+                        var currentPatientCode = $(this).parents("[patientcode]").attr("patientcode");
+                        var current = patientList.filter((item, i, arr) => {
+                            return item.PatientCode == currentPatientCode;
+                        })[0];
+						
+						//   localStorage.setItem("onePatientCode", JSON.stringify(current));
+                        //  var ogrName = $(".filter-option-inner-inner").eq(1).html();
+                        //   var val = $(this).html();
+                        //  if (val == "跌") {
+                        //       window.location.href = "../form-wrapper/form-wrapper.html?FallAssessment";
+                        //  } if (val == "疮") {
+                        //      if (ogrName == "儿科病区") {
+                        //          window.location.href = "../form-wrapper/form-wrapper.html?Dy_etdtjl";
+                        //      } else if (ogrName == "新生儿科") {
+                        //          window.location.href = "../form-wrapper/form-wrapper.html?Dy_xsedtpgd";
+                        //      }  else {
+                        //          window.location.href = "../form-wrapper/form-wrapper.html?PressureRisk";
+                        //      }
+                        // } if (val == "管") {
+                        //     window.location.href = "../form-wrapper/form-wrapper.html?Dy_nesfiosiehjbfiuhseibfhsd";
+                        //  } if (val == "痛") {
+                        //      window.location.href = "../form-wrapper/form-wrapper.html?dbo.Painassessmentsheet";
+                        //  } if (val == "栓") {
+                        //      window.location.href = "../form-wrapper/form-wrapper.html?Dy_GkVETbjcbjsaas";
+                        //  } if (val == "理") {
+                        //      window.location.href = "../form-wrapper/form-wrapper.html?SelfCareAbility";
+                        //  }
+                        localStorage.setItem("onePatientCode", JSON.stringify(current));
+                        var ogrName = $(".filter-option-inner-inner").eq(1).html();
+                        var val = $(this).html();
+                        if (val == "跌") {
+                            if (ogrName == "儿科病区" || ogrName == "普儿科") {
+                                window.location.href = "../form-wrapper/form-wrapper.html?dbo.etddzcfx";
+                            } else {
+                                window.location.href = "../form-wrapper/form-wrapper.html?Dy_ddpgdcr";
+                            }
+                        } if (val == "疮") {
+                            if (ogrName == "儿科病区" || ogrName == "普儿科") {
+                                window.location.href = "../form-wrapper/form-wrapper.html?Dy_shylxsset";
+                            } else if (ogrName == "新生儿科") {
+                                window.location.href = "../form-wrapper/form-wrapper.html?Dy_shylxsset";
+                            } else {
+                                window.location.href = "../form-wrapper/form-wrapper.html?PressureRisk";
+                            }
+                        }
+						if (val == "痛") {
+                            window.location.href = "../form-wrapper/form-wrapper.html?dbo.Painassessmentsheet";
+                        }
+						if (val == "管") {
+                            window.location.href = "../form-wrapper/form-wrapper.html?CatheterDetached";
+                        } if (val == "栓") {
+                            window.location.href = "../form-wrapper/form-wrapper.html?Dy_basjhVTE";
+                        } if (val == "理") {
+                            window.location.href = "../form-wrapper/form-wrapper.html?SelfCareAbility";
+                        }
+                    })
+                }
+            });
+
+        }
+        async function GetPatientExtendInfo(PatientCodes) {
+            return await new Promise((resolve) => {
+                $ajax.request({
+                    host: $ajax.DOC_HOST,
+                    type: "Post",
+                    url: "/api/PatientExtendInfo/GetPatientExStatus",
+                    data: { PatientCodes },
+                    callback: (ret) => {
+                        resolve(ret.Data)
+                    }
+                })
+            })
+        }
+        /*
+         *患者统计信息
+         * */
+        function getPatientTypeNum(Isbed) {
+            var userCode = $main.getLocalData().LoginName;
+            var data = {
+                IsTubeBed: Isbed,
+                OrgCode: $main.OrgIdOrgId().OrgCode,
+                UserCode: userCode
+            }
+            $ajax.request({
+                host: $ajax.DATA_HOST,
+                type: 'post',
+                url: '/PatientInfo/GetPatientTypeNum',
+                data: data,
+                callback: function (ret) {
+                    //头部科室信息
+                    var ksData = {
+                        all: ret.Data.AllPatientsCount,
+                        new: ret.Data.NewEntryPatientsCount,
+                        yb: ret.Data.OrdinaryPatientsCount,
+                        bz: ret.Data.SeriouslyillPatientsCount,
+                        bw: ret.Data.BadillPatientsCount,
+                        tj: ret.Data.SpecialCarePatientsCount,
+                        one: ret.Data.FirstRankPatientsCount,
+                        two: ret.Data.SecondRankPatientsCount,
+                        three: ret.Data.ThirdRankPatientsCount
+                    }
+                    var tpl = doT.template($("#ksHtml").html())
+                    $(".header-left").html(tpl(ksData));
+                },
+            })
+        }
+        //右键菜单列表
+        var rightData = [{
+            title: "腕带打印",
+            href: "../doctorOrder/doctor-nav.html?Wristband"
+        }, {
+            title: "床头卡打印",
+            href: "../doctorOrder/doctor-nav.html?bedCard"
+        }, {
+            title: "体温单",
+            href: "../temperature/form-wrapper.html"
+        }]
+        var tpl = doT.template($("#rightHtml").html())
+        $(".rightClick").html(tpl(rightData));
+
+
+        /**
+         *	hover事件
+         */
+        function hoveEvent(data) {
+            //患者卡位移入移出
+            $(".body-con").each(function (i, e) {
+                itemHover(i, e);
+            });
+        }
+
+        function itemHover(index, e) {
+            $(e).on('mouseover', function (i, o) {
+                var paIndex = $(this).attr("paIndex");
+                pationtInfo(index)
+                cardShow(index, e);
+            });
+            $(e).on('mouseout', function (i, o) {
+                // cardShow(e);
+                cardHide(e)
+            });
+        }
+
+        function cardHide(e) {
+            $(".Popup").hide()
+        }
+
+        function pationtInfo(paIndex) {
+            var sex = patientList[paIndex].Sex;
+            var sexValue = '';
+            switch (sex) {
+                case 0:
+                    sexValue = '未知'
+                    break;
+                case 1:
+                    sexValue = '男'
+                    break;
+                case 2:
+                    sexValue = '女'
+                    break;
+                default:
+                    break;
+            }
+            var nurseLevel = patientList[paIndex].NurseLevel; //护理等级
+            var nurseLevelValue = '';
+            switch (nurseLevel) {
+                case -1:
+                    nurseLevelValue = '无'
+                    break;
+                case 1:
+                    nurseLevelValue = '一级护理';
+                    break;
+                case 2:
+                    nurseLevelValue = '二级护理';
+                    break;
+                case 3:
+                    nurseLevelValue = '三级护理';
+                    break;
+                case 4:
+                    nurseLevelValue = '特级护理';
+                    break;
+                default:
+                    nurseLevelValue = '无'
+                    break;
+            }
+            //患者信息
+            var infoData = {
+                bedId: patientList[paIndex].BedNo, //床号
+                number: patientList[paIndex].InpatientNo, //住院号
+                name: patientList[paIndex].PatientName, //姓名
+                age: patientList[paIndex].Age,
+                sex: sexValue,
+                infoId: patientList[paIndex].IdentityNo == null ? "无" : patientList[paIndex].IdentityNo, //身份证
+                iphone: patientList[paIndex].MobilePhone == null ? "无" : patientList[paIndex].MobilePhone, //电话
+                inDate: new Date(patientList[paIndex].InHospatilDate).format('yyyy-MM-dd HH:mm'), //入院日期
+                zd: patientList[paIndex].Diagenose == null ? "无" : patientList[paIndex].Diagenose, //诊断
+                ks: $main.OrgIdOrgId().OrgName, //科室
+                doctor: patientList[paIndex].DutyDoctorName == null ? "无" : patientList[paIndex].DutyDoctorName, //医生
+                sw: patientList[paIndex].Diet == null ? "无" : patientList[paIndex].Diet, //饮食
+                dj: nurseLevelValue, //护理等级
+                gms: patientList[paIndex].Allergy == null ? "无" : patientList[paIndex].Allergy, //过敏史
+                address: patientList[paIndex].Address == null ? "无" : patientList[paIndex].Address, //住址
+                type: patientList[paIndex].FeeType == null ? "无" : patientList[paIndex].FeeType, //医保类型
+                yjMoney: patientList[paIndex].PrePay, //预交金额
+                hj: patientList[paIndex].UsingMoney, //已使用费用合计
+                zfMoney: patientList[paIndex].SelfPay //自付费用
+            }
+            var tpl = doT.template($("#infoHtml").html())
+            $(".Popup").html(tpl(infoData));
+        }
+
+        function itemUnbind(e) {
+            $(e).unbind('mouseover');
+        }
+
+        function cardShow(i, e) {
+            if (unbindItem) {
+                itemHover(i, unbindItem);
+                unbindItem = null;
+            }
+            $(".rightClick").hide();
+            $(".Popup").show()
+            var left = $(e).offset().left //div距离左边位置
+            var thisWidth = $(e).width() + 10 //当前div宽度
+            var popWidth = $(".Popup").width() + 10
+            var height = $(document).height() //屏幕高度
+            var popHeight = $(".Popup").height()
+            var top = $(e).offset().top
+            var isTop = height - top - popHeight
+            if (width - left - popWidth - 30 < 0) {
+                $(".Popup img").attr("src", "../../images/right.png")
+                $(".Popup img").addClass("right").removeClass("left").removeClass("bottom-right").removeClass("bottom-left")
+                if (height - top - popHeight < 0) {
+                    $(".Popup").css({
+                        "left": left - thisWidth - 45 + "px",
+                        "top": top + isTop - 80 + "px"
+                    })
+                    $(".Popup img").addClass("bottom-right").removeClass("left").removeClass("right").removeClass("bottom-left")
+                } else {
+                    $(".Popup").css({
+                        "left": left - thisWidth - 45 + "px",
+                        "top": top + "px"
+                    })
+                }
+            } else {
+                $(".Popup img").attr("src", "../../images/left.png")
+                $(".Popup img").addClass("left").removeClass("right").removeClass("bottom-right").removeClass("bottom-left")
+                if (height - top - popHeight < 0) {
+                    $(".Popup").css({
+                        "left": left + thisWidth + 20 + "px",
+                        "top": top + isTop - 80 + "px"
+                    })
+                    $(".Popup img").addClass("bottom-left").removeClass("left").removeClass("right").removeClass("bottom-right")
+                } else {
+                    $(".Popup").css({
+                        "left": left + thisWidth + 20 + "px",
+                        "top": top + "px"
+                    })
+                }
+            }
+        }
+        //护理文书值班人员信息
+        $ajax.request({
+            host: $ajax.DOC_HOST,
+            type: 'get',
+            url: '/api/WatchmanData/GetWatchmanDataInfo',
+            callback: function (ret) {
+                //console.log(ret)
+                $('.zbry').text(ret.Data.Data)
+            },
+        })
+        /**
+         * 鼠标右键事件
+         */
+        // 		function rightMouseEvent() {
+        // 			//右键菜单
+        // 			$(".body-con").mousedown(function(e) {
+        // 				unbindItem = this;
+        // 				if (e.which == 3) {
+        // 					itemUnbind(this);
+        // 					$(".Popup").hide()
+        // 					$(".rightClick").show()
+        // 					var width = $(document).width() //屏幕宽度
+        // 					var left = $(this).offset().left //div距离左边位置
+        // 					var thisWidth = $(this).width() //当前div宽度
+        // 					var popWidth = $(".rightClick").width()
+        // 					var height = $(document).height() //屏幕高度
+        // 					var popHeight = $(".rightClick").height()
+        // 					var top = $(this).offset().top
+        // 					var isTop = height - top - popHeight
+        // 					if (width - left - thisWidth - popWidth < 0) {
+        // 						if (height - top - popHeight < 0) {
+        // 							$(".rightClick").css({
+        // 								"left": left - thisWidth - 70 + "px",
+        // 								"top": top + isTop - 80 + "px"
+        // 							})
+        // 						} else {
+        // 							$(".rightClick").css({
+        // 								"left": left - thisWidth + 43 + "px",
+        // 								"top": top + "px"
+        // 							})
+        // 						}
+        // 					} else {
+        // 						if (height - top - popHeight < 0) {
+        // 							$(".rightClick").css({
+        // 								"left": left + thisWidth + 20 + "px",
+        // 								"top": top + isTop - 80 + "px"
+        // 							})
+        // 						} else {
+        // 							$(".rightClick").css({
+        // 								"left": left + thisWidth + 10 + "px",
+        // 								"top": top + "px"
+        // 							})
+        // 						}
+        // 					}
+        // 				}
+        // 			})
+        // 		}
+        //
+        // 		$(".header-left").on('click', 'span', function() {
+        // 			$(this).addClass("active").siblings().removeClass("active")
+        // 		})
+        var hispatientCode = localStorage.getItem('HispatientCode');
+        if (hispatientCode != '' && hispatientCode != undefined) {
+            location.href = '../temperature/form-wrapper.html';//直接跳转体温单
+            //var customerForm = localStorage.getItem('CustomerFormInfo')
+            // if (customerForm.length > 0) {
+            // 	var data = JSON.parse(customerForm);
+            // 	var dd='';
+            // 	data.forEach(function(item,index){
+            // 		dd+="<label onclick='goUrl("+JSON.stringify(item.NavigateUrl)+")'><span>"+item.Name+"</span></label>"
+            // 	})
+            // 	$('#customerForm').append(dd)
+            // }
+            //$("#projectModal").modal("show")
+
+        }
+    })
+    $(".body-con").click(function () {
+        $(this).parent().attr("patientcode")
+    })
+</script>

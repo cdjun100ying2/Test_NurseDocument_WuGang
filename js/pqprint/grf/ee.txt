@@ -1,0 +1,41 @@
+﻿{
+    "PatientDetailInfo":{
+        "OrgCode":"301036",
+        "OrgName":"新生儿科病区",
+        "PatientCode":"2100215339",
+        "PatientName":"卿龙龙",
+        "BedNo":"15",
+"Age":"20岁",
+"Sex":"男",
+        "ExecuteDate":"2012-12-12",
+        "LableCode":"10天",
+        "GroupValue":"bid/1"
+    },
+    "NurseRecordsSheet":[
+        {
+            "Context":"氯化钠",
+            "Dose":"250.0",
+            "DoseUnit":"g"
+        },
+        {
+            "Context":"氯化钠",
+            "Dose":"250",
+            "DoseUnit":"g"
+        },
+        {
+            "Context":"氯化钠",
+            "Dose":"300",
+            "DoseUnit":"g"
+        },
+        {
+            "Context":"氯化钠",
+            "Dose":"300",
+            "DoseUnit":"g"
+        },
+        {
+            "Context":"氯化钠",
+            "Dose":"300",
+            "DoseUnit":"g"
+        }
+    ]
+}

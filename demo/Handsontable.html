@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, minimum-scale=1, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="renderer" content="webkit">
+    <link rel="stylesheet" type="text/css" href="../css/bootstrap.css">
+    <link rel="stylesheet" type="text/css" href="../css/main.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/handsontable/dist/handsontable.full.min.css">
+    <title>Handsontable</title>
+    <style>
+        #example{
+            position: relative;
+        }
+        #example #exampleDrop{
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: auto;
+            height: auto;
+            display: none;
+            background-color: #fff;
+            padding:8px 15px;
+            border: 1px solid #e2e2e2;
+            border-radius: 6px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+        }
+        #example #exampleDrop ul{
+            margin: 0;
+            padding: 0;
+        }
+        #example #exampleDrop li{
+            list-style: none;
+            cursor: pointer;
+            padding: 8px 0;
+            min-width: 60px;
+        }
+        #example #exampleDrop.open{
+            display: block !important;
+        }
+        .handsontable td, .handsontable th,.handsontable thead th .relative{
+            padding:8px 15px;
+            border-right:1px solid #e9e9f0;
+            border-bottom:1px solid #e9e9f0;
+        }
+        .handsontable tr:first-child th{
+            border-top:1px solid #e9e9f0;
+        }
+        .handsontable tr:first-child td{
+            border-top:none;
+        }
+        .handsontable th:last-child{
+            border-right:none;
+        }
+        .handsontable .htNoFrame+td, .handsontable .htNoFrame+th, .handsontable.htRowHeaders thead tr th:nth-child(2), .handsontable td:first-of-type, .handsontable th:first-child, .handsontable th:nth-child(2){
+            border-left:1px solid #e9e9f0;
+        }
+        .handsontable th{
+            background-color: #f2f4fb;
+        }
+        .handsontable .wtHolder .wtHider .wtSpreader .htCore tbody th{
+            height: auto !important;
+            padding-bottom: 9px;
+        }
+        .handsontable td, .handsontable th{
+            overflow:visible !important;
+        }
+    </style>
+</head>
+<body>
+    <div class=container-fluid>
+        <button class="btn btn-normal" onclick="addCol();">新增列</button>
+        <button class="btn btn-normal" onclick="addRow();">新增行</button>
+        <button class="btn btn-normal" onclick="delCol();">删除列</button>
+        <button class="btn btn-normal" onclick="exportData();">导出数据</button>
+    </div>
+    <div id="example">
+        <div id="exampleDrop">123</div>
+    </div>
+    <p id="dataVesion"></p>
+</body>
+<script type="text/javascript" src="../js/jquery.1.10.2.js"></script>
+<script type="text/javascript" src="../js/bootstrap.js"></script>
+<script type="text/javascript" src="../js/lib/drop.js"></script>
+<script type="text/javascript" src="../js/lib/modal.js"></script>
+<script type="text/javascript" src="../js/lib/alert.js"></script>
+<script type="text/javascript" src="../js/lib/handsontable.full.js"></script>
+<script type="text/javascript">
+    var colHeader = ["时段","体温","测温方式","脉搏","心率","呼吸","血压","疼痛","大便","未测原因","呼吸机","起搏器","降温方式","身高","体重"],
+    data = [
+        ['2:00',37, '腋温', '', 96, '', '123/100', 1, 1, '', '', '', '打针', '', 55],
+        ['6:00','', '', '', '', 20, '', 5, '', '', '外出', '', '冰敷', '', ''],
+        ['10:00','', '', 80, 120, '', '', 1, '', '', '', '有', '', '', ''],
+        ['14:00','', '口温', '', '', 20, '', '', '', '', '外出', '', '', '', ''],
+        ['18:00','', '', '', '', '', '', '', '', '', '', '', '', '', ''],
+        ['22:00','', '', '', '', '', '', '', '', '', '', '', '', '', ''],
+    ],
+    list = [{
+        name: '腋温',
+        underLine: false
+    },{
+        name: '额温',
+        underLine: false
+    },{
+        name: '耳温',
+        underLine: false
+    },{
+        name: '口温',
+        underLine: false
+    },{
+        name: '肛温',
+        underLine: false
+    }],
+    selectCol = 2,
+    tagTd,
+    Crow,
+    Ccol;
+    var container = document.getElementById('example');
+    var winW = document.documentElement.clientWidth-16;
+    //初始化模态框实例
+    var Modal = new Modal({
+        type: 'small',
+        session: 'text',
+        title: '请设置项目名称',
+        content: '<input id="projectName" type="text" class="form-control" placeholder="项目名称">'
+    },function(obj){
+        var tdValue = $('#projectName').val();
+        if(obj.type === 'comfirm'){
+            if(tdValue){
+                console.log(tdValue);
+                hot.alter('insert_col',data[0].length,1);
+                colHeader.splice(colHeader.length-1,1,tdValue);
+                console.log(colHeader);
+                hot.loadData(data);
+                $alert.show({
+                    type: "success",
+                    text: "新增成功",
+                    positions: "center",
+                    duration: 300
+                });
+            }else{
+                $alert.show({
+                    type: "error",
+                    text: "名称不能为空",
+                    positions: "center",
+                    duration: 300
+                });
+            }
+        }
+    });
+    //初始化handsontable实例
+    var hot = new Handsontable(container, {
+        data: data,
+        rowHeaders: true,
+        colHeaders: colHeader,
+        filters: true,
+        dropdownMenu: false,
+        licenseKey: 'non-commercial-and-evaluation',
+        readOnly:false,
+        manualRowResize: false,
+        manualColumnResize: true,
+        dropdownMenu: false,
+        // contextMenu : {
+        //     items: {
+        //         'mergeCells':{ name: '合并单元格' , },
+        //         'row_above': { name: '上方添加一行', },
+        //         'row_below': { name: '下方添加一行', },
+        //         'col_left': { name: '左侧添加一列', },
+        //         'col_right': { name: '右侧添加一列', },
+        //         'remove_row': { name: '移除此行', },
+        //         'remove_col': { name: '移除此列', },
+        //         'copy': { name: '复制', },
+        //         'cut': { name: '剪切', },
+        //         'make_read_only': { name: '禁止编辑选中项', },
+        //         'alignment': { },
+        //         'undo': { name: '还原上次操作', },
+        //         'redo': { name: '重复上次动作', },
+        //         'setAlias':{
+        //             name:'设置别名',
+        //             callback:function(){
+        //                 if( $(Ccell) != undefined ){
+        //                     addAliasDialog();
+        //                 }else{
+        //                     alert("请先选择单元格...");
+        //                 }                        
+        //             }
+        //         }
+        //     }
+        // },
+        // colWidths: winW/data[0].length
+        // manualColumnMove: true,
+        // manualRowMove: true
+    });
+
+    // handsontable 监听 afterOnCellMouseDown 回调
+    hot.addHook('afterOnCellMouseDown',function(event, cellCoords){
+        //获取被选中单元格行，列数
+        Crow = cellCoords.row;
+        Ccol = cellCoords.col;
+        if(cellCoords.col === selectCol && cellCoords.row>-1){
+            //获取单元格element
+            tagTd = hot.getCell(cellCoords.row, cellCoords.col);
+            var wrapOffset = $('#example').offset();
+            var tdOffset = $(tagTd).offset();
+            dropMenu(list);
+            $('#exampleDrop').addClass('open');
+            $('#exampleDrop').css('top',(tdOffset.top+39-wrapOffset.top)+'px');
+            $('#exampleDrop').css('left',(tdOffset.left-2-wrapOffset.left)+'px');
+        }else{
+            hideMenu();
+        }
+    });
+
+    //显示下拉菜单
+    function dropMenu(arr){
+        var wrapper = document.createElement('ul');
+        var html = '';
+        arr.forEach(function(item){
+            html += '<li onclick="dropItem(this)">'+item.name+'</li>';
+        });
+        $(wrapper).html(html);
+        $('#exampleDrop').html(wrapper);
+    }
+
+    //隐藏下拉菜单
+    function hideMenu(){
+        $('#exampleDrop').removeClass('open');
+    }
+
+    //下拉菜单列表点击事件
+    function dropItem(ele){
+        var tdVal = $(ele).html();
+        hideMenu();
+        data[Crow][Ccol] = tdVal;
+        $(tagTd).html(tdVal);
+    }
+
+    //添加列
+    function addCol(){
+        Modal.toggle();
+    }
+    
+    //添加行
+    function addRow(){
+        hot.alter('insert_row',data[0].length,1)
+        console.log(hot.getData());
+    }
+
+    //删除列
+    function delCol(){
+        hot.alter('remove_col',Ccol,1)
+    }
+
+    //到处数据
+    function exportData(){
+        var tableData = hot.getData();
+        $('#dataVesion').html('表格数据：'+JSON.stringify(tableData));
+    }
+</script>
+</html>

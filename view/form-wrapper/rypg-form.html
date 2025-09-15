@@ -1,0 +1,43 @@
+<!--表单头部-->
+<div class="panel panel-default form-header">
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-lg-6 col-md-6 col-sm-6 text-left">
+                <button class="btn btn-normal">提取数据</button>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-6 text-right">
+                <button class="btn btn-default">打印</button>
+                <button class="btn btn-normal">保存</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--表单内容区域-->
+<div class="form-content panel panel-default" style="border-top:none;">
+    <button class="btn btn-default" onclick="observationMeasure()">病情观察及措施</button>
+    <p>1</p>
+    <p>1</p>
+    <p>1</p>
+</div>
+<script type="text/javascript">
+    function observationMeasure(){
+        $.get('./modal-observation-measure.html',{},function(result){
+            $modal.init({
+                type: 'large',            
+                session: 'text',            
+                title: '病情观察及措施',            
+                content: result,
+                hideBtn: true,
+            },function(ret){
+                //console.log(ret);
+                if(ret.type === 'comfirm'){
+                    // do something
+                }
+            });
+        });
+        setTimeout(function(){
+            //刷新select组件
+            $('.selectpicker').selectpicker('refresh');
+        }, 200);
+    }
+</script>

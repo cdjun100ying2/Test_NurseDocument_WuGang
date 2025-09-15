@@ -1,0 +1,461 @@
+.title {
+  width: 100%;
+  min-height: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #ffffff;
+  font-size: 16px;
+  margin: 8px 0;
+}
+.wrapper {
+  width: 100%;
+  height: 100vh;
+  padding-top: 66px;
+  overflow: hidden;
+  display: block;
+}
+.wrapper .form-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.wrapper .input-group > a {
+  margin-left: 5px;
+}
+.wrapper .wrapper-left {
+  width: auto;
+  margin-right: 0;
+}
+.wrapper .content {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  padding: 0 12px;
+  padding-bottom: 135px;
+  overflow: hidden;
+  background: #ffffff;
+  box-sizing: border-box;
+  overflow-x: auto;
+}
+.wrapper .content .left {
+  margin-top: 8px;
+  padding: 4px 2px;
+  height: 100%;
+  border: 1px solid #eaeaea;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+.wrapper .content .left .panel-body {
+  padding: 9px;
+}
+.wrapper .content .left #btnSearch {
+  margin: 2px 0;
+  display: inline-block;
+}
+.wrapper .content .right {
+  flex: 1;
+  margin-left: 8px;
+  overflow-y: hidden;
+}
+.wrapper .content .right .funcs {
+  width: 100%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+}
+.wrapper .content .right .funcs > button {
+  border: 1px solid #eaeaea;
+  background: transparent;
+  width: 60px;
+  border-radius: 6px;
+  margin: 0 4px;
+}
+.wrapper .content .right .patient-info {
+  height: 40px;
+  line-height: 40px;
+}
+.wrapper .content .right .patient-info > span {
+  padding: 0 6px;
+}
+.wrapper .content .right .patient-info > span:nth-of-type(1) {
+  padding-left: 0;
+}
+.wrapper .content .right table tbody {
+  display: block;
+  max-height: 680px;
+  overflow: auto;
+}
+@media screen and (max-width: 1360px) {
+  .wrapper .content .right table tbody {
+    max-height: 390px;
+  }
+}
+@media screen and (max-width: 1366px) {
+  .wrapper .content .right table tbody {
+    max-height: 360px;
+  }
+}
+.wrapper .content .right table tbody::-webkit-scrollbar {
+  display: none;
+}
+.wrapper .content .right table thead,
+.wrapper .content .right tbody tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+.wrapper .content .right table thead > .t-head {
+  height: 40px;
+}
+.wrapper .content .right table thead > .t-head > th {
+  text-align: center;
+}
+.wrapper .content .right table .start {
+  width: 120px;
+  box-sizing: border-box;
+}
+.wrapper .content .right table .quiz {
+  width: 210px;
+  box-sizing: border-box;
+}
+.wrapper .content .right table .targe {
+  width: 120px;
+  box-sizing: border-box;
+}
+.wrapper .content .right table .deal {
+  width: 240px;
+  box-sizing: border-box;
+}
+.wrapper .content .right table .nurse-plan {
+  width: 100px;
+  box-sizing: border-box;
+}
+.wrapper .content .right table .end-time {
+  width: 100px;
+  box-sizing: border-box;
+}
+.wrapper .content .right table .stop-nurse {
+  width: 100px;
+  box-sizing: border-box;
+}
+.wrapper .content .right table .rate {
+  width: 210px;
+  box-sizing: border-box;
+  text-align: center;
+}
+.wrapper .content .right table .rate > div {
+  width: 100%;
+  min-height: 30px;
+  height: 100%;
+  outline: none;
+  border: none;
+  background: transparent;
+  overflow-x: hidden;
+  max-height: 200px;
+}
+.wrapper .content .right table .control-rate {
+  vertical-align: middle;
+}
+.wrapper .content .right table .rate-nurse {
+  width: 100px;
+  box-sizing: border-box;
+}
+.wrapper .content .right table .rate-time {
+  width: 120px;
+  box-sizing: border-box;
+}
+.wrapper #myModal #record,
+.wrapper #myModal #plan {
+  width: 150px;
+}
+.wrapper #myModal .modal-dialog {
+  width: 80%;
+}
+.wrapper #myModal .modal-dialog .modal-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.wrapper #myModal .modal-dialog .modal-content .modal-header {
+  height: 60px;
+}
+.wrapper #myModal .modal-dialog .modal-content .modal-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.wrapper #myModal .modal-dialog .modal-content .modal-body .no-data {
+  text-align: center;
+}
+.wrapper #myModal .modal-dialog .modal-content .modal-body .body-top {
+  flex: 1;
+  display: flex;
+}
+.wrapper #myModal .modal-dialog .modal-content .modal-body .body-top .left {
+  display: flex;
+  flex-direction: column;
+}
+.wrapper #myModal .modal-dialog .modal-content .modal-body .body-top .left .illness-class {
+  border: 1px solid #eaeaea;
+  box-sizing: border-box;
+  flex: 1;
+}
+.wrapper #myModal .modal-dialog .modal-content .modal-body .body-top .left .illness-class > .titles {
+  border-radius: 2px;
+  height: 40px;
+  text-align: center;
+  line-height: 40px;
+  background: #56b9fc;
+  color: #ffffff;
+  font-size: 14px;
+}
+.wrapper #myModal .modal-dialog .modal-content .modal-body .body-top .left .illness-class > .illness-list {
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  height: 440px;
+  overflow: auto;
+}
+.wrapper #myModal .modal-dialog .modal-content .modal-body .body-top .left .illness-class > .illness-list > div {
+  height: 45px;
+  line-height: 45px;
+  padding-left: 6px;
+  border-bottom: 1px solid #eaeaea;
+  cursor: pointer;
+}
+.wrapper #myModal .modal-dialog .modal-content .modal-body .body-top .left .illness-class > .illness-list .selected {
+  background: #5f5fff;
+  color: #ffffff;
+}
+.wrapper #myModal .modal-dialog .modal-content .modal-body .body-top .mid {
+  margin-left: 10px;
+  margin-right: 10px;
+  border: 1px solid #eaeaea;
+  width: 36%;
+  height: 520px;
+  overflow: auto;
+}
+.wrapper #myModal .modal-dialog .modal-content .modal-body .body-top .right {
+  flex: 1;
+}
+.wrapper #myModal .modal-dialog .modal-content .modal-body .body-top .right > .top {
+  margin-bottom: 20px;
+}
+.wrapper #myModal .modal-dialog .modal-content .modal-body .body-top .right > .top,
+.wrapper #myModal .modal-dialog .modal-content .modal-body .body-top .right .bottom {
+  height: 250px;
+  overflow: auto;
+  border: 1px solid #eaeaea;
+}
+.wrapper #myModal .modal-dialog .modal-content .modal-body .body-top .right > .top > table > thead > tr th:nth-of-type(1),
+.wrapper #myModal .modal-dialog .modal-content .modal-body .body-top .right .bottom > table > thead > tr th:nth-of-type(1) {
+  width: 40px;
+}
+.wrapper #myModal .modal-dialog .modal-content .modal-body .body-bottom {
+  height: 60px;
+  display: flex;
+  flex-direction: column;
+}
+.wrapper #myModal .modal-dialog .modal-content .modal-body .body-bottom > .content-1 {
+  height: 80px;
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.wrapper #myModal .modal-dialog .modal-content .modal-body .body-bottom > .content-1 > div {
+  display: flex;
+  align-items: center;
+}
+.wrapper #myModal .modal-dialog .modal-content .modal-body .body-bottom > .content-1 > div > button {
+  height: 34px;
+  background: transparent;
+  border-radius: 6px;
+  outline: none;
+  border: 1px solid #dddddd;
+}
+.wrapper #myModal .modal-dialog .modal-content .modal-body .body-bottom > .content-1 > div > label {
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+.wrapper #myModal .modal-dialog .modal-content .modal-body .body-bottom > .content-1 > div > label > input {
+  margin: 0 4px;
+}
+.wrapper #myModal .modal-dialog .modal-content .modal-body .body-bottom > .content-2 {
+  flex: 1;
+}
+.wrapper #myModal .modal-dialog .modal-content .modal-body .body-bottom > .content-2 label {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  display: flex;
+}
+.wrapper #myModal .modal-dialog .modal-content .modal-body .body-bottom > .content-2 label > span {
+  min-width: 106px;
+}
+.wrapper #myModal .modal-dialog .modal-content .modal-body .body-bottom > .content-2 label > div {
+  width: 100%;
+  height: 200px;
+  overflow-x: hidden;
+  border: 1px solid #eaeaea;
+  border-radius: 6px;
+}
+.wrapper #myModal .modal-dialog .modal-content .modal-fotter {
+  height: 60px;
+}
+
+
+
+
+
+
+
+.wrapper #myModal_wg{
+  height:90%
+}
+.wrapper #myModal_wg .modal-dialog_wg {
+  width: 100%;
+  height: 100%;
+}
+.wrapper #myModal_wg .modal-dialog_wg .modal-content_wg {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.wrapper #myModal_wg .modal-dialog_wg .modal-content_wg .modal-header_wg {
+  height: 60px;
+  line-height:60px;
+}
+.wrapper #myModal_wg .modal-dialog_wg .modal-content_wg .modal-body_wg {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.wrapper #myModal_wg .modal-dialog_wg .modal-content_wg .modal-body_wg .no-data {
+  text-align: center;
+}
+.wrapper #myModal_wg .modal-dialog_wg .modal-content_wg .modal-body_wg .body-top {
+  flex: 1;
+  display: flex;
+}
+.wrapper #myModal_wg .modal-dialog_wg .modal-content_wg .modal-body_wg .body-top .left {
+  display: flex;
+  flex-direction: column;
+}
+.wrapper #myModal_wg .modal-dialog_wg .modal-content_wg .modal-body_wg .body-top .left .illness-class {
+  border: 1px solid #eaeaea;
+  box-sizing: border-box;
+  flex: 1;
+}
+.wrapper #myModal_wg .modal-dialog_wg .modal-content_wg .modal-body_wg .body-top .left .illness-class > .titles {
+  border-radius: 2px;
+  height: 40px;
+  text-align: center;
+  line-height: 40px;
+  background: #56b9fc;
+  color: #ffffff;
+  font-size: 14px;
+}
+.wrapper #myModal_wg .modal-dialog_wg .modal-content_wg .modal-body_wg .body-top .left .illness-class > .illness-list_wg {
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  height: 440px;
+  overflow: auto;
+}
+.wrapper #myModal_wg .modal-dialog_wg .modal-content_wg .modal-body_wg .body-top .left .illness-class > .illness-list_wg > div {
+  height: 45px;
+  line-height: 45px;
+  padding-left: 6px;
+  border-bottom: 1px solid #eaeaea;
+  cursor: pointer;
+}
+.wrapper #myModal_wg .modal-dialog_wg .modal-content_wg .modal-body_wg .body-top .left .illness-class > .illness-list_wg .selected {
+  background: #5f5fff;
+  color: #ffffff;
+}
+.wrapper #myModal_wg .modal-dialog_wg .modal-content_wg .modal-body_wg .body-top .mid {
+  margin-left: 10px;
+  margin-right: 10px;
+  border: 1px solid #eaeaea;
+  width: 36%;
+  height: 520px;
+  overflow: auto;
+  margin-top: 8px;
+  height: 100%;
+}
+.wrapper #myModal_wg .modal-dialog_wg .modal-content_wg .modal-body_wg .body-top .right {
+  flex: 1;
+  margin-top: 8px;
+  height: 100%;
+}
+.wrapper #myModal_wg .modal-dialog_wg .modal-content_wg .modal-body_wg .body-top .right > .top {
+  margin-bottom: 18px;
+}
+.wrapper #myModal_wg .modal-dialog_wg .modal-content_wg .modal-body_wg .body-top .right > .top,
+.wrapper #myModal_wg .modal-dialog_wg .modal-content_wg .modal-body_wg .body-top .right .bottom {
+  height: 49%;
+  overflow: auto;
+  border: 1px solid #eaeaea;
+}
+.wrapper #myModal_wg .modal-dialog_wg .modal-content_wg .modal-body_wg .body-top .right > .top > table > thead > tr th:nth-of-type(1),
+.wrapper #myModal_wg .modal-dialog_wg .modal-content_wg .modal-body_wg .body-top .right .bottom > table > thead > tr th:nth-of-type(1) {
+  width: 40px;
+}
+.wrapper #myModal_wg .modal-dialog_wg .modal-content_wg .modal-body_wg .body-bottom {
+  height: 60px;
+  display: flex;
+  flex-direction: column;
+}
+.wrapper #myModal_wg .modal-dialog_wg .modal-content_wg .modal-body_wg .body-bottom > .content-1 {
+  height: 80px;
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.wrapper #myModal_wg .modal-dialog_wg .modal-content_wg .modal-body_wg .body-bottom > .content-1 > div {
+  display: flex;
+  align-items: center;
+}
+.wrapper #myModal_wg .modal-dialog_wg .modal-content_wg .modal-body_wg .body-bottom > .content-1 > div > button {
+  height: 34px;
+  background: transparent;
+  border-radius: 6px;
+  outline: none;
+  border: 1px solid #dddddd;
+}
+.wrapper #myModal_wg .modal-dialog_wg .modal-content_wg .modal-body_wg .body-bottom > .content-1 > div > label {
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+.wrapper #myModal_wg .modal-dialog_wg .modal-content_wg .modal-body_wg .body-bottom > .content-1 > div > label > input {
+  margin: 0 4px;
+}
+.wrapper #myModal_wg .modal-dialog_wg .modal-content_wg .modal-body_wg .body-bottom > .content-2 {
+  flex: 1;
+}
+.wrapper #myModal_wg .modal-dialog_wg .modal-content_wg .modal-body_wg .body-bottom > .content-2 label {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  display: flex;
+}
+.wrapper #myModal_wg .modal-dialog_wg .modal-content_wg .modal-body_wg .body-bottom > .content-2 label > span {
+  min-width: 106px;
+}
+.wrapper #myModal_wg .modal-dialog_wg .modal-content_wg .modal-body_wg .body-bottom > .content-2 label > div {
+  width: 100%;
+  height: 200px;
+  overflow-x: hidden;
+  border: 1px solid #eaeaea;
+  border-radius: 6px;
+}
+.wrapper #myModal_wg .modal-dialog_wg .modal-content_wg .modal-fotter_wg {
+  height: 60px;
+}

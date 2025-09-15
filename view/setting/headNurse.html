@@ -1,0 +1,442 @@
+<section class="setting-1-wrapper">
+	<div class="panel panel-default">
+		<div class="panel-body">
+			<div class="row">
+				<div class="col-lg-10 col-md-10 col-sm-10">
+					<div class="form-inline">
+						<div class="form-group">
+							<label>工号</label>
+							<input type="text" id="SearchUserCode" class="form-control" placeholder="请输入工号">
+						</div>
+						<button id="btnInssInfo" class="btn btn-normal blue-margin-r-15" onclick="btnInssInfoSearch()">查询</button>
+						<button class="btn btn-normal blue-margin-r-15" onclick="addTemplete();">添加</button>
+						<button class="btn btn-normal blue-margin-r-15" onclick="delTemplete();">删除</button>
+					</div>
+				</div>
+				<div class="col-lg-2 col-md-2 col-sm-2 text-right">
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="panel panel-default table-wrapper">
+		<div class="panel-body">
+			<table class="bootstrap-table" id="table"></table>
+			<div id="bluePagination" style="float: right;"></div>
+		</div>
+	</div>
+</section>
+<script type="text/javascript">
+	var $table;
+	var tableData = [];
+	var PageSize = 50; //每页最大数
+	var PageIndex = 1; //每页最大数
+	var cc = 0;
+	//定义一个查询模型
+	var SerchModel = {
+		"UserCode": "",
+		"PageIndex": PageIndex,
+		"PageSize": PageSize,
+        "Sort": "0",
+	}
+
+	$(function() {
+		RenderTable(SerchModel);
+	});
+
+	//获取护士长信息列表
+	function RenderTable(data) {
+		tableData = [];
+		$ajax.request({
+			type: 'post',
+			url: '/api/HeadNurseInfo/GetDataByPageExtend',
+			data: data,
+			host: $ajax.DOC_HOST,
+			callback: function(ret) {
+				var InesData = ret.Data.rows;
+				cc = ret.Data.total;
+				pagination(ret.Data.total);
+				if (ret.Status === 1) {
+					if (InesData.length > 0) {
+						for (var i = 0; i < InesData.length; i++) {
+							tableData.push({
+								"Id": InesData[i].Id,
+								"OrgName": InesData[i].OrgName,
+								"UserCode": InesData[i].UserCode,
+								"UserName": InesData[i].UserName,
+								"CreateUserId": InesData[i].CreateUserId,
+								"CreateDate": $main.returnDate(InesData[i].CreateDate, "yyyy-MM-dd HH:mm:ss"),
+								"EditUserId": InesData[i].EditUserId,
+								"EditDate": $main.returnDate(InesData[i].EditDate, "yyyy-MM-dd HH:mm:ss"),
+								"Sort": InesData[i].Sort,
+								"IsDel": InesData[i].IsDel,
+								"Notes": InesData[i].Notes
+							});
+						}
+					} else {
+						tableData = [];
+					}
+				}
+				tableInit(tableData);
+			}
+		});
+	}
+	//分页器
+	function pagination(pageNum) {
+		if ($('#bluePagination').html() === '') {
+			$pagination.init({
+				el: 'bluePagination',
+				count: pageNum
+			}, function(index) {
+				PageIndex = index;
+				var dataAll = {
+					PageIndex: index,
+					PageSize: PageSize,
+					Sort: '1',
+					UserCode: ""
+				}
+				RenderTable(dataAll)
+			});
+		} else {
+			$pagination.buildPageArr(pageNum);
+		}
+	}
+
+	function tableInit(data) {
+		$table = $('#table');
+		$table.bootstrapTable('destroy'); //在重新加载表格之前，要将table销毁。
+		var rowOparation = {
+			'click .editItem': function(e, value, row, index) {
+				//调用编辑界面
+				EditInfotion(e, value, row, index);
+
+				$.get('./headNurse-info-edit.html', {}, function(ret) {
+					var modalOpt = {
+						type: 'normal',
+						session: 'text',
+						title: '我来看看编辑',
+						content: ret,
+						toggleModal: false
+					};
+					$modal.init(modalOpt, function(obj) {
+						if ($("body").myplugin()) {
+							return;
+						}
+						if (obj.type === 'comfirm') {
+							var eUserCode = $('#eUserCode').val();
+							var eUserName = $('#eUserName').val();
+							var eOrgName = $('#eOrgName').val();
+                            if (eUserCode === '' || eUserName === '' || eOrgName === '') {
+								$alert.show({
+									type: 'success',
+									text: "请确保数据都填了！",
+									positions: "center",
+									duration: 1000
+								});
+							} else {
+								//提交到数据库
+								row['UserCode'] = eUserCode;
+								row['UserName'] = eUserName;
+								row['OrgName'] = eOrgName;
+
+								//    console.log('编辑：'+row)
+								$ajax.request({
+									type: 'post',
+									url: '/api/HeadNurseInfo/Update',
+									host: $ajax.DOC_HOST,
+									data: row,
+									callback: function(ret) {
+										if (ret.Status === 1) {
+											$alert.show({
+												type: 'success',
+												text: "数据编辑成功！",
+												positions: "center",
+												duration: 1000
+											});
+										} else {
+											$alert.show({
+												type: 'success',
+												text: "数据编辑失败！",
+												positions: "center",
+												duration: 1000
+											});
+											return
+										}
+										$modal.toggle();
+										$table.bootstrapTable('updateRow', {
+											index: index,
+											row: row
+										})
+									}
+								})
+							}
+
+
+						}
+					});
+				});
+			}
+		}
+		$table.bootstrapTable("destroy");
+		$table.bootstrapTable({
+			data: data,
+			dataType: 'json',
+			theadClasses: '',
+			classes: 'table table-bordered',
+			pagination: true, //是否显示分页（*）
+			pageNumber: 1, //初始化加载第一页，默认第一页
+			pageSize: 50, //每页的记录行数（*）
+			pageList: [50, 100, 150, 200], //可供选择的每页的行数（*）
+			striped: true, //是否显示行间隔色
+			columns: [{
+					checkbox: true,
+				},
+				{
+					field: "Id",
+					title: "Id",
+					width: "40px",
+					visible: false
+				},
+				{
+					field: 'UserCode',
+					title: '工号',
+					width: "120px",
+				},
+				{
+					field: 'UserName',
+					title: '姓名',
+					width: "120px",
+				},
+				{
+					field: 'OrgName',
+					title: '所属科室',
+					width: "120px"
+				},
+				{
+					field: 'CreateUserId',
+					title: '创建者id',
+					width: "40px",
+					visible: false
+				},
+				{
+					field: 'Sort',
+					title: '排序号',
+					width: "40px",
+					visible: false
+				},
+				{
+					field: 'IsDel',
+					title: '是否删除',
+					width: "40px",
+					visible: false
+				},
+				{
+					field: 'Notes',
+					title: '备注',
+					width: "40px",
+					visible: false
+				},
+				{
+					field: 'CreateDate',
+					title: '创建时间',
+					width: "130px",
+				},
+				{
+					field: '',
+					title: '操作',
+					formatter: 'operationBtn',
+					width: "60px",
+					events: rowOparation
+				}
+			],
+			formatNoMatches: function() { // 没有匹配的结果
+				return '没有匹配到任何记录！';
+			}
+		});
+	}
+
+	//编辑
+	function EditInfotion(e, value, row, index) {
+		// console.log('row：'+JSON.stringify(row))
+		if (row !== null || row !== undefined || row !== '') {
+			if (row.Id.length > 0) {
+				$ajax.request({
+					type: 'get',
+					url: '/api/HeadNurseInfo/GetDataById?Id=' + row.Id,
+					host: $ajax.DOC_HOST,
+					callback: function(ret) {
+						var editData = ret.Data;
+						if (ret.Status === 1) {
+							// console.log('editData:'+JSON.stringify(editData))
+							if (editData !== undefined) {
+								//给编辑界面中的文本框赋值
+								$('#eUserCode').val(editData.UserCode);
+								$('#eUserName').val(editData.UserName);
+								$('#eOrgName').val(editData.OrgName);
+							}
+						}
+					}
+				});
+			}
+		}
+	}
+
+	//查询
+	function btnInssInfoSearch() {
+
+        SerchModel.UserCode = $('#SearchUserCode').val();
+		SerchModel.PageIndex = PageIndex;
+		SerchModel.PageSize = PageSize;
+		RenderTable(SerchModel);
+
+	}
+
+	function indexNum(value, row, index) {
+		return '<span class="listIndex">' + (index + 1) + '</span>';
+	}
+
+
+	function operationBtn(value, row, index) {
+		return '<span class="text-blue editItem" style="cursor:pointer">编辑</span>';
+	}
+
+	/**
+	 * 添加模板
+	 * */
+	function addTemplete() {
+		$.get('./headNurse-info-add.html', {}, function(ret) {
+			var modalOpt = {
+				type: 'normal',
+				session: 'text',
+				title: '添加',
+				content: ret,
+				toggleModal: false
+			};
+			$modal.init(modalOpt, function(obj) {
+				if (obj.type === 'comfirm') {
+					if ($("body").myplugin()) {
+						return;
+					}
+					var data = {
+						"Id": "00000000-0000-0000-0000-000000000000",
+						"UserCode": $('#aUserCode').val(),
+						"UserName": $('#aUserName').val(),
+						"OrgName": $('#aOrgName').val(),
+						"CreateUserId": "12100000-0000-0000-0000-000000000000",
+						"EditUserId": "000000-0200-0010-0000-000001200000",
+						"Sort": 0,
+						"Notes": "无"
+					}
+
+					$ajax.request({
+						type: 'post',
+						url: '/api/HeadNurseInfo/Add',
+						data: data,
+						host: $ajax.DOC_HOST,
+						callback: function(ret) {
+							if (ret.Status === 1) {
+								$alert.show({
+									type: 'success',
+									text: "添加成功",
+									positions: "center",
+									duration: 1000
+								});
+								$modal.toggle();
+								RenderTable(SerchModel);
+							} else {
+								$alert.show({
+									type: 'success',
+									text: "添加失败",
+									positions: "center",
+									duration: 1000
+								});
+								RenderTable(SerchModel);
+							}
+						}
+					});
+				}
+			});
+		});
+	}
+
+	/**
+	 * 删除模板
+	 * */
+	function delTemplete() {
+		var data = $('#table').bootstrapTable('getSelections');
+		if (data.length < 1) {
+			$alert.show({
+				type: "error",
+				text: "请选择需要删除的数据！",
+				positions: "center",
+				duration: 2000
+			});
+			return;
+		}
+		var dd = [];
+		for (var i = 0; i < data.length; i++) {
+			dd.push(data[i].Id)
+		}
+		$ajax.request({
+			type: 'post',
+			url: '/api/HeadNurseInfo/DeleteLogic',
+			data: dd,
+			host: $ajax.DOC_HOST,
+			callback: function(ret) {
+				if (ret.Status === 1) {
+					$alert.show({
+						type: 'success',
+						text: "删除成功！",
+						positions: "center",
+						duration: 2000
+					});
+					RenderTable(SerchModel);
+				} else {
+					$alert.show({
+						type: 'success',
+						text: ret.Message,
+						positions: "center",
+						duration: 2000
+					});
+				}
+			}
+		});
+	}
+	//分页
+	// function pagination(pageNum) {
+	// 	if ($('#bluePagination').html() === '') {
+	// 		$pagination.init({
+	// 			el: 'bluePagination',
+	// 			count: pageNum
+	// 		}, function(index) {
+	// 			SerchModel.PageIndex = index;
+	// 			btnInssInfoSearch();
+	// 		});
+	// 	} else {
+	// 		$pagination.buildPageArr(pageNum);
+	// 	}
+	// }
+	//分页器
+	$pagination.init({
+		el: 'bluePagination',
+		count: cc
+	}, function(index) {
+		isOne = false;
+		PageIndex=index;
+		var userCode = $('#SearchUserCode').val();
+		var list = {
+			PageIndex: index,
+			PageSize: PageSize,
+			Sort: '1',
+            UserCode: userCode,
+		}
+		RenderTable(list)
+	});
+
+	function getIndex(value, row, index) {
+		return index;
+	}
+
+	function textOverflow(value, row, index) {
+		return '<span class="templateIntro">' + value + '</span>';
+	}
+</script>

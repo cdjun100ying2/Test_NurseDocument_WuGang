@@ -1,0 +1,248 @@
+@mixin arrow($direct,$type) {
+    position: relative;
+    cursor: pointer;
+    @if $direct == right {
+        left: -12px;
+    }
+    @if $type == 1 {
+        &::before{
+            position: absolute;
+            left: 0;
+            top: 50%;
+            margin-top:-4px;
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            content: "";
+            transform: rotate(45deg);
+            @if $direct == left {
+                border-left: 2px solid #999;
+                border-bottom: 2px solid #999;
+            } @else if $direct == right{
+                border-top: 2px solid #999;
+                border-right: 2px solid #999;
+            }
+            &:hover{
+                border-color:$cal-text-hover;
+            }
+        }
+    } @else if $type == 2{
+        &::before{
+            position: absolute;
+            top: 50%;
+            margin-top:-4px;
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            content: "";
+            transform: rotate(45deg);
+            @if $direct == left {
+                border-left: 2px solid #999;
+                border-bottom: 2px solid #999;
+            } @else if $direct == right{
+                border-top: 2px solid #999;
+                border-right: 2px solid #999;
+            }
+        }
+        &::after{
+            position: absolute;
+            top: 50%;
+            margin-top:-4px;
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            content: "";
+            transform: rotate(45deg);
+            @if $direct == left {
+                left: 8px;
+                border-left: 2px solid #999;
+                border-bottom: 2px solid #999;
+            } @else if $direct == right{
+                left: -8px;
+                border-top: 2px solid #999;
+                border-right: 2px solid #999;
+            }
+        }
+    }
+}
+.calendar-wrapper{
+    width: 360px;
+    height: auto;
+    border: 1px solid $borderColor;
+    border-radius: 6px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .1);
+    background-color: #fff;
+    font-size: 14px;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    position: relative;
+    .cal-header{
+        width: 100%;
+        height: 50px;
+        background-color: #fff;
+        padding: 0 15px;
+        font-size: 16px;
+        box-sizing: border-box;
+        position: relative;
+        @include blue-box-content(between,middle,row);
+        .left-arrow{
+            @include arrow(left,1);
+        }
+        .left-double-arrow{
+            @include arrow(left,2);
+        }
+        .right-arrow{
+            @include arrow(right,1);
+        }
+        .right-double-arrow{
+            @include arrow(right,2);
+        }
+    }
+    .cal-wrap{
+        width: 100%;
+        height: auto;
+        padding: 0 15px;
+        box-sizing: border-box;
+        background-color: #fff;
+        .cal-wrap-header{
+            height: 50px;
+            border-bottom:1px solid $borderColor;
+            @include blue-box-content(between,middle,row);
+            &>div{
+                width: 24px;
+                height: 24px;
+                line-height: 24px;
+                text-align: center;
+            }
+        }
+        .cal-wrap-content{
+            padding: 10px 0;
+            .cal-wrap-item{
+                height: 45px;
+                padding: 2px 0;
+                box-sizing: content-box;
+                @include blue-box-content(between,middle,row);
+                &>div{
+                    width: 24px;
+                    height: 24px;
+                    background-color: #fff;
+                    line-height: 24px;
+                    text-align: center;
+                    border-radius: 50%;
+                    cursor: pointer;
+                    &:hover{
+                        color: $cal-text-hover;
+                        background-color: $pageBg;
+                    }
+                    &.active{
+                        background-color: $cal-text-active;
+                        color: #fff;
+                    }
+                    &.disable{
+                        pointer-events: none;
+                        color: #999;
+                    }
+                }
+            }
+        }
+    }
+    .cal-footer{
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        transform: translate(0,100%);
+        transition: all cubic-bezier(0.6, -0.28, 0.735, 0.045) 0.4s;
+        &.show{
+            transform: translate(0,0);
+        }
+        .time-header{
+            position: relative;
+            height: 36px;
+            line-height: 36px;
+            background-color: #fff;
+            border-bottom: 1px solid #eee;
+            overflow: hidden;
+            &::after{
+                position: absolute;
+                bottom: 0px;
+                width: 36px;
+                left: 12px;
+                height: 3px;
+                background-color: $main-color;
+                transition: all cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.2s;
+                content: "";
+            }
+            &.active-1::after{
+                // left: 12px;
+                transform: translate(0px,0);
+            }
+            &.active-2::after{
+                // left: 72px;
+                transform: translate(60px,0);
+            }
+            &.active-3::after{
+                // left: 132px;
+                transform: translate(120px,0);
+            }
+
+            .btn-comfirm{
+                background-color: $main-color;
+                color: #fff;
+                width: 42px;
+                height: 28px;
+                position: absolute;
+                right: 15px;
+                top: 4px;
+                line-height: 28px;
+                text-align: center;
+                border-radius: 5px;
+                cursor: pointer;
+            }
+            .btn-del{
+                background-color: #aaa;
+                color: #fff;
+                width: 42px;
+                height: 28px;
+                position: absolute;
+                right: 60px;
+                top: 4px;
+                line-height: 28px;
+                text-align: center;
+                border-radius: 5px;
+                cursor: pointer;
+            }
+        }
+        
+
+        .time-content{
+            width: 100%;
+            height: 331px;
+            background-color: #fff;
+            @include blue-box-content(left,top,row);
+            ul{
+                margin: 0;
+                padding: 10px 0;
+                list-style: none;
+                width: auto;
+                flex: 1;
+                -webkit-flex: 1;
+                border-right: 1px solid #eee;
+                height: inherit;
+                overflow: scroll;
+                li{
+                    list-style: none;
+                    padding-left: 15px;
+                    height: 36px;
+                    line-height: 36px;
+                    background-color: #fff;
+                    &.active{
+                        background-color: #f6f6f6;
+                        color: $main-color;
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,560 @@
+@import './base-mixin.scss';
+
+// @import './index.scss';
+//loading加载遮罩层
+@import './loading.scss';
+//button样式
+@import './button.scss';
+//form表单样式
+@import './form.scss';
+//分页样式
+@import './pagination.scss';
+//提示框样式
+@import './alert.scss';
+//日历
+@import './calendar.scss';
+//树状控件
+@import './tree.scss';
+//tab切换
+@import './tab.scss';
+//tab切换
+@import './login.scss';
+
+html,body{
+    background-color: $pageBg;
+}
+
+a{
+    &:hover{
+        text-decoration: none;
+    }
+}
+
+.text-gray{
+    color: $gray-text-color;
+}
+.text-black{
+    color: $gray-black-color;
+}
+.text-middle-black{
+    color: $gray-middle-black-color;
+}
+.text-blue{
+    color: $dark-blue-color;
+}
+.text-green{
+    color: $green-color;
+}
+.text-blue{
+    color: $blue-color;
+}
+.text-red{
+    color: $red-color;
+}
+.text-yellow{
+    color: $yellow-color;
+}
+
+.blue-padded-l-15{
+    padding-left: 15px !important;
+}
+.blue-padded-t-15{
+    padding-top: 15px !important;
+}
+.blue-padded-b-15{
+    padding-bottom: 15px !important;
+}
+.blue-padded-r-15{
+    padding-right: 15px !important;
+}
+.blue-padded-l-10{
+    padding-left: 10px !important;
+}
+.blue-padded-t-10{
+    padding-top: 10px !important;
+}
+.blue-padded-b-10{
+    padding-bottom: 10px !important;
+}
+.blue-padded-r-10{
+    padding-right: 10px !important;
+}
+.blue-padded-0{
+    padding: 0 !important;
+}
+.blue-padded-l-0{
+    padding-left: 0px !important;
+}
+.blue-padded-t-0{
+    padding-top: 0px !important;
+}
+.blue-padded-b-0{
+    padding-bottom: 0px !important;
+}
+.blue-padded-r-0{
+    padding-right: 0px !important;
+}
+
+.blue-margin-l-15{
+    margin-left: 15px !important;
+}
+.blue-margin-t-15{
+    margin-top: 15px !important;
+}
+.blue-margin-b-15{
+    margin-bottom: 15px !important;
+}
+.blue-margin-r-15{
+    cursor: pointer;
+    margin-right: 15px !important;
+}
+.blue-margin-l-10{
+    margin-left: 10px !important;
+}
+.blue-margin-t-10{
+    margin-top: 10px !important;
+}
+.blue-margin-b-10{
+    margin-bottom: 10px !important;
+}
+.blue-margin-r-10{
+    margin-right: 10px !important;
+}
+.blue-margin-0{
+    margin: 0 !important;
+}
+.blue-margin-l-0{
+    margin-left: 0px !important;
+}
+.blue-margin-t-0{
+    margin-top: 0px !important;
+}
+.blue-margin-b-0{
+    margin-bottom: 0px !important;
+}
+.blue-margin-r-0{
+    margin-right: 0px !important;
+}
+
+.nursing-s{
+    color: #F22035;
+}
+.nursing-1{
+    color: #F74883;
+}
+.nursing-2{
+    color: #F57B18;
+}
+.nursing-3{
+    color: #0259E1;
+}
+
+//像素线配置
+.border-top-1px{
+    cursor: pointer;
+    border-top: 1px solid $borderColor;
+}
+
+.border-right-1px{
+    border-right: 1px solid $borderColor;
+}
+
+.border-bottom-1px{
+    border-bottom: 1px solid $borderColor;
+}
+
+.border-left-1px{
+    border-left: 1px solid $borderColor;
+}
+
+.border-1px{
+    border: 1px solid $borderColor;
+}
+
+.blue-content{
+    background-color:#FFF;
+}
+
+//固定宽度的容器
+.container.blue-content{
+    background-color: #fff;
+    margin-bottom:15px;
+    margin-left: 0;
+    margin-right: 0;
+    width: 100%;
+    padding: 0;
+    box-sizing: border-box;
+    @extend .border-1px;
+}
+
+.blue-btn{
+    padding: 6px 24px;
+    &.btn-primary{
+        background-color: $main-color;
+        color: #ffffff;
+    }
+}
+
+.inline-text{
+    display: inline-block;
+}
+
+//浏览器版本不兼容时，弹出层样式
+#browserWrapper{
+    position: absolute;
+    left: 50%;
+    top: 35%;
+    margin-left: -20%;
+    width: 40%;
+    height: auto;
+    text-align: center;
+    z-index: 1100;
+    .blue-browser-update{
+        margin-top: 15px;
+        text-align: center;
+        font-size: 18px;
+        color: #fff;
+    }
+}
+
+#canvas{
+    width: 100%;
+    height: 100vh;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1099;
+}
+
+//bootstrap 样式修改
+.panel{
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+.modal-footer{
+    border-top: none;
+}
+
+//导航栏  
+.nav-blue{
+    background-color: $main-color;
+    color: $white-color !important;
+    border-color: $main-color;
+    height:60px;
+    padding-top:3px;
+    box-sizing:border-box;
+    border-radius: 0;
+    margin-bottom: 0;
+    .navbar-header{
+        .navbar-brand{
+            margin-left: 0;
+            margin-right: 0;
+            img{
+                width:160px !important;
+                height: auto !important;
+                display: inline-block !important;
+                vertical-align: middle;
+            }
+        }
+    }
+    .navbar-nav>li>a {
+        color: $white-color !important;
+        font-size: 14px !important;
+    }
+	.navbar-nav {
+        position: relative;
+        top: 1px;
+		li{
+			cursor:pointer;
+			&:hover{
+				background-color: #1951DD !important
+			}
+		}
+	}
+    .navbar-nav>.active>a{
+        background: $bg-active !important;
+    }
+    .navbar-nav>.open .dropdown-toggle{
+        background: $bg-active !important;
+    }
+
+    .iconfont{
+        font-size: 20px;
+    }
+
+    li{ 
+        cursor: pointer;
+        .nav-sub{
+            width: 175px;
+            max-height: 500px;
+			overflow-y: auto;
+			overflow-x: hidden;
+            position: absolute;
+            left: 0;
+            top: 52px;
+            z-index: -10;
+            transition: all linear .2s;
+            transform:  translate(0,-150%);
+			box-shadow: 0 3px 12px rgba(125, 125, 126, 0.3);
+            opacity: 0;
+            a{
+                display: block;
+                padding: 8px 15px;
+                background-color: #fff;
+                color: #4A4A4A;
+                box-sizing: content-box;
+                cursor: pointer;
+                width: 147px;
+                font-size: 14px !important;
+                &:hover{
+                    background-color: #F3F6FD;
+					color: #4A82CD
+                }
+            }
+        }
+        &:hover{
+            .nav-sub{
+                transform: translate(0,0);
+                opacity: 1;
+			    border-radius: 5px;
+            }
+        }
+    }
+
+    .bootstrap-select{
+        top: -1px;
+        .dropdown-toggle{
+            background-color: $main-color;
+            color: #fff !important;
+            border:none;
+        }
+        &:hover,&:active{
+            border:none;
+            background-color: transparent;
+            box-shadow: none;
+        }
+        &.open{
+            .btn{
+                &:hover{
+                    background-color: $main-color;
+                }
+            }
+        }
+    }
+}
+.navbar-brand{
+    padding: 0;
+    line-height: 50px;
+    margin-right: 30px;
+    img{
+        display: inline-block;
+    }
+}
+
+//form表单 name 和 value 水平布局 样式
+.frame-wrapper{
+    width: 100%;
+    .form-item{
+        @include blue-box-content(start,middle,row);
+        padding-bottom: 25px;
+        .form-name{
+            width: 100px;
+            height: auto;
+            padding-right: 15px;
+            box-sizing: border-box;
+            text-align: right;
+        }
+        .form-value{
+            width:0;
+            flex: 1;
+            -webkit-flex:1;
+        }
+    }
+}
+
+.wrapper-content{
+    margin-top: 15px;
+    background-color: #fff;
+    @extend .panel;
+    .box-content{
+        @include blue-box-content(between,middle,row)
+    }
+}
+//bootstrap-table插件样式修改
+.bootstrap-table{
+    position: relative;
+    .thead-dark{
+        background-color: #EFF3FC;
+        tr{
+            position: relative;
+            &::after{
+                position: absolute;
+                width: 100%;
+                height: 2px;
+                background: #EFF3FC;
+                top: 38px;
+                left: 0;
+                z-index: 100;
+                content: "";
+            }
+        }
+        .th-inner {
+            font-weight: normal;
+        }
+    }
+    .dropdown-menu{
+        left: -48px;
+    }
+    .iconfont{
+        font-size: 14px;
+        color: $gray-text-color;
+    }   
+}
+
+#webWrapper{
+    width: 100%;
+    height: 100vh;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+//可编辑表格,表格组件央视
+.table-editabal{
+	td{
+        position: relative;
+        overflow: visible !important;
+		.cell-select-modal{
+			position: absolute;
+            width: auto;
+            max-width:200px;
+			max-height: 300px;
+            overflow-y: scroll;
+            overflow-x: hidden;
+			border: 1px solid #eee;
+			box-shadow: 0 0 15px rgba(0,0,0,0.15);
+			right: 15px;
+			top: 80%;
+			margin: 0;
+			padding: 0;
+			list-style: none;
+			z-index: 100;
+			li{
+                width: 100%;
+				height: 36px;
+				line-height: 36px;
+				font-size: 12px;
+				color: #333;
+				padding: 0 15px;
+				border-bottom: 1px solid #eee;
+                background-color: #fff;
+                white-space: nowrap;
+                cursor: pointer;
+                overflow: hidden;
+                text-overflow: ellipsis;
+				&:hover{
+					background-color: #f6f6f6;
+				}
+			}
+        }
+        input,textarea,button{
+            //移除所有按钮focus状态的边框
+            &:focus,&:active:focus,&.active:focus,&.focus,&:active.focus,&.active{
+                outline: none; 
+            }
+        }
+        div[contenteditable=true]{
+            //移除所有按钮focus状态的边框
+            &:focus,&:active:focus,&.active:focus,&.focus,&:active.focus,&.active{
+                outline: none; 
+                border: 1px solid $main-color;
+            }
+        }
+        .cell-textArea{
+            text-align: left !important;
+            word-break:break-all !important;
+            overflow: scroll;
+            display: inline-block;
+            // padding: 0 15px;
+        }
+        .cell-formArea{
+            height: auto;
+            padding: 0 15px;
+        }
+        .cell-text{
+            word-break: break-all !important;
+        }
+    }
+}
+
+//bootstrap-table分页英文信息
+.pull-left.pagination-detail{
+    display: none;
+}
+
+//大便选择参数的modal样式
+.shit-modal{
+    @include blue-box-content(center,middle,row);
+    width: 100%;
+    height: auto;
+    &>div{
+        margin: 0 15px;
+    }
+}
+
+//input 选择日期form框样式
+.form-control[inputtype=date]{
+    width: 120px;
+ }
+ .user-img+span {
+    position: relative;
+    top: -3px;
+    font-size: 12px;
+    left: 3px;
+}
+.login-wrapper .login-wrap .btn-normal {
+    margin-top: 40px;
+    height: 40px;
+    width: 90%;
+    text-align: center;
+}
+.login-wrapper .login-wrap .form-wrapper .input-group:last-child {
+    margin-top: 25px;
+}
+ .loginButtom {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 220px;
+    background: url(../images/loginButtom.png) no-repeat center bottom/100% auto;
+  }
+  
+  @media(max-width:1400px) {
+      .nav-blue .navbar-nav>li>a {
+          font-size: 12px;
+      }
+      .navbar-nav>li>a {
+          padding: 15px 8px;
+      }
+      .nav-blue .navbar-nav>li>a {
+          font-size: 12px !important;
+      }
+      .btn{
+          font-size:12px;
+      }
+  }
+  #nav {
+    position: fixed;
+    width: 100%;
+    height: auto;
+    left: 0;
+    top: 0;
+    z-index: 999;
+  }
+  .bootstrap-table .fixed-table-container .table thead th .th-inner {
+    padding: 0.5rem !important;
+  }

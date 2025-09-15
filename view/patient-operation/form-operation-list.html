@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<link rel="stylesheet" type="text/css" href="../../css/bedCard.css">
+	</head>
+	<body>
+        <div class="panel panel-default">
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-lg-10 col-md-10 col-sm-10" style="float:right;width:auto;">
+                        <div class="form-inline">
+                            <button class="btn btn-normal blue-margin-r-15" onclick="addTemplete();">添加</button>
+                            <button class="btn btn-normal blue-margin-r-15" onclick="delTemplete();">删除</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-2 col-sm-2 text-right">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="panel panel-default table-wrapper">
+            <div class="panel-body">
+                <table class="bootstrap-table" id="table"></table>
+                <div id="bluePagination" style="float: right;"></div>
+            </div>
+        </div>
+	</body>
+</html>
+<script type="text/javascript">
+    var $table;
+    var tableData = [];
+    $(function () {
+        RenderTable();
+    });
+
+    //获取病情列表
+    function RenderTable() {
+        tableData = [];
+        onePatient = JSON.parse(localStorage.getItem("onePatientCode"));
+        $ajax.request({
+            type: 'get',
+            url: '/PatientOperation/GetPatientOperation?patientCode=' + onePatient.PatientCode,
+            host: $ajax.DATA_HOST,
+            callback: function (ret) {
+                var InesData = ret.Data;
+                if (ret.Status === 1) {
+                    if (InesData.length > 0) {
+                        for (var i = 0; i < InesData.length; i++) {
+                            tableData.push({
+                                "OperationId": InesData[i].OperationId,
+                                "OrgCode": InesData[i].OrgCode,
+                                "OrgName": InesData[i].OrgName,
+                                "PatientCode": InesData[i].PatientCode,
+                                "Name": InesData[i].Name,
+                                //"Code": InesData[i].Code,
+                                //"BeginDate": $main.returnDate(InesData[i].BeginDate, "yyyy-MM-dd HH:mm:ss"),
+                                //"EndDate": $main.returnDate(InesData[i].EndDate, "yyyy-MM-dd HH:mm:ss")
+                                "BeginDate": InesData[i].BeginDate,
+                                //"EndDate": InesData[i].EndDate
+                            });
+                        }
+                    } else {
+                        tableData = [];
+                    }
+                }
+                tableInit(tableData);
+            }
+        });
+    }
+
+    function tableInit(data) {
+        $table = $('#table');
+        $table.bootstrapTable('destroy'); //在重新加载表格之前，要将table销毁。
+        var rowOparation = {
+            'click .editItem': function (e, value, row, index) {
+                //调用编辑界面
+                EditInfotion(e, value, row, index);
+
+                $.get('./form-operation-edit.html', {}, function (ret) {
+                    var modalOpt = {
+                        type: 'normal',
+                        session: 'text',
+                        title: '急诊手术记录编辑',
+                        content: ret,
+                        toggleModal: false
+                    };
+                    $modal.init(modalOpt, function (obj) {
+                        if (obj.type === 'comfirm') {
+                            var eName = $('#eName').val();
+                            //var eCode = $('#eCode').val();
+                            var eBeginDate = $('#eBeginDate').val();
+                            //var eEndDate = $('#eEndDate').val();
+                            console.log(row['OrgCode']);
+                            if (eName === '' || eBeginDate === '') {
+                                $alert.show({
+                                    type: 'success',
+                                    text: "所有的项目必填！",
+                                    positions: "center",
+                                    duration: 1000
+                                });
+                            }
+                            else if ($main.OrgIdOrgId().OrgCode != row['OrgCode']) {
+                                $alert.show({
+                                    type: 'error',
+                                    text: "不能修改其他科室的手术信息！",
+                                    positions: "center",
+                                    duration: 1000
+                                });
+                            }
+                            else {
+                                //提交到数据库
+                                row['Name'] = eName;
+                                //row['Code'] = eCode;
+                                row['BeginDate'] = eBeginDate.split('T')[0] + ' ' + eBeginDate.split('T')[1];
+                                //row['EndDate'] = eEndDate.split('T')[0] + ' ' + eEndDate.split('T')[1];
+                                //row['BeginDate'] = eBeginDate;
+                                //row['EndDate'] = eEndDate;
+
+                                //    console.log('编辑：'+row)
+                                $ajax.request({
+                                    type: 'post',
+                                    url: '/PatientOperation/AddOrUpdatePatientOperation',
+                                    host: $ajax.DATA_HOST,
+                                    data: row,
+                                    callback: function (ret) {
+                                        if (ret.Status === 1) {
+                                            $alert.show({
+                                                type: 'success',
+                                                text: "数据编辑成功！",
+                                                positions: "center",
+                                                duration: 1000
+                                            });
+                                        } else {
+                                            $alert.show({
+                                                type: 'success',
+                                                text: "数据编辑失败！",
+                                                positions: "center",
+                                                duration: 1000
+                                            });
+                                            return
+                                        }
+                                        $modal.toggle();
+                                        $table.bootstrapTable('updateRow', {
+                                            index: index,
+                                            row: row
+                                        })
+                                    }
+                                })
+                            }
+
+
+                        }
+                    });
+                });
+            }
+        }
+        $table.bootstrapTable("destroy");
+        $table.bootstrapTable({
+            data: data,
+            dataType: 'json',
+            theadClasses: '',
+            classes: 'table table-bordered',
+            pagination: false, //是否显示分页（*）
+            pageNumber: 1, //初始化加载第一页，默认第一页
+            pageSize: 10, //每页的记录行数（*）
+            pageList: [10, 30, 50, 100], //可供选择的每页的行数（*）
+            striped: true, //是否显示行间隔色
+            columns: [
+                {
+                checkbox: true,
+            },
+            {
+                field: "OperationId",
+                title: "OperationId",
+                width: "40px",
+                visible: false
+            },
+            {
+                field: "OrgCode",
+                title: "OrgCode",
+                width: "40px",
+                visible: false
+            },
+            {
+                field: "PatientCode",
+                title: "PatientCode",
+                width: "40px",
+                visible: false
+            },
+            {
+                field: "OrgName",
+                title: "操作科室",
+                width: "120px",
+            },
+            {
+                field: 'Name',
+                title: '手术名称',
+                width: "120px",
+            },
+            {
+                field: 'BeginDate',
+                title: '手术时间',
+                width: "120px",
+                }
+            //    ,
+            //{
+            //    field: 'EndDate',
+            //    title: '手术结束时间',
+            //    width: "120px"
+            //}
+            ,
+            {
+                field: '',
+                title: '操作',
+                formatter: 'operationBtn',
+                width: "60px",
+                events: rowOparation
+            }
+            ],
+            formatNoMatches: function () { // 没有匹配的结果
+                return '没有匹配到任何记录！';
+            }
+        });
+    }
+
+    function operationBtn(value, row, index) {
+        return '<span class="text-blue editItem" style="cursor:pointer">编辑</span>';
+    }
+
+    //编辑
+    function EditInfotion(e, value, row, index) {
+        // console.log('row：'+JSON.stringify(row))
+        if (row !== null || row !== undefined || row !== '') {
+            if (row.OperationId.length > 0) {
+                $ajax.request({
+                    type: 'get',
+                    url: '/PatientOperation/GetPatientOperationDetail?operationId=' + row.OperationId,
+                    host: $ajax.DATA_HOST,
+                    callback: function (ret) {
+                        var editData = ret.Data;
+                        if (ret.Status === 1) {
+                            // console.log('editData:'+JSON.stringify(editData))
+                            if (editData !== undefined) {
+                                //给编辑界面中的文本框赋值
+                                $('#eName').val(editData.Name);
+                                //$('#eCode').val(editData.Code);
+                                $('#eBeginDate').val(editData.BeginDate.split(' ')[0] + 'T' + editData.BeginDate.split(' ')[1]);
+                                //$('#eEndDate').val(editData.EndDate.split(' ')[0] + 'T' + editData.EndDate.split(' ')[1]);
+                            }
+                        }
+                    }
+                });
+            }
+        }
+    }
+
+    /**
+     * 添加模板
+     * */
+    function addTemplete() {
+        $.get('./form-operation-add.html', {}, function (ret) {
+            var modalOpt = {
+                type: 'normal',
+                session: 'text',
+                title: '急诊手术记录添加',
+                content: ret,
+                toggleModal: false
+            };
+            $modal.init(modalOpt, function (obj) {
+                if (obj.type === 'comfirm') {
+
+                    var beginDate = $('#aBeginDate').val();
+                    //var endDate = $('#aEndDate').val();
+                    var name = $('#aName').val();
+                    //var code = $('#aCode').val();
+
+                    if (name === '' || beginDate === '') {
+                        $alert.show({
+                            type: 'success',
+                            text: "所有的项目必填！",
+                            positions: "center",
+                            duration: 1000
+                        });
+                    }
+
+                    else {
+                        var data = {
+                            "OperationId": "00000000-0000-0000-0000-000000000000",
+                            "OrgCode": $main.OrgIdOrgId().OrgCode,
+                            "PatientCode": onePatient.PatientCode,
+                            "Name": name,
+                            //"Code": code,
+                            "BeginDate": beginDate,
+                            //"EndDate": endDate,
+                        }
+
+                        $ajax.request({
+                            type: 'post',
+                            url: '/PatientOperation/AddOrUpdatePatientOperation',
+                            data: data,
+                            host: $ajax.DATA_HOST,
+                            callback: function (ret) {
+                                if (ret.Status === 1) {
+                                    $alert.show({
+                                        type: 'success',
+                                        text: "添加成功",
+                                        positions: "center",
+                                        duration: 1000
+                                    });
+                                    $modal.toggle();
+                                    RenderTable();
+                                } else {
+                                    $alert.show({
+                                        type: 'success',
+                                        text: "添加失败",
+                                        positions: "center",
+                                        duration: 1000
+                                    });
+                                    RenderTable();
+                                }
+                            }
+                        });
+                    }
+                }
+            });
+        });
+    }
+
+    /**
+     * 删除模板
+     * */
+    function delTemplete() {
+        var data = $('#table').bootstrapTable('getSelections');
+        if (data.length < 1) {
+            $alert.show({
+                type: "error",
+                text: "请选择需要删除的数据！",
+                positions: "center",
+                duration: 2000
+            });
+            return;
+        }
+        var dd = [];
+        for (var i = 0; i < data.length; i++) {
+            //dd.push(data[i].Id)
+            dd += data[i].OperationId + ',';
+        }
+        $ajax.request({
+            type: 'get',
+            url: '/PatientOperation/DeletePatientOperation?operationId=' + dd,
+            host: $ajax.DATA_HOST,
+            callback: function (ret) {
+                if (ret.Status === 1) {
+                    $alert.show({
+                        type: 'success',
+                        text: "删除成功！",
+                        positions: "center",
+                        duration: 2000
+                    });
+                    RenderTable();
+                } else {
+                    $alert.show({
+                        type: 'success',
+                        text: ret.Message,
+                        positions: "center",
+                        duration: 2000
+                    });
+                }
+            }
+        });
+    }
+</script>

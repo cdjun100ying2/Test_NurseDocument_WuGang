@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="utf-8" />
+	<title>医嘱执行</title>
+	<meta HTTP-EQUIV="pragma" content="no-cache">
+	<link rel="stylesheet" type="text/css" href="../../css/bootstrap.css" />
+	<link rel="stylesheet" type="text/css" href="../../css/iconfont.css" />
+	<link rel="stylesheet" type="text/css" href="../../css/main.css" />
+	<link href="../../css/bootstrap-select.min.css" rel="stylesheet" />
+	<script type="text/javascript" src="../../js/bootstrap-select.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="../../css/bootstrap-table.min.css" />
+	<link rel="stylesheet" type="text/css" href="../../css/bootstrap-editable.css" />
+	<link rel="stylesheet" type="text/css" href="../../css/doctorOrderFrom.css" />
+	<link href="https://cdn.bootcss.com/bootstrap-table/1.14.2/bootstrap-table.min.css" rel="stylesheet" />
+	<link rel="stylesheet" type="text/css" href="../../css/bootstrap-datetimepicker.min.css" />
+	<script type="text/javascript" src="../../js/lib/drop.js"></script>
+
+	<style>
+		.wg_table {
+			text-align: center;
+		}
+
+		.wg_table td {
+			vertical-align: middle !important;
+		}
+
+		.end_back {
+			background-color: aqua !important;
+		}
+
+		.thead_white {
+			background-color: white !important;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="con">
+		<div class="con-header" style="width: 100%;border: 1px solid #E0E3F3;background-color: aliceblue;">
+			<form class="form-inline">
+				<div class="form-group">
+					<label for="QueryDate">查询日期</label>
+					<input id="QueryDate" type="text" inputType="date" class="form-control"
+						aria-describedby="basic-addon1" placeholder="请选择日期" />
+				</div>
+				<div class="form-group">
+					<label for="selectWrapper">用药途径类型</label>
+					<div class="dropdown form-group" id="channel">
+						<button class="btn btn-default btn-select" data-target="#selectWrapper" data-toggle="dropdown"
+							aria-haspopup="true" aria-expanded="false">
+							<span class="select-val blue-padded-r-15">输液类</span>
+							<span class="caret"></span>
+						</button>
+						<ul class="dropdown-menu"></ul>
+					</div>
+				</div>
+				<div class="form-group">
+					<label for="attr">属性</label>
+					<select id="OrderType" class="selectks form-control" title="医嘱属性">
+						<option value="-1" selected>全部</option>
+						<option value="0">长期医嘱</option>
+						<option value="1">临时医嘱</option>
+					</select>
+				</div>
+				<div class="form-group">
+					<label for="selectWrapper">医嘱状态</label>
+					<div class="dropdown form-group" id="state">
+						<button class="btn btn-default btn-select" data-target="#selectWrapper" data-toggle="dropdown"
+							aria-haspopup="true" aria-expanded="false">
+							<span class="select-val blue-padded-r-15">全部</span>
+							<span class="caret"></span>
+						</button>
+						<ul class="dropdown-menu"></ul>
+					</div>
+				</div>
+				<button type="button" class="btn btn-primary" onclick="func.GetPatientAdvices()">
+					查询
+				</button>
+
+				<div class="form-group" style="float: right;">
+					<button type="button" class="btn btn-primary" onclick="func.ExecuteAdvice()">
+						执行
+					</button>
+					<button type="button" class="btn btn-primary" onclick="func.PrintAdvice()">
+						打印
+					</button>
+				</div>
+			</form>
+		</div>
+		<div class="con-body" id="AdviceTableDiv" style="width: 100%;"></div>
+	</div>
+	<div class="pop">
+		<!-- 修改医嘱执行时间弹出框 -->
+		<div class="modal fade" id="lastDateDialog" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+			<div class="modal-dialog" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+							<span aria-hidden="true">&times;</span>
+						</button>
+						<h4 class="modal-title" id="exampleModalLabel">
+							修改最后执行时间
+						</h4>
+					</div>
+					<div class="modal-body">
+						<form class="form-horizontal">
+							<div class="form-group">
+								<label for="lastDateTime" class="col-sm-3 control-label required">最后执行时间</label>
+								<div class="col-sm-8">
+									<input id="lastDateTime" type="text" inputType="date" input-time="true"
+										class="form-control" aria-describedby="basic-addon1" placeholder="请选择时间" />
+								</div>
+							</div>
+						</form>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-default" data-dismiss="modal">
+							关闭
+						</button>
+						<button type="button" class="btn btn-primary" onclick="func.UpdateLogDate()">
+							保存
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- 皮试医嘱复核弹出框 -->
+		<div class="modal fade" id="reNurseDialog" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+			<div class="modal-dialog" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<button type="button" class="close" data-dismiss="modal" aria-label="Close" class="qx"><span
+								aria-hidden="true">&times;</span></button>
+						<h4 class="modal-title" id="myModalLabel">皮试复核人签名</h4>
+					</div>
+					<div class="modal-body">
+						<form class="form-horizontal ">
+							<div class="form-group">
+								<label for="inputEmail3" class="col-sm-2 control-label">账号</label>
+								<div class="col-sm-10">
+									<input type="text" class="form-control" id="reNurseCode">
+									<div style="display: none;">
+										<input type="text" class="form-control" id="reNurseName">
+									</div>
+								</div>
+							</div>
+							<div class="form-group">
+								<label for="inputPassword3" class="col-sm-2 control-label">密码</label>
+								<div class="col-sm-10">
+									<input type="password" class="form-control" id="reNursePassword">
+								</div>
+							</div>
+							<div class="form-group">
+								<label for="inputPassword3" class="col-sm-2 control-label">皮试结果</label>
+								<div class="col-sm-10">
+									<select id="skinResult">
+										<option value="">请选择</option>
+										<option value="-">-</option>
+										<option value="+">+</option>
+									</select>
+								</div>
+							</div>
+						</form>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-default qx" id="ExecuteUserorCancel"
+							data-dismiss="modal">取消</button>
+						<button type="button" id="ExecuteUserorReviewer" class="btn btn-primary"
+							onclick="func.ReAdvice(0)">确定</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- 输血医嘱复核弹出框 -->
+		<div class="modal fade" id="reShuXueNurseDialog" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+			<div class="modal-dialog" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<button type="button" class="close" data-dismiss="modal" aria-label="Close" class="qx"><span
+								aria-hidden="true">&times;</span></button>
+						<h4 class="modal-title" id="myModalLabel">输血复核人签名</h4>
+					</div>
+					<div class="modal-body">
+						<form class="form-horizontal ">
+							<div class="form-group">
+								<label for="inputEmail3" class="col-sm-2 control-label">账号</label>
+								<div class="col-sm-10">
+									<input type="text" class="form-control" id="reShuXueNurseCode">
+									<div style="display: none;">
+										<input type="text" class="form-control" id="reShuXueNurseName">
+									</div>
+								</div>
+							</div>
+							<div class="form-group">
+								<label for="inputPassword3" class="col-sm-2 control-label">密码</label>
+								<div class="col-sm-10">
+									<input type="password" class="form-control" id="reShuXueNursePassword">
+								</div>
+							</div>
+						</form>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-default qx" id="ExecuteUserorCancel"
+							data-dismiss="modal">取消</button>
+						<button type="button" id="ExecuteUserorReviewer" class="btn btn-primary"
+							onclick="func.ReAdvice(1)">确定</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+
+</html>
+<style>
+	#lastDateTime {
+		width: 240px;
+	}
+</style>
+<!-- mxg修改有时候点击弹不出日期控件 -->
+<script type="text/javascript" src="../../js/lib/calendar.js"></script>
+<script type="text/javascript" src="../../js/lib/dateAlert.js"></script>
+<script type="text/javascript" src="../../js/form/LodopFuncs.js"></script>
+<script>
+	var allAdviceInfo;
+	var statetype, typeselect;
+	var approach = "yz1";
+	var state = 0;
+	var adviceGroupList = [];
+	var adviceExecuteSerial = 0;	//医嘱执行序号
+
+	var func = {
+		BindData: function () {
+			//开始时间与结束时间
+			var date = new Date().format('yyyy-MM-dd');
+			$("#QueryDate").val(date);
+
+			// 医嘱执行状态
+			statetype = new Drop({
+				el: "state",
+				select: true,
+				list: [{
+					name: "全部",
+					underLine: false,
+					tag: 0
+				},
+				{
+					name: "未执行",
+					underLine: false,
+					tag: 1
+				},
+				{
+					name: "已执行",
+					underLine: false,
+					tag: 2
+				},
+				{
+					name: "执行中",
+					underLine: false,
+					tag: 3
+				}
+				]
+			},
+				function (data) {
+					state = data.tag;
+				}
+			);
+
+			// 获取医嘱类别
+			func.GetAdviceType();
+
+			// 获取医嘱列表
+			func.GetPatientAdvices();
+		},
+		/*
+			获取医嘱类别
+		*/
+		GetAdviceType: function () {
+			$ajax.request({
+				type: "get",
+				url: "/PatientInfo/GetAdviceType",
+				async: false,
+				callback: function (ret) {
+					var adviceTypes = ret.Data;
+					console.log(adviceTypes)
+					if (ret.Status == 1) {
+						var adviceTypeList = [];
+						adviceTypeList.push({
+							name: "全部",
+							underLine: false,
+							tag: ""
+						});
+
+						for (var i = 0; i < adviceTypes.length; i++) {
+							adviceTypeList.push({
+								name: adviceTypes[i].Name,
+								underLine: false,
+								tag: adviceTypes[i].Code
+							})
+
+						}
+						//用药途径
+						typeselect = new Drop({
+							el: "channel",
+							select: true,
+							list: adviceTypeList
+						},
+							function (data) {
+								approach = data.tag;
+							}
+						);
+					}
+				}
+			});
+		},
+		/*
+			获取病人医嘱信息
+		*/
+		GetPatientAdvices: function () {
+			setTimeout(() => {
+				if (!onePatient || !onePatient.PatientCode) {
+					$alert.show({
+						type: "error",
+						text: "请选择患者！",
+						positions: "center",
+						duration: 300
+					});
+					return;
+				}
+
+				var orderType = $('#OrderType').val();
+				var searchParam = {
+					OrgCode: $main.OrgIdOrgId().OrgCode,
+					PatientCode: onePatient.PatientCode,
+					QueryDate: $("#QueryDate").val(),
+					OrderType: orderType,
+					Approach: approach,
+					Status: state,
+					ApproachType: -1
+				}
+				console.log(JSON.stringify(searchParam));
+				$ajax.request({
+					type: "post",
+					url: "/AdviceSchemeNew/GetPatientExecAdviceScheme",
+					data: searchParam,
+					async: false,
+					callback: function (ret) {
+						var adviceTableHtml = "";
+						var adviceList = ret.Data;
+						allAdviceInfo = adviceList;
+						if (ret.Status == 1) {
+							//将医嘱数据按照未执行、执行中、执行完成、停止四个维度进行分组，供页面排序使用
+							var unFinishList = [];	//未执行
+							var midFinishList = [];	//执行中
+							var finishList = [];	//执行完成
+							var stopList = [];	//停止
+
+							for (var i = 0; i < adviceList.length; i++) {
+								var adviceContextList = adviceList[i];
+
+								var executeSchedule = adviceContextList[0].ExecuteSchedule;
+								var cycType = adviceContextList[0].CycleType
+								var stopDateStr = adviceContextList[0].StopDateString;
+								var exeArray = executeSchedule.split('/');
+								if (exeArray[0] == 0 && cycType != 1 && new Date(stopDateStr).getTime() < Date.parse(new Date())) {
+									adviceContextList["TheadStyle"] = "background-color:red !important; color:white;"
+									stopList.push(adviceContextList);
+								}
+								else if (exeArray[0] == 0) {
+									adviceContextList["TheadStyle"] = "background-color:#fff !important;"
+									unFinishList.push(adviceContextList);
+								}
+								else if (adviceContextList[0].ExecuteLogs.length > 0 && (exeArray[1] == '-' || exeArray[0] < exeArray[1])) {
+									adviceContextList["TheadStyle"] = "background-color:#FFE7E7 !important;"
+									midFinishList.push(adviceContextList);
+								}
+								else if (exeArray[1] != '-' && exeArray[0] >= exeArray[1]) {
+									adviceContextList["TheadStyle"] = "background-color:#67B207 !important;"
+									finishList.push(adviceContextList);
+								}
+							}
+
+							var showAdviceList = [...unFinishList, ...midFinishList, ...finishList, ...stopList];
+
+							adviceTableHtml += '<div class="wg_table_Title">';
+							adviceTableHtml += '<table class="table table-bordered table-hover" style="table-layout: auto; margin-bottom: 0px;">';
+							adviceTableHtml += '<thead class="theadStyle">';
+							adviceTableHtml += '<tr>';
+							adviceTableHtml += '<th style="width: 37px;">';
+							adviceTableHtml += '</th>';
+							adviceTableHtml += '<th>医嘱名称 | 用量 | 用量单位</th>';
+							adviceTableHtml += '<th style="width: 100px;">医嘱类别</th>';
+							adviceTableHtml += '<th style="width: 80px;">属性</th>';
+							adviceTableHtml += '<th style="width: 180px;">输液速度</th>';
+							adviceTableHtml += '<th style="width: 180px;">频次</th>';
+							adviceTableHtml += '<th style="width: 200px;">用药途径</th>';
+							adviceTableHtml += '<th style="width: 80px;">执行次数</th>';
+							adviceTableHtml += '<th style="width: 150px;">开医嘱时间</th>';
+							adviceTableHtml += '<th style="width: 150px;" class="CancelHtml">停医嘱时间</th>';
+							adviceTableHtml += '</tr>';
+							adviceTableHtml += '</thead>';
+							adviceTableHtml += '</table>';
+							adviceTableHtml += '</div>';
+
+							for (var i = 0; i < showAdviceList.length; i++) {
+								var adviceContextList = showAdviceList[i];
+
+								//开始第一个table头，静态html
+								adviceTableHtml += '<div class="wg_table">';
+								adviceTableHtml += '<table class="table table-bordered table-hover" style="table-layout: auto; margin-bottom: 6px;">';
+								adviceTableHtml += '<thead style="' + adviceContextList.TheadStyle + '">';
+
+								for (var j = 0; j < adviceContextList.length; j++) {
+									var adviceData = adviceContextList[j];
+
+
+									var diShu = "";
+									if (adviceData.AdviceObject.split("&&").length > 1)
+										diShu = adviceData.AdviceObject.split("&&")[1];
+
+									var adviceTextTd = adviceData.Context + '  ' + parseFloat(adviceData.Dose).toString() + ' ' + adviceData.DoseUnit;
+									var cycleTypeVal = '长期';
+									if (adviceData.CycleType == 1)
+										cycleTypeVal = '临时';
+									var executeType = '';
+									if (adviceData.ExecuteType != null)
+										executeType = adviceData.ExecuteType;
+
+									//循环行
+									adviceTableHtml += '<tr>';
+									if (j == 0)
+										adviceTableHtml += '<td style="width: 37px;" class="CancelHtml"><input type="checkbox" class="checkSelect" LabelCode="' + adviceContextList[0].LabelCode + '" /></td>';
+									else
+										adviceTableHtml += '<td style="width: 37px;" class="CancelHtml"></td>';
+
+									adviceTableHtml += '<td style="text-align: left;">' + adviceTextTd + '</td>';
+									if (j == 0) {
+										adviceTableHtml += '<td style="width: 100px;" rowspan="' +
+											adviceContextList.length + '">' + executeType +
+											'</td>';
+										adviceTableHtml += '<td style="width: 80px;" rowspan="' +
+											adviceContextList.length + '">' + cycleTypeVal + '</td>';
+										adviceTableHtml += '<td style="width: 180px;" rowspan="' +
+											adviceContextList.length + '">' + diShu +
+											'</td>';
+										adviceTableHtml += '<td style="width: 180px;" rowspan="' +
+											adviceContextList.length + '">' + adviceData.Frequency +
+											'</td>';
+										adviceTableHtml += '<td style="width: 200px;" rowspan="' +
+											adviceContextList.length + '">' + adviceData.Approach +
+											'</td>';
+										adviceTableHtml += '<td style="width: 80px;" rowspan="' +
+											adviceContextList.length + '">' + adviceData.ExecuteSchedule +
+											'</td>';
+										adviceTableHtml += '<td style="width: 150px;" rowspan="' +
+											adviceContextList.length + '">' + adviceData.EnterDateString +
+											'</td>';
+										adviceTableHtml += '<td style="width: 150px;" class="CancelHtml" rowspan="' +
+											adviceContextList.length + '">' + adviceData.StopDateString +
+											'</td>';
+									}
+
+									if (j == adviceContextList.length - 1 && adviceData.ExecuteLogs.length > 0) {
+										//添加最后一个空白行，并且执行记录的表头开始
+										adviceTableHtml += '<tr>';
+										adviceTableHtml +=
+											'<td colspan="10" style="padding-left: 100px; padding-right: 200px;">';
+										adviceTableHtml +=
+											'<table class="table table-bordered table-hover" style="table-layout: auto; width: 800px;">';
+										adviceTableHtml += '<thead>';
+										adviceTableHtml += '<tr>';
+										adviceTableHtml += '<th>执行人</th>';
+										adviceTableHtml += '<th>执行时间</th>';
+										if (adviceData.ExecuteTypeCode == 'yz2') {
+											adviceTableHtml += '<th>复核人</th>';
+											adviceTableHtml += '<th>皮试结果</th>';
+										}
+										else if (adviceData.ExecuteTypeCode == 'yz1') {
+											adviceTableHtml += '<th>复核人</th>';
+										}
+										adviceTableHtml += '<th class="CancelHtml">操作</th>';
+										adviceTableHtml += '</tr>';
+										adviceTableHtml += '</thead>';
+
+										var adviceLogs = adviceData.ExecuteLogs;
+										for (var k = 0; k < adviceLogs.length; k++) {
+											var adviceLogInfo = adviceLogs[k];
+											//循环执行记录的行
+											adviceTableHtml += '<tr>';
+											adviceTableHtml += '<td style="width: 88px;">' + adviceLogInfo.ExecuteNurseName + '</td>';
+											adviceTableHtml +=
+												'<td style="width: 134px;">' + adviceLogInfo.ExecuteDateTimeString + '</td>';
+											if (adviceData.ExecuteTypeCode == 'yz2') {
+												adviceTableHtml += '<td style="width: 88px;">' + adviceLogInfo.ReNurseName + '</td>';
+												adviceTableHtml +=
+													'<td style="width: 88px;">' + adviceLogInfo.SkinTestResult + '</td>';
+											}
+											else if (adviceData.ExecuteTypeCode == 'yz1') {
+												adviceTableHtml += '<td style="width: 88px;">' + adviceLogInfo.ReNurseName + '</td>';
+											}
+											adviceTableHtml += '<td style="width: 390px;" class="CancelHtml">';
+											adviceTableHtml +=
+												'<button class="btn btn-primary" onclick="func.UpdateOrCancelLogDate(\'' + adviceLogInfo.LogId + '\',0,' + adviceLogInfo.ExecuteSerial + ')">修改执行时间</button> | ';
+											adviceTableHtml +=
+												'<button class="btn btn-primary" onclick="func.UpdateOrCancelLogDate(\'' + adviceLogInfo.LogId + '\',1,' + adviceLogInfo.ExecuteSerial + ')">取消执行时间</button>';
+											if (adviceData.ExecuteTypeCode == 'yz2') {
+												adviceTableHtml += ' | <button class="btn btn-primary" onclick="func.UpdateOrCancelLogDate(\'' + adviceLogInfo.LogId + '\',2,' + adviceLogInfo.ExecuteSerial + ')">复核</button>';
+											}
+											else if (adviceData.ExecuteTypeCode == 'yz1') {
+												adviceTableHtml += ' | <button class="btn btn-primary" onclick="func.UpdateOrCancelLogDate(\'' + adviceLogInfo.LogId + '\',3,' + adviceLogInfo.ExecuteSerial + ')">复核</button>';
+											}
+											adviceTableHtml += '</td>';
+											adviceTableHtml += '</tr>';
+										}
+										adviceTableHtml += '</table>';
+										adviceTableHtml += '</td>';
+										adviceTableHtml += '</tr>';
+									}
+									adviceTableHtml += '</tr>';
+								}
+								adviceTableHtml += '</thead>';
+								adviceTableHtml += '</table>';
+								adviceTableHtml += '</div>';
+							}
+						}
+
+						$("#AdviceTableDiv").html(adviceTableHtml);
+					}
+				});
+			}, 1000);
+		},
+
+		/*
+			打印医嘱执行单
+		*/
+		PrintAdvice: function () {
+
+			var orderType = $('#OrderType').val();
+
+			var printOrgCode = $main.OrgIdOrgId().OrgCode;
+			var printPatientCode = onePatient.PatientCode;
+			var printQueryDate = $("#QueryDate").val();
+			var printOrderType = orderType;
+			var printApproach = approach;
+			var printStatus = state;
+			var printApproachType = -1;
+
+			var url = "http://192.168.0.82:8090/printAdvice/AdvicePrint.html?PatientCode=" + printPatientCode + "&OrgCode=" + printOrgCode +
+				"&OrderType=" + printOrderType + "&QueryDate=" + printQueryDate + "&Approach=" + printApproach + "&Status=" + printStatus + "&ApproachType=" + printApproachType;
+			window.open(url, "_blank");
+
+			return;
+			var LODOP; //声明为全局变量
+			var htmlCon;
+			var isDTtemplate = true; //是否是列表
+
+
+			var styleCss = "<style>table {background-color: transparent; border-spacing: 0;border-collapse: collapse;}" +
+				"tr {display: table-row;vertical-align: inherit;border-color: inherit;}" +
+				".table-bordered {border: 1px solid #ddd;}" +
+				".table {width: 100%;max-width: 100%;margin-bottom: 20px;}" +
+				".theadStyle {background-color: #EFF3FC;}" +
+				"table thead tr th,td {border-bottom: 0;font-weight: normal;font-size: 14px;text-align: center; width: 500px}" +
+				".table thead tr th {font-weight: bold;}" +
+				".wg_table {text-align: center;}" +
+				".table>thead:first-child>tr:first-child>td {border-top: 0;}" +
+				".formTitle {text-align: center;font-size: 16px;font-weight: bold;margin-top: 20px;}" +
+				".formPatient {text-align: left;font-size: 14px;margin-top: 20px;margin-bottom: 6px;}" +
+				".formPatient span{margin-left: 50px;}</style>";
+
+			$('.CancelHtml').remove();
+			$('thead').removeAttr("style");
+
+			var strHtmlContent = $("#AdviceTableDiv").html();
+			var formTitle = '<div class="formTitle"><p>医嘱执行单</p></div>';
+			var formPatientInfo = '<div class="formPatient"><span>科别：' + $main.OrgIdOrgId().OrgName + '</span><span>病床：' + onePatient.BedNo + '床</span>' +
+				'<span>姓名：' + onePatient.PatientName + '</span></div>';
+
+			var outHtmlCOntent = styleCss + formTitle + formPatientInfo + strHtmlContent;
+
+
+			LODOP = getLodop();
+			LODOP.PRINT_INIT("");
+
+			LODOP.SET_PRINT_PAGESIZE(1, 0, 0, "A4");
+
+			LODOP.SET_PRINT_MODE("PRINT_PAGE_PERCENT", "Full-Width")
+			LODOP.ADD_PRINT_HTML(10, 5, "RightMargin:0.9cm", 500, outHtmlCOntent);
+
+
+			LODOP.PREVIEW();
+			// LODOP.PRINT(); //直接打印
+			setTimeout(() => {
+				window.location.reload();
+			}, 1000);
+		},
+
+		/*
+			执行医嘱
+		*/
+		ExecuteAdvice: function () {
+			let reEdInfo = {
+				ExecuteAdviceArray: [],
+				IsCheckedAdvice: false,
+				IsAlreadyFinish: false,
+				IsAlreadyStop: false,
+			};
+
+			//获取选中的医嘱LabelCode
+			var checkSelect = $(".checkSelect");
+			let executeAdviceArray = []; //需要执行的医嘱集合
+
+			checkSelect.each(function () {
+				if ($(this).prop("checked")) {
+					let checkLabelCode = $(this).attr("LabelCode"); //获取医嘱瓶签号
+
+					let nowExecuteTime = $.myTime.CurTime();
+					var userInfo = $main.getLocalData();
+
+					$.each(allAdviceInfo, function (i, groupItem) { //循环本地的医嘱数据列表对象 allAdviceInfo中存了从后端获取到的当天应执行的所有医嘱信息
+						$.each(groupItem, function (j, adviceItem) { //循环具体的医嘱数据
+							if (adviceItem.LabelCode == checkLabelCode) { //查询瓶签号一致的医嘱信息
+								let executeSchedule = adviceItem.ExecuteSchedule.split('/');
+								if (executeSchedule[1] == "-" || executeSchedule[0] < executeSchedule[1]) { //执行次数必须为达到执行上限才能进入被执行数据列表中传至服务器后端
+									reEdInfo.IsCheckedAdvice = true; //表示有选中的医嘱
+
+									let stopTime = $.myTime.DateToUnix(adviceItem
+										.StopDateString);
+
+									let executeDate = new Date($.myTime.UnixToDate(
+										nowExecuteTime, true, 8)).toDateString();
+									let stopDateString = new Date(adviceItem
+										.StopDateString).toDateString();
+
+									console.log(nowExecuteTime, stopTime, adviceItem.CycleType);
+									if ((nowExecuteTime > stopTime && adviceItem.CycleType == 0 && adviceItem.StopDateString != '') || ($.myTime.DateToUnix(executeDate) > $.myTime.DateToUnix(stopDateString) && adviceItem.CycleType == 1 && adviceItem.StopDateString != '')) //长期医嘱才判断是否
+										reEdInfo.IsAlreadyStop = true; //需要执行的医嘱中包含已经停止的医嘱
+
+									let executeLogsObject = {
+										// LogId:logId,
+										OrgCode: $main.OrgIdOrgId().OrgCode,
+										PatientCode: adviceItem.PatientCode,
+										OrderCode: adviceItem.OrderCode,
+										ExecuteCode: "",
+										GroupOrderCode: adviceItem.GroupOrderCode,
+										LabelCode: adviceItem.LabelCode,
+										ExecuteSerial: 0,
+										ExecuteNurseCode: userInfo.UserCode,
+										ExecuteNurseName: userInfo.UserName,
+										ReNurseCode: "",
+										ReNurseName: "",
+										SkinTestResult: "",
+										SkinTestBatch: "",
+										ExecuteDateString: adviceItem.ExecuteDate,
+										ExecuteDateTimeString: "",
+										DueTimeString: ""
+									}
+
+									let executeAdviceObject = adviceItem;
+									executeAdviceObject.ExecuteLogs = [];
+									executeAdviceObject.OrgCode = $main.OrgIdOrgId().OrgCode;
+
+									executeAdviceObject.ExecuteLogs.push(
+										executeLogsObject);
+									executeAdviceArray.push(executeAdviceObject);
+								} else {
+									reEdInfo.IsAlreadyFinish = true;
+								}
+							}
+						});
+					});
+
+					reEdInfo.ExecuteAdviceArray = executeAdviceArray;
+				}
+			});
+
+
+			if (reEdInfo.IsAlreadyFinish) {
+				if (!reEdInfo.IsCheckedAdvice) {
+					$alert.show({
+						text: "请注意，系统自动清理执行上限的医嘱后已无医嘱需要执行！",
+						positions: "center",
+						duration: 3000
+					});
+					return;
+				}
+
+				$alert.show({
+					text: "请注意，选择的医嘱中存在执行达到上限的数据，系统已自动为您清理！",
+					positions: "center",
+					duration: 3000
+				});
+			}
+
+			if (!reEdInfo.IsCheckedAdvice) {
+				$alert.show({
+					type: "error",
+					text: "请先选择需要执行的医嘱！",
+					positions: "center",
+					duration: 3000
+				});
+				return
+			}
+
+			if (reEdInfo.IsAlreadyStop) {
+				if (!confirm("该医嘱已停止，是否需要继续执行！"))
+					return;
+				else
+					func.ImpOrder(executeAdviceArray, 0); //调用医嘱执行公用方法（参数分别为：需要提交的医嘱执行数据、修改还是取消执行时间【0：修改；1：取消】）
+
+			} else {
+				func.ImpOrder(executeAdviceArray, 0); //调用医嘱执行公用方法（参数分别为：需要提交的医嘱执行数据、修改还是取消执行时间【0：修改；1：取消】）
+			}
+
+		},
+		/*
+			提交医嘱执行数据至服务端
+			executeAdviceArray：提交的数据
+			type：执行方式（0：修改执行时间；1：取消执行时间）
+		*/
+		ImpOrder: function (executeAdviceArray, type) {
+			console.log(JSON.stringify(executeAdviceArray));
+			var postUrl = "/AdviceSchemeNew/AdviceExcuteLogScheme";
+			if (type == 1)
+				postUrl = "/AdviceSchemeNew/CancelAdviceExcuteLogScheme";
+
+			$ajax.request({
+				type: "post",
+				url: postUrl,
+				data: executeAdviceArray,
+				async: false,
+				callback: function (ret) {
+					var adviceTypes = ret.Data;
+					console.log(adviceTypes)
+					if (ret.Status == 1) {
+						func.GetPatientAdvices();
+					}
+				}
+			});
+		},
+		/*
+			修改执行时间弹出框
+			logId：执行记录唯一标识
+			type：执行方式（0：修改执行时间；1：取消执行时间；2：皮试复核；3：输血复核）
+			serial：执行序号
+		*/
+		UpdateOrCancelLogDate: function (logId, type, serial) {
+			var opUser = $main.getLocalData();
+			if (!opUser || !opUser.UserCode) {
+				$alert.show({
+					type: "error",
+					text: "未获取到执行人，请刷新页面或者重新登录！",
+					positions: "center",
+					duration: 2000
+				});
+				return;
+			}
+
+			adviceGroupList = [];
+			adviceExecuteSerial = serial;
+			//根据ID获取到执行记录及医嘱信息，并判断执行人与当前登陆人员是否是同一人
+			$.each(allAdviceInfo, function (i, groupItem) { //循环本地的医嘱数据列表对象 allAdviceInfo中存了从后端获取到的当天应执行的所有医嘱信息
+				$.each(groupItem, function (j, adviceItem) {
+					var logList = adviceItem.ExecuteLogs;
+					for (var i = 0; i < logList.length; i++) {
+						var logInfo = logList[i];
+						if (logInfo.LogId == logId) {
+							if (logInfo.ExecuteNurseCode != opUser.UserCode && type != 2 && type != 3) {
+								$alert.show({
+									type: "error",
+									text: "非本人执行的医嘱不能修改或取消执行时间！",
+									positions: "center",
+									duration: 2000
+								});
+								return;
+							}
+							adviceGroupList.push(groupItem);
+							return;
+						}
+					}
+				});
+			});
+
+			if (type == 0) {
+				$("#lastDateTime").val("");
+				$("#lastDateDialog").modal("show");
+			}
+			else if (type == 1) {
+				if (confirm("是否需要取消该执行记录！")) {
+					var opLogsList = func.LogOpData(1);
+					func.ImpOrder(opLogsList, 1); //调用医嘱执行公用方法（参数分别为：需要提交的医嘱执行数据、修改还是取消执行时间【0：修改；1：取消】）
+				}
+			}
+			else if (type == 2) {
+				$("#reNurseCode").val("");
+				$("#reNurseName").val("");
+				$("#reNursePassword").val("");
+				$("#skinResult").val("");
+				$("#reNurseDialog").modal("show");
+			}
+			else if (type == 3) {
+				$("#reShuXueNurseCode").val("");
+				$("#reShuXueNurseName").val("");
+				$("#reShuXueNursePassword").val("");
+				$("#reShuXueNurseDialog").modal("show");
+			}
+		},
+		/*
+			修改执行时间
+		*/
+		UpdateLogDate: function () {
+			var opLogsList = func.LogOpData(0);
+
+			func.ImpOrder(opLogsList, 0); //调用医嘱执行公用方法（参数分别为：需要提交的医嘱执行数据、修改还是取消执行时间【0：修改；1：取消】）
+		},
+		/*
+			修改执行时间、取消执行时间 提交数据处理（将数据处理成后端所需的参数要求）
+			type：执行方式（0：修改执行时间；1：取消执行时间）
+			返回：处理好的数据
+		*/
+		LogOpData: function (type) {
+			var opLogsList = [];
+			$("#lastDateDialog").modal("hide");
+			$.each(adviceGroupList, function (i, adviceGroupItem) {
+				let logId = '';
+				$.each(adviceGroupItem, function (j, adviceItem) {
+					debugger;
+					$.each(adviceItem.ExecuteLogs, function (k, logsItem) {
+						debugger;
+						if (logsItem.ExecuteSerial == adviceExecuteSerial) {
+							if (type == 0) {
+								logsItem.ExecuteDateTime = new Date($("#lastDateTime").val()).getTime();
+								logsItem.ExecuteDateTimeString = $("#lastDateTime").val();
+							}
+							adviceItem.ExecuteLogs = [];
+
+							adviceItem.ExecuteLogs.push(logsItem);
+							opLogsList.push(adviceItem);
+						}
+					});
+				});
+			});
+
+			return opLogsList;
+		},
+
+		/*
+			皮试/输血医嘱复核确定
+			type：0：皮试医嘱；1：输血遗嘱
+		*/
+		ReAdvice: function (type) {
+
+			var userCode = "";
+			var userPassword = "";
+			var skinResult = "";
+
+			if (type == 0) {
+				userCode = $("#reNurseCode").val();
+				userPassword = $("#reNursePassword").val();
+				skinResult = $("#skinResult").val();
+			}
+			else if (type == 1) {
+				userCode = $("#reShuXueNurseCode").val();
+				userPassword = $("#reShuXueNursePassword").val();
+			}
+
+			if (!userCode || !userPassword) {
+				$alert.show({
+					type: "error",
+					text: "请填写复核用户的用户名或密码！",
+					positions: "center",
+					duration: 2000
+				});
+				return;
+			}
+
+			if (type == 0) {
+				if (!skinResult) {
+					$alert.show({
+						type: "error",
+						text: "请选择复核的结果值！",
+						positions: "center",
+						duration: 2000
+					});
+					return;
+				}
+			}
+
+			var verifyUserParam = {
+				UserName: userCode,
+				Password: userPassword
+			}
+
+			$ajax.request({
+				type: "post",
+				host: $ajax.LOGIN_HOST,
+				url: "/api/user/VerifyUser",
+				data: verifyUserParam,
+				async: false,
+				callback: function (ret) {
+					if (ret.Status == 1) {
+						var reUserName = ret.Data.UserName;
+						//处理医嘱提交数据
+						var opLogsList = [];
+						$("#reNurseDialog").modal("hide");
+						$("#reShuXueNurseDialog").modal("hide");
+						$.each(adviceGroupList, function (i, adviceGroupItem) {
+							let logId = '';
+							$.each(adviceGroupItem, function (j, adviceItem) {
+								$.each(adviceItem.ExecuteLogs, function (k, logsItem) {
+									if (logsItem.ExecuteSerial == adviceExecuteSerial) {
+										logsItem.ReNurseCode = userCode;
+										logsItem.ReNurseName = reUserName;
+										logsItem.SkinTestResult = skinResult;
+										adviceItem.ExecuteLogs = [];
+
+										adviceItem.ExecuteLogs.push(logsItem);
+										opLogsList.push(adviceItem);
+									}
+								});
+							});
+						});
+
+						func.ImpOrder(opLogsList, 0); //调用医嘱执行公用方法（参数分别为：需要提交的医嘱执行数据、修改还是取消执行时间【0：修改；1：取消】）
+					}
+					else {
+						$alert.show({
+							type: "error",
+							text: ret.Message,
+							positions: "center",
+							duration: 2000
+						});
+					}
+				}
+			});
+		},
+
+	};
+
+	$(function () {
+		$patientBar.init({
+			ele: '.patient-wrapper',
+			afterMounted: function () {
+				//获取全部患者数据
+				allPatient = $patientBar.allPatient;
+
+				//获取存在缓存中的历史记录患者信息
+				var historyIndex = localStorage.getItem('userIndex');
+				//判断是否有历史记录患者信息,没有就默认加载第一条
+				if (Number(historyIndex) > -1) {
+					//全局患者对象赋值
+					onePatient = allPatient[Number(historyIndex)];
+					//列表定位到该患者
+					$patientBar.chooseOne(Number(historyIndex));
+				} else {
+					onePatient = $patientBar.oneItem();
+				}
+			},
+			onclickItem: function (item, ele) {
+				onePatient = item;
+				var thisIndex = GetAuthority.thisIndex;
+				var thisType = GetAuthority.thisType;
+				GetAuthority.tabMenu.active(thisIndex);
+				GetAuthority.componentsShow(thisType);
+				pageStatus = false;
+
+				localStorage.setItem("onePatientCode", JSON.stringify(item));
+				var thisIndexUser = $(ele).attr('data-index');
+				localStorage.setItem("userIndex", thisIndexUser);
+			}
+		});
+		func.BindData();
+		// func.GetAdviceType();
+	});
+</script>

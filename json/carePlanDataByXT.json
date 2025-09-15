@@ -1,0 +1,228 @@
+{
+    "basicInfo": {
+        "fields": [
+             {
+                "label": "日期时间",
+                "type": "datetime",
+                "name": "jhShiJian",
+                "default": "now"
+            },
+            {
+                "label": "效果评价",
+                "type": "checkbox",
+                "name": "jhXiaoGuoPingJia",
+                "options": [ "有效", "目前需要根据医嘱和病情调整" ],
+                "default": [ "有效" ]
+            },
+            {
+                "label": "护理级别",
+                "type": "select",
+                "name": "HuLiJiBie",
+                "options": ["特", "Ⅰ", "Ⅱ", "Ⅲ"],
+                "default": "Ⅱ",
+                "bindToNodeId": "node_HuLiJieBie"
+            },
+            {
+                "label": "饮食类别",
+                "type": "text",
+                "name": "YinShiLeiBie",
+                "options": ["禁食禁饮", "禁食", "禁饮", "流质饮食", "半流质", "软食", "普食", "禁食6小时后普食", "糖尿病饮食", "低盐低脂饮食", "其它"],
+                "default": "",
+                "bindToNodeId": "node_YinShiLeiBie"
+            },
+            {
+                "label": "体位",
+                "type": "text",
+                "name": "TiWei",
+                "options": ["主动体位", "被动体位", "被迫体位"],
+                "default": "",
+                "bindToNodeId": "node_TiWei"
+            },
+            {
+                "label": "仪器监测",
+                "type": "text",
+                "name": "YiQiJianCe",
+                "options": ["心电监护", "未涉及"],
+                "default": "未涉及",
+                "bindToNodeId": "node_YiQiJianCe"
+            },
+            {
+                "label": "医学照顾其他内容",
+                "type": "text",
+                "name": "OtherNote1",
+                "default": "",
+                "bindToTitle": "$$$$$$",
+                "bindToNodeId": "node_YiXueZhaoGu"
+            },
+            {
+                "label": "病情观察其他内容",
+                "type": "text",
+                "name": "OtherNote2",
+                "default": "",
+                "bindToTitle": "$$$$$$",
+                "bindToNodeId": "node_BingQingGuanCha"
+            },
+            {
+                "label": "专科护理及治疗其他内容",
+                "type": "text",
+                "name": "DiseaseNote1",
+                "default": "",
+                "bindToTitle": "$$$$$$",
+                "bindToNodeId": "node_ZhuanKeHuLi"
+            },
+            {
+                "label": "管道护理其他内容1",
+                "type": "text",
+                "name": "GuanDaoHuLiNote1",
+                "default": "",
+                "bindToTitle": "$$$$$$",
+                "bindToNodeId": "node_GuanDaoHuLi1"
+            },
+            {
+                "label": "管道护理其他内容2",
+                "type": "text",
+                "name": "GuanDaoHuLiNote2",
+                "default": "",
+                "bindToTitle": "$$$$$$",
+                "bindToNodeId": "node_GuanDaoHuLi2"
+            },
+            {
+                "label": "健康指导其他内容",
+                "type": "text",
+                "name": "DiseaseNote3",
+                "default": "",
+                "bindToTitle": "$$$$$$",
+                "bindToNodeId": "node_JianKangZhiDao"
+            }
+        ],
+        "fieldMapping": {
+            "jhShiJian": "date",
+            "jhXiaoGuoPingJia": "XiaoGuoPingJia"
+        }
+    },
+    "projectTree": [
+        {
+            "title": "所有计划项目",
+            "checked": false,
+            "spread": true,
+            "children": [
+                {
+                    "title": "一般情况",
+                    "spread": true,
+                    "children": [
+                        { "id": "node_HuLiJieBie", "title": "护理级别：$$$$$$" },
+                        { "id": "node_YinShiLeiBie", "title": "饮食类别：$$$$$$" },
+                        { "id": "node_TiWei", "title": "体位：$$$$$$" },
+                        { "id": "node_YiQiJianCe", "title": "仪器监测：$$$$$$" }
+                    ]
+                },
+                {
+                    "title": "医学照顾",
+                    "spread": true,
+                    "children": [
+                        { "title": "晨晚间护理" },
+                        { "title": "口腔护理" },
+                        { "title": "会阴护理" },
+                        { "title": "皮肤护理" },
+                        { "title": "进食/进水护理" },
+                        { "title": "排痰护理" },
+                        { "title": "体位管理" },
+                        { 
+                            "id": "node_YiXueZhaoGu",
+                            "title": "$$$$$$" 
+                        }
+                    ]
+                },
+                {
+                    "title": "病情观察",
+                    "spread": true,
+                    "children": [
+                        { "title": "及时巡视患者" },
+                        { "title": "T/P/R监测" },
+                        { "title": "心率" },
+                        { "title": "血压监测" },
+                        { "title": "氧饱和度监测" },
+                        { "title": "手腕围观察" },
+                        { "title": "意识观察" },
+                        { "title": "药物观察及指导" },
+                        { "title": "肢端循环/运动感觉" },
+                        { "title": "疼痛观察与护理" },
+                        { "title": "伤口护理" },
+                        { "title": "出入量观察" },
+                        { "title": "睡眠情况观察" },
+                        { 
+                            "id": "node_BingQingGuanCha",
+                            "title": "$$$$$$" 
+                        }
+                    ]
+                },
+                {
+                    "title": "专科护理及治疗",
+                    "spread": true,
+                    "children": [
+                        { "title": "落实疾病专科护理常规" },
+                        { "title": "遵医嘱规范治疗与用药" },
+                        { "title": "观察专科用药反应" },
+                        { "title": "严格控制输液速度" },
+                        { "title": "术前护理指导" },
+                        { "title": "术后护理指导" },
+                        { "title": "床旁交接班" },
+                        { 
+                            "id": "node_ZhuanKeHuLi",
+                            "title": "$$$$$$" 
+                        }
+                    ]
+                },
+                {
+                    "title": "护理安全管理",
+                    "spread": true,
+                    "children": [
+                        { "title": "防压力性损伤" },
+                        { "title": "防跌倒/坠床护理" },
+                        { "title": "防深静脉血栓基础预防护理" },
+                        { "title": "防非计划拔管护理" },
+                        { "title": "防误吸/窒息护理" },
+                        { "title": "使用约束带护理" }
+                    ]
+                },
+                {
+                    "title": "管道护理",
+                    "spread": true,
+                    "children": [
+                        { "title": "吸氧护理" },
+                        { "title": "留置尿管护理" },
+                        { "title": "留置胃管护理" },
+                        { "title": "深静脉置管护理" },
+                        { 
+                            "id": "node_GuanDaoHuLi1",
+                            "title": "$$$$$$" 
+                        },
+                        { 
+                            "id": "node_GuanDaoHuLi2",
+                            "title": "$$$$$$" 
+                        }
+                    ]
+                },
+                {
+                    "title": "健康指导",
+                    "spread": true,
+                    "children": [
+                        { "title": "饮食指导" },
+                        { "title": "卧位指导" },
+                        { "title": "有创操作指导" },
+                        { "title": "使用约束带指导" },
+                        { "title": "药物指导" },
+                        { "title": "特殊检查指导" },
+                        { "title": "康复/功能锻炼指导" },
+                        { 
+                            "id": "node_JianKangZhiDao",
+                            "title": "$$$$$$" 
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "contentFieldName": "inJiHuaContent",
+    "contentFieldTitle": "护理计划内容"
+}

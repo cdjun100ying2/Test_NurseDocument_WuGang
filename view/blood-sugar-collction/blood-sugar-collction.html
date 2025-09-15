@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>基础数据</title>
+		<link rel="stylesheet" type="text/css" href="../../css/bootstrap.css">
+		<link rel="stylesheet" type="text/css" href="../../css/bootstrap-select.min.css">
+		<link rel="stylesheet" type="text/css" href="../../css/iconfont.css">
+		<link rel="stylesheet" type="text/css" href="../../css/main.css">
+		<!-- <link rel="stylesheet" type="text/css" href="../../css/dictionary.css" /> -->
+		<link rel="stylesheet" href="../../css/zTreeStyle.css" type="text/css">
+		<link href="../../css/bootstrap-table.min.css" rel="stylesheet">
+		<link href="../../css/inspection.css" rel="stylesheet">
+		<link href="../../css/main.css" rel="stylesheet">
+	</head>
+	<body>
+		<div id="nav" style="position:fixed;width:100%; height:auto; left:0; top:0;"></div>
+		<div class="wrapper container-fluid">
+			<!--左侧导航栏-->
+			<div class="wrapper-left patient-wrapper"></div>
+			<!--右侧内容区域-->
+			<div class="wrapper-right">
+				<!--右侧头部标题-->
+				<div class="header-top">
+					
+					<div class="panel panel-default">
+						<div class="panel-body">
+							<div class="row text-center tab-menu">
+								<div class="col-lg-2 col-md-2 col-sm-2 col-lg-offset-4 active"">
+									<strong>血糖采集</strong>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!--右侧内容区域-->
+				<div class="header-content" >				
+					<div class="panel-default panel" style="width:100%;">
+							<div class="panel-body">
+								<div class="form-inline">
+									<div class="form-group">
+										<label for="selectWrapper">日期</label>
+										<input type="text" id="ChooseExecuteDate" inputType="date" class="form-control" id="SearchDate" aria-describedby="basic-addon1" placeholder="请选择日期">
+									</div>
+									<!-- <div class="form-group blue-padded-l-15">
+										<span>时段</span>
+										<select class="selectpicker" id="timeNode" titie="请选择时段">
+											<option value="01:00">-请选择时段-</option>
+											<option value="01:00">01:00</option>
+											<option value="02:00">02:00</option>
+											<option value="03:00">03:00</option>
+										</select>
+									</div> -->
+									<button id="btnBloodSearch" class="btn btn-normal">查询</button>
+									<button class="btn btn-normal pull-right"  data-toggle="modal" data-target="#addData" onclick="addData();">新增数据</button>
+								</div>
+						</div>
+					</div>
+					<div class="panel panel-default" style="width:100%; flex:1;">
+						<div class="panel-body">
+							<table class="bootstrap-table" id="testTable"></table>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>
+<script type="text/javascript" src="../../js/jquery.1.10.2.js"></script>
+<script type="text/javascript" src="../../js/bootstrap.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-select.min.js"></script>
+<script type="text/javascript" src="../../js/lib/drop.js"></script>
+<script type="text/javascript" src="../../js/lib/alert.js"></script>
+<script type="text/javascript" src="../../js/lib/modal.js"></script>
+<script type="text/javascript" src="../../js/lib/loading.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-table.min.js"></script>
+<script type="text/javascript" src="../../js/lib/main.js"></script>
+<script type="text/javascript" src="../../js/lib/required.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-select.min.js"></script>
+<script type="text/javascript" src="../../js/lib/host.js"></script>
+<script type="text/javascript" src="../../js/lib/time.js"></script>
+<script type="text/javascript" src="../../js/lib/calendar.js"></script>
+<script type="text/javascript" src="../../js/lib/dateAlert.js"></script>
+<script type="text/javascript" src="../../js/lib/patient-list.js"></script>
+<script type="text/javascript">
+
+    var $table = $('#testTable');
+    var ExecDate='';
+	var PatientCode=localStorage.getItem('CurClickPatientCode');//localStorage.getItem('CurClickPatientCode')
+	
+	// console.log(localStorage.getItem('CurClickPatientCode'))
+	//血糖采集的数据
+	var BloodData=[];
+
+    var parameter = {
+        Sign: '111',
+        AppKey: '111',
+        TimeStamp: '20190507',
+        HospatilSearchType: 0, //（0：在院；1：出院）
+        ExchangeSearchType: -1, //（-1：全部；0：转出；1：转入）
+        OrgCode: $main.OrgIdOrgId().OrgCode, //组织部门编码
+        PatientName: '', //病人姓名 
+        InpatientNo: '', //住院号
+        IsTubeBed: false
+    }
+    
+	//新增数据/编辑数据 post提交参数data
+	var classicInfoOptions ={
+		"Id": '',
+		"PatientCode": '',
+		"PatientName":'',
+		"BedNo": '',
+		"Blood": 0,
+		"ExecuteDate": '',
+		"ExecuteTime": '',
+		"ExecuteDateTime": '',
+		"ExecuteUserCode": '',
+		"ExecuteUserName": '',
+		"CreateUserId": '',
+		"CreateDate": '',
+		"EditUserId": '',
+		"EditDate": '',
+		"Sort": 0,
+		"IsDel": false,
+		"Notes": ''
+	};
+
+
+    $(document).ready(function() {
+		//记载头部导航栏
+		$main.nav({
+			nav: '血糖采集',
+			notice: {link: '#'},
+			branch: '../../images/logo.png',
+			el: '#nav'
+		});
+
+		$patientBar.init({
+            ele: '.patient-wrapper',
+            onclickItem: function(item,ele){
+				localStorage.removeItem('CurClickPatientCode')
+				localStorage.removeItem('CurClickPatientName')//患者名称
+				localStorage.removeItem('CurClickPatientBedNo')//患者床位号
+
+				//患者id
+				localStorage.setItem('CurClickPatientCode',item.PatientCode)
+				//患者姓名
+				localStorage.setItem('CurClickPatientName',item.PatientName)
+				//床位
+				localStorage.setItem('CurClickPatientBedNo',item.BedNo)
+
+				//刷新一下右边的table
+				classicData(ExecDate,localStorage.getItem('CurClickPatientCode'));
+			}
+		});
+		
+		classicData(ExecDate,localStorage.getItem('CurClickPatientCode'));
+	});
+
+	//根据时间查询血糖
+	$('#btnBloodSearch').click(function(){
+		ExecDate=$('#ChooseExecuteDate').val();
+		classicData(ExecDate,localStorage.getItem('CurClickPatientCode'));
+	});
+
+
+	function tabelInit(data){
+		var height = $(".body").height();
+		//编辑、删除操作
+		var tableFuncEvent = {
+			/**
+			 * 编辑 
+			 */
+			"click .edit": function(e, value, row, index){
+				modalShow('./add-data.html','编辑数据',function(){
+					// console.log('编辑数据：'+JSON.stringify(row) );
+					//编辑数据提交
+					addClassicInfo('edit',row);
+				});
+				//给模态框里的表单渲染数据，渲染组件和渲染数据是异步操作，所以需要增加一个计时器
+				setTimeout(function(){
+					$('#Blood').val(row.Blood);
+					$('#CExecuteDate').val(row.ExecuteDate);
+					$('#ExecuteTime').val(row.ExecuteTime);
+					$('#sort').val(row.Sort);
+					$('#intro').val(row.Notes);
+				},200);
+			},
+			/**
+			 * 删除 
+			 */
+			"click .del": function(e, value, row, index){
+				var modalOpt = {
+					type: 'normal',
+					session: 'text',
+					title: '提示',
+					content: '<div class="form-group"><i class="iconfont Tips">&#xe636;</i>删除后数据内容不可恢复，是否确认删除？</div>'
+				};
+				$modal.init(modalOpt,function(obj){
+					if(obj.type === 'comfirm'){
+						delClassicInfo(e, value, row, index);
+					}
+				});
+			}
+        };
+        $table.bootstrapTable('destroy');//在重新加载表格之前，要将table销毁。
+		//渲染表格
+		$table.bootstrapTable({
+			columns: [
+				{field: "Id",title: "标识",width: "10%",visible:false},
+				{field: "PatientCode",title: "患者编号",width: "8%",visible:false},
+				{field: "PatientName",title: "患者名称",width: "5%",visible:false},
+                {field: "BedNo",title: "床位号",width: "40px"},
+                {field: "Blood",title: "血糖值",width: "40px"},
+                {field: "ExecuteDate",title: "执行日期",width: "60px"},
+                {field: "ExecuteTime",title: "执行时段",width: "60px"},
+                {field: "ExecuteDateTime",title: "执行时间",width: "80px"},
+                {field: "ExecuteUserCode",title: "执行人Code【当前登录用户】",width: "5%",visible:false},
+                {field: "ExecuteUserName",title: "执行人名称【当前登录用户】",width: "5%",visible:false},
+                {field: "CreateUserId",title: "执行人Code【当前登录用户】",width: "5%",visible:false},
+                {field: "CreateDate",title: "创建时间",width: "80px"},
+                {field: "EditDate",title: "修改时间",width: "80px"},
+                {field: "EditUserId",title: "修改用户ID",width: "5%",visible:false},
+                {field: "Sort",title: "排序编号",width: "5%",visible:false},
+                {field: "IsDel",title: "是否删除",width: "5%",visible:false},
+                {field: "Notes",title: "备注",width: "5%",formatter:'notesEllipsis',visible:false},
+				{title: "操作",width: "10%",formatter: "tableFunc",events: tableFuncEvent}
+			],
+			data: data,
+			striped: true, //是否显示行间隔色
+			cache: false, //是否使用缓存，默认为true，所以一般情况下需要设置一下这个属性（*）
+			pagination: false, //是否显示分页（*）
+			sortable: false, //是否启用排序
+			sortOrder: "asc", //排序方式
+			sidePagination: "server", //分页方式：client客户端分页，server服务端分页（*）
+			pageNumber: 1, //初始化加载第一页，默认第一页
+			pageSize: 10, //每页的记录行数（*）
+			pageList: [10, 25, 50, 100], //可供选择的每页的行数（*）
+			search: false, //是否显示表格搜索，此搜索是客户端搜索，不会进服务端，所以，个人感觉意义不大
+			strictSearch: true,
+			showColumns: false, //是否显示所有的列
+			showRefresh: false, //是否显示刷新按钮
+			minimumCountColumns: 2, //最少允许的列数
+			clickToSelect: true, //是否启用点击选中行
+			// height: height - 10, //行高，如果没有设置height属性，表格自动根据记录条数觉得表格高度
+			uniqueId: "ID", //每一行的唯一标识，一般为主键列
+			showToggle: false, //是否显示详细视图和列表视图的切换按钮
+			cardView: false, //是否显示详细视图
+			detailView: false, //是否显示父子表
+			// 点击一行事件
+			onClickRow: function(row, element, field) {
+				console.log(element)
+			},
+			onDblClickRow: function(row, element, field) {
+				console.log(row)
+			}
+		});
+	}
+
+	/**
+	 * 表格 操作项 事件
+	 */
+	function tableView(){
+		return "<a href='#' data-toggle='modal' data-target='#lookModal'>查看</a>";
+	}
+	
+	/**
+	 * 表格 操作项 事件
+	 */
+	function tableFunc(){
+		return "<a href='#' class='edit' data-toggle='modal' data-target='#addData'>编辑</a>  |  <a href='#' class='del' data-toggle='modal' data-target='#del'>删除</a>";
+	}
+
+	/**
+	 * 说明文本超过20个字符,隐藏
+	 */
+	function notesEllipsis(value){
+		var valLength = value.split(" ").length;
+		var val;
+		if(valLength<20 || valLength===20){
+			val = value;
+		}else{
+			val = value.split(" ").slice(0,20).join(" ");
+		}
+		console.log(val);
+		var html = '<span style="line-height:0px;">'+ val +'</span>';
+		return html;
+	}
+
+	
+	/**
+	 * 渲染表格
+	 */
+	function classicData(EDate,patientcode){
+		BloodData=[];
+        var urls;
+        if(EDate === undefined ||EDate ==='' || EDate===null){
+            urls='/Api/PatientBloodGlucose/GetPBloodGlucose?patientCode='+patientcode;
+        }else{
+            urls='/Api/PatientBloodGlucose/GetPBloodGlucose?patientCode='+patientcode+'&executeDate='+EDate;
+        }
+
+		$ajax.request({
+			type: 'get',
+            url: urls,
+            host:$ajax.DOC_HOST,
+			callback: function(ret){
+				var classisArr = ret.Data;
+                if(classisArr.length>0){
+                    //如果有数据
+                    for(var i=0;i<classisArr.length;i++){
+                        BloodData.push(
+                            {"Id":classisArr[i].Id,"PatientCode":classisArr[i].PatientCode,"PatientName":classisArr[i].PatientName,
+                            "BedNo":classisArr[i].BedNo,"Blood":classisArr[i].Blood,"ExecuteDate":$main.returnDate(classisArr[i].ExecuteDate,'yyyy-MM-dd'),
+                            "ExecuteTime":classisArr[i].ExecuteTime,"ExecuteDateTime":$main.returnDate(classisArr[i].ExecuteDateTime,'yyyy-MM-dd  HH:mm:ss'),
+                            "ExecuteUserCode":classisArr[i].ExecuteUserCode,"ExecuteUserName":classisArr[i].ExecuteUserName,"CreateUserId":classisArr[i].CreateUserId,
+                            "CreateDate":$main.returnDate(classisArr[i].CreateDate,'yyyy-MM-dd  HH:mm:ss'),"EditDate":$main.returnDate(classisArr[i].EditDate,'yyyy-MM-dd HH:mm:ss'),"EditUserId":classisArr[i].EditUserId,
+                            "Sort":classisArr[i].Sort,"IsDel":classisArr[i].IsDel,"Notes":classisArr[i].Notes});
+                        }
+                }else{
+                    //如果没有数据
+                    BloodData=[]
+				}
+				// console.log('BloodData：'+BloodData);
+                tabelInit(BloodData);
+			}
+		});
+	}
+
+	 /**
+	 * 新增数据
+	 */
+	function addData(){
+		modalShow('./add-data.html','新增数据',function(){
+			//新增数据提交
+			addClassicInfo('add');
+		});
+
+		$('#dataName').val('');
+		$('#dataCode').val('');
+		$('#classicName').val('');
+		$('#classicCode').val('');
+		$('#sort').val('');
+		$('#intro').val('');
+	}
+
+	/**
+	 * 模态框弹出
+	 */
+	function modalShow(ulr,title,func){
+		$.get(ulr,{},function(result){
+            var modalOpt = {
+                type: 'normal',
+                session: 'text',
+                title: title,
+                content: result,
+				toggleModal:false
+			};
+            $modal.init(modalOpt,function(obj){
+				if($("body").myplugin()){
+					return;
+				}
+                if(obj.type === 'comfirm'){
+                    typeof func === 'function' && func();
+                }
+				$(obj.data.ele).modal("toggle")
+            });
+        });
+	}
+
+	 /**
+	 * 提交数据ajax
+	 */
+
+	function addClassicInfo(type,data){
+		
+		var Blood = $('#Blood').val();
+		var ExecuteDate =new Date($('#CExecuteDate').val()).getTime();//将时间转换成时间戳
+		var ExecuteTime = $('#ExecuteTime').val();
+		var sort = $('#sort').val();
+		var intro = $('#intro').val();
+
+
+		if(!Blood || !ExecuteDate || !ExecuteTime){
+			$alert.show({
+				type: 'error',
+				text: "请填写完成数据",
+				positions: "center",
+				duration: 3000
+			});
+			return;
+		}
+		//封装血糖采集数据
+		classicInfoOptions['Blood'] = Blood;
+		classicInfoOptions['ExecuteDate'] = ExecuteDate;
+		classicInfoOptions['ExecuteTime'] =ExecuteTime;
+		classicInfoOptions['Sort'] = sort;
+		classicInfoOptions['Notes'] = intro;
+
+
+		if(type === 'add'){
+			//编辑数据，需要多传一条id
+			classicInfoOptions['Id'] = '';
+			classicInfoOptions['PatientCode'] = localStorage.getItem('CurClickPatientCode');
+			classicInfoOptions['PatientName'] = localStorage.getItem('CurClickPatientName');
+			classicInfoOptions['BedNo'] = localStorage.getItem('CurClickPatientBedNo');
+			classicInfoOptions['ExecuteUserCode'] = $main.getLocalData()['UserCode'];//执行人code
+			classicInfoOptions['ExecuteUserName'] = $main.getLocalData()['UserName'];//执行人姓名
+			classicInfoOptions['CreateUserId'] =$main.getLocalData()['UserCode'];//执行人用户id
+			classicInfoOptions['EditUserId'] = $main.getLocalData()['UserCode'];
+
+			// alert('新增：'+ExecuteDate);
+			// console.log('新增:'+classicInfoOptions);
+			$ajax.request({
+				type: 'post',
+				url: '/Api/PatientBloodGlucose/AddOrEditBloodInfo',
+				host:$ajax.DOC_HOST,
+				data: classicInfoOptions,
+				callback: function(ret){
+					window.location.reload();
+				}
+			});
+		}else{
+			//注意日期格式必须要格式化成2019-05-11T02:01:24.231Z这种格式
+			//编辑数据，需要多传一条id
+			classicInfoOptions['Id'] = data.Id;
+			classicInfoOptions['PatientCode'] = data.PatientCode;
+			classicInfoOptions['PatientName'] = data.PatientName;
+			classicInfoOptions['BedNo'] = data.BedNo;
+			classicInfoOptions['CreateDate'] = new Date(data.CreateDate).getTime();
+			classicInfoOptions['ExecuteUserCode'] = data.ExecuteUserCode;
+			classicInfoOptions['ExecuteUserName'] = data.ExecuteUserName;
+			classicInfoOptions['CreateUserId'] = data.CreateUserId;
+			classicInfoOptions['EditUserId'] = data.EditUserId;
+			// alert('编辑：'+ExecDate);
+			// console.log('编辑：'+JSON.stringify(classicInfoOptions))
+			$ajax.request({
+				type: 'post',
+				url: '/Api/PatientBloodGlucose/AddOrEditBloodInfo',
+				host:$ajax.DOC_HOST,
+				data: classicInfoOptions,
+				callback: function(ret){
+					window.location.reload();
+				}
+			});
+		}
+	}
+	
+	/**
+	 * 删除数据 
+	 */
+	function delClassicInfo(e, value, row, index){
+		//将日期转成时间戳格式传入后台
+		row['ExecuteDate']=new Date(row.ExecuteDate).getTime();
+		row['ExecuteDateTime']=new Date(row.ExecuteDateTime).getTime();
+		row['CreateDate']=new Date(row.CreateDate).getTime();
+		row['EditDate']=new Date(row.EditDate).getTime();
+		// console.log('row:'+JSON.stringify(row))
+		$ajax.request({
+			type: 'post',
+			url: '/Api/PatientBloodGlucose/DeleteBloodGlucose',
+			host:$ajax.DOC_HOST,
+			data: JSON.parse(JSON.stringify(row)),
+			callback: function(ret){
+				if(ret.Status === 1){	
+					$alert.show({
+						type: "success",
+						text: "删除成功",
+						positions: "center",
+						duration: 2000
+					});
+					window.location.reload();
+				}
+			}
+		});
+	}
+
+	Date.prototype.Format = function (fmt) { //author: meizz
+		var o = {
+			"M+": this.getMonth() + 1, //月份
+			"d+": this.getDate(), //日
+			"H+": this.getHours(), //小时
+			"m+": this.getMinutes(), //分
+			"s+": this.getSeconds(), //秒
+			"q+": Math.floor((this.getMonth() + 3) / 3), //季度
+			"S": this.getMilliseconds() //毫秒
+		};
+		if (/(y+)/.test(fmt)) fmt = fmt.replace(RegExp.$1, (this.getFullYear() + "").substr(4 - RegExp.$1.length));
+		for (var k in o)
+		if (new RegExp("(" + k + ")").test(fmt)) fmt = fmt.replace(RegExp.$1, (RegExp.$1.length == 1) ? (o[k]) : (("00" + o[k]).substr(("" + o[k]).length)));
+		return fmt;
+	}
+
+	
+</script>

@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>护理计划</title>
+  <link rel="stylesheet" type="text/css" href="../../css/bootstrap.css" />
+  <link rel="stylesheet" type="text/css" href="../../css/bootstrap-select.min.css" />
+  <link rel="stylesheet" type="text/css" href="../../css/iconfont.css" />
+  <link rel="stylesheet" type="text/css" href="../../css/main.css" />
+  <link rel="stylesheet" type="text/css" href="../../css/home.css" />
+  <link rel="stylesheet" type="text/css" href="../../css/loadinghome.css" />
+  <link rel="stylesheet" type="text/css" href="../../css/form-wrapper.css">
+  <style type="text/css">
+    @import url('./css/nuesePlan.css');
+  </style>
+</head>
+
+<body>
+  <div class="wrapper">
+    <div id="nav"></div>
+    <div class="title">护理计划</div>
+    <!-- 左侧筛选查询 -->
+    <div class="content">
+      <div class="left" style="width: 200px; margin-right: 7px;">
+        <div class="wrapper-left patient-wrapper"></div>
+      </div>
+      <!-- 右侧表格展示  -->
+      <div class="right">
+        <div class="funcs">
+          <button data-toggle="modal" data-target="#myModal">新增</button>
+          <button class="delete-plan">删除</button>
+          <div class="modal fade" tabindex="-1" role="dialog" id="delModal">
+            <div class="modal-dialog" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                      aria-hidden="true">&times;</span></button>
+                  <h4 class="modal-title">删除</h4>
+                </div>
+                <div class="modal-body">
+                  <p>删除后数据不可回复，是否删除</p>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                  <button type="button" class="btn btn-primary" onclick="deleteNursePlan()">确认</button>
+                </div>
+              </div><!-- /.modal-content -->
+            </div><!-- /.modal-dialog -->
+          </div><!-- /.modal -->
+          <button class="stop-btn" onclick="stopModalShow()">停止</button>
+          <button class="stop-btn" onclick="crearteNurseJiLu()" style="width: 178px;">执行护理计划措施</button>
+          <div class="modal fade" tabindex="-1" role="dialog" id="stopModal">
+            <div class="modal-dialog" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                      aria-hidden="true">&times;</span></button>
+                  <h4 class="modal-title">停止</h4>
+                </div>
+                <div class="modal-body">
+                  <p>停止后数据不可恢复，是否停止</p>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                  <button type="button" class="btn btn-primary" onclick="stopNursePlan()">确认</button>
+                </div>
+              </div><!-- /.modal-content -->
+            </div><!-- /.modal-dialog -->
+          </div><!-- /.modal -->
+          <!-- <button>保存</button> -->
+        </div>
+        <div class="patient-info"></div>
+
+
+
+
+
+
+        <div id="myModal_wg" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+          <div class="modal-dialog_wg" role="document">
+            <div class="modal-content_wg">
+              <!-- <div class="modal-header_wg"> -->
+              <!-- <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                    aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">新增护理计划</h4> -->
+
+              <!-- </div> -->
+              <div class="modal-body_wg">
+                <div class="body-top">
+                  <div class="left">
+                    <div class="input-group" style="height: 34px;display: flex;">
+                      <input id="type-in_wg" type="text" class="form-control" placeholder="请输入名称"
+                        aria-describedby="basic-addon1" onblur="getAllIll(1)">
+                      <button type="button" class="btn btn-info">重置</button>
+                    </div>
+                    <div class="illness-class">
+                      <div class="titles">护理问题/病种</div>
+                      <div class="illness-list_wg">
+
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mid">
+                    <table class="table table-striped">
+                      <thead>
+                        <tr>
+                          <th colspan="2">危险因素及诱因</th>
+                        </tr>
+                      </thead>
+                      <tbody class="tbody-small_wg">
+
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="right">
+                    <div class="top">
+                      <table class="table table-striped table-bordered">
+                        <thead>
+                          <tr>
+                            <th>护理目标</th>
+                          </tr>
+                        </thead>
+                        <tbody class="tbody-bottom_wg">
+                          <tr>
+                            <td colspan="2" style="text-align: center;">请先选择危险因素及诱因！</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="bottom">
+                      <table class="table table-striped table-bordered">
+                        <thead style="position: sticky;">
+                          <tr>
+                            <th><input type="checkbox" id="nurse-plan-check-all" onclick="nursePlanChekAll(this)"></th>
+                            <th>护理措施</th>
+                          </tr>
+                        </thead>
+                        <tbody class="tbody-top_wg">
+                          <tr>
+                            <td colspan="2" style="text-align: center;">请先选择危险因素及诱因！</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div><!-- /.modal-content -->
+          </div><!-- /.modal-dialog -->
+        </div><!-- /.modal -->
+
+
+
+
+
+
+
+
+
+
+        <!-- <table class="table table-bordered table-striped scrolltable">
+          <thead style="position: sticky;">
+            <tr class="t-head">
+              <th style="width: 40px;"><input type="checkbox" id="check-all-nurse-plan"
+                  onclick="checkAllNursePlan(this)"></th>
+              <th class="start">开始时间</th>
+              <th class="quiz">护理问题/病种</th>
+              <th class="quiz">危险因素及诱因</th>
+              <th class="targe">护理目标</th>
+              <th class="deal">护理措施</th>
+              <th class="nurse-plan">计划护士</th>
+              <th class="end-time">停止时间</th>
+              <th class="stop-nurse">停止护士</th>
+              <th class="rate">护理评价</th>
+              <th class="rate-nurse">评价护士</th>
+              <th class="rate-time">评价时间</th>
+            </tr>
+          </thead>
+          <tbody class="t-body">
+            <tr style="text-align: center;">
+              <td style="line-height: 60px;" colspan="11">请先选择患者</td>
+            </tr>
+          </tbody>
+        </table> -->
+      </div>
+    </div>
+    <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title">新增护理计划</h4>
+          </div>
+          <div class="modal-body">
+            <div class="body-top">
+              <div class="left">
+                <div class="input-group" style="height: 34px;display: flex;">
+                  <input id="type-in" type="text" class="form-control" placeholder="请输入名称"
+                    aria-describedby="basic-addon1" onblur="getAllIll(1)">
+                  <button type="button" class="btn btn-info">重置</button>
+                </div>
+                <div class="illness-class">
+                  <div class="titles">护理问题/病种</div>
+                  <div class="illness-list">
+
+                  </div>
+                </div>
+              </div>
+              <div class="mid">
+                <table class="table table-striped">
+                  <thead>
+                    <tr>
+                      <th colspan="2">危险因素及诱因</th>
+                    </tr>
+                  </thead>
+                  <tbody class="tbody-small" style="padding-top: 40px;">
+
+                  </tbody>
+                </table>
+              </div>
+              <div class="right">
+                <div class="top">
+                  <table class="table table-striped table-bordered">
+                    <thead>
+                      <tr>
+                        <th><input type="checkbox" id="nurse-target-check-all" onclick="nurseTargetCheckAll(this)"></th>
+                        <th>护理目标</th>
+                      </tr>
+                    </thead>
+                    <tbody class="tbody-bottom">
+                      <tr>
+                        <td colspan="2" style="text-align: center;">请先选择危险因素及诱因！</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="bottom">
+                  <table class="table table-striped table-bordered">
+                    <thead style="position: sticky;">
+                      <tr>
+                        <th><input type="checkbox" id="nurse-plan-check-all" onclick="nursePlanChekAll(this)"></th>
+                        <th>护理措施</th>
+                      </tr>
+                    </thead>
+                    <tbody class="tbody-top">
+                      <tr>
+                        <td colspan="2" style="text-align: center;">请先选择危险因素及诱因！</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="body-bottom">
+              <div class="content-1">
+                <div class="1-left">
+                </div>
+                <div class="1-right">
+                  <label>计划开始时间：<input type="text" id="plan" type="text" inputType="date" input-time="true"
+                      class="form-control" aria-describedby="basic-addon1" placeholder="请选择日期"></label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+            <button type="button" class="btn btn-primary" onclick="addNewPlan()">生成护理计划</button>
+          </div>
+        </div><!-- /.modal-content -->
+      </div><!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+  </div>
+  <script type="text/javascript" src="../../js/lib/loading.js"></script>
+  <script type="text/javascript" src="../../js/jquery.1.10.2.js"></script>
+  <script type="text/javascript" src="../../js/bootstrap.js"></script>
+  <script type="text/javascript" src="../../js/bootstrap-select.min.js"></script>
+  <script type="text/javascript" src="../../js/lib/main.js"></script>
+  <script type="text/javascript" src="../../js/lib/host.js"></script>
+  <script type="text/javascript" src="../../js/lib/authorize.js"></script>
+  <script type="text/javascript" src="../../js/lib/drop.js"></script>
+  <script type="text/javascript" src="../../js/lib/patient-list.js"></script>
+  <script type="text/javascript" src="../../js/lib/calendar.js"></script>
+  <script type="text/javascript" src="../../js/lib/dateAlert.js"></script>
+  <script type="text/javascript" src="../../js//lib/alert.js"></script>
+  <script>
+    /*护理问题--数组*/
+    var wg_nurse_wt = [];
+
+    /*危险因素及诱因--数组*/
+    var wg_nurse_yy = [];
+
+    /*护理目标--数组*/
+    var wg_nurse_mb = [];
+
+    /*护理措施--数组*/
+    var wg_nurse_cs = [];
+
+
+    //日期选择回调
+    // var startTime
+    function calendarCallback(param) {
+      // let y = new Date(param).getFullYear();
+      // let m = new Date(param).getMonth() + 1;
+      // let d = new Date(param).getDate();
+      // startTime = `${y}/${m < 10 ? '0' + m : m}/${d < 10 ? '0' + d : d}`
+    }
+    var GetAuthority;
+    var allPatient = [];
+    //一个患者
+    var onePatient;
+    var htmltag = null;
+    var GetAuthority;
+
+    //页面是否是第一次加载状态,默认true为第一次
+    var pageStatus = true;
+    $main.nav({
+      nav: "护理知识库",
+      notice: {
+        link: "#"
+      },
+      branch: "../../images/logo.png",
+      el: "#nav"
+    },
+      function (menus) {
+        GetAuthority = new GetAuthority("护理知识库", menus);
+        $patientBar.init({
+          ele: ".patient-wrapper",
+          afterMounted: function () {
+            //获取全部患者数据
+            allPatient = $patientBar.allPatient;
+
+            //获取存在缓存中的历史记录患者信息
+            var historyIndex = localStorage.getItem('userIndex');
+            //判断是否有历史记录患者信息,没有就默认加载第一条
+            if (Number(historyIndex) > -1) {
+              //全局患者对象赋值
+              onePatient = allPatient[Number(historyIndex)];
+              //列表定位到该患者
+              $patientBar.chooseOne(Number(historyIndex));
+              //渲染该患者的相关表单页面
+              // getNursePlan();
+              getPatientNursePlan();
+            } else {
+              onePatient = $patientBar.oneItem();
+              // getNursePlan();
+              getPatientNursePlan();
+            }
+            GetAuthority.tabInit();
+          },
+          onclickItem: function (item, ele) {
+            onePatient = item;
+            var thisIndex = GetAuthority.thisIndex;
+            var thisType = GetAuthority.thisType;
+            GetAuthority.tabMenu.active(thisIndex);
+            GetAuthority.componentsShow(thisType);
+            pageStatus = false;
+            // getNursePlan()
+            getPatientNursePlan();
+          }
+        });
+      }
+    );
+
+    var startTime, endTime
+
+    function today() {
+      let date = new Date()
+      let y = date.getFullYear();
+      let m = date.getMonth() + 1;
+      let d = date.getDate();
+      startTime = `${y}/${m < 10 ? '0' + m : m}/${d < 10 ? '0' + d : d}`
+      endTime = `${y}/${m < 10 ? '0' + m : m}/${d < 10 ? '0' + d : d}`
+    }
+
+
+    var requested = false
+    var dataLength = 0
+
+    function timeFormat(time) {
+      let y = new Date(time).getFullYear();
+      let m = new Date(time).getMonth() + 1;
+      let d = new Date(time).getDate();
+      let h = new Date(time).getHours();
+      let min = new Date(time).getMinutes();
+      return `${y}-${m < 10 ? '0' + m : m}-${d < 10 ? '0' + d : d}  ${h < 10 ? '0' + h : h}:${min < 10 ? '0' + min : min}`
+    }
+
+    function getpationtInfo() {
+      $ajax.request({
+        host: $ajax.DATA_HOST,
+        type: 'get',
+        url: '/PatientInfo/GetPatientDetailInfo?patientCode=' + onePatient.PatientCode,
+        callback: function (ret) {
+          if (ret.Status == 1) {
+            $('.patient-info').children().remove()
+            sessionStorage.setItem("info", JSON.stringify(ret.Data))
+            let str = `
+              <span>入院时间：  ${timeFormat(ret.Data.InHospatilDate)}</span>
+              <span>姓名： ${ret.Data.PatientName}</span>
+              <span>性别： ${ret.Data.Sex == 1 ? '男' : '女'}</span>
+              <span>床号： ${ret.Data.BedNo}</span>
+              <span>年龄： ${ret.Data.Age}</span>
+              <span>住院号： ${ret.Data.InpatientNo}</span>
+              <span>科室： ${ret.Data.OrgName}</span>
+              <span>诊断： ${ret.Data.Diagenose}</span>
+            `
+            $('.patient-info').append(str)
+          }
+        }
+      });
+    }
+
+    function getNursePlan() {
+      getpationtInfo();
+      today()
+      let params = {
+        BeginDate: startTime,
+        EndDate: endTime,
+        PatientCode: onePatient.PatientCode,
+        OrgCode: $main.OrgIdOrgId().OrgCode
+      }
+      $ajax.request({
+        host: $ajax.DOC_HOST,
+        type: 'post',
+        url: '/api/CarePlan/GetPlanRecordData',
+        data: params,
+        callback: function (res) {
+          if (res.Status == 1) {
+            requested = true
+            dataLength = res.Data.length
+            $('.t-body').empty()
+            let arr = res.Data
+            if (arr.length == 0) {
+              let str = `<tr><td style="text-align: center; line-height: 60px" colspan="11">暂无数据</td></tr>`
+              $('.t-body').append(str)
+            }
+            for (let i in arr) {
+              let str =
+                `<tr>
+                  <td style="text-align: center;width:40px">
+                    <input type="checkbox" onclick="selectPlan('${arr[i].Id}',this)" class="select-plan" value="${arr[i].Id}">
+                  </td>
+                  <td class="start">${arr[i].RecordDate}</td>
+                  <td class="quiz">${arr[i].NursingProblem}</td>
+                  <td class="quiz">${arr[i].NursingProblem}</td>
+                  <td class="targe">${arr[i].NursingObjective}</td>
+                  <td class="deal">${arr[i].NursingMeasure}</td>
+                  <td class="nurse-plan">${arr[i].PlanNurse}</td>
+                  <td class="end-time">${arr[i].StopDate}</td>
+                  <td class="stop-nurse">${arr[i].StopNurse}</td>
+                  <td class="rate">${arr[i].NursingEvaluat}</td>
+                  <td class="rate-nurse">${arr[i].EvaluatNurse}</td>
+                  <td class="rate-time">${arr[i].EvaluatDate}</td>
+                </tr>`
+              $('.t-body').append(str)
+            }
+          }
+        }
+      })
+    }
+
+    // 点击护理计划全选按钮
+    var checkAll = false
+    var allPlanId = []
+
+    function checkAllNursePlan(e) {
+      if (!requested) {
+        $alert.show({
+          type: "error",
+          text: "请先选择患者",
+          positions: "center",
+          duration: 2000
+        });
+        $(e).prop('checked', false)
+        return
+      }
+      if (requested && dataLength == 0) {
+        $alert.show({
+          type: "error",
+          text: "该患者没有护理计划，无法全选",
+          positions: "center",
+          duration: 2000
+        });
+        $(e).prop('checked', false)
+        return
+      }
+      if (e.checked) {
+        checkAll = true
+        $('.select-plan').each(function (index, el) {
+          $(el).prop('checked', true)
+          if (!allPlanId.find(item => item == $(el).val())) allPlanId.push($(el).val())
+        })
+      }
+      if (!e.checked) {
+        checkAll = false
+        $('.select-plan').each(function (index, el) {
+          $(el).prop('checked', false)
+          allPlanId = []
+        })
+      }
+    }
+
+
+    // 护理计划选中
+    function selectPlan(id, e) {
+      if (checkAll && !e.checked) {
+        $('#check-all-nurse-plan').prop('checked', false)
+      }
+      if (e.checked) {
+        allPlanId.push(id)
+      } else if (!e.checked) {
+        let delIndex = allPlanId.findIndex(index => index == allPlanId.find(item => item == id))
+        allPlanId.splice(delIndex, 1)
+      }
+      if (allPlanId.length == dataLength) $('#check-all-nurse-plan').prop('checked', true)
+      else $('#check-all-nurse-plan').prop('checked', false)
+    }
+
+    // 点击删除按钮
+    $('.delete-plan').click(function () {
+      if (allPlanId.length != 0) {
+        $('#delModal').modal('show')
+      }
+    })
+
+    // 删除护理计划
+    function deleteNursePlan() {
+      ids = allPlanId
+      $ajax.request({
+        host: $ajax.DOC_HOST,
+        type: 'post',
+        url: '/api/CarePlan/DeletePlanRecord',
+        data: ids,
+        callback: function (res) {
+          if (res.Status == 1) {
+            $alert.show({
+              type: "success",
+              text: "删除成功",
+              positions: "center",
+              duration: 2000
+            });
+            $('#delModal').modal('hide');
+            // getNursePlan();
+            getPatientNursePlan();
+            allPlanId = [];
+            $('#check-all-nurse-plan').prop('checked', false)
+          }
+        }
+      })
+    }
+
+    // 点击停止按钮
+    function stopModalShow() {
+      if (allPlanId.length != 0) {
+        $('#stopModal').modal('show')
+      }
+    }
+
+    // 停止护理计划
+    function stopNursePlan() {
+      let params = allPlanId.map(item => {
+        return {
+          Id: item,
+          StopUserName: $main.getLocalData().UserName
+        }
+      })
+      $ajax.request({
+        host: $ajax.DOC_HOST,
+        type: 'post',
+        url: '/api/CarePlan/StopPlanRecord',
+        data: params,
+        callback: function (res) {
+          if (res.Status == 1) {
+            $alert.show({
+              type: "success",
+              text: "停止成功",
+              positions: "center",
+              duration: 2000
+            });
+            $('#stopModal').modal('hide');
+            // getNursePlan();
+            getPatientNursePlan();
+            allPlanId = [];
+            $('#check-all-nurse-plan').prop('checked', false)
+          }
+        }
+      })
+    }
+
+
+    //#region 获取护理计划
+
+    var resultData;
+
+    // 获取病人护理计划数据
+    function getPatientNursePlan() {
+      getpationtInfo();
+      $ajax.request({
+        host: $ajax.DOC_HOST,
+        type: 'get',
+        url: '/api/CarePlan/GetPlanRecordData_New?PatientCode=' + onePatient.PatientCode,
+        callback: function (res) {
+          if (res.Status == 1) {
+            $('.illness-list_wg').empty()
+
+            resultData = res.Data;
+            var wt_result = [];
+            for (let i_wg = 0; i_wg < resultData.length; i_wg++) {
+              let wt_element = resultData[i_wg];
+              if (wt_element.DataType == 0)
+                wt_result.push(wt_element);
+            }
+
+            for (let i in wt_result) {
+              let result =
+                `<div class="illness-name_wg" title="${wt_result[i].Context}" onclick="getNursePlanYY('${wt_result[i].ProblemId}','${wt_result[i].Context}')">${wt_result[i].Context}</div></div>`
+              $('.illness-list_wg').append(result)
+            }
+            document.querySelectorAll('.illness-name_wg').forEach(item => {
+              item.addEventListener('click', function (e) {
+                aim = e.srcElement
+                if (!preAim) preAim = e.srcElement
+                currDom = aim.innerText
+                preDom = preAim.innerText
+                if (currDom != preDom) {
+                  preAim.setAttribute('class', 'illness-name_wg')
+                }
+                preAim = e.srcElement
+                aim.setAttribute('class', 'selected')
+              })
+            })
+            res.Data.length != 0 ? $('.illness-name_wg')[0].click() : ''
+          }
+        }
+      });
+    }
+
+
+    function getNursePlanYY(id, content) {
+
+
+      $('.modal-header_wg').empty()
+      $('.tbody-small_wg').empty()
+      $('.tbody-top_wg').empty()
+      $('.tbody-bottom_wg').empty()
+
+      // let base_data = resultData[0];
+      // let strs = `<span style="margin-left: 40px;">计划护士：${base_data.PlanNurse}</span> <span style="margin-left: 40px;">计划时间：${base_data.RecordDate}</span> <span style="margin-left: 40px;">停止时间：${base_data.StopDate}</span>`
+      //   $('.modal-header_wg').append(strs)
+
+
+      let yy_result = [];
+      for (let i_wg = 0; i_wg < resultData.length; i_wg++) {
+        let wg_element = resultData[i_wg];
+        if (wg_element.ParentPorblemId == id)
+          yy_result.push(wg_element);
+      }
+
+      if (yy_result.length == 0) {
+        let str = `<tr><td colspan="2" class="no-data">该护理问题/病种下暂时没有危险因素及诱因！</td></tr>`
+        $('.tbody-small_wg').append(str)
+      } else {
+        for (let i in yy_result) {
+          let yy_item = yy_result[i];
+          let str = `<tr><td style="width: 40px"><input type="radio" name="go" class="quiz-nurse_wg" parid="${yy_item.ProblemId}" onclick="getMbCs(this)"></td><td>${yy_item.Context}</td></tr>`
+          $('.tbody-small_wg').append(str);
+        }
+      }
+    }
+
+    function getMbCs(el) {
+      let tableStr = `<tr><td colspan="2" style="text-align: center;">请先选择危险因素及诱因！</td></tr>`
+
+      $('.tbody-top_wg').empty();
+      $('.tbody-bottom_wg').empty();
+
+      let mb_result = [];
+      let cs_result = [];
+
+      let wg_par_id = $(el).attr("parid");
+      for (let j = 0; j < resultData.length; j++) {
+        let mb_element = resultData[j];
+        if (mb_element.ParentPorblemId == wg_par_id && mb_element.DataType == 2) {
+          mb_result.push(mb_element);
+        }
+
+        let cs_element = resultData[j];
+        if (cs_element.ParentPorblemId == wg_par_id && cs_element.DataType == 3) {
+          cs_result.push(cs_element);
+        }
+      }
+
+      if (mb_result.length == 0)
+        $('.tbody-bottom_wg').append(tableStr)
+      else {
+        for (let k = 0; k < mb_result.length; k++) {
+          let mubiao_item = mb_result[k];
+          let str = `<tr class="should-remove" value="${mubiao_item.ProblemId}" name="${mubiao_item.Content}"><td>${mubiao_item.Context}</td></tr>`
+          $('.tbody-bottom_wg').append(str)
+        }
+      }
+
+      if (cs_result.length == 0)
+        $('.tbody-top_wg').append(tableStr)
+      else {
+        for (let k = 0; k < cs_result.length; k++) {
+          let cuoshi_item = cs_result[k];
+          let str = `<tr class="should-remove" value="${cuoshi_item.ProblemId}" name="${cuoshi_item.Content}"><td style="width:40px;"><input class="choosing-2_wg" value="${cuoshi_item.Context}" name="${cuoshi_item.ProblemId}" locid="${cuoshi_item.Id}" type="checkbox" ></td><td>${cuoshi_item.Context}</td></tr>`
+          $('.tbody-top_wg').append(str)
+        }
+      }
+    }
+    function crearteNurseJiLu() {
+      var content_input = "";
+      $('.choosing-2_wg').each(function (index, el) {
+        if (el.checked) {
+          content_input += $(el).val() + "；";
+        }
+      });
+
+      content_input = content_input.substring(0,content_input.length - 1);
+      if(content_input == ""){
+        alert("请选择护理措施，未选择护理措施，不能生成护理记录！");
+        return;
+      }
+      //格式20180718093430
+      var currtime = new Date().Format("yyyy-MM-dd HH:mm");
+      let params = [{
+        AfterRow: "1999-12-30 23:59",
+        ColAndValues: {
+          AfterRow: "1999-12-30 23:59:00",
+          InUserName: $main.getLocalData().UserName,
+          IsRescue: false,
+          OrgCode: $main.OrgIdOrgId().OrgCode,
+          RecordDate: currtime,
+          Observation: content_input,
+        },
+        AfterRow: "1999-12-30 23:59:00",
+        InUserName: $main.getLocalData().UserName,
+        IsRescue: false,
+        OrgCode: $main.OrgIdOrgId().OrgCode,
+        RecordDate: currtime,
+        Observation: content_input,
+        EditUserId: $main.getLocalData().UserCode,
+        EditUserName: $main.getLocalData().UserName,
+        InHospatilDate: new Date(JSON.parse(sessionStorage.getItem('info')).InHospatilDate).format(
+          "yyyy-MM-dd HH:mm"),
+        InUserId: $main.getLocalData().UserCode,
+        InUserName: $main.getLocalData().UserName,
+        OrgId: $main.OrgIdOrgId().OrgCode,
+        OutHospatilDate: "",
+        PatientId: onePatient.PatientCode,
+        Screen: 0,
+        Pathosis: onePatient.Pathosis,
+      }]
+      $ajax.request({
+        host: $ajax.DOC_HOST,
+        type: 'post',
+        url: '/api/NurseRecords/Maintain',
+        data: params,
+        callback: function (res) {
+          if (res.Status == 1) {
+            $alert.show({
+              type: "success",
+              text: "生成护理记录单成功",
+              positions: "center",
+              duration: 2000
+            });
+            // $('#myModal').modal('hide')
+          }
+        }
+      })
+    }
+
+    //时间格式化问题
+    Date.prototype.Format = function (fmt) {
+      var o = {
+        "M+": this.getMonth() + 1, //月份   
+        "d+": this.getDate(), //日   
+        "H+": this.getHours(), //小时   
+        "m+": this.getMinutes(), //分   
+        "s+": this.getSeconds(), //秒   
+        "q+": Math.floor((this.getMonth() + 3) / 3), //季度   
+        "S": this.getMilliseconds() //毫秒   
+      };
+      if (/(y+)/.test(fmt)) fmt = fmt.replace(RegExp.$1, (this.getFullYear() + "").substr(4 - RegExp.$1.length));
+      for (var k in o)
+        if (new RegExp("(" + k + ")").test(fmt)) fmt = fmt.replace(RegExp.$1, (RegExp.$1.length == 1) ? (o[k]) : (("00" + o[k]).substr(("" + o[k]).length)));
+      return fmt;
+    }
+
+    //#endregion
+
+
+
+    // 护理计划新增弹窗
+    var aim, preAim, currDom, preDom
+
+    function getAllIll(type) {
+      let name = $('#type-in')[0].value || ''
+      $ajax.request({
+        host: $ajax.DOC_HOST,
+        type: 'get',
+        url: type == 0 ? '/api/CarePlan/GetPlanDiseaseSpecie' : '/api/CarePlan/GetPlanDiseaseSpecie?name=' + name,
+        callback: function (res) {
+          if (res.Status == 1) {
+            $('.illness-list').empty()
+            for (let i in res.Data) {
+              let result =
+                `<div class="illness-name" title="${res.Data[i].Name}" onclick="getNurseQuiz('${res.Data[i].Id}','${res.Data[i].Name}')">${res.Data[i].Name}</div></div>`
+              $('.illness-list').append(result)
+            }
+            document.querySelectorAll('.illness-name').forEach(item => {
+              item.addEventListener('click', function (e) {
+                aim = e.srcElement
+                if (!preAim) preAim = e.srcElement
+                currDom = aim.innerText
+                preDom = preAim.innerText
+                if (currDom != preDom) {
+                  preAim.setAttribute('class', 'illness-name')
+                }
+                preAim = e.srcElement
+                aim.setAttribute('class', 'selected')
+              })
+            })
+            res.Data.length != 0 ? $('.illness-name')[0].click() : ''
+          }
+        }
+      });
+    }
+
+    // 获取病种下的护理问题
+    function getNurseQuiz(id, content) {
+
+      let isNext = true;
+      if (wg_nurse_wt.length > 0 && wg_nurse_yy.length > 0) {
+        if (confirm("一次只能新建一条护理计划，已经选择了一组护理计划，是否放弃当前计划？")) {
+          isNext = true;
+        }
+        else {
+          isNext = false;
+        }
+      }
+
+      if (isNext) {
+        wg_nurse_cs = [];
+        wg_nurse_mb = [];
+        wg_nurse_yy = [];
+
+        wg_nurse_wt = [];
+        wg_nurse_wt.push({
+          "ProblemId": id,
+          "Context": content,
+          "DataType": 0,
+        });
+
+        let tableStr = `<tr><td colspan="2" style="text-align: center;">请先选择危险因素及诱因！</td></tr>`
+        $('.tbody-top').empty()
+        $('.tbody-bottom').empty()
+        $('.tbody-top').append(tableStr)
+        $('.tbody-bottom').append(tableStr)
+        $ajax.request({
+          host: $ajax.DOC_HOST,
+          type: 'get',
+          url: '/api/CarePlan/GetPlanProblem?diseaseId=' + id,
+          callback: function (res) {
+            if (res.Status == 1) {
+              $('.tbody-small').empty()
+              if (res.Data.length == 0) {
+                let str = `<tr><td colspan="2" class="no-data">该护理问题/病种下暂时没有危险因素及诱因！</td></tr>`
+                $('.tbody-small').append(str)
+              } else {
+                for (let i in res.Data) {
+                  let str =
+                    `<tr><td style="width: 40px"><input type="checkbox" class="quiz-nurse" parid="${id}" onclick="selectId('${res.Data[i].Id}','${res.Data[i].Content}',this)"></td><td>${res.Data[i].Content}</td></tr>`
+                  $('.tbody-small').append(str)
+                }
+              }
+            }
+          }
+        })
+      }
+    }
+
+    //选择护理问题
+    var nurseQuiz = ''
+    var reqCount = 1
+    var nursePlanLength = 0
+    var targetLength = 0
+    var nurseDeal = [];
+    var nurseDealStr = '';
+    var nurseDealCheckAll = false;
+    var nurseTarget = [];
+    var nurseTargetStr = '';
+    var targetCheckAll = false;
+    var problemId = [];
+    var problemContent = [];
+
+    function selectId(id, content, e) {
+      reqCount++
+      nurseQuiz += `${nurseQuiz == '' ? '' : ';'}${content}`
+      if (e.checked) {
+        wg_nurse_yy.push(
+          {
+            "ProblemId": id,
+            "ParentPorblemId": $(e).attr("parid"),
+            "Context": content,
+            "DataType": 1,
+          }
+        );
+
+        problemId.push(id)
+        problemContent.push({ quiz: content, id: id, deal: [], target: [] })
+      }
+      let arr = [1, 2]
+      if (!e.checked) {
+        let wg_delObj = wg_nurse_yy.findIndex(obj => obj == wg_nurse_yy.find(item => item.ProblemId == id))
+        if (wg_delObj != -1) {
+          wg_nurse_yy.splice(wg_delObj, 1);
+        }
+
+        // let deleteIndex = problemId.findIndex(index => index == problemId.find(item => item == id))
+        // if (deleteIndex != -1)
+        //   problemId.splice(deleteIndex, 1)
+        // let deleteObj = problemContent.findIndex(index => index == problemContent.find(item => item.id == id))
+        // if (deleteObj != -1)
+        //   problemContent.splice(deleteObj, 1)
+
+        $('.should-remove').each(function (index, el) {
+          if ($(el).attr('value') == id) {
+            let wg_cs_delObj = wg_nurse_cs.findIndex(obj => obj == wg_nurse_cs.find(item => item.ParentPorblemId == id))
+            if (wg_cs_delObj != -1)
+              wg_nurse_cs.splice(wg_cs_delObj, 1);
+
+            let wg_mb_delObj = wg_nurse_mb.findIndex(obj => obj == wg_nurse_mb.find(item => item.ParentPorblemId == id))
+            if (wg_mb_delObj != -1)
+              wg_nurse_mb.splice(wg_mb_delObj, 1);
+
+
+            // let dealIndex1 = nurseDeal.findIndex(index => index == nurseDeal.find(item => item == $(el).attr('name')))
+            // if (dealIndex1 != -1) {
+            //   nurseDeal.splice(dealIndex1, 1)
+            //   nurseDealStr = nurseDeal.join(';')
+            // }
+            // let dealIndex2 = nurseTarget.findIndex(index => index == nurseTarget.find(item => item == $(el).attr('name')))
+            // if (dealIndex2 != -1) {
+            //   nurseTarget.splice(dealIndex2, 1)
+            //   nurseTargetStr = nurseTarget.join(';')
+            // }
+
+            $(el).remove();
+          }
+          let str = nurseDeal.concat(nurseTarget).join(';')
+        })
+        $('#nurse-plan-check-all').prop('checked', false)
+        $('#nurse-target-check-all').prop('checked', false)
+        return
+      }
+      arr.forEach(item => {
+        return $ajax.request({
+          host: $ajax.DOC_HOST,
+          type: 'get',
+          url: `/api/CarePlan/GetProblemDetail?problemId=${id}&problemType=${item}`,
+          callback: function (res) {
+            if (res.Status == 1) {
+              nurseDeal = [];
+              nurseDealCheckAll = false;
+              nurseTarget = [];
+              targetCheckAll = false;
+              $('#nurse-plan-check-all').prop('checked', false)
+              $('#nurse-target-check-all').prop('checked', false)
+              if (item == 1)
+                nursePlanLength += res.Data.length
+              if (item == 2)
+                targetLength += res.Data.length
+              if (item == 1 && reqCount == 2)
+                $('.tbody-top').empty();
+              if (item == 2 && reqCount == 2)
+                $('.tbody-bottom').empty();
+              for (let i in res.Data) {
+                let str =
+                  `<tr class="should-remove" value="${res.Data[i].ProblemId}" name="${res.Data[i].Content}"><td><input class="choosing-${item}" value="${res.Data[i].Content}" name="${res.Data[i].ProblemId}" locid="${res.Data[i].Id}" type="checkbox" onclick="${item == 1 ? "nursePlanSelect(this)" : "targetSelect(this)"}"></td><td>${res.Data[i].Content}</td></tr>`
+                if (item == 1) $('.tbody-top').append(str)
+                if (item == 2) $('.tbody-bottom').append(str)
+              }
+            }
+          }
+        })
+      })
+    }
+
+
+    // 护理措施全部选中
+    function nursePlanChekAll(e) {
+      if (e.checked) {
+        nurseDealCheckAll = true
+        $('.choosing-1').each(function (index, el) {
+          $(el).prop('checked', true);
+          if (!wg_nurse_cs.find(item => item.ProblemId == $(el).attr("locId"))) {
+            wg_nurse_cs.push({
+              "ProblemId": $(el).attr("locId"),
+              "ParentPorblemId": $(el).attr("name"),
+              "Context": $(el).val(),
+              "DataType": 3,
+            });
+          }
+
+
+          // if (!nurseDeal.find(item => item == $(el).val()))
+          //   nurseDeal.push($(el).val())
+          // problemContent.forEach(item => {
+          //   if ($(el).attr('name') == item.id) {
+          //     if (!item.deal.find(v => v == $(el).val())) 
+          //       item.deal.push($(el).val())
+          //   }
+          // })
+        })
+      }
+      if (!e.checked) {
+        nurseDealCheckAll = false
+        $('.choosing-1').each(function (index, el) {
+          $(el).prop('checked', false)
+          // nurseDeal = []
+          // problemContent.find(item => item.id == $(el).attr('name')).deal = []
+
+          let wg_delObj = wg_nurse_cs.findIndex(obj => obj == wg_nurse_cs.find(item => item.ProblemId == $(el).attr("locId")))
+          if (wg_delObj != -1) {
+            wg_nurse_cs.splice(wg_delObj, 1);
+          }
+        })
+      }
+      formatRecordStr()
+    }
+
+    // 单个选择护理措施
+    function nursePlanSelect(e) {
+      if (nurseDealCheckAll && !e.checked) {
+        $('#nurse-plan-check-all').prop('checked', false)
+      }
+      if (e.checked) {
+        if (!wg_nurse_cs.find(item => item.ProblemId == $(e).attr("locId"))) {
+          wg_nurse_cs.push({
+            "ProblemId": $(e).attr("locId"),
+            "ParentPorblemId": $(e).attr("name"),
+            "Context": $(e).val(),
+            "DataType": 3,
+          });
+        }
+
+        // nurseDeal.push($(e).val())
+        // problemContent.forEach(item => {
+        //   if ($(e).attr('name') == item.id) {
+        //     if (!item.deal.find(v => v == $(e).val())) item.deal.push($(e).val())
+        //   }
+        // })
+      } else if (!e.checked) {
+        let wg_delObj = wg_nurse_cs.findIndex(obj => obj == wg_nurse_cs.find(item => item.ProblemId == $(e).attr("locId")))
+        if (wg_delObj != -1) {
+          wg_nurse_cs.splice(wg_delObj, 1);
+        }
+
+        // let delIndex = nurseDeal.findIndex(index => index == nurseDeal.find(item => item == $(e).val()))
+        // nurseDeal.splice(delIndex, 1)
+        // problemContent.forEach(item => {
+        //   if ($(e).attr('name') == item.id) {
+        //     let deleteIndex = item.deal.findIndex(index => index == item.deal.find(content => content == $(e).val()))
+        //     item.deal.splice(deleteIndex, 1)
+        //   }
+        // })
+      }
+      if (nurseDeal.length == nursePlanLength)
+        $('#nurse-plan-check-all').prop('checked', true)
+      else
+        $('#nurse-plan-check-all').prop('checked', false)
+      formatRecordStr()
+    }
+
+    // 护理目标全部选中
+    function nurseTargetCheckAll(e) {
+      if (e.checked) {
+        targetCheckAll = true
+        $('.choosing-2').each(function (index, el) {
+          $(el).prop('checked', true)
+          if (!wg_nurse_mb.find(item => item.ProblemId == $(el).attr("locId"))) {
+            wg_nurse_mb.push({
+              "ProblemId": $(el).attr("locId"),
+              "ParentPorblemId": $(el).attr("name"),
+              "Context": $(el).val(),
+              "DataType": 2,
+            });
+          }
+
+          // if (!nurseTarget.find(item => item == $(el).val())) nurseTarget.push($(el).val())
+          // problemContent.forEach(item => {
+          //   if ($(el).attr('name') == item.id) {
+          //     if (!item.target.find(v => v == $(el).val())) item.target.push($(el).val())
+          //   }
+          // })
+        })
+      }
+      if (!e.checked) {
+        targetCheckAll = false
+        $('.choosing-2').each(function (index, el) {
+          $(el).prop('checked', false)
+          // nurseTarget = []
+          // problemContent.find(item => item.id == $(el).attr('name')).target = []
+
+          let wg_delObj = wg_nurse_mb.findIndex(obj => obj == wg_nurse_mb.find(item => item.ProblemId == $(el).attr("locId")))
+          if (wg_delObj != -1) {
+            wg_nurse_mb.splice(wg_delObj, 1);
+          }
+        })
+      }
+      formatRecordStr()
+    }
+
+    // 单个选择护理目标
+    function targetSelect(e) {
+      if (targetCheckAll && !e.checked) {
+        $('#nurse-target-check-all').prop('checked', false)
+      }
+      if (e.checked) {
+        if (!wg_nurse_mb.find(item => item.ProblemId == $(e).attr("locId"))) {
+          wg_nurse_mb.push({
+            "ProblemId": $(e).attr("locId"),
+            "ParentPorblemId": $(e).attr("name"),
+            "Context": $(e).val(),
+            "DataType": 2,
+          });
+        }
+
+        // nurseTarget.push($(e).val())
+        // problemContent.forEach(item => {
+        //   if ($(e).attr('name') == item.id) {
+        //     if (!item.deal.find(v => v == $(e).val())) item.target.push($(e).val())
+        //   }
+        // })
+      } else if (!e.checked) {
+        let wg_delObj = wg_nurse_mb.findIndex(obj => obj == wg_nurse_mb.find(item => item.ProblemId == $(e).attr("locId")))
+        if (wg_delObj != -1) {
+          wg_nurse_mb.splice(wg_delObj, 1);
+        }
+
+        // let delIndex = nurseTarget.findIndex(index => index == nurseTarget.find(item => item == $(e).val()))
+        // nurseTarget.splice(delIndex, 1)
+        // problemContent.forEach(item => {
+        //   if ($(e).attr('name') == item.id) {
+        //     let deleteIndex = item.target.findIndex(index => index == item.target.find(content => content == $(e).val()))
+        //     item.target.splice(deleteIndex, 1)
+        //   }
+        // })
+      }
+      if (nurseTarget.length == targetLength)
+        $('#nurse-target-check-all').prop('checked', true)
+      else
+        $('#nurse-target-check-all').prop('checked', false)
+      // formatRecordStr()
+    }
+
+    //格式化护理记录内容字符串
+    function formatRecordStr() {
+      let str = problemContent.map(item => {
+        let dealStr = item.deal.map((deals, i) => `护理措施：${i + 1}: ${deals};`)
+        nurseDealStr = item.deal.map(deals => deals).join(',')
+        let targetStr = item.target.map((targets, j) => `护理目标：${j + 1}: ${targets};`)
+        nurseTargetStr = item.target.map(targets => targets).join(',')
+        return `<div>危险因素及诱因：${item.quiz}:${dealStr} ${targetStr}<div>`
+      })
+      flatDealTarget()
+    }
+
+    //整合护理措施和护理目标
+    var flats = { deals: "", targets: "" };
+    function flatDealTarget() {
+      problemContent.forEach(item => {
+        let dealResults = item.deal.map(deal => deal).join(',');
+        flats.deals += dealResults
+        let targetResults = item.target.map(target => target).join(',');
+        flats.targets += targetResults
+      })
+      return flats
+    }
+
+    // 新增护理计划
+    function addNewPlan() {
+      console.log(wg_nurse_yy);
+      console.log(wg_nurse_cs);
+      console.log(wg_nurse_mb);
+      var wg_tal_plan = [];
+      wg_tal_plan = wg_tal_plan.concat(wg_nurse_wt, wg_nurse_yy, wg_nurse_mb, wg_nurse_cs);
+
+      console.log(wg_tal_plan);
+      if (!$('#plan').val()) {
+        $alert.show({
+          type: "error",
+          text: "请先选择护理计划时间",
+          positions: "center",
+          duration: 2000
+        });
+        return
+      }
+      // let params = {
+      //   PatientCode: onePatient.PatientCode,
+      //   OrgCode: $main.OrgIdOrgId().OrgCode,
+      //   ProblemId: problemId,
+      //   PlanRecord: [{
+      //     RecordDate: $('#plan').val(),
+      //     NursingProblem: nurseQuiz,
+      //     NursingObjective: flats.targets,
+      //     NursingMeasure: flats.deals,
+      //     PlanNurse: $main.getLocalData().UserName,
+      //     CreateUserId: $main.getLocalData().UserName,
+      //     StopNurse: '',
+      //     NursingEvaluat: '',
+      //     EvaluatNurse: '',
+      //   }]
+      // }
+      let params = {
+        PatientCode: onePatient.PatientCode,
+        OrgCode: $main.OrgIdOrgId().OrgCode,
+        PlanNurse: $main.getLocalData().UserName,
+        CreateUserId: $main.getLocalData().UserName,
+        RecordDate: $('#plan').val(),
+        PlanRecord: wg_tal_plan,
+      }
+      $ajax.request({
+        host: $ajax.DOC_HOST,
+        type: 'post',
+        url: '/api/CarePlan/MaintainPlanRecord_New',
+        data: params,
+        callback: function (res) {
+          if (res.Status == 1) {
+            $alert.show({
+              type: "success",
+              text: "新增成功",
+              positions: "center",
+              duration: 2000
+            });
+            $('#myModal').modal('hide');
+            // getNursePlan();
+            getPatientNursePlan();
+            allPlanId = [];
+            $('#check-all-nurse-plan').prop('checked', false);
+            reqCount = 1
+            wg_nurse_cs = [];
+            wg_nurse_mb = [];
+            wg_nurse_wt = [];
+            wg_nurse_yy = [];
+            wg_tal_plan = [];
+
+            nursePlanLength = 0
+            targetLength = 0
+            nurseDeal = [];
+            nurseDealStr = '';
+            nurseDealCheckAll = false;
+            nurseTarget = [];
+            nurseTargetStr = '';
+            targetCheckAll = false;
+            problemId = [];
+            nurseQuiz = '';
+            problemContent = [];
+            flats.targets = "";
+            flats.deals = "";
+            $('.quiz-nurse').each(function (index, el) {
+              $(el).prop('checked', false)
+            })
+            $('.choosing-1').each(function (index, el) {
+              $(el).prop('checked', false)
+            })
+            $('#nurse-plan-check-all').prop('checked', false)
+            $('.choosing-2').each(function (index, el) {
+              $(el).prop('checked', false)
+            })
+            $('#nurse-target-check-all').prop('checked', false)
+            $('.should-remove').each(function (index, el) {
+              $(el).remove()
+            })
+            let str = `<tr><td colspan="2" style="text-align: center;">请先选择危险因素及诱因</td></tr>`
+            $('.tbody-top').append(str)
+            $('.tbody-bottom').append(str)
+            $('#plan').val('')
+            // $('#record').val('')
+            $('#type-in').val('')
+          }
+        }
+      })
+    }
+
+    //重置按钮
+    $('.btn-info').click(function (e) {
+      getAllIll(0)
+      allPlanId = [];
+      $('#check-all-nurse-plan').prop('checked', false);
+      reqCount = 1
+      nursePlanLength = 0
+      targetLength = 0
+      nurseDeal = [];
+      nurseDealStr = '';
+      nurseDealCheckAll = false;
+      nurseTarget = [];
+      nurseTargetStr = '';
+      targetCheckAll = false;
+      problemId = [];
+      nurseQuiz = '';
+      $('.quiz-nurse').each(function (index, el) {
+        $(el).prop('checked', false)
+      })
+      $('.choosing-1').each(function (index, el) {
+        $(el).prop('checked', false)
+      })
+      $('#nurse-plan-check-all').prop('checked', false)
+      $('.choosing-2').each(function (index, el) {
+        $(el).prop('checked', false)
+      })
+      $('#nurse-target-check-all').prop('checked', false)
+      $('.should-remove').each(function (index, el) {
+        $(el).remove()
+      })
+      let str = `<tr><td colspan="2" style="text-align: center;">请先选择危险因素及诱因</td></tr>`
+      if ($('.tbody-top').text() == '') $('.tbody-top').append(str)
+      if ($('.tbody-bottom').text() == '') $('.tbody-bottom').append(str)
+      $('#plan').val('')
+      // $('#record').val('')
+      $('#type-in').val('')
+    })
+    getAllIll(0)
+  </script>
+</body>
+
+</html>

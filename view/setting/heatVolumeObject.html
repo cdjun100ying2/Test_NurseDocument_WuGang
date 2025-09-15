@@ -1,0 +1,309 @@
+<section class="setting-1-wrapper">
+    <div class="panel panel-default">
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-lg-10 col-md-10 col-sm-10">
+                    <div class="form-inline">
+                        <div class="form-group">
+                            <label>项目名称</label>
+                            <input type="text" id="SearchObjectName" class="form-control" placeholder="请输入项目名称">
+                        </div>
+                        <button id="btnInssInfo" class="btn btn-normal blue-margin-r-15"
+                            onclick="btnInssInfoSearch()">查询</button>
+                        <button class="btn btn-normal blue-margin-r-15" onclick="addTemplete();">添加</button>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-2 col-sm-2 text-right">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="panel panel-default table-wrapper">
+        <div class="panel-body">
+            <table class="bootstrap-table" id="table"></table>
+        </div>
+    </div>
+</section>
+<script type="text/javascript">
+    var $table;
+    var tableData = [];
+    var PageSize = 50; //每页最大数
+    var PageIndex = 1; //每页最大数
+    var dataTotal = 0;
+
+    var objectName = '';//项目名称
+
+    $(function () {
+        RenderTable(objectName);
+    });
+
+    //获取体温单出入量自定义项目信息列表
+    function RenderTable(searchName) {
+        tableData = [];
+        $ajax.request({
+            type: 'get',
+            url: '/api/HeatVolumeObject/GetDataList?objectName=' + searchName,
+            host: $ajax.DOC_HOST,
+            callback: function (ret) {
+                var InesData = ret.Data;
+                if (ret.Status === 1) {
+                    if (InesData.length > 0) {
+                        for (var i = 0; i < InesData.length; i++) {
+                            tableData.push({
+                                "Id": InesData[i].Id,
+                                "OrgCode": InesData[i].OrgCode,
+                                "OrgName": InesData[i].OrgName,
+                                "ObjectName": InesData[i].ObjectName,
+                                "VolumeUnit": InesData[i].VolumeUnit,
+                                "ObjectType": InesData[i].ObjectType,
+                                "IsOpen": InesData[i].IsOpen,
+                                "CreateUserId": InesData[i].CreateUserId,
+                                "CreateDate": $main.returnDate(InesData[i].CreateDate, "yyyy-MM-dd HH:mm:ss"),
+                                "EditUserId": InesData[i].EditUserId,
+                                "EditDate": $main.returnDate(InesData[i].EditDate, "yyyy-MM-dd HH:mm:ss"),
+                                "Sort": InesData[i].Sort,
+                                "IsDel": InesData[i].IsDel,
+                                "Notes": InesData[i].Notes
+                            });
+                        }
+                    } else {
+                        tableData = [];
+                    }
+                }
+                tableInit(tableData);
+            }
+        });
+    }
+
+    function operationBtn(value, row, index) {
+		return '<span class="text-blue editItem" style="cursor:pointer">编辑</span>';
+	}
+
+    function tableInit(data) {
+        $table = $('#table');
+        $table.bootstrapTable('destroy'); //在重新加载表格之前，要将table销毁。
+        var rowOparation = {
+            'click .editItem': function (e, value, row, index) {
+                //调用编辑界面
+                EditInfotion(e, value, row, index);
+
+                $.get('./heatVolumeObject-edit.html', {}, function (ret) {
+                    var modalOpt = {
+                        type: 'normal',
+                        session: 'text',
+                        title: '自定义出入量项目信息编辑',
+                        content: ret,
+                        toggleModal: false
+                    };
+                    $modal.init(modalOpt, function (obj) {
+                        if ($("body").myplugin()) {
+                            return;
+                        }
+                        if (obj.type === 'comfirm') {
+                            var eObjectName = $('#eObjectName').val();
+                            var eVolumeUnit = $('#eVolumeUnit').val();
+                            var eIsOpen = $('#eIsOpen').val();
+                            var eSort = $('#eSort').val();
+                            var eNotes = $('#eNotes').val();
+
+                            if (eObjectName === '' || eVolumeUnit === '') {
+                                $alert.show({
+                                    type: 'success',
+                                    text: "请确保所有数据都填写完善！",
+                                    positions: "center",
+                                    duration: 1000
+                                });
+                            } else {
+                                //提交到数据库
+                                row['ObjectName'] = eObjectName;
+                                row['VolumeUnit'] = eVolumeUnit;
+                                row['IsOpen'] = eIsOpen;
+                                row['Sort'] = eSort;
+                                row['Notes'] = eNotes;
+
+                                //    console.log('编辑：'+row)
+                                $ajax.request({
+                                    type: 'post',
+                                    url: '/api/HeatVolumeObject/AddOrUpdateObject',
+                                    host: $ajax.DOC_HOST,
+                                    data: row,
+                                    callback: function (ret) {
+                                        if (ret.Status === 1) {
+                                            $alert.show({
+                                                type: 'success',
+                                                text: "数据编辑成功！",
+                                                positions: "center",
+                                                duration: 1000
+                                            });
+                                        } else {
+                                            $alert.show({
+                                                type: 'success',
+                                                text: "数据编辑失败！",
+                                                positions: "center",
+                                                duration: 1000
+                                            });
+                                            return
+                                        }
+                                        $modal.toggle();
+                                        $table.bootstrapTable('updateRow', {
+                                            index: index,
+                                            row: row
+                                        })
+                                    }
+                                })
+                            }
+
+
+                        }
+                    });
+                });
+            }
+        }
+        $table.bootstrapTable("destroy");
+        $table.bootstrapTable({
+            data: data,
+            dataType: 'json',
+            theadClasses: '',
+            classes: 'table table-bordered',
+            striped: true, //是否显示行间隔色
+            columns: [{
+                checkbox: true,
+            },
+            {
+                field: "Id",
+                title: "Id",
+                width: "40px",
+                visible: false
+            },
+            {
+                field: 'ObjectName',
+                title: '项目名称',
+                width: "120px",
+            },
+            {
+                field: 'VolumeUnit',
+                title: '项目单位',
+                width: "120px",
+            },
+            {
+                field: 'IsOpen',
+                title: '是否启用',
+                width: "120px",
+                formatter: function (value, row, index, fieid) {
+                    if (value == 1) {
+                        return '启用';
+                    } else {
+                        return '未启用';
+                    }
+                }
+            },
+            {
+                field: 'Sort',
+                title: '排序号',
+                width: "40px",
+                visible: false
+            },
+            {
+                field: '',
+                title: '操作',
+                formatter: 'operationBtn',
+                width: "60px",
+                events: rowOparation
+            }
+            ],
+            formatNoMatches: function () { // 没有匹配的结果
+                return '没有匹配到任何记录！';
+            }
+        });
+    }
+
+    //查询
+    function btnInssInfoSearch() {
+        objectName = $('#SearchObjectName').val();
+        RenderTable(objectName);
+    }
+
+    /**
+     * 添加模板
+     * */
+    function addTemplete() {
+        $.get('./heatVolumeObject-add.html', {}, function (ret) {
+            var modalOpt = {
+                type: 'normal',
+                session: 'text',
+                title: '添加',
+                content: ret,
+                toggleModal: false
+            };
+            $modal.init(modalOpt, function (obj) {
+                if (obj.type === 'comfirm') {
+                    if ($("body").myplugin()) {
+                        return;
+                    }
+                    var data = {
+                        "Id": "00000000-0000-0000-0000-000000000000",
+                        "ObjectName": $('#aObjectName').val(),
+                        "VolumeUnit": $('#aVolumeUnit').val(),
+                        "IsOpen": $('#aIsOpen').val(),
+                        "Sort": $('#aSort').val()
+                    }
+
+                    $ajax.request({
+                        type: 'post',
+                        url: '/api/HeatVolumeObject/AddOrUpdateObject',
+                        data: data,
+                        host: $ajax.DOC_HOST,
+                        callback: function (ret) {
+                            if (ret.Status === 1) {
+                                $alert.show({
+                                    type: 'success',
+                                    text: "添加成功",
+                                    positions: "center",
+                                    duration: 1000
+                                });
+                                $modal.toggle();
+                                RenderTable(objectName);
+                            } else {
+                                $alert.show({
+                                    type: 'success',
+                                    text: "添加失败",
+                                    positions: "center",
+                                    duration: 1000
+                                });
+                                RenderTable(objectName);
+                            }
+                        }
+                    });
+                }
+            });
+        });
+    }
+
+    //编辑
+    function EditInfotion(e, value, row, index) {
+        // console.log('row：'+JSON.stringify(row))
+        if (row !== null || row !== undefined || row !== '') {
+            if (row.Id.length > 0) {
+                $ajax.request({
+                    type: 'get',
+                    url: '/api/HeatVolumeObject/GetDataById?Id=' + row.Id,
+                    host: $ajax.DOC_HOST,
+                    callback: function (ret) {
+                        var editData = ret.Data;
+                        if (ret.Status === 1) {
+                            // console.log('editData:'+JSON.stringify(editData))
+                            if (editData !== undefined) {
+                                //给编辑界面中的文本框赋值
+                                $('#eObjectName').val(editData.ObjectName);
+                                $('#eVolumeUnit').val(editData.VolumeUnit);
+                                $('#eIsopen').val(editData.IsOpen);
+                                $('#eSort').val(editData.Sort);
+                            }
+                        }
+                    }
+                });
+            }
+        }
+    }
+
+</script>

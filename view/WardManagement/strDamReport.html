@@ -1,0 +1,376 @@
+﻿<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>压力性损伤上报查询</title>
+		<script type="text/javascript" src="../../js/lib/drop.js"></script>
+        <link rel="stylesheet" type="text/css" href="../../css/strDamReport.css">
+	</head>
+	<body>
+		<div class="con">
+            <div class="con-header">
+                <form class="form-inline">
+                    <div class="form-group">
+                        <label for="selectWrapper">开始</label>
+                        <input id="strDamBeginData" type="text" inputType="date" class="form-control" aria-describedby="basic-addon1" placeholder="请选择日期" input-date="">
+                    </div>
+                    <div class="form-group">
+                        <label for="selectWrapper">结束</label>
+                        <input id="strDamEndData" type="text" inputType="date" class="form-control" aria-describedby="basic-addon1" placeholder="请选择日期">
+                    </div>
+                    <div class="form-group">
+                        <label for="selectWrapper">科室</label>
+                        <select id="OriginInfo2" class="selectks" title="请选择科室">
+                        </select>
+                    </div>
+                    <!-- <div class="form-group">
+                        <label for="selectWrapper">人员类型</label>
+                        <select class="selectks form-control" title="请选择人员" id="strDamQerPes">
+                            <option value="0" selected>全部</option>
+                            <option value="1">成人</option>
+                            <option value="2">儿童</option>
+                            <option value="3">新生儿</option>
+                        </select>
+                    </div> -->
+                    <button type="button" class="btn btn-primary" id="searchStrTable">查询</button>
+					<div class="form-group" style="float: right;">
+						<button type="button" class="btn btn-primary" onclick="Printing(0)">打印</button>
+						<button type="button" class="btn btn-primary" onclick="Printing(1)">打印预览</button>
+					</div>
+                </form>
+            </div>
+            <div class="con-body">
+                <table class="table text-nowrap"  border="1" cellspacing="0" cellpadding="0" id="formStrDamTable">
+
+                </table>
+            </div>
+            <div class="con-footer">
+				<div id="strPagination" style="float: right;">
+
+				</div>
+			</div>
+        </div>
+	</body>
+</html>
+<script type="text/javascript" src="../../js/lib/calendar.js"></script>
+<script type="text/javascript" src="../../js/lib/dateAlert.js"></script>
+<script type="text/javascript" src="../../js/table-tool.js"></script>
+<script type="text/javascript" src="../../js/lib/pagination.js"></script>
+<script src="../../js/form/LodopFuncs.js"></script>
+<script>
+    //请求主要请求体
+    var data = {
+        // OrgCode: "0225,0225,0225",
+        OrgCode: $main.OrgIdOrgId().OrgCode,
+        QueryType: 0,
+        beginDate: "",
+        endData: "",
+        PageSize: 1000000,
+        PageIndex: 1
+    };
+    //表格设置
+    var columns = [
+        [
+            {
+                formatter: 'indexNum',
+                title: '序号',
+                rowspan: 2,
+                valign: "middle",
+                width: "4%"
+            },
+            {
+                field: "OrgName",
+                title: "科室",
+                rowspan: 2,
+                valign: "middle",
+                width: "16%"
+            },
+            {
+                field: "ReportedDate",
+                title: "上报日期",
+                rowspan: 2,
+                valign: "middle",
+                width: "20%"
+            },
+            {
+                colspan: 4,
+                rowspan: 1,
+                title: "患者基本信息",
+                valign: "middle",
+                width: "40%"
+            },
+            {
+                field: "BrandenScore",
+                title: "Branden评分",
+                rowspan: 2,
+                valign: "middle",
+                width: "5%"
+            },
+            // {
+            //     colspan: 2,
+            //     rowspan: 1,
+            //     title: "上报",
+            //     valign: "middle",
+            //     width: "4%"
+            // },
+            // {
+            //     colspan: 2,
+            //     rowspan: 1,
+            //     title: "院外带入",
+            //     valign: "middle",
+            //     width: "10%"
+            // },
+            // {
+            //     field: "HardAvoidInstallment",
+            //     title: "难免分期",
+            //     rowspan: 2,
+            //     valign: "middle",
+            //     width: "3%"
+            // },
+            // {
+            //     title: "院内发生",
+            //     rowspan: 1,
+            //     colspan: 3,
+            //     valign: "middle",
+            //     width: "20%"
+            // },
+            {
+                field: "Outcome",
+                title: "转归",
+                rowspan: 2,
+                valign: "middle",
+                width: "15%"
+            },
+            // {
+            //     field: "OutHospitalDate",
+            //     title: "出院日期",
+            //     rowspan: 2,
+            //     valign: "middle",
+            //     width: "7%"
+            // },
+            // {
+            //     field: "ChangeOrgSituation",
+            //     title: "转科情况",
+            //     rowspan: 2,
+            //     valign: "middle",
+            //     width: "10%"
+            // },
+        ],
+        [
+            {
+                field: "BedCode",
+                title: "床号",
+                valign: "middle",
+                width: "4%"
+            },
+            {
+                field: "Name",
+                title: "姓名",
+                valign: "middle",
+                width: "4%"
+            },
+            {
+                field: "InpatientNo",
+                title: "住院号",
+                valign: "middle",
+                width: "10%"
+            },
+            {
+                field: "Age",
+                title: "年龄",
+                valign: "middle",
+                width: "4%"
+            },
+            // {
+            //     field: "IsHighRisk",
+            //     title: "高危",
+            //     valign: "middle",
+            //     formatter: 'getToF',
+            //     width: "2%"
+            // },
+            // {
+            //     field: "ISHardAvoid",
+            //     title: "难免",
+            //     valign: "middle",
+            //     formatter: 'getToF',
+            //     width: "2%"
+            // },
+            // {
+            //     field: "CourtoutInstallment",
+            //     title: "分期",
+            //     valign: "middle",
+            //     width: "6%"
+            // },
+            // {
+            //     field: "Source",
+            //     title: "来源",
+            //     valign: "middle",
+            //     width: "4%"
+            // },
+            // {
+            //     field: "TimeOfOccurrence",
+            //     title: "发生时间",
+            //     valign: "middle",
+            //     width: "7%"
+            // },
+            // {
+            //     field: "CourtInInstallment",
+            //     title: "分期",
+            //     valign: "middle",
+            //     width: '4%'
+            // },
+            // {
+            //     field: "PartsOfBody",
+            //     title: "部位",
+            //     valign: "middle",
+            //     width: '9%'
+            // },
+        ]
+    ];
+    $(function() {
+		//设置初始查询日期
+		var beginDate = new Date().addDays(-7).format("yyyy-MM-dd");
+		var endData = new Date().format("yyyy-MM-dd");
+		$("#strDamBeginData").val(beginDate);
+		$("#strDamBeginData").attr("input-date", beginDate)
+		$("#strDamEndData").val(endData);
+		//初始化表格
+		$("#formStrDamTable").bootstrapTable(getTableOptions(columns));
+		//查询所有科室
+		var requestOption = {
+			type: 'get',
+			callback: insertOrganization,
+			url: '/UserInfo/GetOrganByUserCode?userCode=' + $main.getLocalData().LoginName
+		};
+		$ajax.request(requestOption);
+		//默认查询患者
+		data.beginDate = beginDate;
+		data.endData = endData;
+		// data.beginDate = "2017-10-21T05:46:41.439Z";
+		// data.endData = "2019-10-21T05:46:41.439Z";
+		requestOption = {
+			type: 'post',
+			callback: requestSuccess,
+			url: '/api/FormTemplate/PressureDamagelist',
+			data: data,
+            host: 3
+		};
+		$ajax.request(requestOption);
+
+		//绑定查询按钮
+		$("#searchStrTable").click(function(node) {
+			updatePost();
+			requestOption.data = data;
+			$ajax.request(requestOption);
+		});
+        $pagination.init({
+			el: "strPagination",
+			count: 0
+		}, function(index) {
+			//默认查询患者
+			data.PageIndex = index;
+			requestOption = {
+				type: 'post',
+				callback: requestSuccess,
+				url: '/api/FormTemplate/PressureDamagelist',
+				data: data,
+                host: 3
+			};
+			$ajax.request(requestOption);
+		});
+	});
+
+    function insertOrganization(ret) {
+        var option = '';
+		var list = ret['Data'];
+		for (i = -1; i < list.length; i++) {
+            if (i === -1) {
+                var str = []
+                list.forEach(item => {
+                    str.push(item.OrganCode)
+                });
+                option += `<option value="${str.join()}">全部</toption>`;
+            } else {
+                if ($main.OrgIdOrgId().OrgCode == list[i]['OrganCode']) {
+				    option += '<option value="' + list[i]['OrganCode'] + '" selected>' + list[i]['OrganName'] + '</option>';
+                } else {
+                    option += '<option value="' + list[i]['OrganCode'] + '">' + list[i]['OrganName'] + '</option>';
+                }
+            }
+		}
+		$("#OriginInfo2").html(option);
+		$("#OriginInfo2").selectpicker('refresh');
+    }
+
+    function requestSuccess(ret) {
+        $("#formStrDamTable").bootstrapTable('removeAll');
+        if (ret.Data === null) {
+            $pagination.buildPageArr(0);
+        } else {
+            for (i = 0; i < ret.Data.Results.length; i++) {
+				$("#formStrDamTable").bootstrapTable('insertRow', {
+					index: 0,
+					row: ret.Data.Results[i]
+				});
+            }
+            $("#countShow").remove();
+            $(".con-footer").append("<div style='float:right;margin-right:50px;' id='countShow'><nav class='blue-pagination' style='color:#3B87FF'>压力性损伤总人数：" + ret.Data.RowCount + "</nav></div>")
+            $("#strPagination").hide();
+            //$pagination.buildPageArr(Math.ceil(ret.Data.RowCount / 10));
+        }
+    }
+
+    function indexNum(value, row, index) {
+		return index + 1;
+    }
+
+    function getToF(value, row, index) {
+        if (value) {
+            return '√'
+        } else {
+            return '×'
+        }
+    }
+
+    function updatePost() {
+        data['beginDate'] = $("#strDamBeginData").val();
+		data['endData'] = $("#strDamEndData").val();
+		data['QueryType'] = parseFloat($("#strDamQerPes").val());
+        data['OrgCode'] = $("#OriginInfo2").val();
+    }
+
+    
+    function Printing(i) {
+        $("#formStrDamTable").css({
+            "width":"100%",
+            "text-align":"center",
+        })
+        $("#formStrDamTable tr td,th").css({
+            "height":"40px",
+        })
+        LODOP = getLodop()
+		LODOP.PRINT_INIT("");
+		LODOP.SET_PRINT_PAGESIZE(2, 0, 0, "A4"); //1竖版 2横版
+        LODOP.SET_PRINT_MODE("FULL_WIDTH_FOR_OVERFLOW", true); //宽度溢出缩放
+        //创建表格打印 表头自动每页都有
+        LODOP.ADD_PRINT_TABLE(50,10,"100%",600,$("#formStrDamTable").prop("outerHTML"));
+
+		//创建页码 每页都有
+		LODOP.ADD_PRINT_TEXT("98%", "90%", 200, 22, "第#页/共&页");
+		LODOP.SET_PRINT_STYLEA(0,"FontSize",10);
+		//2代表页码类型 1代表其他类型 每页都显示必须函数
+        //标题
+		LODOP.SET_PRINT_STYLEA(0, "ItemType", 2);
+		LODOP.ADD_PRINT_TEXT(15, 400, 300, 100, "压力性损伤上报");
+		LODOP.SET_PRINT_STYLEA(0,"FontSize",16);
+        LODOP.SET_PRINT_STYLEA(0, "ItemType", 1);
+        
+        // return
+        if(i == 1){
+			LODOP.PREVIEW();
+		}else{
+			LODOP.PRINT();
+		}
+        location.reload();
+    }
+</script>

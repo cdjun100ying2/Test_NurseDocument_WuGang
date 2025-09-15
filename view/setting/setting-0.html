@@ -1,0 +1,563 @@
+<div class="panel panel-default setting-0-wrapper">
+	<div class="panel-body">
+		<div class="org-wrap">
+			<header>全院护理项</header>
+			<div class="panel panel-default blue-margin-t-15">
+				<div class="panel-body" style="position:relative;">
+					<div class="form-group blue-margin-b-0">
+						<label class="check-label" id="hosCheckAll" onclick="checkAll(this,'org');">
+							<span class="iconfont iconfuxuankuang-1"></span>
+							<span class="title">全选</span>
+						</label>
+					</div>
+					<form class="form-inline" style="width: 180px; position: absolute; right: 15px;">
+						<div class="form-group">
+							<div class="input-group">
+								<input type="text" id='keyValue' class="form-control" placeholder="请输入关键字">
+								<div id='btnSearch' class="input-group-addon">查询</div>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+			<ul class="check-list org-list" id='nurseObj'>
+				<!-- 				<li>
+					<label class="check-label">
+						<span class="iconfont iconfuxuankuang-1"></span>
+						<span class="title">体温</span>
+					</label>
+				</li> -->
+			</ul>
+		</div>
+		<div class="operation-bar">
+			<div class="blue-margin-b-15">
+				<button class="btn btn-default" onclick="goRight()">移动到右侧</button>
+			</div>
+			<div class="blue-margin-b-15">
+				<button class="btn btn-default" onclick="delRight()">删除右侧</button>
+			</div>
+			<div class="blue-margin-b-15">
+				<button class="btn btn-normal" id='btnSave' onclick="objSave()">保存</button>
+			</div>
+		</div>
+		<div class="dpt-wrap">
+			<header>科室护理项</header>
+			<div class="dpt-header blue-margin-t-15">
+				<label class="check-label" id="orgCheckAll" onclick="checkAll(this,'dpt');">
+					<span class="iconfont iconfuxuankuang-1"></span>
+					<span class="title">全选</span>
+				</label>
+			</div>
+			<ul class="check-list dpt-list" id='orgObj'>
+				<!-- <li>
+					<label class="check-label">
+						<span class="iconfont iconfuxuankuang-1"></span>
+						<span class="title">体温</span>
+					</label>
+				</li> -->
+			</ul>
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript">
+	//搜索全局
+	var SearchNurseObj = [];
+	//原始全院护理项数据
+	var NurseObj = [];
+
+	//编辑后的全院护理项数据
+	var LastNurseObj = [];
+
+	//将要做移动/删除操作的临时数据
+	var NewOrgNurseObj = [];
+
+	//=======
+
+	//原始科室护理项数据
+	var OrgNurseObj = [];
+
+	//编辑后的科室护理项数据
+	var LastOrgNurseObj = [];
+
+	//右边科室护理项勾选的临时数据
+	var CheckedOrgNurseObj = [];
+
+	$(function() {
+		init();
+		$('#btnSearch').on('click', function() {
+			var key = $('#keyValue').val();
+			getAllNurseObj(key);
+		})
+	});
+
+	function init() {
+		getNurseObj('/api/DepartmentNurseObject/GetAllListByOrgId', 'orgId', $main.OrgIdOrgId().OrgCode, 'dpt', function() {
+			getNurseObj('/api/NursePorject/GetListByKey', 'key', '', 'org', function() {
+				if (LastOrgNurseObj.length) {
+					//渲染页面全,先把科室数据和全院数据比对,有相同的数据,则在全院列表里,自动勾选
+					LastOrgNurseObj.length > 0 && LastOrgNurseObj.forEach(function(item) {
+						var thisIndex;
+						LastNurseObj.forEach(function(e, i) {
+							if (item.Code === e.Code) {
+								thisIndex = i;
+							}
+						});
+
+						LastNurseObj[thisIndex]['dataClick'] = true;
+						//重绘 全院 护理项 列表
+						refreshObj('#nurseObj', LastNurseObj, 'org');
+						//重绘 科室 护理项 列表
+						refreshObj('#orgObj', LastOrgNurseObj, 'dpt');
+					});
+				} else {
+					var thisIndex;
+					LastNurseObj.forEach(function(e, i) {
+						thisIndex = i;
+					});
+
+					// LastNurseObj[thisIndex]['dataClick'] = true;
+					//重绘 全院 护理项 列表
+					refreshObj('#nurseObj', LastNurseObj, 'org');
+					//重绘 科室 护理项 列表
+					refreshObj('#orgObj', LastOrgNurseObj, 'dpt');
+				}
+			});
+		});
+	}
+
+	// 查询全院护理项
+	function getAllNurseObj(key) {
+		if (key === '') {
+			init();
+		}
+		var NurseSearch = []
+		$.each(SearchNurseObj, function(i, item) {
+			if (item.Name.indexOf(key) != -1) {
+				NurseSearch.push(item)
+			}
+		})
+		console.log(NurseSearch);
+
+		NurseObj = NurseSearch.slice(0);
+		//固定全局数据 克隆给 将要编辑数据
+		LastNurseObj = NurseObj.slice(0);
+
+		NewOrgNurseObj = [];
+
+		refreshObj("#nurseObj", NurseSearch, 'org')
+	}
+
+	/**
+	 * 获取护理项数据
+	 * url 请求地址
+	 * keyName 穿参的参数名
+	 * keyVal 参数值
+	 * type 该数据是属于 ‘org’全院  还是  ‘dpt’科室  数据
+	 * func 执行方法回调函数
+	 */
+	function getNurseObj(url, keyName, keyVal, type, func) {
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'get',
+			url: url + '?' + keyName + '=' + keyVal,
+			callback: function(ret) {
+				if (type === 'org') {
+					SearchNurseObj = ret.Data
+					NurseObj = ret.Data;
+					//固定全局数据 克隆给 将要编辑数据
+					LastNurseObj = NurseObj.slice(0);
+
+				} else if (type === 'dpt') {
+					OrgNurseObj = ret.Data;
+					//固定全局数据 克隆给 将要编辑数据
+					LastOrgNurseObj = OrgNurseObj.slice(0);
+
+				}
+				typeof func === 'function' && func();
+			}
+		});
+	}
+
+	/**
+	 *  重新渲染护理项
+	 */
+	function refreshObj(id, data, type) {
+		//重新渲染全院护理项数据
+		var listArr = data;
+		var $tag = $(id);
+		$tag.html('');
+
+		//被删除的护理项,被移动到全院护理项里面
+		listArr.forEach(function(item, index) {
+			//判断该数据是否已被添加.
+			var checkStatus = 'iconfuxuankuang-1';
+			var textStatus = '';
+			var dataClick = item.dataClick ? 'true' : 'false';
+			if (type === 'org') {
+				checkStatus = item.dataClick ? 'iconfuxuankuang-' : 'iconfuxuankuang-1';
+				textStatus = item.dataClick ? 'text-blue' : '';
+			}
+			var html = '<li>' +
+				'<label class="check-label ' + textStatus + '" data-click="' + dataClick + '">' +
+				'<span class="iconfont ' + checkStatus + '"></span>' +
+				'<span class="title">' + item.Name + '</span>' +
+				'</label>' +
+				'</li>';
+			$tag.append(html);
+		});
+
+		//对新移入的护理项,重新绑定点击事件
+		bindClick(type);
+	}
+
+	/**
+	 * 绑定事件
+	 */
+
+	function bindClick(type) {
+		var listGroup = $('.' + type + '-list').find('.check-label');
+		listGroup.each(function chooseItem(i, e) {
+			var clickType = $(e).attr('data-click');
+			if (clickType === 'true' && type === 'org') {
+				return;
+			}
+			$(e).click(function() {
+				var hasCls = $(this).hasClass('text-blue');
+				$(this).toggleClass('text-blue');
+				$(this).find('.iconfont').toggleClass('iconfuxuankuang-1');
+				$(this).find('.iconfont').toggleClass('iconfuxuankuang-');
+				var htmlName = $(this).children(".title").html() //获取该项的html
+				// var index //第几个
+				// $.each(NurseObj,function(i,item){
+				// 	if (item.Name == htmlName) {
+				// 		index = i
+				// 	}
+				// })
+				if (!hasCls) {
+					//勾选,往科室添加该数据
+					getData(i, 'add', type);
+				} else {
+					//取消勾选,把科室内该数据删除
+					getData(i, 'del', type);
+				}
+			});
+		});
+	}
+
+	/**
+	 * 护理项全选
+	 */
+
+	function checkAll(e, type) {
+		if (type === 'org') {
+			var checkData = LastNurseObj.slice(0);
+			var checkNum = 0;
+			checkData.forEach(function(item) {
+				if (!item.dataClick) {
+					checkNum++;
+				}
+			});
+			if (checkNum === 0) {
+				$alert.show({
+					type: "error",
+					text: "所有护理项已经被添加到科室",
+					positions: "center",
+					duration: 2000
+				});
+				return;
+			}
+		}
+		var text = $(e).find('.title').html();
+		if (text === '全选') {
+			$(e).find('.iconfont').toggleClass('iconfuxuankuang-1');
+			$(e).find('.iconfont').toggleClass('iconfuxuankuang-');
+			$(e).find('.title').html('取消全选');
+			checkAllLabel(type)
+		} else {
+			$(e).find('.iconfont').toggleClass('iconfuxuankuang-1');
+			$(e).find('.iconfont').toggleClass('iconfuxuankuang-');
+			$(e).find('.title').html('全选');
+			cancelCheckAllLabel(type);
+		}
+	}
+
+	function checkAllLabel(type) {
+		var listGroup;
+		if (type === 'org') {
+			listGroup = $('.' + type + '-list').find('.check-label[data-click="false"]');
+		} else {
+			listGroup = $('.' + type + '-list').find('.check-label');
+		}
+
+		$(listGroup).addClass('text-blue');
+		$(listGroup).find('.iconfont').addClass('iconfuxuankuang-');
+		$(listGroup).find('.iconfont').removeClass('iconfuxuankuang-1');
+
+		if (type === 'org') {
+			//全选全院护理项
+			checkAllData('add');
+		} else {
+			//全选科室护理项
+			checkOrgAllData('add');
+		}
+	}
+
+	function cancelCheckAllLabel(type) {
+		var listGroup;
+		if (type === 'org') {
+			listGroup = $('.' + type + '-list').find('.check-label[data-click="false"]');
+		} else {
+			listGroup = $('.' + type + '-list').find('.check-label');
+		}
+
+		$(listGroup).removeClass('text-blue');
+		$(listGroup).find('.iconfont').removeClass('iconfuxuankuang-');
+		$(listGroup).find('.iconfont').addClass('iconfuxuankuang-1');
+
+		if (type === 'org') {
+			//全选全院护理项
+			checkAllData('del');
+		} else {
+			//全选科室护理项
+			checkOrgAllData('del');
+		}
+	}
+
+	/*
+	 *保存
+	 */
+	function objSave() {
+		if (LastOrgNurseObj.length == 0) {
+			var data = {
+				HisOrgId: $main.OrgIdOrgId().OrgCode
+			}
+			//在编辑后的科室护理项,添加移动的数据
+			LastOrgNurseObj.push(data);
+		}
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'Post',
+			url: '/api/DepartmentNurseObject/Add',
+			data: LastOrgNurseObj,
+			callback: function(ret) {
+				init();
+			}
+		});
+	}
+
+	/*
+	 *移动到右侧
+	 */
+	function goRight() {
+		console.log('移动到右侧')
+		if (NewOrgNurseObj.length === 0) {
+			$alert.show({
+				type: "error",
+				text: "请先选择要移动的护理项",
+				positions: "center",
+				duration: 2000
+			});
+			return;
+		}
+
+		//删除全院的已勾选护理项
+		delChecked(function() {
+			NewOrgNurseObj = [];
+
+			//验证移动科室 最后数据是否正确
+
+			// console.log(NewOrgNurseObj);
+			// console.log(NurseObj);
+			// console.log(LastNurseObj);
+			// console.log(LastOrgNurseObj);
+		});
+	}
+
+	/*
+	 *删除右侧
+	 */
+	function delRight() {
+		console.log('删除右侧')
+		if (CheckedOrgNurseObj.length === 0) {
+			$alert.show({
+				type: "error",
+				text: "请先选择要删除的护理项",
+				positions: "center",
+				duration: 2000
+			});
+			return;
+		}
+
+		$('#orgCheckAll').find('.iconfont').addClass('iconfuxuankuang-1');
+		$('#orgCheckAll').find('.iconfont').removeClass('iconfuxuankuang-');
+		$('#orgCheckAll').find('.title').html('全选');
+		$('#hosCheckAll').find('.iconfont').addClass('iconfuxuankuang-1');
+		$('#hosCheckAll').find('.iconfont').removeClass('iconfuxuankuang-');
+		$('#hosCheckAll').find('.title').html('全选');
+
+		//删除全院的已勾选护理项
+		delOrgChecked(function() {
+			CheckedOrgNurseObj = [];
+
+			//验证移动科室 最后数据是否正确
+
+			// console.log(CheckedOrgNurseObj);
+			// console.log(LastOrgNurseObj);
+			// console.log(LastNurseObj);
+		});
+	}
+
+	/**
+	 * 全院护理项中,自动勾选科室护理项已有的数据,并且阻止点击事件
+	 */
+	function contrastData() {
+
+	}
+
+	/**
+	 * 获取勾选护理项的数据
+	 */
+	function getData(i, type, suorce) {
+		console.log(suorce)
+		if (suorce === 'org') {
+			var item = LastNurseObj[i];
+			if (type === 'add') {
+				NewOrgNurseObj.push(item);
+			} else {
+				var thisIndex = NewOrgNurseObj.indexOf(item);
+				NewOrgNurseObj.splice(thisIndex, 1);
+			}
+		} else if (suorce === 'dpt') {
+			var item = LastOrgNurseObj[i];
+			if (type === 'add') {
+				CheckedOrgNurseObj.push(item);
+			} else {
+				var thisIndex = CheckedOrgNurseObj.indexOf(item);
+				CheckedOrgNurseObj.splice(thisIndex, 1);
+			}
+			console.log(CheckedOrgNurseObj);
+		}
+	}
+
+	/**
+	 * 全选/取消全选,的护理项数据 
+	 */
+	function checkAllData(type) {
+		//初始化科室数据
+		NewOrgNurseObj = [];
+		if (type === 'add') {
+			LastNurseObj.forEach(function(item) {
+				if (!item.dataClick) {
+					NewOrgNurseObj.push(item);
+				}
+			});
+		} else {
+			LastNurseObj.forEach(function(item) {
+				if (item.dataClick) {
+					NewOrgNurseObj.push(item);
+				}
+			});
+		}
+		console.log(NewOrgNurseObj);
+	}
+
+	/**
+	 * 全选/取消全选,的科室护理项数据 
+	 */
+	function checkOrgAllData(type) {
+		//初始化已选择的科室数据
+		CheckedOrgNurseObj = [];
+		if (type === 'add') {
+			CheckedOrgNurseObj = LastOrgNurseObj.slice(0);
+		} else {
+			CheckedOrgNurseObj = [];
+		}
+	}
+
+	/**
+	 * 删除已经移动到科室的护理项
+	 */
+	function delChecked(func) {
+		var delArr = NewOrgNurseObj.slice(0);
+		var wholeData = LastNurseObj.slice(0);
+		delArr.forEach(function(item, index) {
+			var loginName = $main.getLocalData().LoginName
+			var delIndex = wholeData.indexOf(item);
+			var data = {
+				HisOrgId: $main.OrgIdOrgId().OrgCode,
+				ParentId: item.ParentId,
+				ObjectId: item.Id,
+				Code: item.Code,
+				Name: item.Name,
+				Type: item.Type,
+				ShowType: item.ShowType,
+				GroupCode: item.GroupCode,
+				GroupName: item.GroupName,
+				Sort: item.Sort,
+				Notes: item.Notes,
+				CreateUserId: loginName,
+				EditUserId: loginName,
+				Width: item.Width
+			}
+			//在编辑后的科室护理项,添加移动的数据
+			LastOrgNurseObj.push(data);
+
+			//删除全局选中了的科室护理项
+			// wholeData.splice(delIndex,1);
+
+			//把已选中的dom添加data-click属性,不可点击
+			wholeData[delIndex]['dataClick'] = true;
+		});
+		LastNurseObj = wholeData.slice(0);
+
+		//重绘 科室 护理项 列表
+		refreshObj('#orgObj', LastOrgNurseObj, 'dpt');
+
+		//重绘 全院 护理项 列表
+		refreshObj('#nurseObj', LastNurseObj, 'org');
+
+		typeof func === 'function' && func();
+	}
+
+	/**
+	 * 删除已经移动到全院的护理项(删除操作)
+	 */
+	function delOrgChecked(func) {
+		var delArr = CheckedOrgNurseObj.slice(0);
+		var wholeData = LastOrgNurseObj.slice(0);
+		delArr.forEach(function(item, index) {
+			var delIndex;
+			wholeData.forEach(function(e, i) {
+				if (item.Name === e.Name) {
+					delIndex = i;
+				}
+			});
+
+			//在编辑后的全院护理项,添加删除的数据
+			// LastNurseObj.push(item);
+			LastNurseObj.forEach(function(e, i) {
+				if (item.Name === e.Name) {
+					LastNurseObj[i]['dataClick'] = false;
+				}
+			});
+
+			item['dataClick'] = false;
+
+			//删除全局选中了的科室护理项
+			wholeData.splice(delIndex, 1);
+		});
+		NurseObj = [];
+		NurseObj = LastNurseObj.slice(0);
+		//编辑后的科室护理项数据,删除后,重新更新
+		LastOrgNurseObj = wholeData.slice(0);
+
+		//重绘 全院 护理项 列表
+		refreshObj('#nurseObj', LastNurseObj, 'org');
+
+		//重绘 科室 护理项 列表
+		refreshObj('#orgObj', LastOrgNurseObj, 'dpt');
+
+		typeof func === 'function' && func();
+	}
+</script>

@@ -1,0 +1,344 @@
+<section class="setting-1-wrapper">
+	<div class="panel panel-default">
+		<div class="panel-body">
+			<div class="row">
+				<div class="col-lg-10 col-md-10 col-sm-10">
+					<div class="form-inline">
+						<button class="btn btn-normal blue-margin-r-15" onclick="addTemplete();">添加</button>
+						<button class="btn btn-normal blue-margin-r-15" onclick="delTemplete();">删除</button>
+					</div>
+				</div>
+				<div class="col-lg-2 col-md-2 col-sm-2 text-right">
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="panel panel-default table-wrapper">
+		<div class="panel-body">
+			<table class="bootstrap-table" id="table"></table>
+			<div id="bluePagination" style="float: right;"></div>
+		</div>
+	</div>
+</section>
+<script type="text/javascript">
+	var $table;
+	var tableData = [];
+	var PageSize = 50; //每页最大数
+	var PageIndex = 1; //每页最大数
+	var cc = 0;
+
+	$(function() {
+		RenderTable();
+	});
+
+	//获取护士长信息列表
+	function RenderTable() {
+		tableData = [];
+		$ajax.request({
+			type: 'get',
+			url: '/OrganizationExInfo/GetOrgExInfo?orgCode=' + $main.OrgIdOrgId().OrgCode,
+			host: $ajax.DATA_HOST,
+			callback: function(ret) {
+				if (ret.Status === 1) {
+					var retData = ret.Data;
+					if (retData != undefined && retData != null) {
+						tableData.push({
+								"OrgExId": retData.OrgExId,
+								"OrgTel": retData.OrgTel,
+								"DirectorName": retData.DirectorName,
+								"DirectorTel": retData.DirectorTel,
+								"HeadNurseName": retData.HeadNurseName,
+								"HeadNurseTel": retData.HeadNurseTel,
+								"OrgCode": retData.OrgCode,
+							});
+					} else {
+						tableData = [];
+					}
+				}
+				tableInit(tableData);
+			}
+		});
+	}
+
+	function tableInit(data) {
+		$table = $('#table');
+		$table.bootstrapTable('destroy'); //在重新加载表格之前，要将table销毁。
+		var rowOparation = {
+			'click .editItem': function(e, value, row, index) {
+				//调用编辑界面
+				EditInfotion(e, value, row, index);
+
+				$.get('./orgExInfo-info-edit.html', {}, function(ret) {
+					var modalOpt = {
+						type: 'normal',
+						session: 'text',
+						title: '我来看看编辑',
+						content: ret,
+						toggleModal: false
+					};
+					$modal.init(modalOpt, function(obj) {
+						if ($("body").myplugin()) {
+							return;
+						}
+						if (obj.type === 'comfirm') {
+							var eOrgTel = $('#eOrgTel').val();
+							var eDirectorName = $('#eDirectorName').val();
+							var eDirectorTel = $('#eDirectorTel').val();
+							var eHeadNurseName = $('#eHeadNurseName').val();
+							var eHeadNurseTel = $('#eHeadNurseTel').val();
+                            if (eOrgTel === '' || eDirectorName === '' || eDirectorTel === '' || eHeadNurseName === '' || eHeadNurseTel === '') {
+								$alert.show({
+									type: 'success',
+									text: "请确保数据都填了！",
+									positions: "center",
+									duration: 1000
+								});
+							} else {
+								//提交到数据库
+								row['OrgTel'] = eOrgTel;
+								row['DirectorName'] = eDirectorName;
+								row['DirectorTel'] = eDirectorTel;
+								row['HeadNurseName'] = eHeadNurseName;
+								row['HeadNurseTel'] = eHeadNurseTel;
+
+								//    console.log('编辑：'+row)
+								$ajax.request({
+									type: 'post',
+									url: '/OrganizationExInfo/MaintainOrgExInfo',
+									host: $ajax.DATA_HOST,
+									data: row,
+									callback: function(ret) {
+										if (ret.Status === 1) {
+											$alert.show({
+												type: 'success',
+												text: "数据编辑成功！",
+												positions: "center",
+												duration: 1000
+											});
+										} else {
+											$alert.show({
+												type: 'success',
+												text: "数据编辑失败！",
+												positions: "center",
+												duration: 1000
+											});
+											return
+										}
+										$modal.toggle();
+										$table.bootstrapTable('updateRow', {
+											index: index,
+											row: row
+										})
+									}
+								})
+							}
+
+
+						}
+					});
+				});
+			}
+		}
+		$table.bootstrapTable("destroy");
+		$table.bootstrapTable({
+			data: data,
+			dataType: 'json',
+			theadClasses: '',
+			classes: 'table table-bordered',
+			pagination: true, //是否显示分页（*）
+			pageNumber: 1, //初始化加载第一页，默认第一页
+			pageSize: 50, //每页的记录行数（*）
+			pageList: [50, 100, 150, 200], //可供选择的每页的行数（*）
+			striped: true, //是否显示行间隔色
+			columns: [{
+					checkbox: true,
+				},
+				{
+					field: "OrgExId",
+					title: "OrgExId",
+					width: "40px",
+					visible: false
+				},
+				{
+					field: 'OrgTel',
+					title: '科室电话',
+					width: "120px",
+				},
+				{
+					field: 'DirectorName',
+					title: '科主任',
+					width: "120px",
+				},
+				{
+					field: 'DirectorTel',
+					title: '科主任电话',
+					width: "120px"
+				},
+				{
+					field: 'HeadNurseName',
+					title: '护士长',
+					width: "120px",
+				},
+				{
+					field: 'HeadNurseTel',
+					title: '护士长电话',
+					width: "120px",
+				},
+				{
+					field: 'OrgCode',
+					title: '科室编号',
+					width: "60px",
+				},
+				{
+					field: '',
+					title: '操作',
+					formatter: 'operationBtn',
+					width: "40px",
+					events: rowOparation
+				}
+			],
+			formatNoMatches: function() { // 没有匹配的结果
+				return '没有匹配到任何记录！';
+			}
+		});
+	}
+
+	//编辑
+	function EditInfotion(e, value, row, index) {
+		// console.log('row：'+JSON.stringify(row))
+		if (row !== null || row !== undefined || row !== '') {
+			if (row.OrgExId.length > 0) {
+				$ajax.request({
+					type: 'get',
+					url: '/OrganizationExInfo/GetOrgExInfo?orgCode=' + row.OrgCode,
+					host: $ajax.DATA_HOST,
+					callback: function(ret) {
+						var editData = ret.Data;
+						if (ret.Status === 1) {
+							// console.log('editData:'+JSON.stringify(editData))
+							if (editData !== undefined) {
+								//给编辑界面中的文本框赋值
+								$('#eOrgTel').val(editData.OrgTel);
+								$('#eDirectorName').val(editData.DirectorName);
+								$('#eDirectorTel').val(editData.DirectorTel);
+								$('#eHeadNurseName').val(editData.HeadNurseName);
+								$('#eHeadNurseTel').val(editData.HeadNurseTel);
+							}
+						}
+					}
+				});
+			}
+		}
+	}
+
+	function indexNum(value, row, index) {
+		return '<span class="listIndex">' + (index + 1) + '</span>';
+	}
+
+
+	function operationBtn(value, row, index) {
+		return '<span class="text-blue editItem" style="cursor:pointer">编辑</span>';
+	}
+
+	/**
+	 * 添加模板
+	 * */
+	function addTemplete() {
+		$.get('./orgExInfo-info-add.html', {}, function(ret) {
+			var modalOpt = {
+				type: 'normal',
+				session: 'text',
+				title: '添加',
+				content: ret,
+				toggleModal: false
+			};
+			$modal.init(modalOpt, function(obj) {
+				if (obj.type === 'comfirm') {
+					if ($("body").myplugin()) {
+						return;
+					}
+					var data = {
+						"OrgExId": "00000000-0000-0000-0000-000000000000",
+						"OrgCode": $main.OrgIdOrgId().OrgCode,
+						"OrgTel": $('#aOrgTel').val(),
+						"DirectorName": $('#aDirectorName').val(),
+						"DirectorTel": $('#aDirectorTel').val(),
+						"HeadNurseName": $('#aHeadNurseName').val(),
+						"HeadNurseTel": $('#aHeadNurseTel').val(),
+					}
+
+					$ajax.request({
+						type: 'post',
+						url: '/OrganizationExInfo/MaintainOrgExInfo',
+						data: data,
+						host: $ajax.DATA_HOST,
+						callback: function(ret) {
+							if (ret.Status === 1) {
+								$alert.show({
+									type: 'success',
+									text: "添加成功",
+									positions: "center",
+									duration: 1000
+								});
+								$modal.toggle();
+								RenderTable();
+							} else {
+								$alert.show({
+									type: 'success',
+									text: "添加失败",
+									positions: "center",
+									duration: 1000
+								});
+								RenderTable();
+							}
+						}
+					});
+				}
+			});
+		});
+	}
+
+	/**
+	 * 删除模板
+	 * */
+	function delTemplete() {
+		var data = $('#table').bootstrapTable('getSelections');
+		if (data.length < 1) {
+			$alert.show({
+				type: "error",
+				text: "请选择需要删除的数据！",
+				positions: "center",
+				duration: 2000
+			});
+			return;
+		}
+		var dd = [];
+		for (var i = 0; i < data.length; i++) {
+			dd.push(data[i].Id)
+		}
+		$ajax.request({
+			type: 'get',
+			url: '/OrganizationExInfo/DeleteOrgExInfo?orgExId=' + data[0].OrgExId,
+			host: $ajax.DATA_HOST,
+			callback: function(ret) {
+				if (ret.Status === 1) {
+					$alert.show({
+						type: 'success',
+						text: "删除成功！",
+						positions: "center",
+						duration: 2000
+					});
+					RenderTable();
+				} else {
+					$alert.show({
+						type: 'success',
+						text: ret.Message,
+						positions: "center",
+						duration: 2000
+					});
+				}
+			}
+		});
+	}
+	
+</script>

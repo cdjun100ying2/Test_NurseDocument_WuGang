@@ -1,0 +1,327 @@
+<style>
+    .high-light {
+        background-color: #d9d9d9;
+    }
+</style>
+<!--右侧头部标题-->
+<div class="panel panel-default header-top">
+    <div class="panel-body text-center blue-padded-t-15 blue-padded-b-15">
+        <div class="row">
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 text-left">
+                <select id="beginWeek" class="selectks" title="请选择周期" style="width: 165px;">
+                </select>
+                <button class="btn btn-info" onclick="temperatureOK()">确定</button>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 text-right">
+                <button class="btn btn-default" onclick="javascript:temperatureComponent()">返回</button>
+                <button class="btn btn-normal" onclick="InputSave();">保存</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--右侧内容区域-->
+<div class="header-content blue-margin-0">
+    <div class="panel panel-default" style="width:100%; border-top:none;">
+        <div class="panel-body" id="inputWrapper">
+            <h4 class="text-center">自定义出入量信息</h4>
+
+
+            <table class="bootstrap-table table-editabal" id="temperatureTabel"></table>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" src="../../js/lib/dateAlert.js"></script>
+<script type="text/javascript" src="../../js/lib/calendar.js"></script>
+<script type="text/javascript" src="../../js/lib/table-edit.temperature.js"></script>
+<script type="text/javascript">
+    var inHospatilDate = $.myTime.UnixToDateTime(onePatient.InHospatilDate / 1000, true);
+    var patientInDate = new Date(inHospatilDate);//患者入院时间
+    var beginTime;  //查询开始时间
+    var endTime;    //查询结束时间
+
+
+    initJumpWeekData();
+    defaultTime();
+
+    getVolumeInfo(beginTime, endTime);
+    //初始化数据查询周的选择
+    function initJumpWeekData() {
+        $(".selectks").html('');
+        var nowSystemDate = new Date();	//系统当前时间
+        //计算系统当前时间与患者入院时间相差的天数
+        var differenceDay = 0;
+        var startDate = Date.parse(patientInDate.format('yyyy-MM-dd'));
+        var endDate = Date.parse(nowSystemDate);
+        if (patientInDate > nowSystemDate) {
+            differenceDay = 0;
+        }
+        if (startDate == endDate) {
+            differenceDay = 1;
+        }
+        differenceDay = (endDate - startDate) / (1 * 24 * 60 * 60 * 1000);
+
+        //计算病人在院共多少周
+        var inHospatilWeek = Math.ceil(differenceDay / 7);
+        if (inHospatilWeek == 0)
+            inHospatilWeek = 1;
+        //计算跳转周下拉列表的绑定值
+        var option = '<option value="">请选择</option>';
+        for (var i = 1; i <= inHospatilWeek; i++) {
+            var weekBeginDate = addDay(6 * (i - 1), patientInDate);
+            var weekEndDate = addDay(6 * i, patientInDate);
+            if (i != 1) {
+                weekBeginDate = addDay(7 * (i - 1), patientInDate);
+                weekEndDate = addDay(7 * i - 1, patientInDate);
+            }
+            var searchBeginValue = getDateTime(weekBeginDate);
+            var textBeginDate = (weekBeginDate.getMonth() + 1) + "." + weekBeginDate.getDate();
+            var textEndDate = (weekEndDate.getMonth() + 1) + "." + weekEndDate.getDate();
+            var optionText = "第" + i + "周(" + textBeginDate + " - " + textEndDate + ")";
+            var optineValue = searchBeginValue
+            option += '<option value="' + optineValue + '">' + optionText + '</option>';
+        }
+        $(".selectks").html(option);
+        $(".selectks").selectpicker('refresh');
+
+    }
+
+    //数据查询时间默认当前周
+    function defaultTime() {
+        var datatime = patientInDate;
+        var beginDate = datatime;
+        var endDate = addDay(6, beginDate);
+        var now = getDateTime(new Date());
+        var be = getDateTime(beginDate);
+        var en = getDateTime(endDate);
+        var PatroInfoType = 6
+        for (var i = 0; i < 1000; i++) {
+            if ((now >= be && now < en) ||
+                (now > be && now <= en)) {
+                break;
+            }
+            be = getDateTime(addDay(1, new Date(en)));
+            en = getDateTime(addDay(6, new Date(be)));
+            beginDate = addDay(1, new Date(endDate));
+            endDate = addDay(6, new Date(beginDate));
+        }
+        beginTime = getDateTime(beginDate);
+        endTime = getDateTime(endDate);
+    }
+
+    //根据选定周查询数据
+    function temperatureOK() {
+        var begin = $('#beginWeek').val();
+        if (begin == '') {
+            //都为空  默认当前周
+            defaultTime();
+            return;
+        }
+        var beginWeek = new Date(begin);
+
+        beginTime = getDateTime(addDay(0, beginWeek));
+        endTime = getDateTime(addDay(6, beginWeek));
+
+        getVolumeInfo(beginTime, endTime);
+    }
+
+    //获取自定义出入量项目记录数据
+    function getVolumeInfo(beginDate, endDate) {
+        volumenArray = [];
+        var searchData = {
+            PatientCode: onePatient.PatientCode,
+            BeginDate: beginDate,
+            EndDate: endDate
+        }
+
+        $ajax.request({
+            host: $ajax.DOC_HOST,
+            type: 'get',
+            url: '/api/HeatVolumeObject/GetVolumeInfo?patientCode=' + onePatient.PatientCode + '&beginDate=' + beginDate + '&endDate=' + endDate,
+            //data: searchData,
+            callback: function (ret) {
+                var dataInfo = ret.Data;
+                if (dataInfo.length > 0) {
+                    for (var i = 0; i < dataInfo.length; i++) {
+                        volumenArray.push({
+                            ObjectId: dataInfo[i].ObjectId,
+                            ObjectName: dataInfo[i].ObjectName,
+                            VolumeUnit: dataInfo[i].VolumeUnit,
+                            One: dataInfo[i].One,
+                            Two: dataInfo[i].Two,
+                            Three: dataInfo[i].Three,
+                            Four: dataInfo[i].Four,
+                            Five: dataInfo[i].Five,
+                            Six: dataInfo[i].Six,
+                            Seven: dataInfo[i].Seven
+                        })
+                    }
+                } else {
+                    volumenArray.push({
+                        ObjectId: '00000000-0000-0000-0000-000000000000',
+                        ObjectName: '',
+                        VolumeUnit: '',
+                        One: '',
+                        Two: '',
+                        Three: '',
+                        Four: '',
+                        Five: '',
+                        Six: '',
+                        Seven: ''
+                    })
+                }
+                tableInit(volumenArray)
+            }
+
+        });
+    }
+
+    /**
+     * tableEdit初始化
+     */
+    function tableInit(data) {
+        // bootstraptabel初始化(可编辑)
+        // setTimeout(() => {
+        // 	getform()
+        // }, 1000);
+        var newCol = [];
+        newCol.push({
+            Code: "ObjectName",
+            Name: "项目名称",
+            Width: 200,
+            ParentId: "00000000-0000-0000-0000-000000000000",
+        }
+        );
+
+
+        for (let index = 0; index < 7; index++) {
+            var filterCode = 'One';
+            var filterName = getDateTime(addDay(index, new Date(beginTime)));
+            switch (index) {
+                case 0:
+                    filterCode = 'One'
+                    break;
+                case 1:
+                    filterCode = 'Two'
+                    break;
+                case 2:
+                    filterCode = 'Three'
+                    break;
+                case 3:
+                    filterCode = 'Four'
+                    break;
+                case 4:
+                    filterCode = 'Five'
+                    break;
+                case 5:
+                    filterCode = 'Six'
+                    break;
+                case 6:
+                    filterCode = 'Seven'
+                    break;
+                default:
+                    break;
+            }
+            newCol.push({
+                Code: filterCode,
+                Name: filterName,
+                Width: 200,
+                ParentId: "00000000-0000-0000-0000-000000000000",
+            }
+            );
+        }
+
+        $tableEdit.init({
+            el: '#temperatureTabel',
+            readOnly: ['ObjectName'],
+            rowCheck: true,
+            readOnly: [],
+            columns: newCol,
+            rowspan: 1,
+            data: data,
+        })
+    }
+
+    /*
+     *保存自定义出入量项目数据
+     */
+    function InputSave() {
+        setTimeout(function () {
+            var volumeData = $('#temperatureTabel').bootstrapTable('getData');
+
+            if (volumeData.length < 1) {
+                $alert.show({
+                    type: "error",
+                    text: "请选择需要保存的数据！",
+                    positions: "center",
+                    duration: 1000
+                });
+                return;
+            }
+
+            var volumeObjectArray = [];
+            volumeData.forEach(element => {
+                if (element.One != "" || element.Two != "" || element.Three != "" || element.Four != "" || element.Five != "" || element.Six != "" || element.Seven != "") {
+                    volumeObjectArray.push(element.ObjectName);
+                }
+            });
+
+            if (volumeObjectArray.length > 3) {
+                var msg = "";
+                volumeObjectArray.forEach(varray => {
+                    msg += "【" + varray + "】"
+                });
+                $alert.show({
+                    type: "error",
+                    text: "病人的自定义出入量项目总共只能存在三项，目前存在的项目为：" + msg,
+                    positions: "center",
+                    duration: 3000
+                });
+                return;
+            }
+
+            var inputData = {
+                BeginDate: beginTime,
+                EndDate: endTime,
+                OrgCode: $main.OrgIdOrgId().OrgCode,
+                OrgName: $main.OrgIdOrgId().OrgName,
+                PatientCode: onePatient.PatientCode,
+                HeatVolumes: volumeData
+            }
+
+            console.log(inputData);
+
+            $ajax.request({
+                host: $ajax.DOC_HOST,
+                type: 'post',
+                url: '/api/HeatVolumeObject/MaintainVolume',
+                data: inputData,
+                callback: function (ret) {
+                    $alert.show({
+                        type: "success",
+                        text: ret.Message,
+                        positions: "center",
+                        duration: 300
+                    });
+                    if (ret.Message == '操作成功！') {
+                        // temperatureComponent()
+                        getVolumeInfo(beginTime, endTime);
+                    }
+                }
+            });
+        }, 300);
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>

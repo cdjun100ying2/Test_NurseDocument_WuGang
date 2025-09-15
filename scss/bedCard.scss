@@ -1,0 +1,77 @@
+@import './base-mixin.scss';
+
+.row{
+	margin: 0;
+}
+.bedCard-con{
+	.con-header{
+		height: 50px;
+		line-height: 50px;
+		font-size: 13px;
+		border-bottom: 1px solid #E0E3F3;
+		.active{
+			color: #2273F2
+		}
+		span{
+			margin: 0 15px;
+			cursor: pointer;
+		}
+		.form-group{
+			margin-right: 10px
+		}
+	}
+	.con-body{
+		.conData{
+			overflow: auto;
+			width: 100%;
+		}
+		.body-row{
+			font-size: 15px;
+			font-weight: 600;
+			border: 1px solid #D4D7E1;
+			border-radius: 4px;
+			margin-top: 10px;
+			&:hover{
+				transform: scale(1.03,1.03);
+				box-shadow: 0 3px 12px rgba(125, 125, 126, 0.3);
+				transition: all 0.3s linear
+			}
+			.row-header{
+				text-align: center;
+				border-bottom: 1px solid #D4D7E1;
+				padding: 5px 10px
+			}
+			.row-body{
+				display: flex;
+				padding: 10px;
+				border-bottom: 1px dashed #D4D7E1;
+				color: #4A4A4A;
+				.body-right{
+					flex: 1;
+					padding: 0 10px;
+					p{
+						font-weight: normal;
+						font-size: 12px;
+						height: 25px;
+						margin: 0;
+						line-height: 25px
+					}
+				}
+			}
+			.row-footer{
+				padding: 10px 0;
+				.footer-con{
+					color: #4A4A4A;
+					font-weight: normal;
+					font-size: 12px;
+					.body-right{
+						text-align: left;
+					}
+				}
+			}
+			input{
+				float: right
+			}
+		}
+	}
+}

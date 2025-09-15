@@ -1,0 +1,408 @@
+<style type="text/css">
+    .mask {
+        display: none;
+        width: 100%;
+        height: 100%;
+        position: fixed;
+        left: 0;
+        top: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 998;
+    }
+
+    .dialog {
+        display: none;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 910px;
+        min-height: 200px;
+        overflow: visible;
+        background-color: #fff;
+        padding: 0 20px 20px 20px;
+        box-sizing: border-box;
+        z-index: 999;
+    }
+
+    .dialog .btn-box {
+        margin-bottom: 0;
+    }
+
+    .dialog .dia-list {
+        height: 40px;
+        border: 1px solid #999;
+    }
+
+    .dialog .dia-list>li {
+        float: left;
+        width: 80px;
+        line-height: 30px;
+        height: 100%;
+        box-sizing: border-box;
+        padding: 5px;
+        text-align: center;
+        border-right: 1px solid #999;
+    }
+
+    .dialog .dia-list>li:nth-of-type(8) {
+        width: 90px;
+    }
+
+    .dialog .dia-list>li:first-of-type {
+        width: 210px;
+    }
+
+    .dialog .dia-list>li:last-of-type {
+        border-right: 0;
+    }
+
+    .dialog .dia-list-box {
+        max-height: 400px;
+        overflow-y: scroll;
+    }
+
+    .dialog h6 {
+        font-size: 16px;
+        text-align: center;
+        color: #000;
+    }
+
+    .dialog .del {
+        cursor: pointer;
+        color: #2273F2;
+    }
+
+    .dialog input {
+        border: 1px solid #ddd;
+        height: 26px;
+        width: 55px;
+        text-align: center;
+    }
+
+    .dialog input.rtime {
+        width: 190px;
+    }
+
+    .dialog.fenmian {
+        width: 400px;
+        min-height: 100px;
+        padding: 36px 0 0 64px;
+        box-sizing: border-box;
+    }
+
+    .dialog.fenmian input {
+        width: 200px;
+        border: 1px solid #ddd;
+    }
+
+    .dialog.fenmian .cls {
+        display: inline-block;
+        width: 30px;
+        height: 30px;
+        text-align: center;
+        line-height: 30px;
+        font-size: 24px;
+        position: absolute;
+        right: 5px;
+        top: 5px;
+        color: #666;
+        cursor: pointer;
+    }
+
+    .dialog.fenmian .cls:hover {
+        color: #000;
+    }
+
+    .dialog.fenmian .btn-box {
+        margin: 20px 20px 20px 0;
+    }
+    .panel-body{
+        height: inherit;
+    }
+</style>
+
+<!--右侧头部标题-->
+<div class="panel panel-default header-top">
+    <div class="panel-body text-center blue-padded-t-15 blue-padded-b-15">
+        <div class="row">
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 text-left">
+                <button class="btn btn-default" onclick="lastWeek()">上一周</button>
+                <button class="btn btn-default" onclick="nextWeek()">下一周</button>
+                <!--<button class="btn btn-normal" onclick="hrefGo()">病程记录</button>-->
+            </div>
+            <!--<div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 text-right">
+                <button class="btn btn-normal" onclick="inputOutTime()">入室时间</button>
+                <button class="btn btn-normal" onclick="temperatureInput()">录入</button>
+                <button class="btn btn-default" onclick="printTemperature()">打印</button>
+            </div>-->
+        </div>
+    </div>
+</div>
+
+<!--录入“入室时间”-->
+<div class="mask"></div>
+<div class="dialog fenmian">
+    <span class="cls" onclick='clsFenmian()'>×</span>
+    <div>入室时间：<input class='blurSaveData' id='inRoomDate' type="datetime-local"></div>
+    <div class="btn-box">
+        <button class="btn btn-default" onclick='clsFenmian()'>返回</button>
+        <button class="btn btn-default" onclick='otherSaveData(this);' close='true'>保存</button>
+    </div>
+</div>
+
+
+<!--右侧内容区域-->
+<div class="header-content blue-margin-0">
+    <div class="panel panel-default" style="width:100%; height:100%; border-top:none;">
+        <div class="panel-body" style=" overflow: scroll; width:100%;" id="canvasWrapper">
+            <!-- <div id="app"></div> -->
+        </div>
+    </div>
+</div>
+<!-- <script src="dist/js/chunk-vendors.js"></script>
+<script src="dist/js/app.js"></script> -->
+<script type="text/javascript" src="../../js/lib/dom-to-image.min.js"></script>
+<script type="text/javascript" src="../../js/lib/dateAlert.js"></script>
+<script type="text/javascript">
+    var inHospatilDate = $.myTime.UnixToDate(onePatient.InHospatilDate / 1000)
+    defaultTime();
+    var beginTime;
+    var endTime;
+    var base64ImgUrl;
+    var timeSelect = 0;
+
+    var patientData = JSON.parse(localStorage.getItem("patientData"))
+    // if (patientData.OrgCode == "0221") {
+    // 	$(".emperatureBatch").hide()
+    // }else{
+    $(".emperatureBatch").show()
+    // }
+    $('#canvasWrapper').height($(window).height() - 175);
+
+    function inputOutTime() {
+        $('.mask').show();
+        $('.fenmian').show();
+    }
+
+    function clsFenmian() {
+        $('.mask').hide();
+        $('.fenmian').hide();
+    }
+
+    function otherSaveData(tag) {
+        var params = {
+            "OrgCode": onePatient.OrgCode,
+            "PatientCode": onePatient.PatientCode,
+            "InRoomDate": new Date($("#inRoomDate").val())
+        }
+
+        $ajax.request({
+            host: $ajax.DOC_HOST,
+            type: 'post',
+            data: params,
+            url: '/api/BadyInRoom/AddOrUpdateInRoomDate',
+            callback: function (ret) {
+                if ($(this).attr('close')) {
+                    clsFenmian();
+                    $.get('./form-temperatureChild.html', {}, function (ret) {
+                        $('.wrapper-right').html(ret);
+                    });
+                }
+
+            }
+        });
+    }
+
+
+    //体温单时间默认当前周
+    function defaultTime() {
+        var datatime = new Date(inHospatilDate);
+        var beginDate = datatime;
+        var endDate = addDay(13, beginDate);
+        var now = getDateTime(new Date());
+        var be = getDateTime(beginDate);
+        var en = getDateTime(endDate);
+        var PatroInfoType = 13
+        for (var i = 0; i < 1000; i++) {
+            if ((now >= be && now < en) ||
+                (now > be && now <= en)) {
+                break;
+            }
+            be = getDateTime(addDay(1, new Date(en)));
+            en = getDateTime(addDay(13, new Date(be)));
+            beginDate = addDay(1, new Date(endDate));
+            endDate = addDay(13, new Date(beginDate));
+
+        }
+
+        beginTime = getDateTime(beginDate);
+        endTime = getDateTime(endDate);
+
+        var patientData = {
+            cstId: onePatient.PatientCode,
+            begin: beginTime,
+            end: endTime,
+            PatroInfoType: PatroInfoType,
+            OrgCode: $main.OrgIdOrgId().OrgCode
+        };
+        localStorage.setItem('patientData', JSON.stringify(patientData));
+        importVue();
+    }
+
+    //点击上一周
+    function lastWeek() {
+        var PatroInfoType = 6
+        if (beginTime == inHospatilDate) {
+            $alert.show({
+                type: "error",
+                text: "不能选择入院时间以前的时间！",
+                positions: "center",
+                duration: 2000
+            });
+            return
+        }
+
+        // if ($main.OrgIdOrgId().OrgCode == "0221") {
+        beginTime = getDateTime(addDay(-14, new Date(beginTime)))
+        endTime = getDateTime(addDay(-14, new Date(endTime)))
+        PatroInfoType = 13
+        // }else{
+        // beginTime = getDateTime(addDay(-7, new Date(beginTime)))
+        // endTime = getDateTime(addDay(-7, new Date(endTime)))
+        // }
+
+        var patientData = {
+            cstId: onePatient.PatientCode,
+            begin: beginTime,
+            end: endTime,
+            PatroInfoType: PatroInfoType,
+            OrgCode: $main.OrgIdOrgId().OrgCode
+        };
+        localStorage.setItem('patientData', JSON.stringify(patientData));
+        importVue();
+    }
+    //点击下一周
+    function nextWeek() {
+        var PatroInfoType = 6
+        // if ($main.OrgIdOrgId().OrgCode == "0221") {
+        beginTime = getDateTime(addDay(14, new Date(beginTime)))
+        endTime = getDateTime(addDay(14, new Date(endTime)))
+        PatroInfoType = 13
+        // }else{
+        // beginTime = getDateTime(addDay(7, new Date(beginTime)))
+        // endTime = getDateTime(addDay(7, new Date(endTime)))
+        // }
+
+        var patientData = {
+            cstId: onePatient.PatientCode,
+            begin: beginTime,
+            end: endTime,
+            PatroInfoType: PatroInfoType,
+            OrgCode: $main.OrgIdOrgId().OrgCode
+        };
+        console.log(patientData);
+
+        localStorage.setItem('patientData', JSON.stringify(patientData));
+        importVue();
+    }
+
+    function hrefGo() {
+        window.open("http://193.168.0.179:8081/viewhip-etyy/view/commView/layout.jsp?patientId=" + onePatient.PatientCode.split('_')[1] + "&patientSystemCode=NIS", "_blank")
+    }
+
+    // 方法 增添dayNumber天（整形），date：如果没传就使用今天（日期型）
+    function addDay(dayNumber, date) {
+        date = date ? date : new Date();
+        var ms = dayNumber * (1000 * 60 * 60 * 24)
+        var newDate = new Date(date.getTime() + ms);
+        return newDate;
+    }
+    //时间格式化
+    function getDateTime(date) {
+        var year = date.getFullYear();
+        var month = date.getMonth() + 1;
+        var day = date.getDate();
+        if (month < 10) {
+            month = "0" + month;
+        }
+        if (day < 10) {
+            day = "0" + day;
+        }
+        var nowDate = year + "-" + month + "-" + day;
+        return nowDate;
+    }
+    //体温单录入
+    function temperatureInput() {
+        timeSelect = 1;
+        let patientData = JSON.parse(localStorage.getItem("patientData"))
+        // if (patientData.OrgCode == "0221") {
+        $.get('./xsrform-temperature-input.html', {}, function (ret) {
+            $('.wrapper-right').html(ret);
+        });
+        // } else {
+        // $.get('./form-temperature-input.html', {}, function(ret) {
+        // 	$('.wrapper-right').html(ret);
+        // });
+        // }
+    }
+    //体温单批量录入
+    function temperatureBatchInput() {
+        timeSelect = 2;
+        $.get('./form-temperrature-batch.html', {}, function (ret) {
+            $('.wrapper-right').html(ret);
+        });
+    }
+
+    /**
+     * 引入 体温单 vue 项目
+     */
+    function importVue() {
+        var $tag = $('#canvasWrapper');
+        $.get('./form-vue-temperatureChild.html', {}, function (ret) {
+            $tag.html(ret);
+        });
+    }
+
+    /**
+     * 打印体温单
+     */
+    function printTemperature() {
+        $(".pageNum").hide()
+        $(".con").css({ "padding-bottom": "35px" })
+        var node = document.getElementById('canvasWrapper');
+        // var nodes = node.querySelector('.view');
+        var nodes = node.querySelector('.con');
+        var chart = node.querySelector(".chart")
+        var yesRowspan = node.querySelector(".print")
+        var noRowspan = node.querySelector(".noRowspan")
+        var info = node.querySelector(".info")
+        // nodes.style.width = '730px';
+        nodes.style.width = '1272px';
+        chart.style.width = '1272px';
+        if ($main.OrgIdOrgId().OrgCode == "0221") {
+            noRowspan.style = 'font-size:14px;width:1272px';
+        } else {
+            noRowspan.style = 'font-size:15px;width:1272px';
+        }
+        yesRowspan.style = 'font-size:15px;width:1272px';
+        info.style = 'font-size:15px;width:1272px';
+        nodes.style = 'font-size:15px';
+        $('.comp-legend').addClass('hide');
+        domtoimage.toSvg(nodes, {
+            bgcolor: '#fff'
+        })
+            .then(function (dataUrl) {
+                // console.log(dataUrl);return;
+                base64ImgUrl = dataUrl;
+                window.open('./print-temperatureChild.html');
+                nodes.style.width = '100%';
+                $('.comp-legend').removeClass('hide');
+            });
+    }
+</script>
+<style>
+    .panel-body {
+        padding: 10px;
+    }
+</style>

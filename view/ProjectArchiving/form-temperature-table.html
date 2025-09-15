@@ -1,0 +1,994 @@
+<!--体温单录入表格-->
+<h5 class="text-center">体温单录入</h5>
+<div>
+	<div style="float: left;">
+		<p class="blue-margin-b-15" id='inputData'>时间:2018年12月14日</p>
+	</div>
+	<div style="float: right;">
+		<p id='patientRecordTips' style="color: red;font-size: initial;"></p>
+	</div>
+</div>
+<button class="btn btn-primary btn-lg" data-toggle="modal" data-target="#myModal" style="display: none;">开始演示模态框</button>
+<!-- 模态框（Modal） -->
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+			</div>
+			<div class="modal-body">确认加载护理记录单中的生命体征吗？</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+				<button type="button" class="btn btn-primary" onclick="saveData()" data-dismiss="modal">确定</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- <table class="bootstrap-table table-editabal" id="temperatureTabel"></table> -->
+<table class="bootstrap-table table-editabal" id="temperatureTabel"></table>
+
+<h5 class="text-center blue-margin-t-15 blue-margin-b-15">历史记录</h5>
+<table class="bootstrap-table" id="temperatureTabelRecord"></table>
+<style>
+	.hwclass .active{
+		background-color: #409eff;
+		color:white
+	}
+	.hwclass li{
+		float: left;
+		list-style: none;
+		padding: 6px 12px;
+		cursor: pointer;
+		background-color: #e0e3f3;
+		border-radius:5px;
+		margin:0px 5px;
+	}
+		.hwclass li:hover{
+		background-color: #409eff;
+		color:white
+	}
+	
+</style>
+<script type="text/javascript" src="../../js/lib/table-edit.temperature.js"></script>
+
+<script type="text/javascript">
+	var date = new Date();
+	var dd = [];
+	var qq;
+	var d = date.getHours() + ":" + date.getMinutes();
+
+	$(function() {
+		var ddd = $('#temperatureDate').val();
+		if (ddd === '') {
+			ddd = undefined;
+		}
+		$('#temperatureDate').val(new Date().format('yyyy-MM-dd'))
+		getTodayInfo(ddd);
+		getPatientRecordTips(); //提示
+	});
+
+	function getPatientRecordTips() {
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'get',
+			url: '/api/PatrolInfo/PatientRecordTips?orgCode=' + orgCode + '&date=' + $('#temperatureDate').val() +
+				'&patientCode=' + onePatient.PatientCode,
+			callback: function(ret) {
+				if (ret.Message == '操作成功！') {
+					$('#patientRecordTips').text(ret.Data.Text);
+					console.log(ret.Data)
+					// temperatureComponent()
+					//temperatureTable();
+				}
+			}
+		});
+	}
+
+	//获取今天所有的体温单记录
+	function getTodayInfo(data) {
+		dd = [];
+		var dateTime = getDateTime(new Date())
+		if (twdDateTime != undefined) {
+			dateTime = twdDateTime;
+			$('#temperatureDate').val(dateTime)
+			$('#temperatureDate').attr("input-date", dateTime)
+		} else if (data != undefined) {
+			dateTime = data;
+			$('#temperatureDate').val(data)
+			$('#temperatureDate').attr("input-date", data)
+		}
+		$('#inputData').text('时间:' + dateTime);
+
+		var timeFrameList = [
+			'02:00',
+			'06:00',
+			'10:00',
+			'14:00',
+			'18:00',
+			'22:00'
+		]
+		var data = {
+			PatientCode: onePatient.PatientCode,
+			TemperatureDate: dateTime,
+			TimeFrameList: timeFrameList
+		}
+		//获取2:00、6:00、10:00、14:00、18:00、22:00的体温信息
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'post',
+			url: '/api/PatrolInfo/GetChartByDateTime',
+			data: data,
+			callback: function(ret) {
+				timeConfig = ret.Data.TimeConfig;
+				var time = ret.Data.TimeConfig;
+				var len = ret.Data.PatrolInfo;
+				if (len.length > 0) {
+					for (var i = 0; i < len.length; i++) {
+						dd.push({
+							Id: len[i].Id,
+							TimeFrame: len[i].TimeFrame,
+							Temperature: len[i].Temperature,
+							Pulse: len[i].Pulse,
+							Breath: len[i].Breath,
+							HeartRate: len[i].HeartRate,
+                            BackPropagation: len[i].BackPropagation,
+                            Spo2: len[i].Spo2,
+                            Glucose: len[i].Glucose,
+							Pain: len[i].Pain,
+							PainEvaluate: len[i].PainEvaluate,
+							CoolType: len[i].CoolType,
+							MeasureWay: len[i].MeasureWay,
+							Shit: len[i].Shit,
+							UnmeasuredCause: len[i].UnmeasuredCause,
+							Height: len[i].Height,
+							Weight: len[i].Weight,
+							IsUseRespirator: len[i].IsUseRespirator,
+							IsUsePacemaker: len[i].IsUsePacemaker,
+							IsSuddenFever: len[i].IsSuddenFever,
+							IsHibernation: len[i].IsHibernation
+						})
+					}
+				} else {
+					for (var i = 0; i < time.length; i++) {
+						dd.push({
+							Id: '00000000-0000-0000-0000-000000000000',
+							TimeFrame: time[i],
+							Temperature: "",
+							Pulse: "",
+							Breath: "",
+							HeartRate: "",
+                            BackPropagation: "",
+                            Spo2: "",
+                            Glucose: "",
+							Pain: "",
+							PainEvaluate: "",
+							CoolType: "",
+							MeasureWay: "",
+							Shit: "",
+							UnmeasuredCause: '',
+							Height: "",
+							Weight: "",
+							IsUseRespirator: false,
+							IsUsePacemaker: false,
+							IsSuddenFever: false,
+                            IsHibernation: false
+						})
+					}
+				}
+				//console.log(dd);
+				// $bsTable.tableInit('#temperatureTabel', dd, 'editable');
+				tableInit(dd)
+			}
+		});
+	}
+
+	function saveData() {
+		var v = JSON.parse(sessionStorage.getItem('modalInfo'))
+		var index = JSON.parse(sessionStorage.getItem('index'))
+		var a = v.replace(" ", ',')
+		var thisval = a.split(',')
+		if (qq != undefined) {
+			//$('#temperatureTabel').bootstrapTable('destroy');
+			var parameter = {
+				TimeFrame: thisval[1],
+				Temperature: qq[0].Temperature,
+				Breath: qq[0].Breath,
+				Pulse: qq[0].Pulse,
+				HeartRate: qq[0].HeartRate,
+                BackPropagation: qq[0].BackPropagation,
+                Spo2: qq[0].Spo2,
+                Glucose: qq[0].Glucose,
+				Pain: qq[0].Pain,
+				Shit: qq[0].Shit,
+			}
+			for (var i in parameter) {
+				dd[index][i] = parameter[i]
+			}
+			tableInit(dd);
+		}
+		//tableInit(dd);
+	}
+	/**
+	 * tableEdit初始化
+	 */
+	function tableInit(data) {
+		// bootstraptabel初始化(可编辑)
+		var newCol = [];
+		newCol.push({
+			Code: "TimeFrame",
+			Name: "时段",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			Width: 100
+		}, {
+			Code: "Temperature",
+			Name: "体温",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			Width: 100
+		}, {
+			Code: "Pulse",
+			Name: "脉搏",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			Width: 100
+		}, {
+			Code: "Breath",
+			Name: "呼吸",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			Width: 100
+		}, {
+			Code: "HeartRate",
+			Name: "心率",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			Width: 100
+		}, {
+			Code: "BackPropagation",
+			Name: "血压",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			Width: 100
+		},
+			{
+			Code: "Spo2",
+			Name: "Spo2",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			Width: 100
+		}, {
+			Code: "Glucose",
+			Name: "血糖",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+		    Width: 100
+		},
+		{
+            Code: "Shit",
+            Name: "大便",
+            ParentId: "00000000-0000-0000-0000-000000000000",
+            ShowType: 3,
+            Width: 100
+        }, {
+			Code: "Pain",
+			Name: "疼痛",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			ShowType: 1,
+			Width: 100
+		}, {
+			Code: "PainEvaluate",
+			Name: "疼痛评价",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			ShowType: 1,
+			Width: 100
+		}, {
+			Code: "CoolType",
+			Name: "降温方式",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			ShowType: 3,
+			multiple:"multiple",
+			Width: 100
+		}, {
+			Code: "MeasureWay",
+			Name: "测温方式",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			ShowType: 1,
+			Width: 100
+		}, {
+			Code: "UnmeasuredCause",
+			Name: "未测原因",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			ShowType: 1,
+			Width: 100
+        }, {
+            Code: "Height",
+            Name: "身高",
+            ParentId: "00000000-0000-0000-0000-000000000000",
+            ShowType: 3,
+            Width: 100
+        }, {
+            Code: "Weight",
+            Name: "体重",
+            ParentId: "00000000-0000-0000-0000-000000000000",
+            ShowType: 3,
+            Width: 100
+        }, {
+			Code: "IsUseRespirator",
+			Name: "呼吸机",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			ShowType: 2,
+			Width: 100
+		}, {
+			Code: "IsUsePacemaker",
+			Name: "起搏器",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			ShowType: 2,
+			Width: 100
+		},
+			//{
+			//Code: "IsSuddenFever",
+			//Name: "突然发热",
+			//ParentId: "00000000-0000-0000-0000-000000000000",
+			//ShowType: 2,
+			//Width: 100
+			//},
+            {
+                Code: "IsHibernation",
+                Name: "人工冬眠",
+                ParentId: "00000000-0000-0000-0000-000000000000",
+                ShowType: 2,
+                Width: 100
+            },
+		);
+		$tableEdit.init({
+			el: '#temperatureTabel',
+			rowCheck: true,
+			readOnly: [],
+			columns: newCol,
+			rowspan: 1,
+			selectVal: {
+				Pain: [{
+						value: '0',
+						text: '0'
+					}, {
+						value: '1',
+						text: '1'
+					},
+					{
+						value: '2',
+						text: '2'
+					},
+					{
+						value: '3',
+						text: '3'
+					},
+					{
+						value: '4',
+						text: '4'
+					},
+					{
+						value: '5',
+						text: '5'
+					},
+					{
+						value: '6',
+						text: '6'
+					},
+					{
+						value: '7',
+						text: '7'
+					},
+					{
+						value: '8',
+						text: '8'
+					},
+					{
+						value: '9',
+						text: '9'
+					},
+					{
+						value: '10',
+						text: '10'
+					},
+				],
+				PainEvaluate: [{
+						value: '0',
+						text: '0'
+					}, {
+						value: '1',
+						text: '1'
+					},
+					{
+						value: '2',
+						text: '2'
+					},
+					{
+						value: '3',
+						text: '3'
+					},
+					{
+						value: '4',
+						text: '4'
+					},
+					{
+						value: '5',
+						text: '5'
+					},
+					{
+						value: '6',
+						text: '6'
+					},
+					{
+						value: '7',
+						text: '7'
+					},
+					{
+						value: '8',
+						text: '8'
+					},
+					{
+						value: '9',
+						text: '9'
+					},
+					{
+						value: '10',
+						text: '10'
+					},
+				],
+				CoolType: [{
+					value: '温水擦浴',
+					text: '温水擦浴'
+				}, {
+					value: '乙醇擦浴',
+					text: '乙醇擦浴'
+				}, {
+					value: '药物降温',
+					text: '药物降温'
+				}, {
+					value: '冰毯',
+					text: '冰毯'
+				}, {
+					value: '冰帽',
+					text: '冰帽'
+				}, {
+					value: '冰枕',
+					text: '冰枕'
+				}, {
+					value: '特殊降温',
+					text: '特殊降温'
+				}, {
+					value: '冰敷',
+					text: '冰敷'
+				}],
+				MeasureWay: [{
+					value: '腋温',
+					text: '腋温'
+				}, {
+					value: '额温',
+					text: '额温'
+				}, {
+					value: '耳温',
+					text: '耳温'
+				}, {
+					value: '口温',
+					text: '口温'
+				}, {
+					value: '肛温',
+					text: '肛温'
+				}],
+				UnmeasuredCause: [{
+					value: '外出',
+					text: '外出'
+				}, {
+					value: '拒测',
+					text: '拒测'
+				},{
+					value: '测不出',
+					text: '测不出'
+				}, {
+					value: '抱回',
+					text: '抱回'
+				}],
+			},
+			data: data,
+			dbClickModalComfirm: function(field, value, row, $element) {
+				if (field === 'Shit') {
+					shitSelect(field, value, row, $element);
+				}
+				if (field === 'Height' || field === 'Weight') {
+					hwSelect(field, value, row, $element);
+				}
+				
+				if (field === 'CoolType'){
+				debugger
+					CoolTypeSelect(field, value, row, $element);
+				}
+			},
+			afterOnBlur: function(obj, index) {
+				var thisval = $(obj.$element).find('.cell-text').html();
+				console.log($tableEdit.lastEditFrom.field + '====' + $tableEdit.lastEditFrom.value);
+				if (obj.field === 'TimeFrame') {
+					var temperatureDate = $('#temperatureDate').val();
+					if (temperatureDate === '') {
+						$alert.show({
+							type: "error",
+							text: "请选择时间！",
+							positions: "center",
+							duration: 300
+						});
+						return;
+					}
+					var date = temperatureDate + " " + thisval;
+					// console.log(date, thisval)
+					sessionStorage.setItem('modalInfo', JSON.stringify(date))
+					sessionStorage.setItem('index', JSON.stringify(index))
+					//$('#myModal').modal('show')
+					// 同步护理记录单生命体征数据
+					$ajax.request({
+						host: $ajax.DOC_HOST,
+						type: 'get',
+						url: '/api/PatrolInfo/GetDataByDate?date=' + date + '&patientCode=' + onePatient.PatientCode + '&orgCode=' +
+							orgCode,
+						callback: function(ret) {
+							if (ret.Data != null) {
+								qq = ret.Data;
+								$('#myModal').modal('show');
+								// if (confirm('确认加载护理记录单中的生命体征吗？')) {
+								// 	$('#temperatureTabel').bootstrapTable('destroy');
+								// 	var parameter = {
+								// 		TimeFrame: thisval,
+								// 		Temperature: ret.Data[0].Temperature,
+								// 		Breath: ret.Data[0].Breath,
+								// 		Pulse: ret.Data[0].Pulse,
+								// 		HeartRate: ret.Data[0].HeartRate,
+								// 		BackPropagation: ret.Data[0].BackPropagation,
+								// 		Pain: ret.Data[0].Pain,
+								// 		Shit: ret.Data[0].Shit,
+								// 	}
+								// 	for (var i in parameter) {
+								// 		dd[index][i] = parameter[i]
+								// 	}
+								// }
+							}
+							//tableInit(dd);
+						}
+					});
+				}
+			}
+		})
+
+		var parameter = {
+			PageIndex: 1,
+			PageSize: 20,
+			Sort: 0,
+			Date: '',
+			Time: '',
+			PatientInfoId: onePatient.PatientCode
+		}
+		//分页获取体温单历史记录
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'post',
+			url: '/api/PatrolInfo/GetDataByPageExtend',
+			data: parameter,
+			callback: function(ret) {
+				tablerecord('#temperatureTabelRecord', ret.Data.rows)
+			}
+		});
+
+
+		var inputData = [];
+
+		/*
+		 *体温单历史记录
+		 */
+		function tablerecord(el, data) {
+			$(el).bootstrapTable({
+				data: data,
+				dataType: 'json',
+				theadClasses: '',
+				classes: 'table table-bordered',
+				//这里是标志id  和 parentIdField有关系
+				idField: '',
+				checkboxHeader: false,
+				columns: [{
+						field: 'TemperatureDate',
+						title: '日期',
+						align: 'center',
+						formatter: function(value, row, index, fieid) {
+							if (value == '' || value == null)
+								return '';
+							return $.myTime.UnixToDate(value / 1000);
+						}
+					},
+					{
+						field: 'TimeFrame',
+						title: '时段',
+						align: 'center',
+						formatter: function(value, row, index, fieid) {
+							if (value == '' || value == null)
+								return '';
+							return value;
+						}
+					},
+					{
+						field: 'Temperature',
+						title: '体温',
+						align: 'center',
+						formatter: function(value, row, index, fieid) {
+							if (value == '' || value == null)
+								return '';
+							return value;
+						}
+					},
+					{
+						field: 'Pulse',
+						title: '脉搏',
+						align: 'center',
+						formatter: function(value, row, index, fieid) {
+							if (value == '' || value == null)
+								return '';
+							return value;
+						}
+					},
+					{
+						field: 'Breath',
+						title: '呼吸',
+						align: 'center',
+						formatter: function(value, row, index, fieid) {
+							if (value == '' || value == null)
+								return '';
+							return value;
+						}
+					},
+					{
+						field: 'HeartRate',
+						title: '心率',
+						align: 'center',
+						formatter: function(value, row, index, fieid) {
+							if (value == '' || value == null)
+								return '';
+							return value;
+						}
+					},
+					{
+						field: 'BackPropagation',
+						title: '血压',
+						align: 'center',
+						formatter: function(value, row, index, fieid) {
+							if (value == '' || value == null)
+								return '';
+							return value;
+						}
+					},
+					{
+						field: 'Pain',
+						title: '疼痛',
+						align: 'center',
+						formatter: function(value, row, index, fieid) {
+							if (value == '' || value == null)
+								return '';
+							return value;
+						}
+					},
+					{
+						field: 'CoolType',
+						title: '降温方式',
+						align: 'center',
+						formatter: function(value, row, index, fieid) {
+							if (value == '' || value == null)
+								return '';
+							return value;
+						}
+					},
+					{
+						field: 'MeasureWay',
+						title: '测温方式',
+						align: 'center',
+						formatter: function(value, row, index, fieid) {
+							if (value == '' || value == null)
+								return '';
+							return value;
+						}
+					},
+					{
+						field: 'Shit',
+						title: '大便',
+						align: 'center',
+						formatter: function(value, row, index, fieid) {
+							if (value == '' || value == null)
+								return '';
+							return value;
+						}
+					},
+					{
+						field: 'UnmeasuredCause',
+						title: '未测原因',
+						align: 'center',
+						formatter: function(value, row, index, fieid) {
+							if (value == '' || value == null)
+								return '';
+							return value;
+						}
+					},
+					{
+						field: 'Height',
+						title: '身高',
+						align: 'center',
+						formatter: function(value, row, index, fieid) {
+							if (value == '' || value == null)
+								return '';
+							return value;
+						}
+					},
+					{
+						field: 'Weight',
+						title: '体重',
+						align: 'center',
+						formatter: function(value, row, index, fieid) {
+							if (value == '' || value == null)
+								return '';
+							return value;
+						}
+					},
+					{
+						field: 'IsUseRespirator',
+						title: '呼吸机',
+						align: 'center',
+						formatter: function(value, row, index, fieid) {
+							var checkStatus = value ? 'iconfuxuankuang-' : 'iconfuxuankuang-1';
+							var html = '<span data-type="' + fieid + '" class="iconfont ' + checkStatus + '"></span>';
+							return html;
+						}
+					},
+					{
+						field: 'IsUsePacemaker',
+						title: '起搏器',
+						align: 'center',
+						formatter: function(value, row, index, fieid) {
+							var checkStatus = value ? 'iconfuxuankuang-' : 'iconfuxuankuang-1';
+							var html = '<span data-type="' + fieid + '" class="iconfont ' + checkStatus + '"></span>';
+							return html;
+						}
+					},
+					//{
+					//	field: 'IsSuddenFever',
+					//	title: '突然发热',
+					//	align: 'center',
+					//	formatter: function(value, row, index, fieid) {
+					//		var checkStatus = value ? 'iconfuxuankuang-' : 'iconfuxuankuang-1';
+					//		var html = '<span data-type="' + fieid + '" class="iconfont ' + checkStatus + '"></span>';
+					//		return html;
+					//	}
+					//},
+                    {
+                        field: 'IsHibernation',
+                        title: '人工冬眠',
+                        align: 'center',
+                        formatter: function (value, row, index, fieid) {
+                            var checkStatus = value ? 'iconfuxuankuang-' : 'iconfuxuankuang-1';
+                            var html = '<span data-type="' + fieid + '" class="iconfont ' + checkStatus + '"></span>';
+                            return html;
+                        }
+                    },
+				],
+				//在哪一列展开树形
+				treeShowField: '',
+				//指定父id列
+				parentIdField: '',
+				onResetView: function(data) {},
+				onClickRow: function(row, $element, field) {
+					var tableData = $(el).bootstrapTable('getData');
+				},
+				formatNoMatches: function() { // 没有匹配的结果
+					return '没有匹配到任何记录！';
+				}
+			});
+		}
+
+		/**
+		 * 大便
+		 */
+		function shitSelect(field, value, row, $element) {
+			var valArr = [{
+				value: "☆",
+				text: "☆"
+			}, {
+				value: "※",
+				text: "※"
+			}, {
+				value: "/E",
+				text: "/E"
+			}];
+			var html = '<section class="shit-modal">' +
+				'<div class="form-inline">' +
+				'<input class="form-control shit-form" style="width:80px;" disabled />' +
+				'</div>' +
+				'<div class="form-inline">' +
+				'<select class="select-picker" id="shitPicker" titile="请选择">' +
+				'<option value="' + valArr[0].value + '">' + valArr[0].text + '</option>' +
+				'<option value="' + valArr[1].value + '">' + valArr[1].text + '</option>' +
+				'<option value="' + valArr[2].value + '">' + valArr[2].text + '</option>' +
+				'</select>' +
+				'</div>' +
+				'</section>';
+			var modalOpt = {
+				type: 'small',
+				session: 'text',
+				title: '请选择',
+				content: html,
+				toggleModal: false
+			};
+			$modal.init(modalOpt, function(obj) {
+				$('.modal-footer').show();
+				if (obj.type === 'comfirm') {
+					var val = $('.shit-form').val();
+					$tableEdit.modalComfirm(field, value, row, $element, val);
+					$modal.toggle();
+				}
+			});
+			$('#shitPicker').selectpicker({
+				width: '50px'
+			});
+			$('#shitPicker').selectpicker('refresh');
+			$('#shitPicker').on('changed.bs.select', function(e, clickedIndex, isSelected, previousValue) {
+				checkShitSelect(clickedIndex, valArr[clickedIndex].value);
+			});
+			$('.shit-form').val(valArr[0].value);
+		}
+		
+		/**
+		 * 降温方式
+		 */
+		function CoolTypeSelect(field, value, row, $element){
+		   var valArr = [{
+					value: '温水擦浴',
+					text: '温水擦浴'
+				}, {
+					value: '乙醇擦浴',
+					text: '乙醇擦浴'
+				}, {
+					value: '药物降温',
+					text: '药物降温'
+				}, {
+					value: '冰毯',
+					text: '冰毯'
+				}, {
+					value: '冰帽',
+					text: '冰帽'
+				}, {
+					value: '冰枕',
+					text: '冰枕'
+				}, {
+					value: '特殊降温',
+					text: '特殊降温'
+				}, {
+					value: '冰敷',
+					text: '冰敷'
+				}];
+            var str = "";
+			var html = '<section class="shit-modal">' +
+				'<div class="form-inline">' +
+				'<select class="select-picker" multiple id="CoolSelect" titile="请选择">' +
+				'<option value="' + valArr[0].value + '">' + valArr[0].text + '</option>' +
+				'<option value="' + valArr[1].value + '">' + valArr[1].text + '</option>' +
+				'<option value="' + valArr[2].value + '">' + valArr[2].text + '</option>' +
+				'<option value="' + valArr[3].value + '">' + valArr[3].text + '</option>' +
+				'<option value="' + valArr[4].value + '">' + valArr[4].text + '</option>' +
+				'<option value="' + valArr[5].value + '">' + valArr[5].text + '</option>' +
+				'<option value="' + valArr[6].value + '">' + valArr[6].text + '</option>' +
+				'<option value="' + valArr[7].value + '">' + valArr[7].text + '</option>' +
+				'</select>' +
+				'</div>' +
+				'</section>';
+			var modalOpt = {
+				type: 'small',
+				session: 'text',
+				title: '请选择',
+				content: html,
+				toggleModal: false
+			};
+			$modal.init(modalOpt, function(obj){
+			    var array = new Array();
+				var cool = $("#CoolSelect").find("option");
+				debugger
+			    if(value != "" && value != null){
+				   array = value.split(',');
+				   for(var i = 0;i<array.length;i++){
+				      for(var k=0;k<cool.length;k++){
+					     if(array[i] == cool[k].innerHTML){
+						    $("#CoolSelect").find("option").eq(k)[0].selected = true;
+						 }
+					  }
+				   }
+				}
+				
+				
+				$('.modal-footer').show();
+				if (obj.type === 'comfirm') {
+					var val = str;
+					$tableEdit.modalComfirm(field, value, row, $element, val);
+					$modal.toggle();
+				}
+			});
+			$('#CoolSelect').selectpicker({
+				width: '100px'
+			});
+			$('#CoolSelect').selectpicker('refresh');
+			$('#CoolSelect').on('changed.bs.select', function(e, clickedIndex, isSelected, previousValue) {
+			    for(var h=0;h<previousValue.length;h++){
+                   if(str.indexOf(previousValue[h]) == -1){
+				      if(h == 0){
+				      str = str +previousValue[h];
+					   }else{
+						  str = str+","+previousValue[h];
+					   }
+				   }
+				   
+				}
+				if(str.indexOf(valArr[clickedIndex].value) == -1){
+				  if(str == ""){
+				    str = valArr[clickedIndex].value;
+				  }else{
+				    str =str+ ","+valArr[clickedIndex].value;
+				  }				  
+				}else{
+				   if(str.indexOf(","+valArr[clickedIndex].value) != -1){
+				      str = str.replace(","+valArr[clickedIndex].value,"");
+				   }else{
+				      str = str.replace(valArr[clickedIndex].value,"");
+				   }
+				}
+			});
+		}
+
+		/**
+		 * 身高、体重
+		 */
+		function hwSelect(field, value, row, $element) {
+			var valArr = ["扶入", "平车", "卧床", "轮椅"];
+			var activeclass = '';
+			for (var i = 0; i < valArr.length; i++) {
+				if (value == valArr[i]) {
+					activeclass += '<li class="active">' + valArr[i] + '</li>';
+				} else {
+					activeclass += '<li class="">' + valArr[i] + '</li>';
+				}
+			}
+			var html = '<section class="shit-modal">' +
+				'<div class="form-inline">' +
+				'<ul id="test" class="nav nav-pills hwclass" style="white-space:nowrap;height: 30px;line-height: 30px;">' +
+				activeclass +
+				'</ul>' +
+				'</div>' +
+				'</section>';
+			var modalOpt = {
+				type: 'small',
+				session: 'text',
+				title: '请选择',
+				content: html,
+				toggleModal: false
+			};
+			$modal.init(modalOpt, function(obj) {
+				$('.modal-footer').hide();
+			});
+			$("ul#test").on("click", "li", function() {
+				var val = $(this).text();
+				$tableEdit.modalComfirm(field, value, row, $element, val);
+				$modal.toggle();
+			})
+		}
+
+		function checkShitSelect(index, val) {
+			var $tag = $('.shit-form');
+			switch (index) {
+				case 0:
+					$tag.attr('disabled', 'disabled');
+					break;
+				case 1:
+					$tag.attr('disabled', 'disabled');
+					break;
+				case 2:
+					$tag.removeAttr('disabled');
+					break;
+			}
+			$tag.val(val);
+		}
+		
+	  
+	}
+</script>

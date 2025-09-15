@@ -1,0 +1,743 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="utf-8" />
+	<title>医嘱执行单</title>
+	<meta HTTP-EQUIV="pragma" content="no-cache">
+	<link rel="stylesheet" type="text/css" href="../../css/bootstrap.css" />
+	<link rel="stylesheet" type="text/css" href="../../css/iconfont.css" />
+	<link rel="stylesheet" type="text/css" href="../../css/main.css" />
+	<link rel="stylesheet" type="text/css" href="../../css/bootstrap-table.min.css" />
+	<link rel="stylesheet" type="text/css" href="../../css/bootstrap-editable.css" />
+	<link rel="stylesheet" type="text/css" href="../../css/doctorOrderFrom.css" />
+	<link href="../../css/bootstrap-table.min.css" rel="stylesheet" />
+	<link rel="stylesheet" type="text/css" href="../../css/bootstrap-datetimepicker.min.css" />
+	<script type="text/javascript" src="../../js/lib/drop.js"></script>
+</head>
+
+<body>
+	<div class="con">
+		<div class="con-header">
+			<form class="form-inline">
+				<div class="form-group">
+					<label for="QueryDate">查询日期</label>
+					<input id="QueryDate" type="text" inputType="date" class="form-control"
+						aria-describedby="basic-addon1" placeholder="请选择日期" />
+				</div>
+				<div class="form-group">
+					<label for="selectWrapper">用药途径类型</label>
+					<div class="dropdown form-group" id="channel">
+						<button class="btn btn-default btn-select" data-target="#selectWrapper" data-toggle="dropdown"
+							aria-haspopup="true" aria-expanded="false">
+							<span class="select-val blue-padded-r-15">输液类</span>
+							<span class="caret"></span>
+						</button>
+						<ul class="dropdown-menu"></ul>
+					</div>
+				</div>
+				<div class="form-group">
+					<label for="selectWrapper">属性</label>
+					<div class="dropdown form-group" id="attr">
+						<button class="btn btn-default btn-select" data-target="#selectWrapper" data-toggle="dropdown"
+							aria-haspopup="true" aria-expanded="false">
+							<span class="select-val blue-padded-r-15">全部</span>
+							<span class="caret"></span>
+						</button>
+						<ul class="dropdown-menu"></ul>
+					</div>
+				</div>
+				<div class="form-group">
+					<label for="selectWrapper">医嘱状态</label>
+					<div class="dropdown form-group" id="state">
+						<button class="btn btn-default btn-select" data-target="#selectWrapper" data-toggle="dropdown"
+							aria-haspopup="true" aria-expanded="false">
+							<span class="select-val blue-padded-r-15">全部</span>
+							<span class="caret"></span>
+						</button>
+						<ul class="dropdown-menu"></ul>
+					</div>
+				</div>
+				<button type="button" class="btn btn-primary" onclick="func.QueryData()">
+					查询
+				</button>
+				<div class="form-group" style="float: right;">
+					<a href="javascript:void(0)" onclick="func.ResetQuery()" class="btn btn-default">重置</a>
+					<button type="button" class="btn btn-primary" onclick="printNurse(0)">打印</button>
+					<button type="button" class="btn btn-default" onclick="printNurse(1)">打印预览</button>
+				</div>
+			</form>
+		</div>
+		<div class="con-body">
+			<table class="table" id="table"></table>
+		</div>
+	</div>
+</body>
+
+</html>
+<script type="text/javascript" src="../../js/lib/calendar.js"></script>
+<script type="text/javascript" src="../../js/lib/dateAlert.js"></script>
+<script type="text/javascript" src="../../js/lib/bootstrap-table-resizeble.js"></script>
+<script type="text/javascript" src="../../js/form/LodopFuncs.js"></script>
+<script type="text/javascript">
+	var orderType = -1;
+	var approach = "1";
+	var state = 0;
+	$table = $("#table");
+	var typeselect, cycletype, statetype;
+	var func = {
+		init: function () {
+			var height = $(document).height();
+			$table.bootstrapTable("destroy");
+			$table.bootstrapTable({
+				columns: [
+					[{
+						checkbox: true,
+						width: "40px"
+					},
+					{
+						field: "ExecuteDate",
+						title: "时间",
+						width: "150px",
+						align: "center"
+					},
+					{
+						field: "OrderName",
+						title: "内容",
+						width: "250px",
+						align: "center"
+					},
+					{
+						field: "DisplayStatus",
+						title: "",
+						width: "24px",
+						formatter: function (value, row, index) {
+							switch (value) {
+								case "1":
+									return "┓";
+									break;
+								case "2":
+									return "┃";
+									break;
+								case "3":
+									return "┛";
+									break;
+								case "0":
+									return "";
+									break;
+							}
+						},
+						align: "center"
+					},
+					{
+						field: "Dose",
+						title: "用量",
+						width: "110px",
+						align: "center"
+					},
+					{
+						field: "DoseUnit",
+						title: "单位",
+						width: "50px",
+						align: "center"
+					},
+					{
+						field: "Approach",
+						title: "途径",
+						width: "200px",
+						align: "center"
+					},
+					{
+						field: "Frequency",
+						title: "频次",
+						width: "50px",
+						align: "center"
+					},
+					{
+						field: "ExecuteDateTime",
+						title: "执行时间",
+						width: "150px",
+						align: "center"
+					},
+					{
+						field: "ExecuteNurseName",
+						title: "执行人",
+						width: "100px",
+						align: "center"
+					},
+					{
+						field: "ExecuteTimes",
+						title: "执行次数",
+						width: "100px",
+						align: "center"
+					},
+					{
+						field: "CycleType",
+						title: "属性",
+						width: "150px",
+						align: "center"
+					},
+					{
+						field: "LabelCode",
+						title: "瓶标签",
+						visible: false,
+
+					},
+					{
+						field: "GroupOrderCode",
+						title: "分组编码",
+						visible: false,
+
+					},
+					{
+						field: "StopDate",
+						title: "停止时间",
+						width: "150px",
+						align: "center"
+					},
+					{
+						field: "MedicineSpec",
+						title: "规格",
+						width: "100px",
+						align: "center"
+					}
+					]
+				],
+				striped: true, //是否显示行间隔色
+				cache: false, //是否使用缓存，默认为true，所以一般情况下需要设置一下这个属性（*）
+				pagination: false, //是否显示分页（*）
+				sortable: false, //是否启用排序
+				sortOrder: "asc", //排序方式
+				sidePagination: "client", //分页方式：client客户端分页，server服务端分页（*）
+				pageNumber: 1, //初始化加载第一页，默认第一页
+				pageSize: 10, //每页的记录行数（*）
+				pageList: [10, 25, 50, 100], //可供选择的每页的行数（*）
+				search: false, //是否显示表格搜索，此搜索是客户端搜索，不会进服务端，所以，个人感觉意义不大
+				strictSearch: true,
+				showColumns: false, //是否显示所有的列
+				showRefresh: false, //是否显示刷新按钮
+				minimumCountColumns: 2, //最少允许的列数
+				clickToSelect: true, //是否启用点击选中行
+				// height: height - 61, //行高，如果没有设置height属性，表格自动根据记录条数觉得表格高度
+				uniqueId: "ExecuteCode", //每一行的唯一标识，一般为主键列
+				rowStyle: function (row, index) {
+          			return {
+           				 css: {
+          					    background: row.ExecuteTimes == "1/1" ? "#00ba83" : '',
+           					  },
+         					}
+     					   },
+				showToggle: false, //是否显示详细视图和列表视图的切换按钮
+				cardView: false, //是否显示详细视图
+				detailView: false, //是否显示父子表
+				// 点击一行事件
+				onClickRow: function (row, element, field) {
+					func.CheckOneGroup(
+						row,
+						$(element)
+							.find("input")
+							.prop("checked")
+					);
+				},
+				onCheck: function (row, element) { },
+				onUnCheck: function (row, element) { },
+				onDblClickRow: function (row, element, field) {
+					console.log(row);
+				},
+				onLoadSuccess: function (aa, bb, cc) {
+
+				}
+			});
+		},
+		CheckOneGroup: function (row, flag) {
+			var allTableData = $table.bootstrapTable("getData"); //获取表格的所有内容行
+			var rowindex = 0;
+			allTableData.forEach(e => {
+				if (
+					row.LabelCode == e.LabelCode &&
+					e.GroupOrderCode == row.GroupOrderCode &&
+					row.ExecuteCode != e.ExecuteCode
+				) {
+					if (flag == false) $table.bootstrapTable("check", rowindex);
+					//$table.find("tr input").eq(rowindex).prop("checked","checked")
+					else $table.bootstrapTable("uncheck", rowindex);
+
+					//$table.find("tr input").eq(rowindex).removeAttr("checked")
+				}
+				rowindex++;
+			});
+		},
+		ResetQuery: function () { //重置
+			//时间
+			var date = new Date().format('yyyy-MM-dd');
+			$("#QueryDate").val(date);
+			//类型
+			cycletype.select({
+				name: "全部"
+			});
+			typeselect.select({
+				name: "全部"
+			});
+			statetype.select({
+				name: "全部"
+			})
+			orderType = -1;
+			state = 0;
+			func.QueryData();
+		},
+		BindData: function () {
+			//医嘱类别属性
+			cycletype = new Drop({
+				el: "attr",
+				select: true,
+				list: [{
+					name: "全部",
+					underLine: false,
+					tag: -1
+				},
+				{
+					name: "长期医嘱",
+					underLine: false,
+					tag: 0
+				},
+				{
+					name: "临时医嘱",
+					underLine: false,
+					tag: 1
+				}
+				]
+			},
+				function (data) {
+					orderType = data.tag;
+					console.log(data);
+				}
+			);
+			// 医嘱状态
+			statetype = new Drop({
+				el: "state",
+				select: true,
+				list: [{
+					name: "全部",
+					underLine: false,
+					tag: 0
+				},
+				{
+					name: "未执行",
+					underLine: false,
+					tag: 1
+				},
+				{
+					name: "已执行",
+					underLine: false,
+					tag: 2
+				}
+				]
+			},
+				function (data) {
+					state = data.tag;
+					console.log(data);
+				}
+			);
+			//用药途径
+			// typeselect = new Drop({
+			// 	el: "channel",
+			// 	select: true,
+			// 	list: [{
+			// 		name: "全部",
+			// 		underLine: false,
+			// 		tag: -1
+			// 	},
+			// 	{
+			// 		name: "静脉静滴",
+			// 		underLine: false
+			// 	},
+			// 	{
+			// 		name: "静脉续滴",
+			// 		underLine: false
+			// 	},
+			// 	{
+			// 		name: "静脉泵内",
+			// 		underLine: false
+			// 	},
+			// 	{
+			// 		name: "静推",
+			// 		underLine: false
+			// 	}
+			// 	]
+			// },
+			// 	function (data) {
+			// 		approach = data.name;
+			// 		console.log(data);
+			// 	}
+			// );
+			typeselect = new Drop({
+				el: "channel",
+				select: true,
+				list: [{
+					name: "全部",
+					underLine: false,
+					tag: ""
+				},
+				{
+					name: "输液类",
+					underLine: false,
+					tag: "1"
+				},
+				{
+					name: "注射类",
+					underLine: false,
+					tag: "2"
+				},
+				{
+					name: "口服类",
+					underLine: false,
+					tag: "3"
+				},
+				{
+					name: "雾化类",
+					underLine: false,
+					tag: "5"
+				},
+				{
+					name: "其他",
+					underLine: false,
+					tag: "4"
+				}
+				]
+			},
+				function (data) {
+					approach = data.tag;
+					console.log(data);
+				}
+			);
+			var QueryDate = sessionStorage.getItem("QueryDate")
+			if (QueryDate) {
+				$("#QueryDate").val(QueryDate);
+			} else {
+				var date = new Date().format('yyyy-MM-dd');
+				$("#QueryDate").val(date);
+			}
+			//时间
+
+			//console.log($main.configNurseDocment.BLUE_API_URL);
+			//console.log($main.getLocalData().Token);
+			//查询医嘱
+			func.QueryData();
+		},
+		/**数组根据数组对象中的某个属性值进行排序的方法
+		 * 使用例子：newArray.sort(sortByArr(['number'],false)) //表示根据number属性降序排列;若第二个参数不传递，默认表示升序排序
+		 * @param attr 排序的属性 ['name','sex'...],根据一个字段或者多个字段排序
+		 * @param rev true表示升序排列，false降序排序
+		 * */
+		SortByArr: function (arr, rev) {
+			if (rev == undefined) {
+				rev = 1;
+			} else {
+				rev = (rev) ? 1 : -1;
+			}
+			return function (a, b) {
+				for (var i = 0; i < arr.length; i++) {
+					let attr = arr[i]
+					if (a[attr] != b[attr]) {
+						if (a[attr] > b[attr]) {
+							return rev * 1;
+						} else {
+							return rev * -1;
+						}
+					}
+				}
+			}
+		},
+		Sort: function (list) {
+		   if(list == null){
+			   return [];
+			}
+			list = list;//.sort(func.SortByArr(['GroupOrderCode']));
+			if (list.length >= 1) {
+				var GroupOrderCodes = [];
+				var LabelCodes = [];
+				list.forEach(e => {
+					GroupOrderCodes.push(e.GroupOrderCode);
+					LabelCodes.push(e.LabelCode);
+				});
+				var groups = GroupOrderCodes.reduce((o, k) => {
+					k in o ? o[k]++ : (o[k] = 1);
+					return o;
+				}, {});
+				var Labels = LabelCodes.reduce((o, k) => {
+					k in o ? o[k]++ : (o[k] = 1);
+					return o;
+				}, {});
+				var newlist = [];
+				var GroupOrderCode = list[0].GroupOrderCode;
+				console.log(groups);
+				var LabelCode = list[0].LabelCode;
+				var status = 0;
+				var count = 0;
+				var pushstatus = [];
+				list.forEach(e => {
+					var newobj = e;
+
+					var CurrentGroupOrderCode = e.GroupOrderCode;
+					var CurrentLabelCode = e.LabelCode;
+
+					if (count >= 1 && count <= list.length - 2) {
+						var nexttGroupOrderCode = list[count + 1].GroupOrderCode;
+						var nextlabelCode = list[count + 1].LabelCode;
+						if (GroupOrderCode == CurrentGroupOrderCode && CurrentGroupOrderCode == nexttGroupOrderCode) {
+							if (LabelCode == CurrentLabelCode && nextlabelCode == CurrentLabelCode) {
+								newobj["DisplayStatus"] = "2";
+							} else if (LabelCode == CurrentLabelCode && nextlabelCode != CurrentLabelCode) {
+								newobj["DisplayStatus"] = "3";
+							} else if (LabelCode != CurrentLabelCode && nextlabelCode == CurrentLabelCode) {
+								newobj["DisplayStatus"] = "1";
+							}
+						} else if (GroupOrderCode == CurrentGroupOrderCode && CurrentGroupOrderCode != nexttGroupOrderCode) {
+							newobj["DisplayStatus"] = "3";
+						} else if (GroupOrderCode != CurrentGroupOrderCode && CurrentGroupOrderCode != nexttGroupOrderCode) {
+							newobj["DisplayStatus"] = "0";
+						} else if (GroupOrderCode != CurrentGroupOrderCode && CurrentGroupOrderCode == nexttGroupOrderCode) {
+							newobj["DisplayStatus"] = "1";
+						}
+					} else if (count == list.length - 1) {
+						if (GroupOrderCode == CurrentGroupOrderCode) {
+							if (LabelCode == CurrentLabelCode && nextlabelCode == CurrentLabelCode) {
+								newobj["DisplayStatus"] = "2";
+							} else if (LabelCode == CurrentLabelCode && nextlabelCode != CurrentLabelCode) {
+								newobj["DisplayStatus"] = "3";
+							} else if (LabelCode != CurrentLabelCode && nextlabelCode == CurrentLabelCode) {
+								newobj["DisplayStatus"] = "1";
+							}
+						} else {
+							newobj["DisplayStatus"] = "0";
+						}
+					} else {
+						newobj["DisplayStatus"] = "1";
+						pushstatus.push("1");
+					}
+					GroupOrderCode = CurrentGroupOrderCode;
+					LabelCode = CurrentLabelCode;
+					newlist.push(newobj);
+					count++;
+				});
+				newlist.forEach(e => {
+					if (groups[e.GroupOrderCode] == 1) {
+						e.DisplayStatus = "0";
+					} else {
+						if (Labels[e.LabelCode] == 1) {
+							e.DisplayStatus = "0";
+						}
+					}
+				});
+				return newlist;//.sort(func.SortByArr(['GroupOrderCode']));
+			} else {
+				return [];
+			}
+		},
+		QueryData: function () {
+			console.log(onePatient)
+			var _this = this;
+			if (!onePatient || !onePatient.PatientCode) {
+				$alert.show({
+					type: "error",
+					text: "请选择患者！",
+					positions: "center",
+					duration: 300
+				});
+				return;
+			}
+			var requstData = {
+				Sign: "111",
+				AppKey: "111",
+				TimeStamp: "20190505",
+				QueryDate: $("#QueryDate").val(),
+				OrderType: orderType,
+				Approach: approach,
+				Status: state,
+				PatientCode: onePatient.PatientCode,
+				PatientStatus: Number(localStorage.getItem('HospatilSearchType') || 0),
+				PageIndex: 1,
+				PageSize: 10,
+				OrgCode: $main.OrgIdOrgId().OrgCode,
+				ApproachType: -1
+			};
+			if (requstData.QueryDate === '' || requstData.QueryDate === null || requstData.QueryDate === undefined) {
+				$alert.show({
+					type: "error",
+					text: "请选择时间！",
+					positions: "center",
+					duration: 300
+				});
+				return;
+			}
+			$ajax.request({
+				type: "post",
+				url: "/PatientInfo/GetPatientExec",
+				data: requstData,
+				async: true,
+				callback: function (ret) {
+				    //去除小数点后面的0
+					if(ret.Data.length > 0){
+					  for(var h=0;h<ret.Data.length;h++){
+						 if(ret.Data[h].Dose != ""){
+						   ret.Data[h].Dose = parseFloat(ret.Data[h].Dose).toString();
+						 }
+					  }
+					}
+					
+					var newdata = func.Sort(ret.Data);
+					console.log(newdata, "111111111");
+
+					var data = {
+						rows: newdata,
+						total: ret.Total
+					};
+					_this.DataSorting(data);
+					$table.bootstrapTable("load", data);
+					// 合并行 start
+					data.rows.forEach((el, index) => {
+						if (el.rowSpan) {
+							$table.bootstrapTable('mergeCells', { index, field: 'Checkbox', colspan: 1, rowspan: el.rowSpan + 1 });
+							$table.bootstrapTable('mergeCells', { index, field: 'ExecuteDate', colspan: 1, rowspan: el.rowSpan + 1 });
+							$table.bootstrapTable('mergeCells', { index, field: 'Approach', colspan: 1, rowspan: el.rowSpan + 1 });
+							$table.bootstrapTable('mergeCells', { index, field: 'Frequency', colspan: 1, rowspan: el.rowSpan + 1 });
+							$table.bootstrapTable('mergeCells', { index, field: 'ExecuteDateTime', colspan: 1, rowspan: el.rowSpan + 1 });
+							$table.bootstrapTable('mergeCells', { index, field: 'ExecuteNurseName', colspan: 1, rowspan: el.rowSpan + 1 });
+							//$table.bootstrapTable('mergeCells', { index, field: 'ExecuteTimes', colspan: 1, rowspan: el.rowSpan + 1 });
+							$table.bootstrapTable('mergeCells', { index, field: 'CycleType', colspan: 1, rowspan: el.rowSpan + 1 });
+							$table.bootstrapTable('mergeCells', { index, field: 'LabelCode', colspan: 1, rowspan: el.rowSpan + 1 });
+							$table.bootstrapTable('mergeCells', { index, field: 'GroupOrderCode', colspan: 1, rowspan: el.rowSpan + 1 });
+							$table.bootstrapTable('mergeCells', { index, field: 'StopDate', colspan: 1, rowspan: el.rowSpan + 1 });
+							$table.bootstrapTable('mergeCells', { index, field: 'MedicineSpec', colspan: 1, rowspan: el.rowSpan + 1 });
+								$table.bootstrapTable('mergeCells', { index, field: 'SkinTestResult', colspan: 1, rowspan: el.rowSpan + 1 });
+						}
+					});
+					// 合并行end
+				}
+			});
+		},// 数据整理
+		//DataSorting(data) {
+			//let num = -1;
+			//data.rows.map((el, index) => {
+			//	let findIndex = this.findLastIndex(data.rows, (ele, i) => ele.LabelCode === el.LabelCode && ele.GroupOrderCode === el.GroupOrderCode && index < i);
+			//	if (findIndex >= 0) (el['rowSpan'] = findIndex - index), (num = findIndex);
+			//	else if (index <= num) el['rowSpan'] = 0;
+			//	if (index > num) num = -1;
+			//});
+			//return data;
+	//	},
+		DataSorting(data) {
+      let num = -1;
+      data.rows.map((el, index) => {
+        let end = this.findLastIndex(data.rows, (ele) => ele.LabelCode === el.LabelCode && ele.GroupOrderCode === el.GroupOrderCode);
+        let start = data.rows.findIndex((ele) => ele.LabelCode === el.LabelCode && ele.GroupOrderCode === el.GroupOrderCode);
+        if (end > start && index === start) el['rowSpan'] = end - start;
+        else if (end > start && index <= end) el['rowSpan'] = 0;
+      });
+      return data;
+    },
+		findLastIndex(arr, callback, thisArg) {
+		  for (let index = arr.length - 1; index >= 0; index--) {
+		    const value = arr[index];
+		    if (callback.call(thisArg, value, index, arr)) {
+		      return index;
+		    }
+		  }
+		  return -1;
+		}
+	};
+	//比较日期大小
+	function compare(st, ed) {
+		var oDate1 = new Date(st);
+		var oDate2 = new Date(ed);
+		if (oDate1.getTime() > oDate2.getTime()) {
+			$alert.show({
+				type: "error",
+				text: "开始日期不应该大于结束日期！",
+				positions: "center",
+				duration: 300
+			});
+			return false;
+		} else {
+			return true;
+		}
+	}
+
+	/**
+	 * @param {Object} number打印、打印预览
+	 * number :0 打印  1 预览
+	 */
+	function printNurse(number) {
+		sessionStorage.setItem("QueryDate", $("#QueryDate").val())
+		var LODOP; //声明为全局变量
+		var prnhtml = ''; //需要打印的html
+
+		$("#table thead tr th").eq(0).hide()
+		$("#table tbody tr").each(function () {
+			$(this).children().eq(0).hide()
+		})
+		$("#table").attr("border", "1px solid #ddd")
+		$("#table").attr("cellspacing", "0")
+		$("#table").attr("cellpadding", "0")
+		$("#table thead tr th").css({
+			"border": "1px solid #ddd",
+			"margin": "0",
+			"padding": "0"
+		})
+		$("#table tbody tr td").css({
+			"border": "1px solid #ddd",
+			"margin": "0",
+			"padding": "0"
+		})
+		$("#table").css({
+			"width": "100%"
+		})
+		$("#table").wrap("<div class='tableDY'></div>")
+		var table1 = "<p style='text-align:center'>医嘱执行单 | " + onePatient.PatientName + " | " + onePatient.BedNo +
+			"</p>";
+		prnhtml = $(".tableDY").prop("outerHTML")
+		if (number == 0) {
+			LODOP = getLodop();
+			LODOP.PRINT_INIT("");
+			LODOP.SET_PRINT_PAGESIZE(2, 0, 0, "A4");
+			LODOP.ADD_PRINT_HTM(5, "1%", "100%", 109, table1);
+			LODOP.SET_PRINT_STYLEA(0, "ItemType", 1);
+			LODOP.SET_PRINT_STYLEA(0, "LinkedItem", 1);
+			LODOP.ADD_PRINT_HTM(35, "1%", "100%", "95%", prnhtml);
+			LODOP.SET_PRINT_STYLEA(0, "Vorient", 3);
+			LODOP.SET_PRINT_MODE("PRINT_PAGE_PERCENT", "Full-Width");
+			LODOP.PRINT(); //直接打印
+			// func.BindData();
+			func.init();
+			func.QueryData();
+		} else {
+			LODOP = getLodop();
+			LODOP.PRINT_INIT("");
+			LODOP.SET_PRINT_PAGESIZE(2, 0, 0, "A4");
+			LODOP.ADD_PRINT_HTM(5, "1%", "100%", 109, table1);
+			LODOP.SET_PRINT_STYLEA(0, "ItemType", 1);
+			LODOP.SET_PRINT_STYLEA(0, "LinkedItem", 1);
+			LODOP.ADD_PRINT_HTM(35, "1%", "100%", "95%", prnhtml);
+			LODOP.SET_PRINT_STYLEA(0, "Vorient", 3);
+			LODOP.SET_PRINT_MODE("PRINT_PAGE_PERCENT", "Full-Width");
+			LODOP.PREVIEW(); //打印预览
+
+			// 			LODOP = getLodop();
+			// 			LODOP.PRINT_INIT("");
+			// 			LODOP.SET_PRINT_PAGESIZE(2, 0, 0, "A4");
+			// 			LODOP.ADD_PRINT_HTM(10, 5, "RightMargin:0.9cm", '95%', prnhtml);
+			//
+			// 			LODOP.SET_PRINT_MODE("PRINT_PAGE_PERCENT", "Full-Width")
+			// 			LODOP.PREVIEW(); //打印预览
+			//LODOP.PRINT(); //直接打印
+			// func.BindData();
+			func.init();
+			func.QueryData();
+
+		}
+	}
+	$(function () {
+		func.BindData();
+		func.init();
+	});
+</script>

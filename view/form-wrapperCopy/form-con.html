@@ -1,0 +1,3206 @@
+<!--startprint-->
+<link rel="stylesheet" type="text/css" href="../../css/PC.css">
+<link rel="stylesheet" type="text/css" href="../../css/bootstrap-select.min.css">
+<div class="con">
+    <div id="wyprint" data-options="region:'north',border:false">
+        <form class="form-inline">
+            <div class="form-group">
+                <span>开始时间</span>
+                <input class="form-control" id="beginTime" />
+            </div>
+            <div class="form-group">
+                <span>结束时间</span>
+                <input class="form-control" id="endTime" />
+            </div>
+            <a href="javascript:;" id="search" class="btn btn-default" data-options="iconCls:'icon-save'">查询</a>
+            <a href="javascript:;" id="allSearch" class="btn btn-default" data-options="iconCls:'icon-save'">全部</a>
+            <!-- <a href="javascript:DynamicForm.Save();" id="btnSave" class="btn btn-default" data-options="iconCls:'icon-save'">保存</a>
+            <a href="javascript:DynamicForm.AddRow();" id="addrow" class="btn btn-default" data-options="iconCls:'icon-add'">新增</a>
+            <a href="javascript:DynamicForm.Print(0)" id="printbtn" class="btn btn-default" data-options="iconCls:'icon-print'">打印</a>
+            <a href="javascript:DynamicForm.Print(1)" class="btn btn-default" data-options="iconCls:'icon-print'">预览</a>
+            <a id="addFrequency" class="btn btn-default" data-options="iconCls:'icon-add'">新建</a>
+            <a id="delete" class="btn btn-default" data-options="iconCls:'icon-print'">删除</a>
+            <a id="deleteForm" class="btn btn-default" data-options="iconCls:'icon-print'">删除</a> -->
+            <div class="dropdown form-group" id="channel">
+                <button class="btn btn-default btn-select" data-target="#selectWrapper" data-toggle="dropdown"
+                    aria-haspopup="true" aria-expanded="false">
+                    <span class="select-val blue-padded-r-15">选择次数</span>
+                    <span class="caret"></span>
+                </button>
+                <ul class="dropdown-menu"></ul>
+            </div>
+        </form>
+    </div>
+    <div id='tabLink_fenmianjilu' class="panel panel-default form-header"
+        style='position: relative; top:52px; width:1104px; display:none;'>
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-lg-6 col-md-6 col-sm-6 text-left" style="width:100%;">
+                    <button class="btn btn-normal">分娩记录</button>
+                    <a class="btn btn-default" href="?Dy_BirthProgressRecord">产程记录</a>
+                    <a class="btn btn-default" href="?birth_record&1">产程图</a>
+                    <a class="btn btn-default" href="?Dy_cfchjkjld">产后记录</a>
+                    <a class="btn btn-default" href="?Dy_cfssywqd&1">手术用品清单</a>
+                    <a class="btn btn-default" href="?Dy_csyxzmqfb&1">出生证明签发</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id='tabLink_chanchengjilu' class="panel panel-default form-header"
+        style='position: relative; top:52px; width:1104px;display:none;'>
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-lg-6 col-md-6 col-sm-6 text-left" style="width:100%;">
+                    <a class="btn btn-default" href="?Dy_FenMianJiLuDan&1">分娩记录</a>
+                    <button class="btn btn-normal">产程记录</button>
+                    <a class="btn btn-default" href="?birth_record&1">产程图</a>
+                    <a class="btn btn-default" href="?Dy_cfchjkjld">产后记录</a>
+                    <a class="btn btn-default" href="?Dy_cfssywqd&1">手术用品清单</a>
+                    <a class="btn btn-default" href="?Dy_csyxzmqfb&1">出生证明签发</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id='tabLink_chanhoujilu' class="panel panel-default form-header"
+        style='position: relative; top:52px; width:1104px; display:none;'>
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-lg-6 col-md-6 col-sm-6 text-left" style="width:100%;">
+                    <a class="btn btn-default" href="?Dy_FenMianJiLuDan&1">分娩记录</a>
+                    <a class="btn btn-default" href="?Dy_BirthProgressRecord">产程记录</a>
+                    <a class="btn btn-default" href="?birth_record&1">产程图</a>
+                    <button class="btn btn-normal">产后记录</button>
+                    <a class="btn btn-default" href="?Dy_cfssywqd&1">手术用品清单</a>
+                    <a class="btn btn-default" href="?Dy_csyxzmqfb&1">出生证明签发</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id='tabLink_shoushuwupin' class="panel panel-default form-header"
+        style='position: relative; top:52px; width:1104px;display:none;'>
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-lg-6 col-md-6 col-sm-6 text-left" style="width:100%;">
+                    <a class="btn btn-default" href="?Dy_FenMianJiLuDan&1">分娩记录</a>
+                    <a class="btn btn-default" href="?Dy_BirthProgressRecord">产程记录</a>
+                    <a class="btn btn-default" href="?birth_record&1">产程图</a>
+                    <a class="btn btn-default" href="?Dy_cfchjkjld">产后记录</a>
+                    <!--<a class="btn btn-default" href="?Dy_cfssywqd&1">手术用品清单</a>-->
+                    <button class="btn btn-normal">手术用品清单</button>
+                    <a class="btn btn-default" href="?Dy_csyxzmqfb&1">出生证明签发</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id='tabLink_chushengjilu' class="panel panel-default form-header"
+        style='position: relative; top:52px; width:1104px; display:none;'>
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-lg-6 col-md-6 col-sm-6 text-left" style="width:100%;">
+                    <a class="btn btn-default" href="?Dy_FenMianJiLuDan&1">分娩记录</a>
+                    <a class="btn btn-default" href="?Dy_BirthProgressRecord">产程记录</a>
+                    <a class="btn btn-default" href="?birth_record&1">产程图</a>
+                    <a class="btn btn-default" href="?Dy_cfchjkjld">产后记录</a>
+                    <a class="btn btn-default" href="?Dy_cfssywqd&1">手术用品清单</a>
+                    <button class="btn btn-normal">出生证明签发</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="formContainer" style="height: 100%;">
+        <form method="post" id="saveform" style="height: 100%;" name="saveform" target="_blank">
+            <input type="hidden" id="html" name="html" />
+            <div id="content" style="height:85%;">
+
+            </div>
+        </form>
+    </div>
+    <div id="dialogModel">
+    </div>
+    <div class="extractHtml" hidden=""></div>
+    <div class="LodopFuncsHtml"></div>
+    <div class="modal fade" tabindex="-1" id="Tips" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                            aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title">提示</h4>
+                </div>
+                <div class="modal-body">
+                    <p>患者压力性损伤≤12分,需要上报护理部,是否填报压力性损伤高危报告表?</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">否</button>
+                    <button type="button" class="btn btn-primary goylbg">是</button>
+                </div>
+            </div>
+            <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+    </div>
+    <!-- /.modal -->
+    <!-- 骨科疼痛弹窗 -->
+    <div class="modal fade" tabindex="-1" id="ttpgBW" formName="gkyzttjlb" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                            aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title">疼痛评估</h4>
+                </div>
+                <div class="modal-body">
+                    <form class="form-horizontal">
+                        <div class="form-group">
+                            <div class="col-xs-3">
+                                疼痛部位
+                            </div>
+                            <div class="col-xs-9 dialogCon" radioname="Radio1">
+                                <div class="col-xs-6">
+                                    <label toggle-modal="modal" target="gkyzttjlbTTBW">
+                                        <input isnull="undefined" title="ttbw" type="text" name="ttbw" number="">
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-xs-3">
+                                疼痛性质
+                            </div>
+                            <div class="col-xs-9 dialogCon" radioname="Radio1">
+                                <div class="col-xs-6">
+                                    <label toggle-modal="modal" target="gkyzttjlbTTXZ">
+                                        <input isnull="undefined" title="ttxz" type="text" name="ttxz" number="">
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-xs-3">
+                                静息疼痛评分
+                            </div>
+                            <div class="col-xs-9 dialogCon" radioname="Radio1">
+                                <div class="col-xs-6">
+                                    <label><input isnull="undefined" title="score" type="text" name="score"
+                                            number=""></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-xs-3">
+                                疼痛持续时间
+                            </div>
+                            <div class="col-xs-9 dialogCon" radioname="Radio1">
+                                <div class="col-xs-6">
+                                    <label><input isnull="undefined" title="ttcxsj" type="text" name="ttcxsj"
+                                            number=""></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-xs-3">
+                                活动疼痛评分
+                            </div>
+                            <div class="col-xs-9 dialogCon" radioname="Radio1">
+                                <div class="col-xs-6">
+                                    <label><input isnull="undefined" title="jxttpf" type="text" name="jxttpf"
+                                            number=""></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-xs-3">
+                                局部皮肤温度
+                            </div>
+                            <div class="col-xs-9 dialogCon" radioname="Radio2">
+                                <div class="col-xs-6">
+                                    <label><input isnull="true" title="pfwdS" type="radio" name="Radio2" number="0"> 升高
+                                    </label>
+                                </div>
+                                <div class="col-xs-6">
+                                    <label><input isnull="true" title="pfwdG" type="radio" name="Radio2"
+                                            number="0">正常</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-xs-3">
+                                肿胀
+                            </div>
+                            <div class="col-xs-9 dialogCon" radioname="Radio3">
+                                <div class="col-xs-6">
+                                    <label><input isnull="true" title="zzY" type="radio" name="Radio3"
+                                            number="0">是</label>
+                                </div>
+                                <div class="col-xs-6">
+                                    <label><input isnull="true" title="zzN" type="radio" name="Radio3"
+                                            number="0">否</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-xs-3">
+                                局部皮肤颜色
+                            </div>
+                            <div class="col-xs-9 dialogCon" radioname="Radio1">
+                                <div class="col-xs-6">
+                                    <label><input isnull="undefined" title="jbColor" type="text" name="jbColor"
+                                            number=""></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-xs-3">
+                                睡眠障碍
+                            </div>
+                            <div class="col-xs-9 dialogCon" radioname="Radio4">
+                                <div class="col-xs-6">
+                                    <label><input isnull="true" title="smzaY" type="radio" name="Radio4"
+                                            number="0">是</label>
+                                </div>
+                                <div class="col-xs-6">
+                                    <label><input isnull="true" title="smzaN" type="radio" name="Radio4"
+                                            number="0">否</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-xs-3">
+                                ESR
+                            </div>
+                            <div class="col-xs-9 dialogCon" radioname="Radio5">
+                                <div class="col-xs-6">
+                                    <label><input isnull="true" title="ESRS" type="radio" name="Radio5" number="0"> 升高
+                                    </label>
+                                </div>
+                                <div class="col-xs-6">
+                                    <label><input isnull="true" title="ESRZC" type="radio" name="Radio5"
+                                            number="0">正常</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-xs-3">
+                                CRP
+                            </div>
+                            <div class="col-xs-9 dialogCon" radioname="Radio6">
+                                <div class="col-xs-6">
+                                    <label><input isnull="true" title="ERPS" type="radio" name="Radio6" number="0"> 升高
+                                    </label>
+                                </div>
+                                <div class="col-xs-6">
+                                    <label><input isnull="true" title="ERPZC" type="radio" name="Radio6"
+                                            number="0">正常</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-xs-3">
+                                措施
+                            </div>
+                            <div class="col-xs-9 dialogCon" radioname="Radio1">
+                                <div class="col-xs-6">
+                                    <label toggle-modal="modal" target="gkyzttjlbcs">
+                                        <input isnull="undefined" title="cs" type="text" name="jbColor" number="">
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-xs-3">
+                                药品名称
+                            </div>
+                            <div class="col-xs-9 dialogCon" radioname="Radio1">
+                                <div class="col-xs-6">
+                                    <label toggle-modal="modal" target="gkyzttjlbYPMC">
+                                        <input isnull="undefined" title="ypzlName" type="text" name="jbColor" number="">
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-xs-3">
+                                药品名称途径
+                            </div>
+                            <div class="col-xs-9 dialogCon" radioname="Radio1">
+                                <div class="col-xs-6">
+                                    <label toggle-modal="modal" target="gkyzttjlbYYTJ">
+                                        <input isnull="undefined" title="ypmcTJ" type="text" name="jbColor" number="">
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- <div class="form-group">
+                            <div class="col-xs-3">
+                                责任护士签名
+                            </div>
+                            <div class="col-xs-9 dialogCon" radioname="Radio1">
+                                <label><input isnull="undefined" title="autograph" type="text" name="jbColor" number=""></label>
+                            </div>
+                        </div> -->
+                        <div class="form-group">
+                            <div class="col-xs-3">
+                                不良反应
+                            </div>
+                            <div class="col-xs-9 dialogCon" radioname="Radio1">
+                                <div class="col-xs-6">
+                                    <label toggle-modal="modal" target="gkyzttjlbBLFY">
+                                        <input isnull="undefined" title="blfx" type="text" name="jbColor" number="">
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-xs-3">
+                                评分
+                            </div>
+                            <div class="col-xs-9 dialogCon" radioname="Radio1">
+                                <div class="col-xs-6">
+                                    <label><input isnull="undefined" title="pinfe" type="text" name="pinfe"
+                                            number=""></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-xs-3">
+                                时间
+                            </div>
+                            <div class="col-xs-9 dialogCon" radioname="Radio1">
+                                <div class="col-xs-6">
+                                    <label><input isnull="undefined" title="DateTime" type="datetime-local"
+                                            name="DateTime" number=""></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-xs-3">
+                                姓名
+                            </div>
+                            <div class="col-xs-9 dialogCon" radioname="Radio1">
+                                <div class="col-xs-6">
+                                    <label><input isnull="undefined" title="autographa" type="text" name="autographa"
+                                            number=""></label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="saveModel('gkyzttjlb')">保存</button>
+                </div>
+            </div>
+            <!-- /.modal-content -->
+            </form>
+            <!-- /.modal-dialog -->
+        </div>
+        <!-- /.modal -->
+    </div>
+    <!--endprint-->
+</div>
+<script src="../../js/form/LodopFuncs.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-select.min.js"></script>
+<script type="text/x-dot-template" id="ycpg">
+    {{
+ for(var b = 0;b
+        < it.length;b++ ){
+    }}
+    <div class="modal fade " id="{{= it[b]['id']}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog " role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="myModalLabel">
+                        {{= it[b]['title']}}
+                    </h4>
+                </div>
+                <div class="modal-body">
+                    <form class="form-horizontal">
+                        <input style="display:none" id="{{= it[b]['recordDate']['id']}}" name="{{= it[b]['recordDate']['name']}}" value="{{= it[b]['recordDate']['val']}}" />
+                        {{
+ for(var i = 0;i
+                            < it[b][ 'list'].length;i++ ){
+                        }} <div class="form-group">
+                            <div class="col-xs-3">
+                                {{= it[b]['list'][i]['title']}}
+                            </div>
+                            <div class="{{= it[b]['list'][i]['row']}} dialogCon" radioName="{{= it[b]['list'][i]['name']}}">
+                                {{ for(var a = 0;a< it[b][ 'list'][i][ 'list'].length;a++ ){ }}
+                                {{? it[b][ 'list'][i][ 'name'] !="cs" }}
+                                <div class="{{= it[b]['list'][i]['list'][a]['row']}}">
+                                    {{?it[b]['list'][i]['type']!='text'}}
+                                    {{?it[b]['list'][i]['list'][a]['id']!='dj'&&it[b]['list'][i]['list'][a]['checked']!=""}}
+                                    <label><input isNull="{{= it[b]['list'][i]['list'][a]['isNull']}}" title="{{= it[b]['list'][i]['list'][a]['id']}}" type="{{= it[b]['list'][i]['type']}}" name="{{= it[b]['list'][i]['name']}}" number="{{= it[b]['list'][i]['list'][a]['number']}}" checked />{{= it[0]['list'][i]['list'][a]['title']}}</label>
+                                    {{??}}
+                                    <label><input isNull="{{= it[b]['list'][i]['list'][a]['isNull']}}" title="{{= it[b]['list'][i]['list'][a]['id']}}" type="{{= it[b]['list'][i]['type']}}" name="{{= it[b]['list'][i]['name']}}" number="{{= it[b]['list'][i]['list'][a]['number']}}" />{{= it[0]['list'][i]['list'][a]['title']}}</label>
+                                    {{?}}
+                                    {{??}}
+                                    <label><input isNull="{{= it[b]['list'][i]['list'][a]['isNull']}}" title="{{= it[b]['list'][i]['list'][a]['id']}}" type="{{= it[b]['list'][i]['type']}}" name="{{= it[b]['list'][i]['name']}}" value='{{= it[b]['list'][i]['list'][a]['value']}}' number="{{= it[b]['list'][i]['list'][a]['number']}}" />{{= it[0]['list'][i]['list'][a]['title']}}</label>                                        {{?}}
+                                </div>
+                                {{??}}
+                                <div class="{{= it[b]['list'][i]['list'][a]['row']}}">
+                                    {{?it[b]['list'][i]['type']!='text'}} {{?it[b]['list'][i]['list'][a]['checked']!=""}}
+                                    <label class="yfcs" isModel="true" data-target="{{= it[b]['list'][i]['dataTarget']}}" data-toggle="{{= it[b]['list'][i]['dataToggle']}}"><input isNull="{{= it[b]['list'][i]['list'][a]['isNull']}}" title="{{= it[b]['list'][i]['list'][a]['id']}}" type="{{= it[b]['list'][i]['type']}}" name="{{= it[b]['list'][i]['name']}}" checked number="{{= it[b]['list'][i]['list'][a]['number']}}" />{{= it[0]['list'][i]['list'][a]['title']}}</label>                                    {{??}}
+                                    <label class="yfcs" isModel="true" data-target="{{= it[b]['list'][i]['dataTarget']}}" data-toggle="{{= it[b]['list'][i]['dataToggle']}}"><input isNull="{{= it[b]['list'][i]['list'][a]['isNull']}}" title="{{= it[b]['list'][i]['list'][a]['id']}}" type="{{= it[b]['list'][i]['type']}}" name="{{= it[b]['list'][i]['name']}}" number="{{= it[b]['list'][i]['list'][a]['number']}}" />{{= it[0]['list'][i]['list'][a]['title']}}</label>                                    {{?}} {{??}}
+                                    <label class="yfcs" isModel="true" data-target="{{= it[b]['list'][i]['dataTarget']}}" data-toggle="{{= it[b]['list'][i]['dataToggle']}}"><input isNull="{{= it[b]['list'][i]['list'][a]['isNull']}}" title="{{= it[b]['list'][i]['list'][a]['id']}}" type="{{= it[b]['list'][i]['type']}}" name="{{= it[b]['list'][i]['name']}}" value='{{=it[b]['list'][i]['list'][a]['value']}}' number="{{= it[b]['list'][i]['list'][a]['number']}}" />{{= it[0]['list'][i]['list'][a]['title']}}</label>                                    {{?}}
+                                </div>
+                                {{?}} {{ } }}
+                            </div>
+                        </div>
+                        {{ } }}
+                        <div class="form-group">
+                            <div class="col-sm-offset-2 col-sm-10" style="text-align: right;">
+                                <button data-dismiss="modal" class="btn btn-default">取消</button><button type="button" name="SaveData" onclick="save('{{= it[b]['id']}}')" class="btn btn-primary">确定</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{ } }}
+</script>
+<script type="text/x-dot-template" id="currencyModal">
+    <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="exampleModalLabel">{{= it['title']}}</h4>
+                </div>
+                <div class="modal-body">
+                    {{? it['iscs'] == "false" }}
+                    <form class="form-horizontal csFalse">
+                        {{ for(var i = 0;i<it['con'].length;i++){ }}
+                        <div class="form-group">
+                            <div class="col-xs-3">
+                                <label>
+                                    <input type="{{= it['con'][i]['typeL']}}" value="{{= it['con'][i]['titleL']}}" />
+                                    {{= it['con'][i]['titleL']}}
+                                </label>
+                            </div>
+                            <div class="col-xs-9">
+                                {{ for(var a = 0; a<it['con'][i]['rCon'].length;a++) { }}
+                                {{= it['con'][i]['rCon'][a]['titleR']}}
+                                {{? it['con'][i]['rCon'][a]['typeR'] == ""}}
+                                {{??}}
+                                <input type="{{= it['con'][i]['rCon'][a]['typeR']}}" style="border-bottom:1px solid #000000;text-align:center" />
+                                {{?}}
+                                {{ } }}
+                            </div>
+                        </div>
+                        {{ } }}
+                    </form>
+                    {{??}}
+                    <form class="form-horizontal csTrue">
+                        {{ for(var i = 0;i<it['con'].length;i++){ }}
+                        <div class="col-xs-12">
+                            <label>
+                                <input type="{{= it['con'][i]['typeL']}}" value="{{= it['con'][i]['titleL']}}" />
+                                {{= it['con'][i]['titleL']}}
+                            </label>
+                        </div>
+                        {{ } }}
+                    </form>
+                    {{?}}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal" onclick="cancel()">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="saveBw()">确定</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</script>
+<script type="text/javascript" src="../../js/lib/jquery.json.min.js"></script>
+<script type="text/javascript" src="../../js/lib/jquery-extends.js"></script>
+<script type="text/javascript" src="../../js/lib/doT.min.js"></script>
+<script type="text/javascript" src="../../js/lib/time.js"></script>
+<script type="text/javascript" src="../../js/lib/dateAlert.js"></script>
+<!--<script type="text/javascript" src="../../js/form/countTime.js"></script>-->
+<script type="text/javascript" src="../../js/form/scoreStatistics.js"></script>
+<script src="../../js/lib/moment.min.js"></script>
+<script type="text/javascript">
+    var FormTitle;
+    var toggleFromId; //弹框表单id
+    var modelTemId = ""; //弹框模板编号
+    var toggleFromName; //弹框表单名字
+    var tdWidthArr = [] //一列所以td的宽度
+    var isOneI = true //是否第一次合并
+    var tdColspanItem; //第一次合并的td的列数
+    var countColspan = 0; //一共有多少个合并表头
+    var countArr = 0
+    var isOneTableHead = true //是否是第一次进入循环
+    var docHeight = document.body.clientHeight //网页可见区域高
+    var isBx = false
+    var hrefName = location.href.split("?")[1] //表单编号
+    var isVerification = false
+    var ryfs //入院方式
+    var requestDate //服务器时间
+    var patientData = localStorage.getItem('patientData');
+    if (window.location.href.split('?')[1] == 'Dy_FenMianJiLuDan&1') {
+        $('#tabLink_fenmianjilu').show()
+    }
+    if (window.location.href.split('?')[1] == 'Dy_BirthProgressRecord') {
+        $('#tabLink_chanchengjilu').show()
+    }
+    if (window.location.href.split('?')[1] == 'Dy_cfchjkjld') {
+        $('#tabLink_chanhoujilu').show()
+    }
+    if (window.location.href.split('?')[1] == 'Dy_cfssywqd&1') {
+        $('#tabLink_shoushuwupin').show()
+    }
+    if (window.location.href.split('?')[1] == 'Dy_csyxzmqfb&1') {
+        $('#tabLink_chushengjilu').show()
+    }
+    //必填验证
+    function Verification(params) {
+        //验证
+        if (params == "AdmissionChild") {
+            if ($("span[title=mode] input[type=checkbox]:checked").val() == undefined) {
+                alert("入院方式必填!");
+                return
+            }
+            if ($("span[title=FamousRace] input[type=checkbox]:checked").val() == undefined) {
+                alert("民族必填!");
+                return
+            }
+            if ($("#AllergyHistoryOk").val() == "" && $("span[title=AllergyHistory] input[type=checkbox]:checked").val() ==
+                undefined) {
+                alert("过敏史必填!");
+                return
+            }
+            if ($("#foodOk").val() == "" && $("span[title=food] input[type=checkbox]:checked").val() == undefined) {
+                alert("食物必填!");
+                return
+            }
+            //  if ($("#MedicalHistoryOk").val() == "" && $("span[title=MedicalHistory] input[type=checkbox]:checked").val() ==
+            //     undefined) {
+            //    alert("既往病史必填!");
+            //      return
+            //  }
+            if ($("#OperationOk").val() == "" && $("span[title=Operation] input[type=checkbox]:checked").val() == undefined) {
+                alert("手术史必填!");
+                return
+            }
+            if ($("#spiritOther").val() == "" && $("span[title=spirit] input[type=checkbox]:checked").val() == undefined) {
+                alert("精神状态必填!");
+                return
+            }
+            if ($("#consciousnessOther").val() == "" && $("span[title=consciousness] input[type=checkbox]:checked").val() ==
+                undefined) {
+                alert("意识必填!");
+                return
+            }
+            if ($("#kqnmOther").val() == "" && $("span[title=kqln] input[type=checkbox]:checked").val() == undefined) {
+                alert("口腔黏膜必填!");
+                return
+            }
+            if ($("#pfysOther").val() == "" && $("span[title=pfys] input[type=checkbox]:checked").val() == undefined) {
+                alert("皮肤颜色必填!");
+                return
+            }
+            if ($("#bw").val() == "" && $("span[title=pfwzx] input[type=checkbox]:checked").val() == undefined) {
+                alert("皮肤完整性必填!");
+                return
+            }
+            if ($("#sx").val() == "" && $("span[title=szhd] input[type=checkbox]:checked").val() == undefined && $(
+                "#szhdOtherText").val() == "" && $("span[title=szhdOther] input[type=checkbox]:checked").val()) {
+                alert("四肢活动必填!");
+                return
+            }
+            if ($("#dietOther").val() == "" && $("span[title=diet] input[type=checkbox]:checked").val() == undefined) {
+                alert("饮食必填!");
+                return
+            }
+            if ($("#number").val() == "" && $("#color").val() == "" && $("#shape").val() == "" && $(
+                "span[title=Vomit] input[type=checkbox]:checked").val() == undefined) {
+                alert("呕吐必填!");
+                return
+            }
+            if ($("#AppetiteOther").val() == "" && $("span[title=Appetite] input[type=checkbox]:checked").val() == undefined) {
+                alert("食欲必填!");
+                return
+            }
+            if ($("span[title=NutritionType] input[type=checkbox]:checked").val() == undefined) {
+                alert("营养状况必填!");
+                return
+            }
+            if ($("#sleepOther").val() == "" && $("span[title=sleep] input[type=checkbox]:checked").val() == undefined) {
+                alert("睡眠必填!");
+                return
+            }
+            if ($("span[title=pnOtherTest] input[type=checkbox]:checked").val() == undefined && $(
+                "span[title=sj] input[type=checkbox]:checked").val() == undefined && $("#otherPNText").val() == "" && $(
+                    "#sjOther").val() == "" && $("#pnOther").val() == "" && $("span[title=discharge] input[type=checkbox]:checked").val() ==
+                undefined) {
+                alert("排尿必填!");
+                return
+            }
+            if ($("span[title=Understand] input[type=checkbox]:checked").val() == undefined) {
+                alert("家属对病情的理解必填!");
+                return
+            }
+            if ($("#tswxyspf").val() == "") {
+                alert("烫伤危险因素评分必填!");
+                return
+            }
+            if ($("#wxsxfxpg").val() == "") {
+                alert("误吸/室息危险因素评估必填!");
+                return
+            }
+            if ($("#autograph").val() == "") {
+                alert("护士签名必填!");
+                return
+            }
+        } else if (params == "AdmissionAssessment") {
+            if ($("#rkfsOther").val() == "" && $("span[title=rkfs] input[type=checkbox]:checked").val() == undefined) {
+                alert("入院方式必填!");
+                return
+            }
+            if ($("span[title=PainAssessment] input[type=radio]:checked").val() == undefined) {
+                alert("疼痛必填!");
+                return
+            }
+            if ($("#ttScore").val() == "") {
+                alert("疼痛评分必填!");
+                return
+            }
+            // if ($("#ysOther").val() == "" && $("span[title=ys] input[type=checkbox]:checked").val() == undefined) {
+            //    alert("意识必填!");
+            //     return
+            //  }
+            if ($("#GSMInput").val() == "" && $("#YPInput").val() == "" && $("#SWInput").val() == "" && $(
+                "span[title=AllergyHistory] input[type=checkbox]:checked").val() == undefined && $(
+                    "span[title=SW] input[type=checkbox]:checked").val() == undefined && $(
+                        "span[title=YP] input[type=checkbox]:checked").val() == undefined && $(
+                            "span[title=GMSOther] input[type=checkbox]:checked").val() == undefined) {
+                alert("过敏史必填!");
+                return
+            }
+            if ($("#catheterOther").val() == "" && $("span[title=catheter] input[type=checkbox]:checked").val() == undefined) {
+                alert("导管必填!");
+                return
+            }
+            if ($("#skinMJ").val() == "" && $("#edemaBW").val() == "" && $("#edemaOther").val() == "" && $("#skinBW").val() ==
+                "" && $("span[title=skin] input[type=checkbox]:checked").val() == undefined && $(
+                    "span[title=edema] input[type=checkbox]:checked").val() == undefined) {
+                alert("皮肤完整性必填!");
+                return
+            }
+        } else if (params == "AdmissionAssessmentXSE") {
+            if ($("#fyrOther").val() == "" && $("span[title=fyr] input[type=checkbox]:checked").val() == undefined) {
+                alert("抚养人必填!");
+                return
+            }
+            if ($("#Birthday").val() == "") {
+                alert("出生日期必填!");
+                return
+            }
+            if ($("span[title=ryfs] input[type=checkbox]:checked").val() == undefined) {
+                alert("入院方式必填!");
+                return
+            }
+            if ($("#foodOk").val() == "" && $("span[title=food] input[type=checkbox]:checked").val() == undefined) {
+                alert("过敏史必填!");
+                return
+            }
+            if ($("#ywOK").val() == "" && $("span[title=yw] input[type=checkbox]:checked").val() == undefined) {
+                alert("食物必填!");
+                return
+            }
+            if ($("#jwbsOk").val() == "" && $("span[title=jwbs] input[type=checkbox]:checked").val() == undefined) {
+                alert("既往病史必填!");
+                return
+            }
+            if ($("#sssOK").val() == "" && $("span[title=sss] input[type=checkbox]:checked").val() == undefined) {
+                alert("手术史必填!");
+                return
+            }
+            if ($("#tw").val() == "") {
+                alert("头围必填!");
+                return
+            }
+            if ($("#xw").val() == "") {
+                alert("胸围必填!");
+                return
+            }
+            // if ($("#ysOther").val() == "" && $("span[title=ys] input[type=checkbox]:checked").val() == undefined) {
+            //   alert("意识必填!");
+            //    return
+            // }
+            if ($("span[title=jszt] input[type=checkbox]:checked").val() == undefined) {
+                alert("精神状态必填!");
+                return
+            }
+            if ($("#ksOther").val() == "" && $("span[title=ks] input[type=checkbox]:checked").val() == undefined) {
+                alert("哭声必填!");
+                return
+            }
+            if ($("#kqnmOther").val() == "" && $("span[title=kqnm] input[type=checkbox]:checked").val() == undefined) {
+                alert("口腔黏膜必填!");
+                return
+            }
+            if ($("#pfysOther").val() == "" && $("span[title=pfys] input[type=checkbox]:checked").val() == undefined) {
+                alert("皮肤颜色必填!");
+                return
+            }
+            if ($("#pftxbw").val() == "" && $("span[title=pftx] input[type=checkbox]:checked").val() == undefined) {
+                alert("皮肤弹性必填!");
+                return
+            }
+            if ($("#pfwzxOther").val() == "" && $("span[title=pfwzx] input[type=checkbox]:checked").val() == undefined) {
+                alert("皮肤完整性必填!");
+                return
+            }
+            if ($("#headerOther").val() == "" && $("span[title=header] input[type=checkbox]:checked").val() == undefined) {
+                alert("头部必填!");
+                return
+            }
+            if ($("#easyOther").val() == "" && $("span[title=easy] input[type=checkbox]:checked").val() == undefined) {
+                alert("眼部必填!");
+                return
+            }
+            if ($("#fbOther").val() == "" && $("span[title=fb] input[type=checkbox]:checked").val() == undefined) {
+                alert("腹部必填!");
+                return
+            }
+            if ($("#qbOther").val() == "" && $("span[title=qb] input[type=checkbox]:checked").val() == undefined) {
+                alert("脐部必填!");
+                return
+            }
+            if ($("#tbOther").val() == "" && $("span[title=xsetb] input[type=checkbox]:checked").val() == undefined) {
+                alert("臀部必填!");
+                return
+            }
+            if ($("#szhdOther").val() == "" && $("#szhdsx").val() == "" && $("span[title=szhd] input[type=checkbox]:checked").val() ==
+                undefined) {
+                alert("臀部必填!");
+                return
+            }
+            if ($("#yingsOther").val() == "" && $("span[title=ysNew] input[type=checkbox]:checked").val() == undefined) {
+                alert("饮食必填!");
+                return
+            }
+            if ($("#cs").val() == "" && $("#color").val() == "" && $("#xz").val() == "" && $(
+                "span[title=ot] input[type=checkbox]:checked").val() == undefined) {
+                alert("呕吐必填!");
+                return
+            }
+            if ($("#syOther").val() == "" && $("span[title=sy] input[type=checkbox]:checked").val() == undefined) {
+                alert("食欲必填!");
+                return
+            }
+            if ($("span[title=yyzk] input[type=checkbox]:checked").val() == undefined) {
+                alert("营养状况必填!");
+                return
+            }
+            if ($("#pnOther").val() == "" && $("span[title=pn] input[type=checkbox]:checked").val() == undefined) {
+                alert("排尿必填!");
+                return
+            }
+            if ($("#pbbw").val() == "" && $("#fxOther").val() == "" && $("#fxcs").val() == "" && $(
+                "span[title=pb] input[type=checkbox]:checked").val() == undefined && $(
+                    "span[title=pbOther] input[type=checkbox]:checked").val() == undefined && $(
+                        "span[title=pbfx] input[type=checkbox]:checked").val() == undefined) {
+                alert("排便必填!");
+                return
+            }
+            if ($("#tswxys").val() == "") {
+                alert("烫伤危险因素评分必填!");
+                return
+            }
+            if ($("#sxfx").val() == "") {
+                alert("误吸/室息风险评估");
+                return
+            }
+        } else if (params == "ylxssgwbgb") {
+            if ($("#jsDate").val() == "") {
+                alert("请选择报告表时间");
+                return
+            }
+        }
+        //公共验证
+        if ($("#P").val() == "") {
+            alert("脉搏必填!");
+            return
+        }
+        // if ($("#BP").val() == "") {
+        //    alert("血压必填!");
+        //     return
+        //   }
+        if ($("#R").val() == "") {
+            alert("呼吸必填!");
+            return
+        }
+        //if ($("#score").val() == "") {
+        //    alert("评分必填!");
+        //    return
+        //}
+        if ($("#dgtlfxpg").val() == "" || $("#dgtlfx").val() == "") {
+            alert("导管脱落风险评估必填!");
+            return
+        }
+        if ($("#Barebel").val() == "" || $("#BarehelScore").val() == "") {
+            alert("Barebel评分必填!");
+            return
+        }
+        if ($("#PressureUlcerScore").val() == "" || $("#ycpf").val() == "") {
+            alert("压疮评分必填!");
+            return
+        }
+        //if ($("#ddpf").val() == "" || $("#DDZCPF").val() == "") {
+        //    alert("跌倒评分必填!");
+        //    return
+        // }
+        // if ( $("span[title=ddzcpfs] input[type=radio]:checked").val() == undefined) {
+        // 	alert("跌倒坠床等级必填!");
+        // 	return
+        // }
+        if ($("#sourceOther").val() == "" && $("span[title=source] input[type=checkbox]:checked").val() == undefined) {
+            alert("资料来源必填!");
+            return
+        }
+        isVerification = true
+    }
+
+    var DynamicForm = {
+        /*表单保存*/
+        Save: function () {
+            //获取url后面的参数
+            function GetQueryString(name) {
+                var reg = new RegExp("(^|&)" + name + "=([^&]*)(&|$)");
+                var r = window.location.search.substr(1).match(reg);
+                if (r != null) return unescape(r[2]);
+                return null;
+            }
+            if (isBx) {
+                if ($("#weight").val() == "") {
+                    alert("体重必填!");
+                    return
+                }
+                if ($("#height").val() == "") {
+                    alert("身高必填!");
+                    return
+                }
+            }
+            Verification(hrefName.split("&")[0])
+
+            if (!isVerification) {
+                return
+            }
+
+            var formData = $.buildEntity($("#formContainer"));
+            if (formData['weight'] == "") {
+                if (formData['rkfs'] != undefined && formData['rkfs'] != "" && formData['rkfs'] != "其他") {
+                    formData['weight'] = formData['rkfs']
+                } else if (formData['fyr'] != undefined && formData['fyr'] != "" && formData['fyr'] != "其他") {
+                    formData['weight'] = formData['fyr']
+                } else if (formData['mode'] != undefined && formData['mode'] != "" && formData['mode'] != "其他") {
+                    formData['weight'] = formData['mode']
+                } else {
+                    formData['weight'] = formData['rkfsOther']
+                }
+            }
+            if (formData['height'] == "") {
+                if (formData['rkfs'] != undefined && formData['rkfs'] != "" && formData['rkfs'] != "其他") {
+                    formData['height'] = formData['rkfs']
+                } else if (formData['fyr'] != undefined && formData['fyr'] != "" && formData['fyr'] != "其他") {
+                    formData['height'] = formData['fyr']
+                } else if (formData['mode'] != undefined && formData['mode'] != "" && formData['mode'] != "其他") {
+                    formData['height'] = formData['mode']
+                } else {
+                    formData['height'] = formData['rkfsOther']
+                }
+            }
+            var isTrue = true
+            if (!isTrue) {
+
+            } else {
+                DynamicForm.SaveData("form", formData);
+            }
+        },
+        /*保存自定义表单*/
+        SaveData: function (type, formData) {
+            var formId = sessionStorage.getItem("formId");
+            if (type == "list") {
+                formId = formData.SysNo;
+            }
+            var IsFormTable
+            if ($('#DTtemplate').length > 0) {
+                IsFormTable = 2
+            } else {
+                IsFormTable = 1
+            }
+            if (formData.DiagnoseVerdict) {
+                formData.DiagnoseVerdict = formData.DiagnoseVerdict.replace(/\?/g, '？')
+            }
+            if (formData.yccs) {
+                formData.yccs = formData.yccs.replace(/\s/g, '&nbsp;')
+            }
+            $.each(formData, function (item) {
+                var reg = /^[0-9A-Za-z]+$/; // 判断输入的是不是字母
+                if (!reg.test(item)) {
+                    delete formData[item];
+                    //formData.remove[item];
+                }
+            });
+            var data = {
+                FormID: formId,
+                TemplateID: JSON.parse(sessionStorage.getItem("formInfo")).Id,
+                CustomerId: sessionStorage.getItem("PatientCode"), //huan zhe
+                Data: JSON.stringify(formData),
+                IsFormTable: IsFormTable
+            }
+            // 异步提交数据
+            $ajax.request({
+                host: $ajax.DOC_HOST,
+                type: 'POST',
+                url: '/api/FormTemplate/SaveCustomForm',
+                data: data,
+                callback: function (ret) {
+                    if (ret.Status == 1) {
+                        $alert.show({
+                            type: 'success',
+                            text: "保存成功",
+                            positions: "center",
+                            duration: 1000
+                        });
+                        chooseItem(userIndex)
+                    }
+                }
+            });
+        },
+        /*预览*/
+        Preview: function () {
+            $("#html").val($("#content").html());
+            /*设计form的target 然后提交至一个新的窗口进行预览*/
+            document.saveform.target = "mywin";
+            window.open('', 'mywin', "menubar=0,toolbar=0,status=0,resizable=1,left=0,top=0,scrollbars=1,width=" + (screen.availWidth -
+                10) + ",height=" + (screen.availHeight - 50) + "\"");
+
+            document.saveform.action = "/FormTemplate/FormPreview";
+            document.saveform.submit(); //提交表单
+        },
+        /*构造自定义表单数据*/
+        BuildData: function () {
+            // form
+            var formData = $.buildEntity($("#formContainer"));
+            // datatable
+            var dt = new Array();
+            $("#tb tr").each(function () {
+                var obj = $.buildEntity($(this));
+                dt.push(obj);
+            })
+            return formData;
+        },
+        AddRow: function () {
+            var trLen = $("#DTtemplate tbody tr").length
+            $("#DTtemplate tbody tr").eq(trLen - 1).clone(true).removeClass("template").addClass("new")
+                .find("input[title='SysNo']").attr("value", "").end()
+                .find(".del").show().end()
+                .find(".del").attr("onclick", "javascript:DynamicForm.DelRow(this);").end()
+                //.find(".save").attr("onclick", "javascript:DynamicForm.SaveRow(this);").end()
+                .appendTo($("table tbody"));
+
+            $(".new .save>span").html("保存")
+            // $(".new #autograph").val("")
+            $(".new").each(function () {
+                $(this).children().eq(1).css("background-color", "#62AF00")
+            })
+            //新增到第一行
+            $(".template").before($(".new"))
+            var time = getDate();
+            //select清空值
+            $('.new').find('select').val('请选择');
+            //清空行数据
+            $(".new *[removeall]").each(function () {
+                if ($(this).attr("score") != undefined) {
+                    $(this).children().val("")
+                }
+                if ($(this).attr("isgou") != undefined) {
+                    $(this).children().val("")
+                }
+                $(this).children("#score").val("")
+                $(this).children("#cs").val("")
+                if ($(this).attr("date") != undefined) {
+                    $(this).children("input").val("")
+                }
+                $(this).children("#bz").val("");
+                if ($(this).find('input').attr('type') == 'text') {
+                    $(this).find('input').val('');
+                }
+            })
+            $(".new *[removeall]").each(function () {
+                $(this).children("input").val("")
+                $(this).children("textarea").val("")
+            })
+            var newDate = $(".new").length
+            $(".new").eq(newDate - 1).children().find("#date").val(time.split(" ")[0] + "T" + time.split(" ")[1])
+            $(".new").eq(newDate - 1).children().find("#Date").val(time.split(" ")[0] + "T" + time.split(" ")[1])
+            let Birthday = $("#Birthday").val()
+            $(".new #autograph").val($main.getLocalData().UserName)
+            var reg = new RegExp("/", "g")
+            // var bDay = Birthday.replace(reg, "-")
+            //let date1 = new Date(time)
+            //let date2 = new Date(bDay)
+            //let s1 = date1.getTime()
+            //let s2 = date2.getTime()
+            //let total = (s1 - s2) / 1000
+            //let day = parseInt(total / (24 * 60 * 60))
+            //var afterDay = total - day * 24 * 60 * 60;//取得算出天数后剩余的秒数
+            //var hour = afterDay / (60 * 60);//计算整数小时数
+            //$(".new #age").val(day + "天" + parseInt(hour) + "小时")
+            // $(".new #age").val(dateDiff(time, bDay).Days + "天" + dateDiff(time, bDay).Hours + "小时" + dateDiff(time, bDay).Minutes +
+            // 	"分")
+
+            function dateDiff(sDate1, sDate2) { //sDate1和sDate2是字符串 yyyy-MM-dd格式 
+
+                var oDate1, oDate2;
+                oDate1 = new Date(sDate1).getTime(); //转换为MM-dd-yyyy格式 
+                oDate2 = new Date(sDate2).getTime();
+                var timeSpan = {};
+                var TotalMilliseconds = oDate1 - oDate2; //相差的毫秒数
+                if (isNaN(TotalMilliseconds) || TotalMilliseconds < 0) {
+                    return null;
+                }
+                timeSpan.Days = parseInt(TotalMilliseconds / 1000 / 60 / 60 / 24);
+                timeSpan.TotalHours = parseInt(TotalMilliseconds / 1000 / 60 / 60) + '';
+                timeSpan.Hours = timeSpan.TotalHours % 24;
+                timeSpan.TotalMinutes = parseInt(TotalMilliseconds / 1000 / 60);
+                timeSpan.Minutes = timeSpan.TotalMinutes % 60 + '';
+                timeSpan.TotalSeconds = parseInt(TotalMilliseconds / 1000);
+                timeSpan.Seconds = timeSpan.TotalSeconds % 60;
+                timeSpan.TotalMilliseconds = TotalMilliseconds;
+                timeSpan.Milliseconds = TotalMilliseconds % 1000;
+                return timeSpan;
+            }
+        },
+        DelRow: function (obj) {
+            var curTR = $(obj).parent().parent();
+            $(this).attr("disabled", "disabled");
+            // 获取新增行数据
+            var listdata = $.buildEntity($(curTR));
+            // 获取表单公共部分数据
+            var formData = $.buildEntity($("#middle"));
+            var data = $.extend(formData, listdata);
+            // 状态为无效
+            data.Status = "-1";
+            DynamicForm.SaveData("list", data);
+        },
+        SaveRow: function (obj) {
+            $(".new").removeClass("new")
+            var curTR = $(obj).parent().parent();
+            $(this).attr("disabled", "disabled");
+            // 获取新增行数据
+            var listdata = $.buildEntity($(curTR));
+            console.log('=++++', listdata);
+            // 获取表单公共部分数据
+            var formData = $.buildEntity($("#middle"));
+            console.log("wggmqj", formData);
+            var data = $.extend(formData, listdata);
+            console.log("wggmqj11", data);
+            DynamicForm.SaveData("list", data);
+        },
+        initElement: function () {
+            // 初始化日期控件
+            $('input[orgtype="datetime"]').each(function () {
+                var _self = $(this);
+                $(this).datebox({
+                    onSelect: function (date) {
+                        $(_self).val(date.getFullYear() + "-" + (date.getMonth() + 1) + "-" + date.getDate());
+                    }
+                })
+            });
+            $("#btnLoadData").click(function () {
+                var number = window.parent.$("input[name=mode]:checked").attr("data-value");
+                var name = $("#patientName").val();
+                if (name.length > 0) {
+                    $.get("/Patient/GetDataByKey?key=" + name + "&number=" + number, function (data) {
+                        if (data.InterPatientId == EmptyGuid) {
+                            $.messager.alert("提示", "没有患者信息！", "warning")
+                            return;
+                        }
+                        if (data.InterPatientId.length > 1) {
+                            window.location.href = '@ViewBag.CurUrl' + data.InterPatientId
+                        }
+                    })
+                }
+            })
+        },
+        changeModel: function () {
+            // Table Template Init
+            $(".firstRow").children("td:last-child").toggle();
+            $(".operationtd").toggle();
+        },
+        //打印
+        Print: function (number) {
+            var LODOP; //声明为全局变量
+            var htmlCon;
+            var isDTtemplate = true; //是否是列表
+            if ($('#DTtemplate').length > 0) {
+                $("table").css("font-size", "13px")
+                var colLen = 0; //表头一共多少列
+                var colspan = $(".firstRow td").length - 2
+                $(".Remarks").css("width", "100%")
+                //创建thead tfoot--添加打印备注（各项说明）
+                if ($(".Remarks").html() != "") {
+                    $("#DTtemplate tbody").after("<tfoot><tr><td colspan=" + colspan + "></td></tr></tfoot>")
+                }
+
+                $("#DTtemplate tbody").before("<thead></thead>")
+                $("#DTtemplate").attr({
+                    "border": "1",
+                    "cellspacing": "0",
+                    "cellpadding": "0",
+                    "font-size": "3px",
+                    "bordercolor": "#010101"
+                })
+
+                $("#DTtemplate").css({
+                    "border-collapse": "collapse ",
+                })
+                //还原table
+                $("#DTtemplate thead").append($("#DTable thead .firstRow,.firstRow_1"))
+                if ($("#DTtemplate thead .firstRow_1").length > 0) {
+                    $("#DTtemplate tfoot tr td").eq(0).css("padding", "5px").append($(".Remarks"))
+                } else {
+                    // $("#DTtemplate thead ").append($("#DTtemplate .firstRow"))
+                }
+                //日期
+                $("#DTtemplate thead .firstRow td").eq(2).css("width", "160px")
+                //签名
+                $("#DTtemplate thead .firstRow td").eq(-2).css("width", "90px")
+                //等级
+                $("#DTtemplate thead .firstRow td").eq(-4).css("width", "150px")
+                //遍历一共有多少列
+                $("#DTtemplate thead .firstRow td").each(function () {
+                    var col = $(this).attr("colspan")
+                    colLen = parseInt(colLen) + parseInt(col)
+                })
+
+                //添加表头个人信息
+                $("#DTtemplate thead .firstRow").before("<tr><th style='padding:10px 5px;text-align:left;border:0' colspan=" + (
+                    colLen - 3) + "></th></tr>")
+                $("#DTtemplate thead tr").eq(0).children().append($("#middle").html())
+                $("#DTtemplate thead tr").eq(0).before(
+                    "<tr><th style='padding:10px 0;font-size:17px;text-align:center;border:0' colspan=" + (colLen - 3) + ">" +
+                    $ajax.HosTitel + "</th></tr><tr><th style='font-size:15px;text-align:center;border:0' colspan=" + (colLen - 3) +
+                    ">" + FormTitle + "</th></tr>")
+
+                $("#DTtemplate tfoot tr td").attr("colspan", colLen - 3)
+                $("#DTtemplate input,select").css({
+                    "border": "0",
+                    "text-align": "center"
+                })
+                $("#DTtemplate thead .firstRow td").each(function () {
+                    var html = $(this).html()
+                    if (html == "总分") {
+                        $(this).css("width", "50px")
+                    }
+                })
+                $("#DTtemplate thead .firstRow_1 td").each(function () {
+                    $(this).css("width", "31px")
+                })
+                $("#score,#autograph").css("text-align", "center")
+                var selLen = $("select").length
+                for (var i = 0; i < selLen; i++) {
+                    var selVal = $("select").eq(i).val()
+
+                    $("select").eq(i).before("<label>" + selVal + "</label>").hide();
+                    $("span[leipiplugins=select] label").css({
+                        "display": "inline-block",
+                        "height": "23px",
+                        width: $("select").eq(i).width() - 20
+                        //"width": $("select").eq(i).width() + "px"
+                    });
+                }
+                $("#DTtemplate tbody tr").each(function () {
+                    $(this).children().eq(1).hide()
+                    $(this).children().last().hide()
+                    $(this).children().eq(2).children().css("width", "160px")
+                    $(this).children().attr("align", "center")
+                    var RemoveT = $(this).children().find("#date").val().split("T")
+                    var dateArr = RemoveT[1].split(":")
+                    $(this).children().find("#date").attr("value", RemoveT[0] + " " + dateArr[0] + ":" + dateArr[1])
+                })
+                $("#DTtemplate thead .firstRow").each(function () {
+                    $(this).children().eq(1).hide()
+                    $(this).children().last().hide()
+                    $(this).children().css("padding", "5px")
+                })
+                $("#DTtemplate .new").remove()
+
+                $("#DTtemplate textarea").each(function () {
+                    $(this).after("<p style='padding:5px;width:100%; text-align:left;'>" + $(this).val() + "</p>")
+                    $(this).hide();
+                    /**针对产程记录单一条数据时打印问题**/
+                    var _teshudbo = window.location.href.split('?')[1];
+                    if (_teshudbo == 'Dy_BirthProgressRecord' && $("#DTtemplate tbody tr").length == 1) {
+                        $(this).find('p').css('width', '300px');
+                    }
+                    /****/
+                })
+                return;
+
+                //过滤需要转换为时间控件的input
+                $("input").each(function () {
+                    if ($(this).attr("id") != undefined) {
+                        if (($(this).attr("id").indexOf("date") != -1 || $(this).attr("id").indexOf("Date") != -1) && $(this).attr("id") != "InHospitalDate") {
+                            var dateTime = $(this).val()
+                            if (dateTime == "") {
+
+                            } else {
+                                $(this).attr("value", dateTime.split("T")[0] + " " + dateTime.split("T")[1])
+                            }
+                        }
+                    }
+                })
+
+                var trLen = $('#DTtemplate tbody tr').length - 1
+                $('#DTtemplate tbody tr').each(function () {
+                    $('#DTtemplate tbody').append($('#DTtemplate tbody tr').eq(trLen).prop("outerHTML"))
+                    $('#DTtemplate tbody tr').eq(trLen).remove()
+                    trLen--
+                })
+
+                htmlCon = $("#DTtemplate").prop("outerHTML");
+            } else {
+                $(".tableForm select").css({
+                    "border": "0",
+                    'appearance': 'none',
+                    '-moz-appearance': 'none',
+                    '-webkit-appearance': 'none',
+                    'border': 'solid 1px #000',
+                })
+                var selLen = $("select").length
+                for (var i = 0; i < selLen; i++) {
+                    var selVal = $("select").eq(i).val()
+
+                    $("select").eq(i).before("<label>" + selVal + "</label>").hide();
+                    $("span[leipiplugins=select] label").css({
+                        "display": "inline-block",
+                        "margin-bottom": "0",
+                        "height": "23px",
+                        "line-height": "23px",
+                        "vertical-align": "midden",
+                        width: $("select").eq(i).width() - 20
+                    });
+
+                }
+                $("input").removeAttr("disabled")
+                $("table").css("font-size", "12px")
+                $(".tableForm").attr({
+                    "border": "1px solid #ddd",
+                    "cellspacing": "0",
+                    "cellpadding": "0",
+                })
+                $("input[type=radio]").each(function () {
+                    $(this).attr("type", "checkbox")
+                })
+                $(".tableForm").css({
+                    "border-collapse": "collapse ",
+                    "border": "0"
+                })
+                $(".tableForm .firstRow span").css({
+                    "font-size": "15px",
+                    "padding": "0"
+                })
+                $(".tableForm .firstRow p").css({
+                    "line-height": "10px"
+                })
+                $(".tableForm textarea").each(function () {
+                    $(this).css({ "border": "1.5px solid ", "padding": "5px 0" })
+                })
+                $(".tableForm tr").each(function () {
+                    $(this).css("border", "px solid #000")
+                    $(this).children().find("p").each(function () {
+                        $(this).css("margin", "0")
+                    })
+                })
+                $(".tableForm td").each(function () {
+                    $(this).css("padding", "5px 0")
+                })
+                $("input[type=text],input[type=datetime-local]").each(function () {
+                    $(this).css({
+                        "border-bottom": "1px solid",
+                        "border-top": "0",
+                        "border-left": "0",
+                        "border-right": "0"
+                    })
+                })
+                $("input[type=checkbox]").css({
+                    "-webkit-appearance": "none",
+                    "background": "url('../../images/nochecked.png')",
+                    "width": "15px",
+                    "height": "20px",
+                    "margin": "0 3px 0 0",
+                    "outline": "none",
+                    "vertical-align": "middle "
+                })
+                $("input[type=checkbox]:checked").css({
+                    "-webkit-appearance": "none",
+                    "background": "url('../../images/checked.png')",
+                    "width": "15px",
+                    "height": "20px",
+                    "margin": "0 3px 0 0",
+                    "outline": "none",
+                    "vertical-align": "middle "
+                })
+                //过滤需要转换为时间控件的input
+                $("input").each(function () {
+                    if ($(this).attr("id") != undefined) {
+                        if ($(this).attr("id").indexOf("date") != -1 || $(this).attr("id").indexOf("Date") != -1 && $(this).attr("id").indexOf("InHospitalDate") == -1) {
+                            var dateTime = $(this).val()
+                            if (dateTime == "") {
+
+                            } else {
+                                $(this).attr("value", dateTime.split("T")[0] + " " + dateTime.split("T")[1])
+                            }
+                        }
+                    }
+                })
+                $("td").css("padding", "3px 15px")
+                var tdLen = 0
+                $(".tableForm tbody tr").each(function () {
+                    var i = 0
+                    $(this).children().each(function () {
+                        i++
+                    })
+                    if (i > tdLen) {
+                        tdLen = i
+                    } else {
+                        i = 0
+                    }
+                })
+                $(".tableForm .firstRow").eq(0).before("<td colspan=" + tdLen + "><p style='text-align:center;font-size:18px;'>" + $ajax.HosTitel + "</p></td>")
+                $(".tableIn").attr("style", "margin:5px 0;border-right:1px solid #000;border-bottom:1px solid #000")
+                $(".tableIn td").css({
+                    "border-left": "1px solid #000",
+                    "border-top": "1px solid #000"
+                })
+                $("*[title=jsNurseUser]").closest("span").parent().css({
+                    "display": "flex"
+                })
+                $("*[title=jlNurseUser]").closest("span").parent().css({
+                    "display": "flex"
+                })
+                $("*[data-id=jlNurseUser]").closest("p").css({ "display": "flex" })
+                $("*[data-id=jsNurseUser]").parent().parent().html($("*[data-id=jsNurseUser]").attr("title"))
+                $("*[data-id=jlNurseUser]").parent().parent().html($("*[data-id=jlNurseUser]").attr("title"))
+
+                htmlCon = $("#content").html()
+                isDTtemplate = false
+            }
+            var strHtmlContent = htmlCon;
+            if (number == 0) {
+                LODOP = getLodop();
+                LODOP.PRINT_INIT("");
+                if ($('.tableForm').length > 0)
+                    LODOP.SET_PRINT_PAGESIZE(1, 0, 0, "A4");
+                else
+                    LODOP.SET_PRINT_PAGESIZE(2, 0, 0, "A4");
+                if (!isDTtemplate) {
+                    LODOP.SET_PRINT_MODE("FULL_WIDTH_FOR_OVERFLOW", true); //宽度溢出缩放
+                    LODOP.ADD_PRINT_HTML(10, 5, "RightMargin:0.9cm", '100%', strHtmlContent);
+                } else {
+                    LODOP.SET_PRINT_MODE("FULL_WIDTH_FOR_OVERFLOW", true); //宽度溢出缩放
+                    LODOP.ADD_PRINT_TABLE(10, 5, "RightMargin:0.9cm", 500, strHtmlContent);
+                    LODOP.ADD_PRINT_TEXT("98%", "90%", 200, 22, "第#页/共&页");
+                    LODOP.SET_PRINT_STYLEA(0, "ItemType", 2);
+                    LODOP.SET_PRINT_STYLE("FontSize", 13);
+                }
+                LODOP.SET_PRINT_MODE("PRINT_PAGE_PERCENT", "Full-Width")
+                //双面打印 login页面存Cookie
+                if ($main.getCookie('isPrint') == "true") {
+                    LODOP.SET_PRINT_MODE("PRINT_DUPLEX", 2)
+                }
+                //LODOP.PREVIEW();
+                LODOP.PRINT(); //直接打印
+                setTimeout(function () {
+                    window.location.reload();
+                }, 1000);
+            } else {
+                LODOP = getLodop();
+                LODOP.PRINT_INIT("");
+                if ($('.tableForm').length > 0)
+                    LODOP.SET_PRINT_PAGESIZE(1, 0, 0, "A4"); //1竖版 2横版
+                else
+                    LODOP.SET_PRINT_PAGESIZE(2, 0, 0, "A4");
+                if (!isDTtemplate) {
+                    LODOP.SET_PRINT_MODE("FULL_WIDTH_FOR_OVERFLOW", true); //宽度溢出缩放
+                    LODOP.ADD_PRINT_TABLE(10, 5, "RightMargin:0.9cm", '100%', strHtmlContent);
+                } else {
+                    LODOP.SET_PRINT_MODE("FULL_WIDTH_FOR_OVERFLOW", true); //宽度溢出缩放
+                    LODOP.ADD_PRINT_TABLE(10, 5, "RightMargin:0.9cm", 500, strHtmlContent);
+                    LODOP.ADD_PRINT_TEXT("98%", "90%", 190, 22, "第#页/共&页");
+                    LODOP.SET_PRINT_STYLEA(0, "ItemType", 2);
+                    LODOP.SET_PRINT_STYLE("FontSize", 13);
+                }
+                //双面打印 login页面存Cookie
+                if ($main.getCookie('isPrint') == "true") {
+                    LODOP.SET_PRINT_MODE("PRINT_DUPLEX", 2)
+                }
+                LODOP.PREVIEW(); //打印预览
+                //LODOP.PRINT(); //直接打印
+                setTimeout(function () {
+                    window.location.reload();
+                }, 1000);
+            }
+            return;
+        }
+    }
+
+    function getDate() {
+        $ajax.request({
+            host: $ajax.DOC_HOST,
+            type: 'post',
+            url: '/api/FormTemplate/GetServerTime',
+            callback: function (ret) {
+                requestDate = ret.Data.DateTime
+            }
+        })
+        return requestDate
+    }
+
+    //获得北京时间
+    function dateModel() {
+        //获得当前运行环境时间
+        var d = new Date(),
+            currentDate = new Date(),
+            tmpHours = currentDate.getHours();
+        //算得时区
+        var time_zone = -d.getTimezoneOffset() / 60;
+        //少于0的是西区 西区应该用时区绝对值加京八区 重新设置时间（西区时间比东区时间早 所以加时区间隔）
+        if (time_zone < 0) {
+            time_zone = Math.abs(time_zone) + 8;
+            currentDate.setHours(tmpHours + time_zone);
+        } else {
+            //大于0的是东区  东区时间直接跟京八区相减
+            time_zone -= 8;
+            currentDate.setHours(tmpHours - time_zone);
+        }
+        return currentDate;
+    }
+
+    //获取次数
+    function getFrequency() {
+        $ajax.request({
+            host: $ajax.DOC_HOST,
+            type: 'get',
+            async: false,
+            url: '/api/FormTemplate/GetDynamicFormCount?code=' + location.href.split("?")[1].split("&")[0] + '&patientCode=' + sessionStorage.getItem('PatientCode') + '&channel=0',
+            callback: function (ret) {
+                countFrequency = ret.Data
+                $(".dropdown-menu").empty()
+                var list = []
+                for (let i = 0; i < ret.Data; i++) {
+                    list.push({
+                        name: "第" + (i + 1) + "次",
+                        id: i + 1
+                    })
+                }
+                new Drop({
+                    el: "channel",
+                    select: true,
+                    list: list
+                },
+                    function (data) {
+                        approach = data.id;
+                        var paramter = {
+                            code: location.href.split("?")[1].split("&")[0],
+                            cstId: sessionStorage.getItem('PatientCode'),
+                            channel: 0,
+                            beginDate: "",
+                            endData: "",
+                            Frequency: approach
+                        }
+                        requestData(paramter)
+                    })
+            }
+        })
+    }
+
+    $(function () {
+        var Frequency = 0
+        var countFrequency = 0
+        //获取url后面的参数
+        var code = location.href.split("?")[1].split('&')[0];
+
+        $('#allSearch').on('click', function () {
+            var begin = new Date(sessionStorage.getItem("InHospatilDate")).format('yyyy-MM-dd');
+            var end = new Date().addDays(1).format('yyyy-MM-dd');
+            var code = location.href.split("?")[1].split('&')[0];
+
+            sessionStorage.setItem("beginDate", begin)
+            sessionStorage.setItem("endData", end)
+            var paramter = {
+                code: code,
+                cstId: sessionStorage.getItem("PatientCode"),
+                channel: 0,
+                beginDate: begin,
+                endData: end,
+                Frequency: 0
+            }
+            requestData(paramter);
+        });
+
+        $('#search').on("click", function () {
+            var begin = $('#beginTime').val();
+            if (begin == '') {
+                begin = new Date().addDays(-7).format('yyyy-MM-dd');
+            }
+            var end = $('#endTime').val();
+            if (end == '')
+                end = new Date().format('yyyy-MM-dd');
+            var code = location.href.split("?")[1].split('&')[0];
+            var beginTime = $.myTime.DateToUnix(begin) //开始时间戳
+            var endTime = $.myTime.DateToUnix(end) //结束时间戳
+            if (beginTime - endTime > 0) {
+                $alert.show({
+                    type: 'error',
+                    text: "开始时间不能大于结束时间",
+                    positions: "center",
+                    duration: 1000
+                });
+                return
+            }
+            sessionStorage.setItem("beginDate", begin)
+            sessionStorage.setItem("endData", end)
+            var paramter = {
+                code: code,
+                cstId: sessionStorage.getItem("PatientCode"),
+                channel: 0,
+                beginDate: begin,
+                endData: end,
+                Frequency: Frequency
+            }
+            requestData(paramter);
+            // $('#beginTime').val(begin);
+            // $('#endTime').val(end);
+            //获取html
+        })
+
+        if (location.href.indexOf('?') != -1 && location.href.split("?")[1].split('&')[0] != 'hlws' && location.href.split("?")[1].split('&')[0] != 'crltj')
+            getFrequency()
+
+
+        $('#addFrequency').click(function () {
+            var paramter = {
+                code: location.href.split("?")[1].split("&")[0],
+                cstId: sessionStorage.getItem('PatientCode'),
+                channel: 0,
+                beginDate: "",
+                endData: "",
+                Frequency: countFrequency + 1
+            }
+            getFrequency()
+            requestData(paramter)
+        })
+        $("#deleteForm").click(function () {
+            $ajax.request({
+                host: $ajax.DOC_HOST,
+                type: 'get',
+                url: '/api/FormTemplate/DeleteDynamicByNumber?code=' + location.href.split("?")[1].split("&")[0] + '&patientCode=' + sessionStorage.getItem('PatientCode') + '&sysNo=' + sessionStorage.getItem('formId'),
+                callback: function (ret) {
+                    if (ret.Status == 1) {
+                        var paramter = {
+                            code: location.href.split("?")[1].split("&")[0],
+                            cstId: sessionStorage.getItem('PatientCode'),
+                            channel: 0,
+                            beginDate: "",
+                            endData: "",
+                            Frequency: ret.Data
+                        }
+                        requestData(paramter)
+                    }
+                }
+            })
+        })
+        /*
+          获取自定义表单数据
+        */
+        function requestData(paramter) {
+            $ajax.request({
+                host: $ajax.DOC_HOST,
+                type: 'post',
+                url: '/api/FormTemplate/LoadDynamicForm',
+                data: paramter,
+                callback: function (ret) {
+                    if (ret.Status == 1) {
+                        sessionStorage.setItem("html", ret.Data.Template)
+                        sessionStorage.setItem("formId", ret.Data.FormID)
+                        //获取患者基本信息
+                        $ajax.request({
+                            host: $ajax.DATA_HOST,
+                            type: 'get',
+                            url: '/PatientInfo/GetPatientDetailInfo?patientCode=' + sessionStorage.getItem("PatientCode"),
+                            callback: function (ret) {
+                                if (ret.Status == 1) {
+                                    infoData = ret.Data;
+                                    sessionStorage.setItem("info", JSON.stringify(ret.Data))
+                                    getHtml();
+                                }
+                            }
+                        });
+                    }
+                }
+            });
+        }
+        getHtml()
+        //获取html
+        function getHtml() {
+            if (sessionStorage.getItem("beginDate") == null) {
+                $('#beginTime').val(new Date().addDays(-7).format('yyyy-MM-dd'))
+                $('#endTime').val(new Date().format('yyyy-MM-dd'))
+            } else {
+                $('#beginTime').val(sessionStorage.getItem("beginDate"));
+                $('#endTime').val(sessionStorage.getItem("endData"));
+            }
+            $ajax.request({
+                host: $ajax.DOC_HOST,
+                type: 'get',
+                url: '/api/FormTemplate/GetDataByTemplateName?TemplateCode=' + code,
+                callback: function (ret) {
+                    var trueBedNo = JSON.parse(sessionStorage.getItem("info")).BedNo;
+                    $ajax.request({
+                        host: $ajax.DATA_HOST,
+                        type: 'get',
+                        //url: '/Organization/GetOrganizationExchangeOrg?orgCode=' + $main.OrgIdOrgId().OrgCode + '&patientCode=' + sessionStorage.getItem("PatientCode"),
+                        url: '/Organization/GetOrganizationExchangeOrg?orgCode=' + 23 + '&patientCode=' + sessionStorage.getItem("PatientCode"),
+                        callback: function (ret) {
+                            if (ret.Data.ExchangeOrgItem && ret.Data.ExchangeOrgItem.length > 0 && ret.Data.BedNo != '') {
+                                trueBedNo = ret.Data.BedNo;
+                            }
+                        }
+                    });
+                    setTimeout(function () {
+                        var itemTdLength = 0; //累计合并列表数
+                        sessionStorage.setItem("formInfo", JSON.stringify(ret.Data))
+                        if (ret.Status == 1 && ret.Data != null) {
+                            FormTitle = ret.Data.TemplateName
+                            $(".FormTitle").html(FormTitle)
+
+                            var html = ret.Data.Template.replace(/{\|-/g, ' ')
+                            html = html.replace(/-\|}/g, ' ')
+                            $("#content").html(sessionStorage.getItem("html"))
+
+                            var RemarksHeight = $(".Remarks").height() //备注区域的高度
+                            var width = $("table").width() //表格宽度
+                            var conWidth = $(".con").width()
+                            $(".Remarks").css({
+                                "width": conWidth + "px",
+                            })
+                            pubCss();
+                            //创建thead
+                            $("#DTtemplate").before("<table id='DTable'><thead></thead></table>")
+                            //表头移动到thead里面
+                            $("#DTable thead").append($(".firstRow,.firstRow_1"))
+                            //获取内容表格的宽度
+                            var tdData = $("#DTtemplate tbody .template td")
+                            tdData.each(function () {
+                                tdWidthArr.push($(this)[0].getBoundingClientRect().width)
+                            })
+
+                            $.each(tdWidthArr, function (i, item) {
+                                var tdColspan = $("#DTable thead .firstRow td").eq(i)
+                                if (tdColspan.attr("colspan") != undefined) {
+                                    if (tdColspan.attr("colspan") > 1) {
+                                        countArr = parseInt(tdColspan.attr("colspan")) + parseInt(countArr)
+                                        firstRowOne(tdColspan.attr("colspan"), i)
+                                        if (isOneTableHead) {
+                                            isOneTableHead = false
+                                        }
+                                        countColspan = parseInt(countColspan) + 1
+                                    } else {
+                                        tdColspan.css("width", tdWidthArr[countArr])
+                                        countArr = parseInt(countArr) + parseInt(1)
+                                    }
+                                }
+                            })
+                            //DTable DTtemplate用tableWrap包起
+                            $("#DTable,#DTtemplate").wrapAll("<div class='tableWrap'></div>")
+
+                            if ($("#DTable").length > 0) {
+                                var setTop = $("#middle").offset().top //患者信息距离顶部的距离
+                                //设置tableWrap高度
+                                $(".tableWrap").css("height", docHeight - RemarksHeight - setTop - 85)
+                            }
+
+                            function firstRowOne(item, startLen) {
+                                var indexLen = item //td宽度数组累加
+                                for (var i = 0; i < item; i++) {
+                                    $("#DTable thead .firstRow_1 td").eq(parseInt(i) + parseInt(itemTdLength)).css("width", tdWidthArr[countArr - indexLen])
+                                    indexLen--
+                                }
+                                itemTdLength = parseInt(item) + parseInt(itemTdLength)
+                            }
+
+                            //过滤需要转换为时间控件的input
+                            $("input").each(function () {
+                                if ($(this).attr("id") != undefined) {
+                                    if ($(this).attr("id").indexOf("date") != -1 || $(this).attr("id").indexOf("Date") != -1 && $(this).attr("id").indexOf("InHospitalDate") == -1) {
+                                        $(this).attr("type", "datetime-local")
+                                    }
+                                    // if ($(this).attr("id").indexOf("Time") != -1) {
+                                    //     $(this).attr("type", "time")
+                                    // }
+                                }
+                            })
+
+                            $("input[type=datetime-local]").each(function () {
+                                var dateName = $(this).attr("value")
+                                $(this).val(new Date(dateName).Format("yyyy-MM-ddTHH:mm:ss"))
+                            })
+                            //带入病人基础信息
+                            $("input[title=Name]").attr("value", JSON.parse(sessionStorage.getItem("info")).PatientName)
+                            var sexValue
+                            switch (JSON.parse(sessionStorage.getItem("info")).Sex) {
+                                case 0:
+                                    sexValue = '未知'
+                                    break;
+                                case 1:
+                                    sexValue = '男'
+                                    break;
+                                case 2:
+                                    sexValue = '女'
+                                    break;
+                                default:
+                                    break;
+                            }
+                            $("input[title=Sex]").attr("value", sexValue)
+                            $("input[title=Age]").attr("value", JSON.parse(sessionStorage.getItem("info")).Age)
+                            $("input[title=Age]").css("width", "100px")
+                            $("input[title=InpatientNo]").attr("value", JSON.parse(sessionStorage.getItem("info")).InpatientNo)
+                            //$("input[title=InterOrgName]").attr("value", JSON.parse(sessionStorage.getItem("info")).OrgName)
+                            $("input[title=InterOrgName]").attr("value", $main.OrgIdOrgId().OrgName);
+                            if ($("input[title=DiagnoseVerdict]").val() == "") {
+                                $("input[title=DiagnoseVerdict]").attr("value", JSON.parse(sessionStorage.getItem("info")).Diagenose)
+                            }
+                            //$("input[title=HisBedId]").attr("value", JSON.parse(sessionStorage.getItem("info")).BedNo)
+                            $("input[title=HisBedId]").attr("value", trueBedNo);
+                            $("input[title=InHospitalDate]").attr("value", JSON.parse(sessionStorage.getItem("info")).InHospatilDate.split(' ')[0])
+                            $("input[title=Birthday]").attr("value", JSON.parse(sessionStorage.getItem("info")).BirthDate.split(' ')[0])
+                            if ($("table").attr("id") == undefined) {
+                                $("#addrow").hide()
+                                $("#delete").hide()
+                                $("#btnSave").show()
+                                $(".startTime").hide()
+                                $(".endTime").hide()
+                                $("#search").hide()
+                                $("#allSearch").hide();
+                            } else {
+                                $("#addrow").show()
+                                $("#delete").show()
+                                $("#btnSave").hide()
+                                $(".startTime").show()
+                                $(".endTime").show()
+                                $("#search").show()
+                                $("#allSearch").show();
+                                $("#addrow").hide()
+                                $("#channel").hide()
+                                $("#deleteForm").hide()
+                                $("#addFrequency").hide()
+                            }
+                            //if ($(".template #autograph").val() == "") {
+                            //    $(".template #autograph").val($main.getLocalData().UserName)
+                            //}
+
+                            //自动带入时间
+                            var time = getDate();
+                            if (!time) return;
+                            if ($(".template #date").val() == "" || $(".template #date").val() == "") {
+                                $(".template #date").val(time.split(" ")[0] + "T" + time.split(" ")[1])
+                                $(".template #Date").val(time.split(" ")[0] + "T" + time.split(" ")[1])
+                            }
+                            if ($(".tableForm #date").val() == "" || $(".tableForm #date").val() == "") {
+                                $(".tableForm #date").val(time.split(" ")[0] + "T" + time.split(" ")[1])
+                                $(".tableForm #Date").val(time.split(" ")[0] + "T" + time.split(" ")[1])
+                            }
+                            for (var i = 0; i < $("input[title=Date]").length; i++) {
+                                if ($("input[title=Date]").eq(i).val() == "") {
+                                    var time = getDate()
+                                    $("#Date").val(time.split(" ")[0] + "T" + time.split(" ")[1])
+                                }
+                            }
+                            for (var i = 0; i < $("input[title=date]").length; i++) {
+                                if ($("input[title=date]").eq(i).val() == "") {
+                                    var time = getDate()
+                                    $("#date").val(time.split(" ")[0] + "T" + time.split(" ")[1])
+                                }
+                            }
+
+                            $("#DTtemplate textarea").each(function () {
+                                var val = $(this).val()
+                                $(this).siblings().hide()
+                                $(this).siblings().css({
+                                    width: $(this).width(),
+                                    "word-wrap": "break-word",
+                                    "min-height": "25px"
+                                }).html(val)
+                                var height = $(this).siblings().height()
+                                $(this).css("height", height)
+                            })
+
+                            $("body").on('keyup', '#DTtemplate textarea', function () {
+                                $(this).siblings().hide()
+                                var val = $(this).val()
+                                $(this).siblings().css({
+                                    width: $(this).width(),
+                                    "word-wrap": "break-word",
+                                }).html(val)
+                                var height = $(this).siblings().height()
+                                $(this).css("height", height)
+                            })
+                            //骨科疼痛自动勾选
+                            $("body").on('click', 'a[data-target="#ttpgBW"]', function () {
+                                $ajax.request({
+                                    host: $ajax.DOC_HOST,
+                                    type: 'post',
+                                    url: '/api/FormTemplate/LoadDynamicForm',
+                                    data: {
+                                        "code": "dbo." + $("#ttpgBW").attr("formName"),
+                                        "cstId": sessionStorage.getItem("PatientCode"),
+                                        "channel": 0,
+                                        //"beginDate": $('#beginTime').val(), //开始时间戳
+                                        //"endData": $('#endTime').val()
+                                    },
+                                    callback: function (ret) {
+                                        $(".extractHtml").empty()
+                                        var html = ret.Data.Template
+                                        $(".extractHtml").append(html);
+                                        var dataCon = {}
+                                        var lastChild = $(".extractHtml").children().find("tbody tr:last-child")
+                                        lastChild.children().each(function () {
+                                            if ($(this).find("input").length > 0) {
+                                                var text = $(this).find("input").val()
+                                                var id = $(this).find("input").attr("title")
+                                                dataCon[id] = text
+                                            }
+                                            if ($(this).find("textarea").length > 0) {
+                                                var text = $(this).find("textarea").val()
+                                                var id = $(this).find("textarea").attr("title")
+                                                dataCon[id] = text
+                                            }
+                                        })
+                                        $("#ttpgBW input").each(function () {
+                                            var title = $(this).attr("title")
+                                            $(this).val(dataCon[title])
+                                            if ($(this).attr("type") == "radio") {
+                                                if (dataCon[title] != "") {
+                                                    $(this).prop("checked", true)
+                                                }
+                                            }
+                                        })
+
+                                    }
+                                })
+                            })
+                            //点击链接弹出其他表单弹框
+                            $('body').on('click', '.toggle', function () {
+                                $(".extractHtml").empty()
+                                var TemplateCode = $(this).attr("data-target")
+                                var title = $(this).html();
+                                var scoreCont = $(this).parent().children().find("input").val()
+                                //获取当前数据
+                                // console.log(TemplateCode.split("#")[1])
+                                $ajax.request({
+                                    host: $ajax.DOC_HOST,
+                                    type: 'post',
+                                    url: '/api/FormTemplate/LoadDynamicForm',
+                                    data: {
+                                        "code": "dbo." + TemplateCode.split("#")[1],
+                                        "cstId": sessionStorage.getItem("PatientCode"),
+                                        "channel": 0,
+                                        //"beginDate": $('#beginTime').val(), //开始时间戳
+                                        //"endData": $('#endTime').val()
+                                    },
+                                    callback: function (ret) {
+                                        toggleFromId = ret.Data.FormID;
+                                        modelTemId = ret.Data.TemplateID;
+                                        if (ret.Status == 1) {
+                                            var html = ret.Data.Template
+                                            $(".extractHtml").append(html);
+
+                                            var list = []
+                                            var indexLen = 0; //从第几个元素开始
+                                            var indexLength = 0
+                                            var RadioName = "Radio"
+                                            var readIndex = 0
+                                            var mergeNumber = 0  //几个合并表格
+                                            var dj = []
+                                            var score = []
+                                            var cs = []
+                                            var firstIndex;
+                                            var dataRowIndex = $(".extractHtml").find('tr').length - 1;
+                                            var isIndex = false
+                                            var addNumber = 3
+                                            var isAlterIndex = false;       //是否改变isIndex为 true
+                                            if ($(".firstRow_1").length > 0) {
+                                                firstIndex = 1
+                                            } else {
+                                                firstIndex = 0
+                                            }
+
+                                            $("*[header]").each(function () {
+                                                var check = []
+
+                                                if (firstIndex == 1) {
+                                                    var index = $(this).attr("colspan")
+                                                    var rowSpan = $(this).attr("rowspan")
+                                                    readIndex = parseInt($(this).attr("colspan")) + parseInt(readIndex)
+                                                    var chekcType = $(this).attr("checktype") //该表头选择方式 多选 单选
+
+                                                    // if (chekcType == undefined) {
+                                                    //     chekcType = "checkbox"
+                                                    // }
+                                                    //if (TemplateCode.indexOf("_") != -1) {
+                                                    //    TemplateCode = TemplateCode.indexOf("_")[1]
+                                                    //}
+
+                                                    //导管整个表单不需要必填  isNull false不必填 true必填
+                                                    if (TemplateCode == "#etddzcfx" || TemplateCode == "#Riskassessmentofcatheterslippin" ||
+                                                        TemplateCode == "#CatheterDetached" || TemplateCode == "#Drawstranger" || TemplateCode ==
+                                                        "#wxwxyspgxse" || TemplateCode == "#Dy_ddzc" || TemplateCode == "#Dy_crdtjld" || TemplateCode == "#Dy_zlnlpdb" || TemplateCode == "#Dy_LStengtongkoshuer" || TemplateCode == "#Dy_glhtwxpg" || TemplateCode == "#Dy_ckvtepg"
+                                                        || TemplateCode == "#Dy_zcfxffdet" || TemplateCode == "#Dy_zcfxffdcr" || TemplateCode == "#Dy_etdtjl" || TemplateCode == "#Dy_yyfxscb" || TemplateCode == "#Dy_ecmoyxjl" || TemplateCode == "#Dy_yffmbfzfx" || TemplateCode == "#Dy_sshzycpghljl") {
+                                                        isNull = "false"
+                                                    } else {
+                                                        isNull = "true"
+                                                    }
+                                                    //colsapn是否大于1
+                                                    if (index >= 1) {
+                                                        isAlterIndex = true;
+                                                        for (var i = 0; i < index; i++) {
+                                                            var isChecked = $("#DTtemplate tr").eq(dataRowIndex).find('input').eq(indexLength + 3).attr("value");
+                                                            var firstRowObject = $(".firstRow_1 td").eq(indexLength).html();
+                                                            if (firstRowObject != null && firstRowObject != '' && firstRowObject != undefined) {
+                                                                check.push({
+                                                                    title: $(".firstRow_1 td").eq(indexLength).html(),
+                                                                    number: $(".firstRow_1 td").eq(indexLength).attr("score"),
+                                                                    //获取inout title属性 需要+3
+                                                                    id: $(".template td input").eq(indexLength + addNumber).attr("title"),
+                                                                    checked: isChecked,
+                                                                    row: "col-xs-6",
+                                                                    isNull: isNull
+                                                                })
+                                                                indexLength++;
+                                                                mergeNumber++;
+                                                            }
+                                                            else {
+                                                                if (isIndex) {
+                                                                    mergeNumber = mergeNumber - 1
+                                                                } else {
+                                                                    mergeNumber = mergeNumber
+                                                                }
+
+                                                                if ($(this).index() - 3 == 0) {
+                                                                    addNumber = 4
+                                                                }
+
+                                                                var isChecked = $("#DTtemplate tr").eq(dataRowIndex).find('input').eq(indexLen + 3 + mergeNumber).attr("value");
+                                                                check.push({
+                                                                    title: $(".firstRow td[header]").eq(indexLen).html(),
+                                                                    number: $(".firstRow td[header]").eq(indexLen).attr("score"),
+                                                                    //获取inout title属性 需要+3
+                                                                    id: $(".template td input").eq(indexLen + 3 + mergeNumber).attr("title"),
+                                                                    checked: isChecked,
+                                                                    row: "col-xs-6",
+                                                                    isNull: "false"
+                                                                })
+                                                                isIndex = false;
+                                                                isAlterIndex = false;
+                                                            }
+                                                        }
+                                                        if (isAlterIndex == true)
+                                                            isIndex = true;
+                                                    }
+                                                    //else {
+                                                    //    if (isIndex) {
+                                                    //        mergeNumber = mergeNumber - 1
+                                                    //    } else {
+                                                    //        mergeNumber = mergeNumber
+                                                    //    }
+
+                                                    //    if ($(this).index() - 3 == 0) {
+                                                    //        addNumber = 4
+                                                    //    }
+
+                                                    //    var isChecked = $("#DTtemplate tr").eq(dataRowIndex).find('input').eq(indexLen + 3 + mergeNumber).attr("value");
+                                                    //    check.push({
+                                                    //        title: $(".firstRow td[header]").eq(indexLen).html(),
+                                                    //        number: $(".firstRow td[header]").eq(indexLen).attr("score"),
+                                                    //        //获取inout title属性 需要+3
+                                                    //        id: $(".template td input").eq(indexLen + 3 + mergeNumber).attr("title"),
+                                                    //        checked: isChecked,
+                                                    //        row: "col-xs-6",
+                                                    //        isNull: "false"
+                                                    //    })
+                                                    //    isIndex = false
+                                                    //}
+                                                    indexLen++
+                                                } else {
+                                                    var chekcType = $(this).attr("checktype") //该表头选择方式 多选 单选
+                                                    // if (chekcType == undefined) {
+                                                    //     chekcType = "radio"
+                                                    // }
+                                                    readIndex = indexLen;
+                                                    var isChecked = $("#DTtemplate tr").eq(dataRowIndex).find('input').eq(indexLen + 3 + mergeNumber).attr("value");
+                                                    check.push({
+                                                        title: $(".firstRow td[header]").eq(indexLen).html(),
+                                                        number: $(".firstRow td[header]").eq(indexLen).attr("score"),
+                                                        //获取inout title属性 需要+3
+                                                        id: $(".template td input").eq(indexLen + 3 + mergeNumber).attr("title"),
+                                                        checked: isChecked,
+                                                        row: "col-xs-6",
+                                                        isNull: "false"
+                                                    })
+                                                    indexLen++
+                                                }
+                                                chekcType = !chekcType && check.length > 1 ? 'radio' : 'checkbox';
+                                                list.push({
+                                                    title: $(this).html(),
+                                                    name: RadioName + readIndex,
+                                                    row: "col-xs-9",
+                                                    type: chekcType,
+                                                    list: check
+                                                })
+                                            })
+                                            score.push({
+                                                title: "",
+                                                number: "",
+                                                id: "score",
+                                                value: $("#DTtemplate tr").eq(dataRowIndex).find('#score').val() || '',
+                                                row: "col-xs-6"
+                                            })
+                                            if (TemplateCode != "#SelfCareAbility") {
+                                                cs.push({
+                                                    title: "",
+                                                    number: "",
+                                                    id: "cs",
+                                                    value: $("#DTtemplate tr").eq(dataRowIndex).find('#cs').val() || '',
+                                                    row: "col-xs-6"
+                                                })
+                                                list.push({
+                                                    title: "措施",
+                                                    name: "cs",
+                                                    row: "col-xs-9",
+                                                    type: "text",
+                                                    list: cs,
+                                                    dataToggle: "modal",
+                                                    dataTarget: "#yfcs",
+                                                })
+                                            }
+                                            list.push({
+                                                title: "分数",
+                                                name: "score",
+                                                row: "col-xs-9",
+                                                type: "text",
+                                                list: score
+                                            })
+                                            if ($("select[title=dj]").length > 0) {
+                                                $(".template td select option").each(function () {
+                                                    dj.push({
+                                                        title: $(this).html(),
+                                                        number: $(this).html(),
+                                                        id: "dj",
+                                                        row: "col-xs-6",
+                                                        // checked:''
+                                                    })
+                                                })
+                                                list.push({
+                                                    title: "等级",
+                                                    name: "dj",
+                                                    row: "col-xs-9",
+                                                    type: "radio",
+                                                    list: dj
+                                                })
+                                            }
+
+                                            var dateHiddleInput = {
+                                                title: "记录时间",
+                                                name: "alertDate",
+                                                id: "alertDate",
+                                                val: $(".extractHtml input[title=date]").val()
+                                            };
+
+                                            var ycData = {
+                                                title: title,
+                                                id: TemplateCode.split("#")[1],
+                                                list: list,
+                                                recordDate: dateHiddleInput
+                                            }
+                                            var dataJson = []
+                                            dataJson.push(ycData);
+                                            toggleFromName = TemplateCode.split("#")[1]
+                                            if ($("#" + TemplateCode.split("#")[1]).length == 0) {
+                                                var tpl = doT.template($("#ycpg").html())
+                                                $("#dialogModel").append(tpl(dataJson))
+                                            }
+                                            var re = ['-', '<', '>', '≥', '≤', '—', '≧', '-', '大于', '小于', '1', '2'];
+                                            $("#" + toggleFromName + " *[radioname=dj]").children().each(function () {
+                                                var item = $(this).find("input").attr("number")
+                                                for (let a = 0; a < re.length; a++) {
+                                                    if (item.indexOf(re[a]) != -1) {
+                                                        var countFw = item.match(/\d+/g)
+                                                        console.log('val', countFw)
+                                                        switch (re[a]) {
+                                                            case "-":
+                                                                if (parseInt(scoreCont) >= countFw[0] && parseInt(scoreCont) <= countFw[1]) {
+                                                                    $(this).children().find("input").prop("checked", true)
+                                                                }
+                                                                break;
+                                                            case "<":
+                                                                if (parseInt(scoreCont) < countFw[0]) {
+                                                                    $(this).children().find("input").prop("checked", true)
+                                                                }
+                                                                break;
+                                                            case ">":
+                                                                if (parseInt(scoreCont) > countFw[0]) {
+                                                                    $(this).children().find("input").prop("checked", true)
+                                                                }
+                                                                break;
+                                                            case "≥":
+                                                                if (parseInt(scoreCont) >= countFw[0]) {
+                                                                    $(this).children().find("input").prop("checked", true)
+                                                                }
+                                                                break;
+                                                            case "≤":
+                                                                if (parseInt(scoreCont) <= countFw[0]) {
+                                                                    $(this).children().find("input").prop("checked", true)
+                                                                }
+                                                                break;
+                                                            case "—":
+                                                                if (parseInt(scoreCont) >= countFw[0] && parseInt(scoreCont) <= countFw[1]) {
+                                                                    $(this).children().find("input").prop("checked", true)
+                                                                }
+                                                                break;
+                                                            case "≧":
+                                                                if (parseInt(scoreCont) >= countFw[0]) {
+                                                                    $(this).children().find("input").prop("checked", true)
+                                                                }
+                                                                break;
+                                                            case "-":
+                                                                if (parseInt(scoreCont) >= countFw[0] && parseInt(scoreCont) <= countFw[1]) {
+                                                                    $(this).children().find("input").prop("checked", true)
+                                                                }
+                                                                break;
+                                                            case "大于":
+                                                                if (parseInt(scoreCont) > countFw[0]) {
+                                                                    $(this).children().find("input").prop("checked", true)
+                                                                }
+                                                                break;
+                                                            case "小于":
+                                                                if (parseInt(scoreCont) < countFw[0]) {
+                                                                    $(this).children().find("input").prop("checked", true)
+                                                                }
+                                                                break;
+                                                            case "1":
+                                                                if (!testHaveLimit(item) && parseInt(scoreCont) == countFw[0]) {
+                                                                    $(this).children().find("input").prop("checked", true)
+                                                                }
+                                                                break;
+                                                            case "2":
+                                                                if (!testHaveLimit(item) && parseInt(scoreCont) == countFw[0]) {
+                                                                    $(this).children().find("input").prop("checked", true)
+                                                                }
+                                                                break;
+                                                            default:
+                                                                break;
+                                                        }
+                                                    }
+                                                }
+                                            })
+                                            function testHaveLimit(str) {
+                                                var result = false;
+                                                var limit = ['-', '<', '>', '≥', '≤', '—', '≧', '-', '大于', '小于'];
+                                                limit.forEach(function (item) {
+                                                    if (str.indexOf(item) != -1) {
+                                                        result = true;
+                                                    }
+                                                });
+                                                console.log('12222', result)
+                                                return result;
+                                            }
+                                            //统计弹框中的分数
+                                            $("#dialogModel").off("click").on('click', '#' + toggleFromName + ' input[title=score]', function () {
+                                                var isCheck = false
+
+                                                $("#" + toggleFromName + " .dialogCon ").each(function () {
+                                                    //过滤没勾选的项
+                                                    if ($(this).attr("radioname") != "dj" && $(this).attr("radioname") != "score") {
+                                                        if ($(this).children().find("input[isnull=true]").length > 0) {
+                                                            var checkLen = $(this).children().find("input[name=" + $(this).attr("radioname") +
+                                                                "]:checked").length
+                                                            if (checkLen == 0) {
+                                                                titleCon = $(this).siblings().html()
+                                                                isCheck = true
+                                                                return false
+                                                            }
+                                                        }
+                                                        if ($(this).children().find("input[isnull=true]").length > 0) {
+                                                            var checkLen = $(this).children().find("input[name=" + $(this).attr("radioname") +
+                                                                "]:checked").length
+                                                            if (checkLen == 0) {
+                                                                titleCon = $(this).siblings().html()
+                                                                isCheck = true
+                                                                return false
+                                                            }
+                                                        }
+                                                    }
+                                                })
+                                                if (isCheck) {
+                                                    $alert.show({
+                                                        type: 'error',
+                                                        text: titleCon + "必需勾选!",
+                                                        positions: "center",
+                                                        duration: 1000
+                                                    });
+                                                    return
+                                                }
+                                                var count = 0 //总分
+                                                $(this).closest(".form-horizontal").children().find(".dialogCon").each(function () {
+                                                    var radioName = $(this).attr("radioname")
+                                                    var typeCheck = $(this).children().find("input").attr("type")
+                                                    if (typeCheck == "checkbox") {
+                                                        var selChenck = $(this).children().find("input[type=checkbox]:checked") //选中的多选框值
+                                                        selChenck.each(function () {
+                                                            var number = $(this).attr("number")
+                                                            count = parseInt(count) + parseInt(number)
+                                                        })
+                                                    } else if (typeCheck == "radio") {
+                                                        if (radioName != "dj" && radioName != "score") {
+                                                            var number = $("#" + toggleFromName + " input[name=" + radioName + "]:checked").attr(
+                                                                "number")
+                                                            if (number == undefined) {
+                                                                number = 0
+                                                            }
+                                                            count = parseInt(count) + parseInt(number)
+                                                        }
+                                                    }
+                                                })
+                                                var djArr = [] //等级数组
+                                                $("" + TemplateCode + " input[name=dj]").each(function () {
+                                                    djArr.push($(this).attr("number").match(/\d+/g))
+                                                })
+
+                                                $.each(djArr, function (i, item) {
+                                                    if (item.length > 1) {
+                                                        if (count >= item[0] && count <= item[1]) {
+                                                            $("" + TemplateCode + " input[name=dj]").eq(i).prop("checked", true)
+                                                            return false
+                                                        }
+                                                    } else {
+                                                        if (TemplateCode == "#wxwxyspgxse" || TemplateCode == "#ettswxyspgd" || TemplateCode ==
+                                                            "#Drawstranger" || TemplateCode == "#ScaldRiskFactorAssessmentForm" || TemplateCode ==
+                                                            "#ddzcpgdxse" || TemplateCode == "#Dy_ddzc" || TemplateCode == "#Dy_zlnlpdb" || TemplateCode == "#Dy_crdtjld" || TemplateCode == "#Dy_zcfxffdet" || TemplateCode == "#Dy_zcfxffdcr") {
+                                                            if (count == item[0]) {
+                                                                $("" + TemplateCode + " input[name=dj]").eq(i).prop("checked", true)
+                                                                return false
+                                                            }
+                                                        } else {
+                                                            if (count <= item[0] && i == 0) {
+                                                                $("" + TemplateCode + " input[name=dj]").eq(i).prop("checked", true)
+                                                                return false
+                                                            }
+                                                        }
+                                                        if (count >= item[0] && i == djArr.length - 1) {
+                                                            $("" + TemplateCode + " input[name=dj]").eq(i).prop("checked", true)
+                                                            return false
+                                                        }
+                                                    }
+                                                })
+                                                $(this).val(count)
+                                            })
+                                        }
+                                    }
+                                })
+                            })
+
+                            //双击部位
+                            $(".tableWrap").off('dblclick').on('dblclick', "*[toggle-modal=modal]", function () {
+                                var jsonData = $(this).attr("target");
+                                clickBw($(this), jsonData)
+                            })
+                            $("#ttpgBW *[toggle-modal=modal]").click(function () {
+                                var jsonData = $(this).attr("target");
+                                clickBw($(this), jsonData)
+                            })
+
+                            $(document).off('change').on('change', '*[leipiplugins] input', function () {
+                                if ($(this).parent().parent().attr("title") == "rkfs") { //入院评估成人入科方式
+                                    ryfs = $(this).val()
+                                    if ($(this).val() == "步行") {
+                                        isBx = true
+                                    } else {
+                                        isBx = false
+                                    }
+                                } else if ($(this).parent().parent().attr("title") == "PainAssessment") { //入院评估疼痛
+                                    if ($(this).val() == "无") {
+                                        $("#ttScore").val("0")
+                                    }
+                                } else if ($(this).parent().parent().attr("title") == "catheter") { //入院评估导管
+                                    if ($(this).val() == "无") {
+                                        $("#dgtlfx").val("0")
+                                    }
+                                } else if ($(this).parent().parent().attr("title") == "mode") { //入院评估儿童入科方式
+                                    ryfs = $(this).val()
+                                    if ($(this).val() == "步行") {
+                                        isBx = true
+                                    } else {
+                                        isBx = false
+                                    }
+                                } else if ($(this).parent().parent().attr("title") == "ryfs") {
+                                    ryfs = $(this).val()
+                                    if ($(this).val() == "步行") {
+                                        isBx = true
+                                    } else {
+                                        isBx = false
+                                    }
+                                }
+                            })
+                            $("#rkfsOther").blur(function () {
+                                // $("#weight,#height").val($(this).val())
+                                ryfs = $(this).val()
+                            })
+                            $("#middle>p").css("width", width)
+                            $("#middle").css("width", width)
+                            $(".tableWrap").css("width", width);
+                            // $("#content").css("width", width)
+                            $("#autograph").attr("readonly", "readonly")
+
+
+                            //表单编号名
+                            var formName = location.href.split('?')[0].split("/")[5]
+                            if (hrefName == "AdmissionAssessment" || hrefName == "Painassessmentsheet" || hrefName ==
+                                "dbo.Painassessmentsheet" || hrefName == "gkyzttjlb") {
+
+                            } else {
+                                $("#score").attr("readonly", "readonly")
+                            }
+                            $("td[isgou=GOU] input").css("border", "0")
+
+                            $("*[leipiplugins='select']").each(function () {
+                                if ($(this).attr("title") && $(this).attr("title").indexOf("NurseUser") != -1) {
+                                    var selectVal = $(this).attr("selectval")
+                                    getAllUser($(this).attr("title"), selectVal)
+                                }
+                                //else {
+                                //    var selectVal = $(this).attr("selectval");
+                                //    var title = $(this).attr("title");
+                                //    var selectObject = $("*[title=" + title + "]");
+                                //    selectObject.find("option[value = '" + selectVal + "']").attr("selected", "selected");
+                                //}
+                            });
+
+                            $("*[leipiplugins='textarea']").each(function () {
+                                if ($(this).attr("isdblclick") == "true" && $(this).attr("tiggerevent") == "bingqingguancha") {
+                                    var textareaObj = $(this);
+                                    $(this).on("dblclick", function (e) {
+                                        $.get('./modal-observation-measure.html', {}, function (ret) {
+                                            var modalOpt = {
+                                                type: 'normal',
+                                                session: 'text',
+                                                title: '病情观察模板',
+                                                content: ret,
+                                                toggleModal: false
+                                            };
+                                            $modal.init(modalOpt, function (obj) {
+                                                if (obj.type === 'comfirm') {
+                                                    $modal.toggle();
+                                                    var wholeData = $('#observationMeasureTable').bootstrapTable('getSelections');
+                                                    if (wholeData.length < 1)
+                                                        return [0].templateIntro
+                                                    var val = wholeData[0].templateIntro;
+                                                    textareaObj.val(val);
+                                                }
+                                            });
+                                        });
+                                    });
+                                }
+                            });
+
+                            //获取该科室的所有护士
+                            function getAllUser(title, selectVal) {
+                                console.log("selectVal的值" + selectVal + "dddddd");
+                                var orgCode = $main.OrgIdOrgId().OrgCode
+                                $ajax.request({
+                                    host: $ajax.DATA_HOST,
+                                    type: 'get',
+                                    url: '/UserInfo/GetAllUsersInfo?orgCode=' + orgCode,
+                                    callback: function (ret) {
+                                        var selectObject = $("*[title=" + title + "]");
+                                        //selectObject.selectpicker({
+                                        //    noneSelectedText: '请选择'
+                                        //});
+                                        //selectObject.append("<option value='请选择'>请选择</option>");
+                                        if (ret.Status == 1) {
+                                            for (var i = 0; i < ret.Data.length; i++) {
+                                                var item = ret.Data[i];
+                                                selectObject.append("<option value='" + item.UserName + "'>" + item.UserName + "</option>");
+                                            }
+
+                                            selectObject.selectpicker({ width: 185 });
+                                            if (selectVal == null || selectVal == '' || selectVal == ' ')
+                                                selectVal = "";
+                                            selectObject.selectpicker('val', selectVal.split(','));
+                                            selectObject.selectpicker('refresh');
+
+
+
+                                            //ret = ret.Data
+                                            //$.each(ret, function (i, item) {
+                                            //    if (selectVal != item.UserName) {
+                                            //        $("*[title=" + title + "]").append("<option value=" + item.UserName + ">" + item.UserName + "</optiom>")
+                                            //    } else {
+                                            //        $("*[title=" + title + "]").append("<option value=" + item.UserName + " selected>" + item.UserName + "</optiom>")
+                                            //    }
+                                            //})
+                                        }
+                                    }
+                                });
+                            }
+                        }
+                    }, 500);
+
+                }
+            });
+        }
+
+        //单选
+        $("body").off("click").on("click", "input", function () {
+            var index = $(this).closest("tr").index()
+            if ($(this).parent().attr("score") != undefined) {
+                var attrName = $(this).parent().attr("isradio")
+                if ($(this).val() != "") {
+                    $(this).val("")
+                    $(this).removeClass("active")
+                } else {
+                    $("#DTtemplate tr:eq(" + index + ") *[isradio=" + attrName + "] .active").val("").removeClass("active")
+                    var score = $(this).parent().attr("score")
+                    $(this).val(score)
+                    $(this).addClass("active")
+                }
+            }
+            if ($(this).parent().attr("isgou") != undefined) {
+                var attrName = $(this).parent().attr("isradio")
+                if ($(this).val() != "") {
+                    $(this).val("")
+                    $(this).removeClass("active")
+                } else {
+                    $("#DTtemplate tr:eq(" + index + ") *[isradio=" + attrName + "] .active").val("").removeClass("active")
+                    $(this).val("√")
+                    $(this).addClass("active")
+                }
+            }
+        })
+
+        //预防措施
+        $("body").on('click', '.yfcs', function () {
+            var currVal = $(this).find('input').val();
+            if ($("#dialogModel #yfcs").length > 0) {
+                $("#dialogModel #yfcs").remove()
+            }
+            var csArr = '';
+            $(".csData").each(function () {
+                if ($(this).html().length > 5) {
+                    csArr = $(this).html().split("*");
+                }
+            })
+            var list = [],
+                dian = /./,
+                dunhao = /、/;
+            $.each(csArr, function (i, item) {
+                var itemNum,
+                    _item = $.trim(item);
+                if (dian.test(_item)) {
+                    itemNum = _item.split('.')[0];
+                } else if (dunhao.test(_item)) {
+                    itemNum = _item.split('、')[0];
+                }
+                list.push({
+                    title: _item,
+                    row: "col-xs-12",
+                    number: i,
+                    checked: ''
+                })
+                if (currVal.indexOf(itemNum) != -1) {
+                    list[list.length - 1].checked = true;
+                }
+            })
+
+            var dateHiddleInputEmpty = {
+                title: "",
+                name: "",
+                id: "",
+                val: ""
+            };
+
+            var csJson = [{
+                title: "预防措施",
+                id: "yfcs",
+                list: [{
+                    title: "",
+                    name: "ys",
+                    row: "col-xs-12",
+                    type: "checkbox",
+                    list: list
+                }],
+                recordDate: dateHiddleInputEmpty
+            }]
+            $(this).children().addClass("addData")
+            var tpl = doT.template($("#ycpg").html())
+            // console.log('措施======',csJson)
+            $("#dialogModel").append(tpl(csJson))
+        })
+
+        //删除
+        $("#delete").click(function () {
+            var check = $("#DTtemplate").find("*[title=checkbox]").find("input")
+            var a = [];
+            var ischecked = true
+            check.each(function () {
+                var isCheck = $(this).prop("checked")
+                if (isCheck) {
+                    var index = $(this).closest("tr").find("#SysNo").val()
+                    if (index == "") {
+                        ischecked = false
+                        return false;
+                    }
+                    a.push(index)
+                }
+            })
+            if (!ischecked) {
+                $alert.show({
+                    type: 'error',
+                    text: "请先保存数据在删除!",
+                    positions: "center",
+                    duration: 1000
+                });
+                return;
+            }
+            if (a.length == 0) {
+                $alert.show({
+                    type: 'error',
+                    text: "请勾选需要删除的数据!",
+                    positions: "center",
+                    duration: 1000
+                });
+                return;
+            }
+            var data = {
+                "SysNo": a,
+                "TableName": code,
+                "UserId": sessionStorage.getItem("PatientCode")
+            }
+            $ajax.request({
+                host: $ajax.DOC_HOST,
+                type: 'Post',
+                url: '/api/FormTemplate/BacthDeleteData',
+                data: data,
+                callback: function (ret) {
+                    if (ret.Status = 1) {
+                        $alert.show({
+                            type: 'success',
+                            text: "删除成功!",
+                            positions: "center",
+                            duration: 1000
+                        });
+                        setTimeout(function () {
+                            chooseItem(userIndex)
+                        }, 1000)
+                    }
+                }
+            });
+        })
+
+        //自动统分
+        $("#content").on('click', 'input[title=score]', function () {
+            var count = 0; //总分
+            var i = $(this).parent().parent().index()
+            var td = $("#DTtemplate tr").eq(i).children()
+
+            var re = ['-', '<', '>', '≥', '≤', '—', '≧', '-', '大于', '小于'];
+            var conArr = []
+            td.each(function () {
+                var sel = $(this).children().find("select")
+                var score = $(this).attr("score")
+                console.log(score);
+                if (score != undefined) {
+                    if ($(this).children().val() != "") {
+                        count = parseInt($(this).children().val()) + parseInt(count)
+                    } else {
+                        count = parseInt(count) + parseInt("0")
+                    }
+                }
+                if (sel.attr("title") == "dj") {
+                    sel.children().each(function () {
+                        conArr.push($(this).val())
+                    })
+                }
+            })
+            $.each(conArr, function (id, item) {
+                for (let a = 0; a < re.length; a++) {
+                    if (item.indexOf(re[a]) != -1) {
+                        var countFw = item.match(/\d+/g)
+                        switch (re[a]) {
+                            case "-":
+                                if (count >= countFw[0] && count <= countFw[1]) {
+                                    $("#DTtemplate tr").eq(i).children().find("select[title=dj]").val(item)
+                                }
+                                break;
+                            case "<":
+                                if (count < countFw[0]) {
+                                    $("#DTtemplate tr").eq(i).children().find("select[title=dj]").val(item)
+                                }
+                                break;
+                            case ">":
+                                if (count > countFw[0]) {
+                                    $("#DTtemplate tr").eq(i).children().find("select[title=dj]").val(item)
+                                }
+                                break;
+                            case "≥":
+                                if (count >= countFw[0]) {
+                                    $("#DTtemplate tr").eq(i).children().find("select[title=dj]").val(item)
+                                }
+                                break;
+                            case "≤":
+                                if (count <= countFw[0]) {
+                                    $("#DTtemplate tr").eq(i).children().find("select[title=dj]").val(item)
+                                }
+                                break;
+                            case "—":
+                                if (count >= countFw[0] && count <= countFw[1]) {
+                                    $("#DTtemplate tr").eq(i).children().find("select[title=dj]").val(item)
+                                }
+                                break;
+                            case "≧":
+                                if (count >= countFw[0]) {
+                                    $("#DTtemplate tr").eq(i).children().find("select[title=dj]").val(item)
+                                }
+                                break;
+                            case "-":
+                                if (count >= countFw[0] && count <= countFw[1]) {
+                                    $("#DTtemplate tr").eq(i).children().find("select[title=dj]").val(item)
+                                }
+                                break;
+                            case "大于":
+                                if (count > countFw[0]) {
+                                    $("#DTtemplate tr").eq(i).children().find("select[title=dj]").val(item)
+                                }
+                                break;
+                            case "小于":
+                                if (count < countFw[0]) {
+                                    $("#DTtemplate tr").eq(i).children().find("select[title=dj]").val(item)
+                                }
+                                break;
+                            default:
+                                break;
+                        }
+                    } else {
+                        if (item.split("分")[0] == count) {
+                            $("#DTtemplate tr").eq(i).children().find("select[title=dj]").val(item)
+                        }
+                    }
+                }
+            })
+            if (hrefName == "ycfxpgdet" || hrefName == "PressureRisk" || hrefName == "Pressuresoreriskassessmentstranger") {
+                if (count <= 12) {
+                    // $alert.show({
+                    // 	type: 'error',
+                    // 	text: "需要上报,需要每天评估一次",
+                    // 	positions: "center",
+                    // 	duration: 2000
+                    // });
+                    $("#Tips").modal('show')
+                }
+            }
+            $(this).val(count)
+        })
+
+        //自动签名
+        $("#content").on("click", "input[type=text]", function () {
+            console.log($(this).attr("id"));
+
+            if ($(this).attr("id").indexOf("autograph") != -1) {
+                $(this).val($main.getLocalData().UserName)
+            }
+        })
+
+        var tabIdValue = $("table").attr("Id")
+        if (tabIdValue == undefined) { //表单
+            $('#frmcz').hide();
+        } else {
+            $('#btnSave').hide();
+        }
+        $(".del").attr("onclick", "javascript:DynamicForm.DelRow(this);");
+        /*获取产科分娩记录单发动时间--Begin*/
+        //产程记录单
+        //var pageParam = window.location.href.split('?')[1],
+        //    fadongTime = '';
+        //if (pageParam == 'Dy_BirthProgressRecord') {
+        //    //获取发动时间、分娩时间
+        //    function getMoveTime() {
+        //        var _data = {
+        //            code: "Dy_FenMianJiLuDan",
+        //            cstId: onePatient.PatientCode,
+        //            channel: 0,
+        //            beginDate: "",
+        //            endData: ""
+        //        }
+        //        $ajax.request({
+        //            host: $ajax.DOC_HOST,
+        //            type: 'post',
+        //            data: _data,
+        //            url: '/api/FormTemplate/LoadDynamicDataByUserId',
+        //            callback: function (ret) {
+        //                console.log('发动时间', ret);
+        //                if (ret.Data && ret.Data.length > 0) {
+        //                    fadongTime = ret.Data[0].fadongDate;
+        //                };
+        //            }
+        //        })
+        //    };
+        //    setTimeout(function () {
+        //        getMoveTime();
+        //    }, 2000)
+        //}
+        /*获取产科分娩记录单发动时间--End*/
+        //列表保存
+        $("body").on('click', '.save', function (e) {
+            var trThis = $(this)
+            var eq = 0 //第几个元素开始
+            var isOk = true
+            var html
+            /*判断分娩记录单的发动时间是否填写或者填写时间是否大于产程记录单的记录日期--Begin*/
+            //var timeOk3 = true;
+            //var haveFadong = true;  //是否有发动时间
+            //if (pageParam == 'Dy_BirthProgressRecord') {
+            //    if (fadongTime == '') {
+            //        haveFadong = false;
+            //    }
+            //    var _date = $(this).parents('tr').find('input[title=date]');
+            //    // var limitTime=moment(_date.val()).diff(moment(fadongTime))/1000/60/60;   //不能大于发动时间30个小时
+            //    var fd_pip = moment(fadongTime).format('YYYY-MM-DD HH:mm'),
+            //        curr_pip = moment(_date.val()).format('YYYY-MM-DD HH:mm');
+            //    var limitTime = moment(curr_pip).diff(fd_pip) / 1000 / 60 / 60;   //不能大于发动时间30个小时
+            //    if (limitTime < 0 || limitTime > 29.5) {
+            //        timeOk3 = false;
+            //    };
+            //}
+            //if (!haveFadong) {
+            //    $alert.show({
+            //        type: 'error',
+            //        text: "请先去分娩记录单录入发动时间再记录产程数据~",
+            //        positions: "center",
+            //        duration: 1000
+            //    });
+            //    return;
+            //}
+            //if (!timeOk3) {
+            //    $alert.show({
+            //        type: 'error',
+            //        text: "记录时间不能小于发动时间,且不能超过发动时间30个小时~",
+            //        positions: "center",
+            //        duration: 1000
+            //    });
+            //    return;
+            //}
+            /*判断分娩记录单的发动时间是否填写或者填写时间是否大于产程记录单的记录日期--End*/
+            //if (hrefName.indexOf("_") != -1) {
+            //    hrefName = hrefName.indexOf[1]
+            //}
+            //个别需要在评估单显示的表单需要在这里判断 不做必填项 其他的不写header就行
+            if (hrefName != "etddzcfx" && hrefName != "Riskassessmentofcatheterslippin" && hrefName !=
+                "Riskassessmentofcatheterslippin" && hrefName != "wxwxyspgxse" && hrefName != "CatheterDetached" && hrefName !=
+                "ettswxyspgd" && hrefName != "Drawstranger" && hrefName != "ScaldRiskFactorAssessmentForm" && hrefName !=
+                "ddzcpgdxse" && hrefName != "Dy_ddzc" && hrefName != "Dy_crdtjld" && hrefName != "Dy_glhtwxpg" && hrefName != "Dy_LStengtongkoshuer" && hrefName != "Dy_etdtjl" && hrefName != "Dy_ckvtepg" && hrefName != "Dy_zlnlpdb" && hrefName != "Dy_zcfxffdet" && hrefName != "Dy_zcfxffdcr"
+                && hrefName != "Dy_yyfxscb" && hrefName != "Dy_ecmoyxjl" && hrefName != "Dy_yffmbfzfx" && hrefName != "Dy_sshzycpghljl") {
+                $(".firstRow td[header]").each(function () {
+                    var isRequired = false
+                    var colspan = $(this).attr("colspan") //合并了几个元素
+                    html = $(this).html()
+                    if (colspan > 1) {
+                        for (var i = 0; i < colspan; i++) {
+                            var valData = trThis.closest("tr").children().eq(eq + 3).children().val()
+                            if (valData != "") {
+                                isRequired = true
+                            }
+                            eq++
+                        }
+                        if (!isRequired) {
+                            $alert.show({
+                                type: "error",
+                                text: html + "必须填写！",
+                                positions: "center",
+                                duration: 2000
+                            });
+                            isOk = false
+                            return false
+                        }
+                    } else {
+                        eq++
+                    }
+                })
+                if (!isOk) {
+                    return
+                }
+            }
+
+            e.preventDefault();
+            e.stopPropagation();
+            $(this).val("更新")
+            DynamicForm.SaveRow(this);
+        });
+        // init element
+        DynamicForm.initElement();
+
+        $("#score").parent().attr('width', '80')
+
+        function setTime(ti) {
+            var now = new Date(ti);
+            var str = now.getFullYear() + "-" + fix((now.getMonth() + 1), 2) + "-" + fix(now.getDate(), 2) + "T" + fix(now.getHours(),
+                2) + ":" + fix(now.getMinutes(), 2);
+            return str;
+        }
+        //部位弹框方法
+        function clickBw(_this, jsonData) {
+            $("#dialogModel").empty()
+            $("#dialogModel .csTrue input[type=checkbox]").each(function () {
+                $(this).prop("checked", false)
+            })
+            $.getJSON('../../json/formJson.json', function (data) {
+                var tpl = doT.template($("#currencyModal").html())
+                $("#dialogModel").append(tpl(data[jsonData]))
+                $('#exampleModal').modal('show')
+                _this.addClass("dbModal")
+
+            })
+        }
+        //初始化样式
+        function pubCss() {
+            $("textarea").css({
+                "max-width": $("textarea").width(),
+                "overflow-y": "hidden",
+                "border": "0",
+                "text-align": "left"
+            })
+            //列表表单 复选框全部不选中
+            if ($("#DTtemplate").length > 0) {
+                $("input[type=checkbox]").each(function () {
+                    $(this).prop("checked", false)
+                })
+            }
+            $("#InterOrgName,#Name,#Age,#Sex,#DiagnoseVerdict,#HisBedId,#InpatientNo").css("text-align", "left ")
+        }
+
+    })
+
+
+    //骨科疼痛弹窗保存
+    function saveModel(formName) {
+        var len = $("#ttpgBW .dialogCon").length
+        var formData = {}
+        $("#ttpgBW .dialogCon").each(function () {
+            var attr = $(this).children().find("input").attr("type")
+            if (attr == "text") {
+                var title = $(this).children().find("input").attr("title")
+                var val = $(this).children().find("input").val()
+                formData[title] = val
+            } else if (attr == "radio") {
+                var radioName = $(this).attr("radioname")
+                var title = $("input[name=" + radioName + "]:checked").attr("title")
+                if (title) {
+                    formData[title] = "√"
+                }
+            } else if (attr == "datetime-local") {
+                var title = $(this).children().find("input").attr("title")
+                formData[title] = $(this).children().find("input").val()
+            }
+        })
+        var time = new Date().Format("yyyy-MM-dd HH:mm")
+        formData["date"] = time.split(" ")[0] + "T" + time.split(" ")[1]
+        formData["autograph"] = $main.getLocalData().UserName
+        var sessionInfo = JSON.parse(sessionStorage.getItem("info"));
+        formData["Name"] = sessionInfo.PatientName;
+        formData["InterOrgName"] = sessionInfo.OrgName;
+        formData["Sex"] = sessionInfo.Sex;
+        formData["Age"] = sessionInfo.Age;
+        formData["InpatientNo"] = sessionInfo.InpatientNo;
+        formData["DiagnoseVerdict"] = sessionInfo.Diagenose;
+
+
+        var score = $("#ttpgBW input[name=score]").val()
+        $("#ttScore").val(score)
+        var data = {
+            FormID: "",
+            TemplateID: "6089", //8089
+            CustomerId: sessionStorage.getItem("PatientCode"), //huan zhe
+            Data: JSON.stringify(formData)
+        }
+        //异步提交数据
+        $ajax.request({
+            host: $ajax.DOC_HOST,
+            type: 'POST',
+            url: '/api/FormTemplate/SaveCustomForm',
+            data: data,
+            callback: function (ret) {
+                if (ret.Status == 1) {
+                    $alert.show({
+                        type: 'success',
+                        text: "保存成功",
+                        positions: "center",
+                        duration: 2000
+                    });
+
+                    $('#ttpgBW').modal('hide')
+                }
+            }
+        });
+    }
+
+    function saveBw() {
+        var html = ""
+        if ($("#dialogModel .csFalse").length > 0) {
+            $("#dialogModel .csFalse").children().find("input[type=checkbox]:checked").each(function () {
+                var chilInp = $(this).closest(".col-xs-3").siblings().children()
+                if (chilInp.length > 1) {
+                    chilInp.each(function () {
+                        html += $(this).val()
+                    })
+                    html += ";"
+                } else {
+                    if (chilInp.val() != undefined) {
+                        html += $(this).val()
+                        html += chilInp.val() + ";"
+                    } else {
+                        html += $(this).val() + ";"
+                    }
+                }
+            })
+        } else if ($("#dialogModel .csTrue").length > 0) {
+            $("#dialogModel .csTrue").children().find("input[type=checkbox]:checked").each(function () {
+                html += $(this).val().split("*")[0] + ","
+            })
+        }
+        html = html.substring(0, html.length - 1)
+        $(".dbModal").children().val(html)
+        $(".dbModal").children().eq(0).html(html)
+
+        var height = $(".dbModal").children().eq(0).height()
+        $(".dbModal").children().eq(1).css("height", height)
+        $(".dbModal").removeClass("dbModal")
+        $('#exampleModal').modal('hide')
+    }
+
+    //弹出框保存
+    function save(id) {
+        if ($(".addData").length == 0) {
+            //不是护理措施
+            var group = $("button[name=SaveData]").closest(".form-horizontal").children()
+
+            //获取当前表单弹窗id
+            var thisId = id
+            var count = 0; //总分
+            var formData = {}
+            var isCheck = false
+            var titleCon
+            var scoreDaigle = $("#" + toggleFromName + " input[title=score]") //弹窗分数框
+
+            $("#" + toggleFromName + " .dialogCon ").each(function () {
+                $(this).children().find("input[name=" + $(this).attr("radioname") + "]").each(function () {
+                    formData[$(this).attr("title")] = ""
+                })
+                //过滤没勾选的项
+                if ($(this).children().find("input[isnull=true]").length > 0) {
+                    var checkLen = $(this).children().find("input[name=" + $(this).attr("radioname") + "]:checked").length
+                    if (checkLen == 0) {
+                        titleCon = $(this).siblings().html()
+                        isCheck = true
+                        return false
+                    }
+                }
+                if ($(this).children().find("input[isnull=true]").length > 0) {
+                    var checkLen = $(this).children().find("input[name=" + $(this).attr("radioname") +
+                        "]:checked").length
+                    if (checkLen == 0) {
+                        titleCon = $(this).siblings().html()
+                        isCheck = true
+                        return false
+                    }
+                }
+                var name = $(this).attr("radioname")
+                var title = $("#" + toggleFromName + " input[name=" + name + "]:checked")
+                title.each(function () {
+                    var number = $("#" + toggleFromName + " input[name=" + name + "]:checked").attr("number")
+                    //判断当前input是多选框还是单选框
+                    if ($(this).attr("type") == "radio") {
+                        if (number == 0 && toggleFromName == "Painassessmentsheet") {
+                            number = "√"
+                        } else {
+                            var reg = new RegExp("[\\u4E00-\\u9FFF]+", "g");
+                            if (!reg.test(number)) {
+                                count = parseInt(number) + parseInt(count)
+                            }
+                        }
+                    } else if ($(this).attr("type") == "checkbox") {
+
+                        if (number == 0 && toggleFromName == "Painassessmentsheet") {
+                            number = "√"
+                        } else {
+                            var selChenck = $("#" + toggleFromName + " input[name=" + name + "]:checked")
+                            selChenck.each(function () {
+                                var number = $(this).attr("number")
+                                count = parseInt(count) + parseInt(number)
+
+                            })
+                        }
+                    }
+                    formData[$(this).attr("title")] = number
+                })
+
+            })
+            if (isCheck) {
+                $alert.show({
+                    type: 'error',
+                    text: titleCon + "必需勾选!",
+                    positions: "center",
+                    duration: 2000
+                });
+                return
+            }
+            //判断弹框中是否有score字段的input 有就用score中的值 没有就用count  自动带入入院评估中的分数
+            if (scoreDaigle.length > 0) {
+                $("*[data-target=#" + thisId + "]").siblings().children().find("input").val(scoreDaigle.val())
+            } else {
+                $("*[data-target=#" + thisId + "]").siblings().children().find("input").val(count)
+            }
+            //判断弹框中是否有score字段的input 有就用score中的值 没有就用count
+            if ($("#" + toggleFromName + " input[title=score]").length > 0) {
+                formData["score"] = $("#" + toggleFromName + " input[title=score]").val()
+            } else {
+                formData["score"] = count
+            }
+            //asdasd
+            //判断弹框中是否有cs字段的input
+            if (toggleFromName != "SelfCareAbility") {
+                if ($("#" + toggleFromName + " input[title=cs]").length > 0) {
+                    formData["cs"] = $("#" + toggleFromName + " input[title=cs]").val()
+                } else {
+                    formData["cs"] = count
+                }
+            }
+            $("*[data-target=#" + thisId + "]").siblings().children().val(scoreDaigle.val())
+            $("*[data-target=#" + thisId + "]").siblings().children().find("input").val(scoreDaigle.val())
+            var checkDj = $("#" + toggleFromName + " input[name=dj]:checked").attr("number") //弹框选中的等级项
+            //弹框中选中的dj在入院评估中勾选起
+            $("*[data-target=#" + thisId + "]").parent().siblings().children().find("input[type=radio]").each(function () {
+                var checkVal = $(this).val() //过滤所以checkbox的值
+                if (checkVal == $.trim(checkDj)) {
+                    $(this).attr("val", checkVal).prop("checked", true)
+                }
+            })
+            formData["autograph"] = JSON.parse($main.getCookie("UserInfo")).UserName
+
+            var saveAlertDate = $("#" + toggleFromName + " #alertDate ").val();
+            if (saveAlertDate != "" && saveAlertDate != null && saveAlertDate != undefined) {
+                formData["date"] = saveAlertDate;
+            }
+            else {
+                //马兴刚修改，将new Date()，换成服务器时间
+                var time = getDate(); /*new Date().Format("yyyy-MM-dd HH:mm")*/
+                formData["date"] = time.split(" ")[0] + "T" + time.split(" ")[1];
+            }
+
+            var sessionInfo = JSON.parse(sessionStorage.getItem("info"));
+            formData["Name"] = sessionInfo.PatientName;
+            formData["InterOrgName"] = sessionInfo.OrgName;
+            formData["Sex"] = sessionInfo.Sex;
+            formData["Age"] = sessionInfo.Age;
+            formData["InpatientNo"] = sessionInfo.InpatientNo;
+            formData["DiagnoseVerdict"] = sessionInfo.Diagenose;
+
+            var data = {
+                FormID: toggleFromId,
+                TemplateID: modelTemId, //
+                CustomerId: sessionStorage.getItem("PatientCode"), //huan zhe
+                Data: JSON.stringify(formData)
+            }
+
+            //异步提交数据
+            $ajax.request({
+                host: $ajax.DOC_HOST,
+                type: 'POST',
+                url: '/api/FormTemplate/SaveCustomForm',
+                data: data,
+                callback: function (ret) {
+                    if (ret.Status == 1) {
+                        $alert.show({
+                            type: 'success',
+                            text: "保存成功",
+                            positions: "center",
+                            duration: 2000
+                        });
+                        $('#' + toggleFromName + '').modal('hide')
+                    }
+                }
+            });
+        } else {
+            //是护理措施
+            var group = $("button[name=SaveData]").closest("#yfcs").children().find("input[type=checkbox]")
+            var cs = ""
+            group.each(function () {
+                if ($(this).prop("checked")) {
+                    cs += $(this).parent().text().split(".")[0] + ","
+                }
+            })
+            cs = cs.substring(0, cs.length - 1)
+            $(".addData").val(cs)
+            $(".addData").removeClass("addData")
+            $('#yfcs').modal('hide')
+        }
+    }
+
+    $(".goylbg").click(function () {
+        location.href = "/view/form-wrapper/form-wrapper.html?ylxssgwbgb&1"
+    })
+
+    function cancel() {
+        $("*").removeClass("dbModal")
+    }
+    // 对Date的扩展，将 Date 转化为指定格式的String
+    // 月(M)、日(d)、小时(h)、分(m)、秒(s)、季度(q) 可以用 1-2 个占位符，
+    // 年(y)可以用 1-4 个占位符，毫秒(S)只能用 1 个占位符(是 1-3 位的数字)
+    // 例子：
+    // (new Date()).Format("yyyy-MM-dd hh:mm:ss.S") ==> 2006-07-02 08:09:04.423
+    // (new Date()).Format("yyyy-M-d h:m:s.S")      ==> 2006-7-2 8:9:4.18
+
+
+    Date.prototype.Format = function (fmt) {
+        var o = {
+            "M+": this.getMonth() + 1, //月份
+            "d+": this.getDate(), //日
+            "H+": this.getHours(), //小时
+            "m+": this.getMinutes(), //分
+            "s+": this.getSeconds(), //秒
+            "q+": Math.floor((this.getMonth() + 3) / 3), //季度
+            "S": this.getMilliseconds() //毫秒
+        };
+        if (/(y+)/.test(fmt)) fmt = fmt.replace(RegExp.$1, (this.getFullYear() + "").substr(4 - RegExp.$1.length));
+        for (var k in o)
+            if (new RegExp("(" + k + ")").test(fmt)) fmt = fmt.replace(RegExp.$1, (RegExp.$1.length == 1) ? (o[k]) : (("00" +
+                o[
+                k]).substr(("" + o[k]).length)));
+        return fmt;
+    }
+
+    function wyPrint(bdhtml) {
+        var newWin = window.open('', '');
+        var titleHTML = bdhtml;
+
+        titleHTML += "<script src='~/Scripts/jquery-2.1.1.js'>" + "<" + "/script>";
+        newWin.document.write(titleHTML);
+        newWin.print();
+        newWin.close();
+        window.location.reload();
+    }
+</script>

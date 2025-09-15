@@ -1,0 +1,263 @@
+﻿@charset "UTF-8";
+::-webkit-scrollbar {
+  width: 2px;
+  height: 12px;
+  background-color: transparent; }
+
+::-webkit-scrollbar-thumb {
+  border-radius: 2px;
+  background-color: #2273F2;
+  background: rgba(0, 0, 0, 0.3); }
+
+input[type=checkbox]:checked {
+  -webkit-appearance: none;
+  background: url("../../images/checked.png");
+  width: 20px;
+  height: 20px;
+  outline: none; }
+
+input[type=checkbox] {
+  -webkit-appearance: none;
+  background: url("../../images/nochecked.png");
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  outline: none; }
+
+.calendar-wrapper {
+  z-index: 1000000; }
+
+.modal-backdrop.in {
+  opacity: .3 !important; }
+
+.btn-primary {
+  background-color: #3B87FF; }
+
+.alert {
+  z-index: 10000 !important; }
+
+.navbar-right .bs3 {
+  width: 150px !important; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%; }
+
+.con {
+  height: 100%;
+  min-width: 1170px; }
+  .con .con-header {
+    margin: 10px 15px 0 15px;
+    background-color: #fff;
+    height: 50px;
+    line-height: 50px;
+    border-bottom: 1px solid #EFF3FC; }
+    .con .con-header .header-left, .con .con-header .header-right {
+      float: left; }
+    .con .con-header .header-left .active {
+      color: #2273F2; }
+    .con .con-header .header-left span {
+      cursor: pointer; }
+    .con .con-header .header-right {
+      float: right; }
+      .con .con-header .header-right .Refresh {
+        margin: 0 10px 0 20px; }
+    .con .con-header span {
+      padding: 0 10px;
+      font-size: 13px; }
+  .con .con-footer {
+    height: 40px;
+    line-height: 40px;
+    font-size: 13px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    border-top: 1px solid #EFF3FC; }
+    .con .con-footer .footer-con {
+      background-color: #fff;
+      margin: 0 15px;
+      font-size: 13px; }
+      .con .con-footer .footer-con span {
+        padding: 0 10px; }
+  .con .con-body {
+    background-color: #fff;
+    overflow-y: auto;
+    overflow-x: hidden;
+    margin: 0 15px;
+    padding: 10px 10px 0 10px; }
+    .con .con-body .body-con {
+      width: 100%;
+      height: 180px;
+      border: 1px solid #E0E3F3;
+      margin-bottom: 10px; }
+      .con .con-body .body-con:hover {
+        transform: scale(1.03, 1.03);
+        box-shadow: 0 3px 12px rgba(125, 125, 126, 0.3);
+        transition: all 0.3s linear; }
+      .con .con-body .body-con .bc-header {
+        width: 100%;
+        height: 40px;
+        line-height: 40px;
+        display: flex; }
+        .con .con-body .body-con .bc-header .number {
+          width: 100px;
+          line-height: 40px;
+          text-align: center;
+          display: inline-block;
+          color: #fff;
+          background-color: #A4A8B7; }
+        .con .con-body .body-con .bc-header .name {
+          width: 100%;
+          display: inline-block;
+          flex: 1;
+          border-bottom: 1px solid #E0E3F3;
+          text-align: center; }
+        .con .con-body .body-con .bc-header .super {
+          background-color: blue; }
+        .con .con-body .body-con .bc-header .one {
+          background-color: red; }
+        .con .con-body .body-con .bc-header .two {
+          background-color: #b342aa; }
+        .con .con-body .body-con .bc-header .tree {
+          background-color: green; }
+      .con .con-body .body-con .bc-body {
+        padding: 15px 10px 0 10px;
+        width: 100%; }
+        .con .con-body .body-con .bc-body p {
+          overflow: hidden;
+          white-space: nowrap;
+          text-overflow: ellipsis; }
+    .con .con-body .dangerous {
+      position: relative; }
+      .con .con-body .dangerous:after {
+        position: absolute;
+        bottom: -1px;
+        right: 0;
+        content: " ";
+        border-left: 45px solid rgba(255, 255, 255, 0);
+        border-bottom: 45px solid #FE5959;
+        width: 0;
+        height: 0; }
+      .con .con-body .dangerous:before {
+        position: absolute;
+        bottom: 3px;
+        right: 5px;
+        content: attr(data-con);
+        z-index: 10;
+        color: #fff; }
+    .con .con-body .new {
+      position: relative; }
+      /*.con .con-body .new:before {
+        position: absolute;
+        bottom: 6px;
+        right: 27px;
+        content: "新";
+        color: #218B00; }*/
+    .con .con-body .noDarg {
+      position: relative; }
+      .con .con-body .noDarg:after {
+        position: absolute;
+        bottom: -14px;
+        right: 0;
+        content: " ";
+        border-left: 45px solid rgba(255, 255, 255, 0);
+        width: 0;
+        height: 0; }
+      .con .con-body .noDarg:before {
+        position: absolute;
+        bottom: -11px;
+        right: 5px;
+        content: " ";
+        z-index: 1000;
+        color: #fff; }
+
+@media (min-width: 1200px) {
+  .col-lg-2 {
+    width: 12.5%; } }
+
+.t {
+  width: 7px;
+  height: 7px;
+  background-color: blue;
+  border-radius: 50px;
+  margin: 0 5px 0 0;
+  vertical-align: middle; }
+
+.o {
+  width: 7px;
+  height: 7px;
+  background-color: red;
+  border-radius: 50px;
+  margin: 0 5px 0 0;
+  vertical-align: middle; }
+
+.tt {
+  width: 7px;
+  height: 7px;
+  background-color: #b342aa;
+  border-radius: 50px;
+  margin: 0 5px 0 0;
+  vertical-align: middle; }
+
+.th {
+  width: 7px;
+  height: 7px;
+  background-color: green;
+  border-radius: 50px;
+  margin: 0 5px 0 0;
+  vertical-align: middle; }
+
+.Popup {
+  width: 200px;
+  position: absolute;
+  top: 50px;
+  left: 50px;
+  padding: 10px;
+  background-color: #fff;
+  border-radius: 5px;
+  box-shadow: 0 3px 12px rgba(125, 125, 126, 0.3); }
+  .Popup .line {
+    width: 100%;
+    height: 1px;
+    border-bottom: 1px solid #E0E3F3;
+    margin: 10px 0; }
+  .Popup p {
+    margin: 0;
+    font-size: 13px; }
+  .Popup img {
+    position: absolute; }
+  .Popup .left {
+    left: -10px;
+    top: 10px; }
+  .Popup .right {
+    right: -10px;
+    top: 10px; }
+  .Popup .bottom-left {
+    left: -10px;
+    bottom: 10px; }
+  .Popup .bottom-right {
+    right: -10px;
+    bottom: 10px; }
+
+.rightClick {
+  position: absolute;
+  padding: 0;
+  background-color: #fff;
+  border-radius: 5px;
+  box-shadow: 0 3px 12px rgba(125, 125, 126, 0.3);
+  min-width: 100px; }
+  .rightClick ul {
+    list-style: none;
+    margin: 0;
+    padding: 0; }
+    .rightClick ul li {
+      padding: 5px;
+      border-bottom: 1px solid #F6F6F6;
+      font-size: 13px;
+      border-radius: 5px; }
+      .rightClick ul li:hover {
+        background-color: #F2F6FC; }
+      .rightClick ul li a {
+        color: #4A4A4A; }

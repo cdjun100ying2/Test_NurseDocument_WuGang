@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>盖印</title>
+    <!-- <link rel="stylesheet" href="../../css/tables-min.css"> -->
+    <link rel="stylesheet" href="../../css/chan.css">
+</head>
+
+<body>
+    <div class="maternity-form">
+        <!--表单头部-->
+        <link rel="stylesheet" href="../../css/form-newbornRecord.css">
+        <div class="panel panel-default form-header">
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-lg-6 col-md-6 col-sm-6 text-left">
+                        <a class="btn btn-default" href="?newbornRecord&1">新生儿记录</a>
+                        <button class="btn btn-normal">母子印章</button>
+                        <!--<a class="btn btn-default" href="?Dy_FenMianJiLuDan&1">分娩记录</a>-->
+
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-sm-6 text-right">
+                        <button class='btn btn-default' onclick='printPdf(1)'>打印预览</button>
+                        <button class='btn btn-default' onclick='printPdf(0)'>打印</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--<div class="btn-box">
+        <button class='btn btn-default' onclick='printPdf(1)'>打印预览</button>
+        <button class='btn btn-default' onclick='printPdf(0)'>打印</button>
+    </div>-->
+        <div class="tit">
+            <h2>产程监护记录单-母子印章</h2>
+        </div>
+        <table class='printTable pure-table pure-table-bordered' width='100%'>
+            <style>
+                .tit h2 {
+                    text-align: center;
+                }
+
+                .pure-table {
+                    border-collapse: collapse;
+                    border-spacing: 0;
+                    empty-cells: show;
+                    border: 1px solid #333
+                }
+
+                .pure-table caption {
+                    color: #000;
+                    font: italic 85%/1 arial, sans-serif;
+                    padding: 1em 0;
+                    text-align: center
+                }
+
+                .pure-table td,
+                .pure-table th {
+                    border-left: 1px solid #333;
+                    border-width: 0 0 0 1px;
+                    font-size: inherit;
+                    margin: 0;
+                    overflow: visible;
+                    padding: .5em 1em
+                }
+
+                .pure-table td:first-child,
+                .pure-table th:first-child {
+                    border-left-width: 0
+                }
+
+                .pure-table thead {
+                    background-color: #e0e0e0;
+                    color: #000;
+                    text-align: left;
+                    vertical-align: bottom
+                }
+
+                .pure-table td {
+                    background-color: transparent
+                }
+
+                .pure-table-odd td,
+                .pure-table-striped tr:nth-child(2n-1) td {
+                    background-color: #f2f2f2
+                }
+
+                .pure-table-bordered td {
+                    border-bottom: 1px solid #333
+                }
+
+                .pure-table-bordered tbody>tr:last-child>td {
+                    border-bottom-width: 0
+                }
+
+                .pure-table-horizontal td,
+                .pure-table-horizontal th {
+                    border-width: 0 0 1px;
+                    border-bottom: 1px solid #cbcbcb
+                }
+
+                .pure-table-horizontal tbody>tr:last-child>td {
+                    border-bottom-width: 0
+                }
+
+                .yin-wapper {
+                    height: 600px;
+                }
+
+                .yin-wapper .yin-box {
+                    float: left;
+                    width: 50%;
+                    height: 100%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+
+                .yin-wapper h6 {
+                    float: left;
+                    width: 30px;
+                    font-size: 24px;
+                    margin-right: 20px;
+                }
+
+                .yin-wapper .box {
+                    width: 85%;
+                    height: 500px;
+                    border: 1px solid #000;
+                }
+
+                .user_input_text {
+                    border-bottom: black 1px solid;
+                    width: 150px;
+                    border-top: none;
+                    border-left: none;
+                    border-right: none;
+                }
+            </style>
+            <tr>
+                <td style="width:250px;">姓名：<span id='pname'></span></td>
+                <td style="width:100px;">床号：<span id='pbed'></span></td>
+                <td>住院号：<span id='InpatientNo'></span></td>
+            </tr>
+            <tr>
+                <td colspan="3" class='yin-wapper'>
+                    <div class="yin-box">
+                        <h6>母亲指印</h6>
+                        <div class="box"></div>
+                    </div>
+                    <div class="yin-box">
+                        <h6 style='margin-left:20px;'>新生儿足印</h6>
+                        <div class="box"></div>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3" style="text-align: right; height: 100px; vertical-align: bottom; padding-bottom: 10px;">
+                    交婴儿者：<input type="text" class="user_input_text" />
+                    接婴儿者：<input type="text" class="user_input_text" />
+                </td>
+            </tr>
+        </table>
+    </div>
+    <!-- 打印需要的表格 -->
+    <!--<div class="printTable" hidden>
+		<table class="colneTable" border="1" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;" bordercolor="#000000"></table>
+	</div>-->
+    <script src="../../js/jquery.3.3.1.js"></script>
+    <script src="../../js/form/LodopFuncs.js"></script>
+    <script>
+        $(function () {
+            $('#pname').text(onePatient.PatientName);
+            $('#pbed').text(onePatient.BedNo);
+        })
+        /**
+     * @param {Object} number打印、打印预览
+     * number :0 打印  1 预览
+     */
+        function printPdf(num) {
+            LODOP = getLodop()
+            LODOP.PRINT_INIT("");
+            LODOP.SET_PRINT_PAGESIZE(1, 0, 0, "A4"); //1竖版 2横版
+            LODOP.SET_PRINT_MODE("FULL_WIDTH_FOR_OVERFLOW", true); //宽度溢出缩放//双面打印 login页面存Cookie
+            LODOP.ADD_PRINT_TABLE(130, 35, "RightMargin:0.9cm", 800, document.getElementsByClassName("printTable")[0].outerHTML);
+            LODOP.ADD_PRINT_TEXT(70, 325, 300, 100, "母子印章");
+            LODOP.SET_PRINT_STYLEA(0, "FontSize", 16);
+            LODOP.SET_PRINT_STYLEA(0, "ItemType", 1);
+            if (num) {
+                LODOP.PREVIEW();
+            } else {
+                LODOP.PRINT();
+            }
+            location.reload();
+        }
+        /**切换病人信息**/
+        function setInpatientNo() {
+            //获取病人信息
+            $ajax.request({
+                host: $ajax.DATA_HOST,
+                type: 'get',
+                url: '/PatientInfo/GetPatientDetailInfo?patientCode=' + onePatient.PatientCode,
+                callback: function (ret) {
+                    if (ret.Status == 1) {
+                        sessionStorage.setItem("info", JSON.stringify(ret.Data))
+                        // setInpatientNo();
+                        $("#InpatientNo").text(JSON.parse(sessionStorage.getItem("info")).InpatientNo)
+                    }
+                }
+            });
+        }
+        setInpatientNo();
+    </script>
+</body>
+
+</html>

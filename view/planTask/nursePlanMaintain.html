@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>护理知识库维护</title>
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap.css" />
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap-select.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../css/iconfont.css" />
+    <link rel="stylesheet" type="text/css" href="../../css/main.css" />
+    <link rel="stylesheet" type="text/css" href="../../css/home.css" />
+    <link rel="stylesheet" type="text/css" href="../../css/loadinghome.css" />
+    <style type="text/css">
+      @import url("./css/nursePlanMaintain.css");
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div id="nav"></div>
+      <div class="title">护理知识库维护</div>
+      <div class="content">
+        <!-- 左侧病种查询以及新增 -->
+        <div class="left">
+          <div class="top">
+            <input id="type-in" type="text" placeholder="输入护理问题/病种">
+            <button onclick="getAllIll(1)">查询</button>
+            <button data-toggle="modal" data-target="#myModal" onclick="getCurrId(0)">新增</button>
+            <div class="modal fade" tabindex="-1" role="dialog" id="myModal">
+              <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title">新增护理问题/病种</h4>
+                  </div>
+                  <div class="modal-body">
+                    <p><div class="input-group">
+                      <span class="input-group-addon" id="basic-addon1">护理问题/病种</span>
+                      <input type="text" class="form-control" placeholder="请输入护理问题/病种名称" aria-describedby="basic-addon1">
+                    </div></p>
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="addIll()">确认</button>
+                  </div>
+                </div><!-- /.modal-content -->
+              </div><!-- /.modal-dialog -->
+            </div><!-- /.modal -->
+          </div>
+          <div class="illness-amount">
+          </div>
+          <div class="modal fade" tabindex="-1" role="dialog" id="delModal">
+            <div class="modal-dialog" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                  <h4 class="modal-title">删除</h4>
+                </div>
+                <div class="modal-body">
+                  <p>删除后数据不可回复，是否删除</p>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                  <button type="button" class="btn btn-primary" onclick="delIll()">确认</button>
+                </div>
+              </div><!-- /.modal-content -->
+            </div><!-- /.modal-dialog -->
+          </div><!-- /.modal -->
+          <div class="illness-list">
+          </div>
+        </div>
+        <div class="right">
+          <div class="nurse-quiz">
+            <div class="infos">
+              <span style="font-weight: bolder;">危险因素及诱因</span>
+              <div class="nurse-funcs">
+                <button class="add-quiz">新增</button>
+                <div class="modal fade" tabindex="-1" role="dialog" id="addModal">
+                  <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title">新增危险因素及诱因</h4>
+                      </div>
+                      <div class="modal-body">
+                        <p style="color: red;">护理问题/病种：<span class="ill-name"></span></p>
+                        <p><div class="input-group">
+                          <span class="input-group-addon" id="basic-addon1">危险因素及诱因名称</span>
+                          <input type="text" class="form-control" placeholder="请输入危险因素及诱因名称" aria-describedby="basic-addon1">
+                        </div></p>
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                        <button type="button" class="btn btn-primary" onclick="addNurseQuiz(1)">确认</button>
+                      </div>
+                    </div><!-- /.modal-content -->
+                  </div><!-- /.modal-dialog -->
+                </div><!-- /.modal -->
+                <button class="edit-quiz">编辑</button>
+                <div class="modal fade" tabindex="-1" role="dialog" id="editModal">
+                  <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title">编辑危险因素及诱因</h4>
+                      </div>
+                      <div class="modal-body">
+                        <p style="color: red;">护理问题/病种：<span class="ill-name"></span></p>
+                        <p><div class="input-group">
+                          <span class="input-group-addon" id="basic-addon1">危险因素及诱因名称</span>
+                          <input type="text" class="form-control" placeholder="请输入危险因素及诱因" aria-describedby="basic-addon1">
+                        </div></p>
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                        <button type="button" class="btn btn-primary" onclick="addNurseQuiz(2)">确认</button>
+                      </div>
+                    </div><!-- /.modal-content -->
+                  </div><!-- /.modal-dialog -->
+                </div><!-- /.modal -->
+                <button class="delet-quiz">删除</button>
+                <div class="modal fade" tabindex="-1" role="dialog" id="delQuizModal">
+                  <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title">删除</h4>
+                      </div>
+                      <div class="modal-body">
+                        <p>删除后数据不可回复，是否删除</p>
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                        <button type="button" class="btn btn-primary" onclick="deleteQuiz()">确认</button>
+                      </div>
+                    </div><!-- /.modal-content -->
+                  </div><!-- /.modal-dialog -->
+                </div><!-- /.modal -->
+              </div>
+            </div>
+            <table class="table table-bordered">
+              <thead style="position: sticky;">
+                <tr>
+                   <th class="select"><input type="checkbox" id="nurse-quiz-check-all" onclick="nurseQuizCheckAll(this)"></th>
+                   <th class="ill-content">内容</th>
+                </tr>
+             </thead>
+             <tbody class="table-body">
+               <tr>
+                 <td colspan="2" class="first-in">请先选择护理问题/病种！</td>
+               </tr>
+               <!-- <tr>
+                 <td><input type="checkbox"></td>
+                 <td>液过多：与右心衰竭致体静脉瘀血、水钠潴留、低蛋白血症有关</td>
+               </tr> -->
+             </tbody>
+            </table>
+          </div>
+          <div class="info-manage">
+            <div class="top">
+              <div class="manage-title">
+                <span style="min-width: 60px; font-weight: bolder;">信息维护</span>
+                <!-- <div class="selection">
+                  <div class="result" style="cursor: pointer;" onclick="unfoldSelections()">
+                    <span class="placeholders" style="color: #8a8a8a;user-select: none;">请选择</span>
+                    <span class="traingle"></span>
+                  </div>
+                  <div class="options" style="user-select: none;">
+                    <div>
+                      <span style="user-select: none;" class="classfication" onclick="changeType(1)">护理措施</span>
+                      <span style="user-select: none;" class="classfication" onclick="changeType(2)">护理目标</span>
+                      <span style="user-select: none;" class="classfication" onclick="changeType(3)">护理评价</span>
+                    </div>
+                  </div>
+                </div> -->
+                <select id="nursingType" class="form-control" style="width: 200px; margin-left: 8px;" title="信息分类" onchange="changeType(this)">
+                  <option value="0" data-value="请选择" selected="">请选择</option>
+                  <option value="2" data-value="护理目标">护理目标</option>
+                  <option value="1" data-value="护理措施">护理措施</option>
+                  <option value="3" data-value="护理评价">护理评价</option>
+                </select>
+                <!-- <button class="query-info" style="width: 60px;" onclick="filterSelect()">查询</button> -->
+              </div>
+              <div class="manage-funcs">
+                <button class="add-quizD">新增</button>
+                <div class="modal fade" tabindex="-1" role="dialog" id="addDModal">
+                  <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title add-new"></h4>
+                      </div>
+                      <div class="modal-body">
+                        <p style="color: red;">护理问题/病种：<span class="ill-name"></span></p>
+                        <p style="color: red;">危险因素及诱因：<span class="ill-problem-name"></span></p>
+                        <p><div class="input-group">
+                          <span class="input-group-addon" id="basic-addon1">护理信息名称</span>
+                          <input type="text" class="form-control" id="wg_context_add" placeholder="请输入护理信息名称" aria-describedby="basic-addon1">
+                        </div></p>
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                        <button type="button" class="btn btn-primary" onclick="modalFuncs('add')">确认</button>
+                      </div>
+                    </div><!-- /.modal-content -->
+                  </div><!-- /.modal-dialog -->
+                </div><!-- /.modal -->
+                <button class="edit-quizD">编辑</button>
+                <div class="modal fade" tabindex="-1" role="dialog" id="editDModal">
+                  <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title edit-new"></h4>
+                      </div>
+                      <div class="modal-body">
+                        <p style="color: red;">护理问题/病种：<span class="ill-name"></span></p>
+                        <p style="color: red;">危险因素及诱因：<span class="ill-problem-name"></span></p>
+                        <p><div class="input-group">
+                          <span class="input-group-addon" id="basic-addon1">护理信息名称</span>
+                          <input type="text" class="form-control" id="wg_context_edit" placeholder="请输入护理信息名称" aria-describedby="basic-addon1">
+                        </div></p>
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                        <button type="button" class="btn btn-primary" onclick="modalFuncs('edit')">确认</button>
+                      </div>
+                    </div><!-- /.modal-content -->
+                  </div><!-- /.modal-dialog -->
+                </div><!-- /.modal -->
+                <button class="delet-quizD">删除</button>
+                <div class="modal fade" tabindex="-1" role="dialog" id="delQuizDModal">
+                  <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title">删除</h4>
+                      </div>
+                      <div class="modal-body">
+                        <p>删除后数据不可回复，是否删除</p>
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                        <button type="button" class="btn btn-primary" onclick="modalFuncs('delete')">确认</button>
+                      </div>
+                    </div><!-- /.modal-content -->
+                  </div><!-- /.modal-dialog -->
+                </div><!-- /.modal -->
+              </div>
+            </div>
+            <table class="table table-bordered">
+              <thead style="position: sticky;">
+                <tr>
+                   <th style="width: 20px;"><input type="checkbox" id="info-manage-check-all" onclick="infoManageCheckAll(this)"></th>
+                   <th style="text-align: center;">内容</th>
+                </tr>
+             </thead>
+             <tbody class="right-tbody">
+               <tr>
+                 <td colspan="2" class="first-in">请先选择信息维护类型</td>
+               </tr>
+             </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="text/javascript" src="../../js/lib/loading.js"></script>
+    <script type="text/javascript" src="../../js/jquery.1.10.2.js"></script>
+    <script type="text/javascript" src="../../js/bootstrap.js"></script>
+    <script type="text/javascript" src="../../js/bootstrap-select.min.js"></script>
+    <script type="text/javascript" src="../../js/lib/main.js"></script>
+    <script type="text/javascript" src="../../js/lib/host.js"></script>
+    <script type="text/javascript" src="../../js/lib/authorize.js"></script>
+    <script type="text/javascript" src="../../js/lib/drop.js"></script>
+	  <script type="text/javascript" src="../../js/lib/alert.js"></script>
+    <script>
+      var GetAuthority;
+      var pageStatus = true;
+      $main.nav(
+        {
+          nav: "护理知识库",
+          notice: {
+            link: "#"
+          },
+          branch: "../../images/logo.png",
+          el: "#nav"
+        },
+        function(menus) {
+          GetAuthority = new GetAuthority("护理知识库", menus);
+        }
+      );
+    </script>
+    <script>
+      var orgCode = $main.OrgIdOrgId().OrgCode;
+      var userId = $main.getLocalData().UserCode;
+      var aim,preAim,currDom,preDom
+      //获取所有病种
+      function getAllIll(type){
+          let name = $('#type-in')[0].value
+          $ajax.request({
+          host: $ajax.DOC_HOST,
+          type: 'get',
+          url: type == 0 ? '/api/CarePlan/GetPlanDiseaseSpecie' : '/api/CarePlan/GetPlanDiseaseSpecie?name=' + name ,
+          callback: function(res) {
+              if(res.Status == 1){
+                $('.illness-list').empty()
+                $('.illness-amount')[0].innerText = `护理问题/病种（${res.Data.length}）`
+                for(let i in res.Data){
+                  let result = `<div class="every-rows"><div class="illness-name" title="${res.Data[i].Name}" onclick="getNurseQuiz('${res.Data[i].Id}','${res.Data[i].Name}')">${res.Data[i].Name}</div><div class="funcs"><span data-toggle="modal" data-target="#myModal" onclick="getCurrId(1,'${res.Data[i].Id}','${res.Data[i].Name}')">编辑</span><span data-toggle="modal" data-target="#delModal" onclick="getCurrId('','${res.Data[i].Id}')">删除</span></div></div>`
+                  $('.illness-list').append(result)
+                }
+                document.querySelectorAll('.illness-name').forEach(item=>{
+                  item.addEventListener('click',function(e){
+                    aim = e.srcElement
+                    if(!preAim) preAim = e.srcElement
+                    currDom = aim.innerText
+                    preDom = preAim.innerText
+                    if(currDom != preDom){
+                      preAim.setAttribute('class','illness-name')
+                    }
+                    preAim = e.srcElement
+                    aim.setAttribute('class','selected')
+                  })
+                })
+              }
+            }
+          });
+      }
+
+      //获取当前点击的id
+      var currId
+      var clickType
+      function getCurrId(type,id,name){
+        clickType = type;
+        currId = id;
+        $('.form-control')[0].value = name || ''
+      };
+      
+      // 新增病种
+      function addIll(){
+        let params = {
+          Id: clickType == 0 ? '' : currId,
+          Name: '',
+          OrgCode: orgCode
+        }
+        params.Name = $('.form-control')[0].value
+        $ajax.request({
+				host: $ajax.DOC_HOST,
+				type: 'post',
+        url: '/api/CarePlan/MaintainPlanDiseaseSpecie',
+        data: params,
+        callback: function(res){
+          if(res.Status == 1){
+            $alert.show({
+              type: "success",
+              text: "编辑成功",
+              positions: "center",
+              duration: 2000
+            });
+            $('#myModal').modal('hide')
+            getAllIll(0)
+            $('.form-control')[0].value = ''
+          }
+        }
+      })
+    }
+
+      //删除病种
+      function delIll(){
+        $ajax.request({
+          host: $ajax.DOC_HOST,
+          type: 'get',
+          url: '/api/CarePlan/DeletePlanDiseaseSpecie?id=' + currId,
+          callback: function(res){
+            if(res.Status == 1){
+              $alert.show({
+                type: "success",
+                text: "删除成功",
+                positions: "center",
+                duration: 2000
+              });
+              getAllIll(0)
+              $('#delModal').modal('hide')
+            }
+          }
+        })
+      }
+
+
+      // 获取护理问题
+      var illId = []
+      var content = []
+      var selected = false
+      var quizCheckAll = false
+      var clicked = false
+      var dataLength = 0
+      var currDom,preDom,preAim,aim,lastClick
+      function getNurseQuiz(id,name){
+        $('.ill-name').text(name)
+        $('.right-tbody').empty()
+        let blank = `<tr><td colspan="2" class="first-in">请先选择信息维护类型</td></tr>`
+        $('.right-tbody').append(blank)
+        getCurrId('',id)
+        clicked = true
+        $ajax.request({
+          host: $ajax.DOC_HOST,
+          type: 'get',
+          url: '/api/CarePlan/GetPlanProblem?diseaseId=' + id,
+          callback: function(res){
+            if(res.Status == 1){
+              illId = []
+              dataLength = res.Data.length
+              $('.table-body').empty()
+              if(res.Data.length == 0){
+                let str = `<tr><td colspan="2" class="first-in">该护理问题/病种下暂时没有危险因素及诱因</td></tr>`
+                $('.table-body').append(str)
+              } else{
+                for(let i in res.Data){
+                  let str = `<tr><td><input id="${res.Data[i].Id}" class="quiz-select" value="${res.Data[i].Id}" name="${res.Data[i].Content}" type="checkbox" onclick="selectId('${res.Data[i].Id}','${res.Data[i].Content}',this)"></td><td><label for="${res.Data[i].Id}">${res.Data[i].Content}</label></td></tr>`
+                  $('.table-body').append(str)
+                }
+              }
+            }
+          }
+        })
+      }
+      
+      // 新增 / 编辑 护理问题
+      $('.add-quiz').click(function(){
+        if(clicked){
+          $('#addModal').modal('show')
+        } else {
+          $alert.show({
+						type: "error",
+						text: "请先选择护理问题/病种！",
+						positions: "center",
+						duration: 2000
+					});
+        }
+      })
+      
+
+      //点击护理问题全选按钮
+      function nurseQuizCheckAll(e){
+        if(!clicked){
+          $alert.show({
+						type: "error",
+						text: "请先选择护理问题/病种！",
+						positions: "center",
+						duration: 2000
+					});
+          $('#nurse-quiz-check-all').prop('checked',false)
+          return
+        }
+        if(dataLength == 0){
+          $alert.show({
+						type: "error",
+						text: "护理问题/病种下无危险因素及诱因，请不要选择全选",
+						positions: "center",
+						duration: 2000
+					});
+          $('#nurse-quiz-check-all').prop('checked',false)
+          return
+        }
+        if(e.checked){
+          quizCheckAll = true
+          $('.quiz-select').prop('checked',true)
+          $('.quiz-select').each(function(index,el){
+            if(!illId.find(item=>item == this.value)) illId.push(this.value)
+            if(!content.find(item=>item == this.name)) content.push(this.name)
+            $(el)[0].labels[0].setAttribute('class','quiz-selected')
+          })
+          selected = true
+        }
+        if(!e.checked){
+          quizCheckAll = false
+          $('.quiz-select').prop('checked',false)
+          $('.quiz-select').each(function(index,el){
+            $(el)[0].labels[0].setAttribute('class','')
+          })
+          illId = []
+          content = []
+          selected = false
+        }
+      }
+
+
+      function selectId(id,word,e){
+        if(quizCheckAll && !e.checked){
+          $('#nurse-quiz-check-all').prop('checked',false)
+        }
+        if(e.checked){
+          illId.push(id)
+          content.push(word)
+          $(e)[0].labels[0].setAttribute('class','quiz-selected')
+        }
+        if(!e.checked){
+          let delIndex = illId.findIndex(index=>index == illId.find(item=>item == id))
+          let delWord = content.findIndex(index=>index == content.find(item=>item == word))
+          illId.splice(delIndex,1)
+          content.splice(delWord,1)
+          $(e)[0].labels[0].setAttribute('class','')
+        }
+        if(illId.length == 0) selected = false
+        else selected = true
+        if(illId.length == dataLength) $('#nurse-quiz-check-all').prop('checked',true)
+        else $('#nurse-quiz-check-all').prop('checked',false)
+        $('.ill-problem-name').text(word)
+      }
+      
+      $('.edit-quiz').click(function(){
+        if(clicked && selected && illId.length > 1){
+          $alert.show({
+						type: "error",
+						text: "一次只能编辑一个，请您重新选择",
+						positions: "center",
+						duration: 2000
+					});
+        }
+        if(clicked && selected && illId.length == 1) {
+          $('#editModal').modal('show')
+          $('.form-control')[2].value = content[0]
+        } else if(!clicked){
+          $alert.show({
+						type: "error",
+						text: "请先选择护理问题/病种！",
+						positions: "center",
+						duration: 2000
+					});
+        } else if(!selected || illId.length == 0){
+          $alert.show({
+						type: "error",
+						text: "请先选择危险因素及诱因！",
+						positions: "center",
+						duration: 2000
+					});
+        }
+      })
+
+
+      // 新增护理问题
+      function addNurseQuiz(type){
+        let params = {
+          Id: type == 1 ? '' : illId[0],
+          DiseaseId: currId,
+          Content: type == 1 ? $('.form-control')[1].value :  $('.form-control')[2].value,
+          CreateUserId: type == 1 ? userId : '',
+          EditUserId: type == 1 ? '' : userId
+        }
+        if(params.Content == '') return
+        $ajax.request({
+          host: $ajax.DOC_HOST,
+          type: 'post',
+          url: '/api/CarePlan/MaintainPlanProblem',
+          data: params,
+          callback: function(res){
+            illId = []
+            if(res.Status == 1){
+              $alert.show({
+                type: "success",
+                text: "新增成功",
+                positions: "center",
+                duration: 2000
+              });
+              if(type == 1){
+                $('.form-control')[1].value = '';
+                getNurseQuiz(currId);
+                $('#addModal').modal('hide');
+              }
+              if(type == 2){
+                $('.form-control')[2].value = '';
+                getNurseQuiz(currId);
+                $('#editModal').modal('hide');
+              }
+            }
+          }
+        })
+      }
+
+      // 删除护理问题
+      $('.delet-quiz').click(function(){
+        if(clicked && selected && illId.length != 0){
+          $('#delQuizModal').modal('show')
+        } else if(!clicked){
+          $alert.show({
+						type: "error",
+						text: "请先选择护理问题/病种！",
+						positions: "center",
+						duration: 2000
+					});
+        } else if(!selected || illId.length == 0){
+          $alert.show({
+						type: "error",
+						text: "请先选择危险因素及诱因！",
+						positions: "center",
+						duration: 2000
+					});
+        }
+      })
+
+      function deleteQuiz(){
+        ids = illId
+        $ajax.request({
+          host: $ajax.DOC_HOST,
+          type: 'post',
+          url: '/api/CarePlan/DeletePlanProblem',
+          data: ids,
+          callback: function(res){
+            if(res.Status == 1){
+              $alert.show({
+                type: "success",
+                text: "删除成功",
+                positions: "center",
+                duration: 2000
+              });
+              getNurseQuiz(currId);
+              $('#delQuizModal').modal('hide');
+              illId = []
+              content = []
+              $('#nurse-quiz-check-all').prop('checked',false)
+            }
+          }
+        })
+      }
+
+      //展开选项
+      var filterShow = false
+      function unfoldSelections(){
+        if(!filterShow){
+          $('.options')[0].style.display = 'block'
+          $('.traingle').css({transform: 'rotateZ(180deg)'})
+          filterShow = true
+        } else {
+          $('.options')[0].style.display = 'none'
+          $('.traingle').css({transform: 'rotateZ(0deg)'})
+          filterShow = false
+        }
+      }
+      
+
+      document.querySelectorAll('.classfication').forEach(item=>{
+        item.addEventListener('click',function(e){
+          selectBak = e.target.innerText
+          $('.add-new').text(`新增${selectBak}`)
+          $('.edit-new').text(`编辑${selectBak}`)
+        })
+      })
+
+      // 选择选项
+      var detailType
+      function changeType(obj){
+        detailType = $(obj).val();
+        // let e = window.event || arguments.callee.caller.arguments[0];
+        // $('.options')[0].style.display = 'none'
+        // $('.placeholders').text(e.target.innerText)
+        // $('.placeholders').css({color: 'black'})
+        // $('.traingle').css({transform: 'rotateZ(0deg)'})
+        filterSelect();
+      }
+
+      var infoManageData = 0
+      function filterSelect(){
+        if(illId.length > 1){
+          $alert.show({
+						type: "error",
+						text: "一次只能查询一条危险因素及诱因下的信息维护类型的内容，请您重新选择危险因素及诱因",
+						positions: "center",
+						duration: 4000
+					});
+          return
+        }
+        if(dataLength == 0){
+          $alert.show({
+						type: "error",
+						text: "没有危险因素及诱因则不可以选择信息维护类型！",
+						positions: "center",
+						duration: 4000
+					});
+          return
+        }
+        if(illId.length == 0){
+          $alert.show({
+						type: "error",
+						text: "请先选择危险因素及诱因！",
+						positions: "center",
+						duration: 4000
+					});
+          return
+        }
+        
+        if(!clicked){
+          $alert.show({
+						type: "error",
+						text: "请先选择护理问题/病种！",
+						positions: "center",
+						duration: 2000
+					});
+          return
+        }
+        
+        if($('#nursingType').val() == '0'){
+          $alert.show({
+						type: "error",
+						text: "请先选择信息维护类型！",
+						positions: "center",
+						duration: 2000
+					});
+          return
+        }
+        
+
+        $ajax.request({
+          host: $ajax.DOC_HOST,
+          type: 'get',
+          url: `/api/CarePlan/GetProblemDetail?problemId=${illId}&problemType=${detailType}`,
+          callback: function(res){
+            if(res.Status == 1){
+              infoManageData = res.Data.length
+              // $('.placeholders')[0].innerText = selectBak
+              $('.right-tbody').empty();
+              if(res.Data.length == 0){
+                let str = `<tr><td colspan="2" class="first-in">暂无数据</td></tr>`
+                $('.right-tbody').append(str)
+              }
+              for(let i in res.Data){
+                let str = `<tr><td><input id="${res.Data[i].Id}" class="info-select" value="${res.Data[i].Id}"checkbox" name="${res.Data[i].Content}" type="checkbox" onclick="detailId('${res.Data[i].Id}','${res.Data[i].Content}',this)"></td><td><label for="${res.Data[i].Id}">${res.Data[i].Content}</label></td></tr>`
+                $('.right-tbody').append(str)
+              }
+            }
+          }
+        })
+      }
+
+      
+      // 右侧信息维护点击全选
+      var infoId = [];
+      var infoContent = [];
+      var infoCheckAll = false;
+      var infoSelected = false
+      function infoManageCheckAll(e){
+        if(!clicked){
+          $alert.show({
+						type: "error",
+						text: "请先选择护理问题/病种！",
+						positions: "center",
+						duration: 2000
+					});
+          $('#info-manage-check-all').prop('checked',false)
+          return
+        }
+        if(illId.length == 0){
+          $alert.show({
+						type: "error",
+						text: "请先选择危险因素及诱因！",
+						positions: "center",
+						duration: 2000
+					});
+          $('#info-manage-check-all').prop('checked',false)
+          return
+        }
+        if($('#nursingType').val() != '0'){
+          $alert.show({
+						type: "error",
+						text: "请先选择信息维护类型",
+						positions: "center",
+						duration: 2000
+					});
+          $('#info-manage-check-all').prop('checked',false)
+          return
+        }
+        if(dataLength == 0){
+          $alert.show({
+						type: "error",
+						text: "护理问题/病种下无危险因素及诱因，请不要选择全选",
+						positions: "center",
+						duration: 2000
+					});
+          $('#info-manage-check-all').prop('checked',false)
+          return
+        }
+        if(infoManageData == 0){
+          $alert.show({
+						type: "error",
+						text: "该危险因素及诱因下暂无该类信息维护数据，请不要全选",
+						positions: "center",
+						duration: 2000
+					});
+          $('#info-manage-check-all').prop('checked',false)
+          return
+        }
+        if(e.checked){
+          infoCheckAll = true;
+          $('.info-select').prop('checked',true);
+          $('.info-select').each(function(index,el){
+            if(!infoId.find(item=>item == this.value)) infoId.push(this.value);
+            if(!infoContent.find(item=>item == this.name)) infoContent.push(this.name);
+            $(el)[0].labels[0].setAttribute('class','info-selected')
+          })
+          infoSelected = true;
+        }
+        if(!e.checked){
+          infoCheckAll = false;
+          $('.info-select').prop('checked',false);
+          $('.info-select').each(function(index,el){
+            $(el)[0].labels[0].setAttribute('class','')
+          })
+          infoId = [];
+          infoContent = [];
+          infoSelected = false
+        }
+      }
+
+      // 点击checkbox(右侧)
+      function detailId(id,word,e){
+        if(infoCheckAll && !e.checked){
+          $('#info-manage-check-all').prop('checked',false)
+        }
+        if(e.checked){
+          infoId.push(id)
+          infoContent.push(word)
+          $(e)[0].labels[0].setAttribute('class','info-selected')
+        }
+        if(!e.checked){
+          let delIndex = infoId.findIndex(index=>index == infoId.find(item=>item == id))
+          let delWord = infoContent.findIndex(index=>index == infoContent.find(item=>item == word))
+          infoId.splice(delIndex,1)
+          infoContent.splice(delWord,1)
+          $(e)[0].labels[0].setAttribute('class','')
+        }
+        if(infoId.length == 0) infoSelected = false
+        else infoSelected = true
+        if(infoId.length == infoManageData) $('#info-manage-check-all').prop('checked',true)
+        else $('#info-manage-check-all').prop('checked',false)
+      }
+
+
+      // 弹窗打开
+      $('.add-quizD').click(function(){
+        if(clicked && selected && $('#nursingType').val() != '0') 
+          $('#addDModal').modal('show')
+        else if(!clicked){
+          $alert.show({
+						type: "error",
+						text: "请先选择护理问题/病种！",
+						positions: "center",
+						duration: 2000
+					});
+        }else if(!selected){
+          $alert.show({
+						type: "error",
+						text: "请先选择危险因素及诱因！",
+						positions: "center",
+						duration: 2000
+					});
+        } else if($('#nursingType').val() == '0'){
+          $alert.show({
+						type: "error",
+						text: "请先选择信息维护的类型！",
+						positions: "center",
+						duration: 2000
+					});
+        }
+      })
+      $('.edit-quizD').click(function(){
+        if(clicked && selected && infoSelected && $('#nursingType').val() != '0'){
+          $('.form-control')[4].value = infoContent[0]
+          $('#editDModal').modal('show')
+        } else if(!clicked){
+          $alert.show({
+						type: "error",
+						text: "请先选择护理问题/病种！",
+						positions: "center",
+						duration: 2000
+					});
+        } else if(!selected){
+          $alert.show({
+						type: "error",
+						text: "请先选择危险因素及诱因！",
+						positions: "center",
+						duration: 2000
+					});
+        } else if(!infoSelected){
+          $alert.show({
+						type: "error",
+						text: "请先选择信息维护下对应类型的内容！",
+						positions: "center",
+						duration: 3000
+					});
+        }else if($('#nursingType').val() == '0'){
+          $alert.show({
+						type: "error",
+						text: "请先选择信息维护的类型！",
+						positions: "center",
+						duration: 2000
+					});
+        }
+      })
+      $('.delet-quizD').click(function(){
+        if(clicked && selected && infoSelected && $('#nursingType').val() != '0') $('#delQuizDModal').modal('show')
+        else if(!clicked){
+          $alert.show({
+						type: "error",
+						text: "请先选择护理问题/病种！",
+						positions: "center",
+						duration: 2000
+					});
+        } else if(!selected){
+          $alert.show({
+						type: "error",
+						text: "请先选择危险因素及诱因！",
+						positions: "center",
+						duration: 2000
+					});
+        } else if($('#nursingType').val() == '0'){
+          $alert.show({
+						type: "error",
+						text: "请先选择信息维护的类型",
+						positions: "center",
+						duration: 2000
+					});
+        } else if(!infoSelected){
+          $alert.show({
+						type: "error",
+						text: "请先选择信息维护下对应类型的内容",
+						positions: "center",
+						duration: 3000
+					});
+        }
+      })
+
+
+      // 右上功能区域
+      function modalFuncs(classFication){
+        let params = {
+          Id: classFication == 'edit' ? infoId[0] : '',
+          Content: classFication == 'add' ? $('#wg_context_add').val() : $('#wg_context_add').val(),
+          ProblemId: illId[0],
+          CreateUserId: classFication == 'add' ? userId : '',
+          EditUserId: classFication == 'edit' ? userId : '',
+          ProblemType: detailType
+        }
+        ids = infoId
+        $ajax.request({
+          host: $ajax.DOC_HOST,
+          type: 'post',
+          url: classFication == 'delete' ? '/api/CarePlan/DeleteProblemDetail' : '/api/CarePlan/MaintainProblemDetail',
+          data: classFication == 'delete' ? ids : params,
+          callback: function(res){
+            if(res.Status == 1){
+              $alert.show({
+                type: "success",
+                text: `${classFication == 'add' ? '新增成功' : ''}${classFication == 'edit' ? '编辑成功' : ''}${classFication == 'delete' ? '删除成功' : ''} `,
+                positions: "center",
+                duration: 2000
+              });
+              infoId = [];
+              infoContent = [];
+              
+              filterSelect(detailType)
+              if(classFication == 'add') {
+                $('#wg_context_add').val("");
+                $('#addDModal').modal('hide')
+              }
+              if(classFication == 'edit') {
+                $('#wg_context_edit').val("");
+                $('#editDModal').modal('hide')
+                $('#info-manage-check-all').prop('checked',false)
+              }
+              if(classFication == 'delete') {
+                $('#delQuizDModal').modal('hide')
+                $('#info-manage-check-all').prop('checked',false)
+              }
+            }
+          }
+        })
+      }
+
+
+      $(function(){
+        getAllIll(0)
+      })
+    </script>
+  </body>
+</html>

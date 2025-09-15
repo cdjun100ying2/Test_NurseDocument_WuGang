@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>添加数据</title>
+</head>
+<ul class="nav nav-tabs" id="tabSourse">
+    <li><a href="#home" class="active" data-toggle="tab" title="bqgcmb">病情观察模板</a></li>
+    <li><a href="#profile" data-toggle="tab" title="jy">检验</a></li>
+    <li><a href="#messages" data-toggle="tab" title="jc">检查</a></li>
+    <!--<li><a href="#yladvice" data-toggle="tab" title="advice" orderType="0">医疗医嘱</a></li>
+    <li><a href="#ypadvice" data-toggle="tab" title="advice" orderType="1">药品医嘱</a></li>-->
+</ul>
+<div class="tab-content mb">
+    <!-- 病情观察模板 内容 -->
+    <div class="tab-pane active mbTable" id="home">
+        <div class="form-inline">
+            <div class="form-group">
+                <input type="text" id='KeyWords' class="form-control" placeholder="请输入关键字进行查询">
+            </div>
+            <div class="form-group">
+                <label for="exampleInputEmail1">类别</label>
+                <select id='selectType' class="selectType form-control" title="请选择类别">
+                </select>
+            </div>
+            <div class="form-group">
+                <button id='btnTypeSearch' class="btn btn-normal blue-margin-r-15">查询</button>
+            </div>
+        </div>
+        <div class="blue-margin-t-15" id='overflowobservation'>
+            <table id="observationMeasureTable" class="observationMeasureTable"
+                   style="word-break:break-all; word-wrap:break-all;"></table>
+        </div>
+    </div>
+    <!-- 检查内容 -->
+    <div class="tab-pane mbTable" id="profile">
+        <table id="checkouTable" class="checkouTable" style="word-break:break-all; ">
+        </table>
+    </div>
+    <!-- 检查内容 -->
+    <div class="tab-pane mbTable" id="messages">
+        <table id="examineTable" class="examineTable" style="word-break:break-all;">
+        </table>
+    </div>
+    <!-- 医疗医嘱 -->
+    <!--<div class="tab-pane mbTable" id="yladvice">
+        <table id="yladviceTable" class="yladviceTable" style="word-break:break-all; ">
+        </table>
+    </div>-->
+    <!-- 药品医嘱 -->
+    <!--<div class="tab-pane mbTable" id="ypadvice">
+        <table id="ypadviceTable" class="ypadviceTable" style="word-break:break-all;">
+        </table>
+    </div>-->
+</div>
+<style>
+    .mbTable {
+        margin-top: 3px;
+    }
+</style>
+
+</html>
+<script type="text/javascript" src="../../js/lib/loading.js"></script>
+<script type="text/javascript" src="../../js/lib/alert.js"></script>
+<script type="text/javascript" src="../../js/lib/time.js"></script>
+<script type="text/javascript" src="../../js/lib/pagination.js"></script>
+<script type="text/javascript" src="../../js/lib/calendar.js"></script>
+<script type="text/javascript">
+    $(function () {
+        var $table = $('#observationMeasureTable');
+        var isOne = true;
+        var PageSize = 1000; //每页最大数
+        var height = 400;
+        var cc = 0;
+        //获取类别
+        GetOrgUnitTypeList();
+
+        //获取类别
+        function GetOrgUnitTypeList() {
+            $ajax.request({
+                host: $ajax.DOC_HOST,
+                type: 'get',
+                url: '/api/IllnessInfo/GetOrgUnitTypeList?orgUnitId=' + $main.OrgIdOrgId().OrgCode + "&nursingType=1",
+                callback: function (ret) {
+                    var len = ret.Data
+                    $("#selectType").append("<option value=''>---请选择---</option>")
+                    if (len.length > 0) {
+                        for (var i = 0; i < len.length; i++) {
+                            $("#selectType").append("<option value='" + len[i] + "'>" + len[i] + "</option>")
+                        }
+                    }
+                }
+            });
+        }
+
+        //获取病情观察模板
+        var dataAll = {
+            PageIndex: '1',
+            PageSize: PageSize,
+            Sort: '1',
+            KeyWords: "",
+            Type: '',
+            InterOrgId: $main.OrgIdOrgId().OrgCode,
+            NursingType: 1
+        }
+        //查询病情观察模板
+        $('#btnTypeSearch').on('click', function () {
+            isOne = false
+            var keyWords = $('#KeyWords').val();
+            var selectType = $('.selectType').val();
+            dataAll = {
+                PageIndex: '1',
+                PageSize: PageSize,
+                Sort: '1',
+                KeyWords: keyWords,
+                NursingType: 1,
+                Type: selectType,
+                InterOrgId: $main.OrgIdOrgId().OrgCode
+            }
+            bqgc(dataAll)
+        })
+        bqgc(dataAll)
+
+        function bqgc(data) {
+            $ajax.request({
+                host: $ajax.DOC_HOST,
+                type: 'post',
+                url: '/api/IllnessInfo/GetDataByPageExtend',
+                data: data,
+                callback: function (ret) {
+                    cc = ret.Data.total;
+                    var dd = [];
+                    var len = ret.Data.rows
+                    if (len.length > 0) {
+                        for (var i = 0; i < len.length; i++) {
+                            dd.push({
+                                keyWord: len[i].KeyWord,
+                                type: len[i].Type,
+                                templateIntro: len[i].Content
+                            })
+                        }
+                        table(dd)
+                        sessionStorage.setItem("isOne", false)
+                    } else {
+                        table(dd)
+                    }
+                }
+            });
+        }
+        //病情观察模板table
+        function table(data) {
+            $table.bootstrapTable("destroy");
+            $table.bootstrapTable({
+                data: data,
+                dataType: 'json',
+                theadClasses: '',
+                classes: 'table table-bordered',
+                striped: true, //是否显示行间隔色
+                idField: '',
+                singleSelect: false, //是否单选
+                height: height,
+                columns: [{
+                    field: '',
+                    checkbox: true,
+                    title: '',
+                    align: 'center'
+                },
+                {
+                    field: 'keyWord',
+                    title: '关键字',
+                    width: '20%'
+                },
+                {
+                    field: 'type',
+                    title: '类型',
+                    width: '20%'
+                },
+                {
+                    field: 'templateIntro',
+                    title: '模板简介',
+                    width: '60%'
+                }
+                ],
+                formatNoMatches: function () { // 没有匹配的结果
+                    return '没有匹配到任何记录！';
+                }
+            });
+        }
+
+        //默认显示第一个
+        $('#tabSourse a:first').tab('show');
+
+        //tab点击切换事件
+        $('#tabSourse a').click(function (e) {
+            e.preventDefault();
+            $(this).tab('show');
+            observationType = $(this).context.text;
+            var title = $(this).attr('title');
+            switch (title) {
+                case 'bqgcmb':
+                    bqgc(dataAll);
+                    break;
+                case 'jy':
+                    checkout();
+                    break;
+                case 'jc':
+                    Examine();
+                    break;
+                case 'advice':
+                    var orderType = $(this).attr('orderType');
+                    if (orderType == "0") {
+                        orderType = '医疗'
+                    } else {
+                        orderType = '西药'
+                    }
+                    advice(orderType);
+                    break;
+            }
+        })
+
+        //检查
+        function Examine() {
+            let orgCode = $main.OrgIdOrgId().OrgCode;
+            let patientCode = onePatient.PatientCode;
+            let date = new Date(recordDate.split(' ')[0]);
+            let beginDate = date.addDays(-1).format('yyyy-MM-dd');
+            let endDate = date.addDays(1).format('yyyy-MM-dd');
+
+            let urls = '/Api/PatientExamine/GetPatientCheckoutByCondition?orgcode=' + orgCode + '&patientCode=' + patientCode +
+                '&ReportDate=' + beginDate + '&endDate=' + endDate
+            $ajax.request({
+                type: 'get',
+                url: urls,
+                host: $ajax.DATA_HOST,
+                callback: function (ret) {
+                    examinetable(ret.Data)
+                }
+            })
+
+        }
+        //检查table
+        function examinetable(data) {
+            var $examinetable = $('#examineTable');
+            $examinetable.bootstrapTable("destroy");
+            $examinetable.bootstrapTable({
+                data: data,
+                dataType: 'json',
+                theadClasses: '',
+                classes: 'table table-bordered',
+                striped: true, //是否显示行间隔色
+                idField: '',
+                singleSelect: false, //单选还是多选
+                height: height,
+                columns: [{
+                    field: '',
+                    checkbox: true,
+                    title: '',
+                    align: 'center'
+                },
+                {
+                    field: 'ExamineName',
+                    title: '检查名称',
+                    width: '20%'
+                },
+                {
+                    field: 'ReportDate',
+                    title: '报告时间',
+                    width: '20%',
+                    formatter: ReportDateFormatter
+                },
+                {
+                    field: 'CheckView',
+                    title: '检查所见',
+                    width: '60%'
+                }
+                ],
+                formatNoMatches: function () { // 没有匹配的结果
+                    return '没有匹配到任何记录！';
+                }
+            });
+        }
+        //检查报告时间格式化
+        function ReportDateFormatter(value, row, index) {
+            let rowReportDate = $main.returnDate(row.ReportDate, "yyyy-MM-dd HH:mm:ss")
+            //判断日期是否为空
+            if (rowReportDate === null || rowReportDate.indexOf('1970') > -1) {
+                rowReportDate = ''
+            }
+            return rowReportDate;
+        }
+
+
+        //检验
+        function checkout() {
+            let orgCode = $main.OrgIdOrgId().OrgCode;
+            let patientCode = onePatient.PatientCode;
+            let date = new Date(recordDate.split(' ')[0]);
+            let beginDate = date.addDays(-1).format('yyyy-MM-dd');
+            let endDate = date.addDays(1).format('yyyy-MM-dd');
+            var param = {
+                "Orgcode": orgCode,
+                "PatientCode": patientCode,
+                "BeginDate": beginDate,
+                "EndDate": endDate
+            }
+
+            $ajax.request({
+                host: $ajax.DATA_HOST,
+                type: 'post',
+                url: '/Api/PatientCheckout/GetPatientCheckoutItem',
+                data: param,
+                callback: function (ret) {
+                    checkouTable(ret.Data)
+                }
+            });
+        }
+        //检验table
+        function checkouTable(data) {
+            var $examinetable = $('#checkouTable');
+            $examinetable.bootstrapTable("destroy");
+            $examinetable.bootstrapTable({
+                data: data,
+                dataType: 'json',
+                theadClasses: '',
+                classes: 'table table-bordered',
+                striped: true, //是否显示行间隔色
+                idField: '',
+                singleSelect: false, //单选还是多选
+                height: height,
+                columns: [{
+                    field: '',
+                    checkbox: true,
+                    title: '',
+                    align: 'center'
+                },
+                {
+                    field: 'SampleName',
+                    title: '样本名称',
+                    width: '20%'
+                },
+                {
+                    field: 'ReportDate',
+                    title: '报告时间',
+                    width: '20%',
+                    formatter: ReportDateFormatter
+                },
+                {
+                    field: 'ItemName',
+                    title: '检验明细名称',
+                    width: '60%'
+                },
+                {
+                    field: 'Unit',
+                    title: '检验明细单位',
+                    width: '60%'
+                },
+                {
+                    field: 'CheckoutValue',
+                    title: '检验结果',
+                    width: '60%'
+                }
+                ],
+                formatNoMatches: function () { // 没有匹配的结果
+                    return '没有匹配到任何记录！';
+                }
+            });
+        }
+
+        //获取医嘱信息
+        function advice(orderType) {
+            let orgCode = $main.OrgIdOrgId().OrgCode;
+            let patientCode = onePatient.PatientCode;
+            var param = {
+                OrgCode: orgCode,
+                PatientCode: patientCode,
+                OrderType: orderType
+            };
+            $ajax.request({
+                host: $ajax.DATA_HOST,
+                type: 'post',
+                url: '/PatientInfo/GetPatientAllAdvice',
+                data: param,
+                callback: function (ret) {
+                    adviceTable(ret.Data, orderType)
+                }
+            });
+        }
+        function adviceTable(data, orderType) {
+            var columns = [{
+                field: '',
+                checkbox: true,
+                title: '',
+                align: 'center'
+            },
+            {
+                field: 'EnterDate',
+                title: '下达时间',
+                width: '15%',
+                formatter: function (value, row, index) {
+                    return value.replace(' ', '<br>');
+                }
+            },
+            {
+                field: 'OrderName',
+                title: '医嘱内容',
+                width: '50%'
+            },
+            {
+                field: 'Frequency',
+                title: '频次',
+                width: '10%'
+            },
+            {
+                field: 'Dose',
+                title: '剂量',
+                width: '15%',
+                // 加上单位
+                formatter: function (value, row, index) {
+                    return row.Dose + row.DoseUnit;
+                }
+            }];
+            var $examinetable = $('#adviceTable');
+            if (orderType == "医疗") {
+                $examinetable = $('#yladviceTable');
+                columns.push({
+                    field: 'StopDate',
+                    title: '停止时间',
+                    width: '20%',
+                    formatter: function (value, row, index) {
+                        if (value) {
+                            return value.replace(' ', '<br>');
+                        }
+                        return '';
+                    }
+                })
+            } else {
+                $examinetable = $('#ypadviceTable');
+            }
+            $examinetable.bootstrapTable("destroy");
+            $examinetable.bootstrapTable({
+                data: data,
+                dataType: 'json',
+                theadClasses: '',
+                classes: 'table table-bordered',
+                striped: true, //是否显示行间隔色
+                idField: '',
+                singleSelect: false, //单选还是多选
+                height: height,
+                columns: columns,
+                formatNoMatches: function () { // 没有匹配的结果
+                    return '没有匹配到任何记录！';
+                }
+            });
+        }
+    })
+</script>

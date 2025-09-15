@@ -1,0 +1,1533 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>产程监护记录单</title>
+    <link rel="stylesheet" href="../../css/tables-min.css">
+    <link rel="stylesheet" href="../../css/chan.css">
+</head>
+
+<body>
+    <div class="maternity-form">
+        <!--表单头部-->
+        <link rel="stylesheet" href="../../css/form-newbornRecord.css">
+        <!--<div class="panel panel-default form-header">
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-lg-6 col-md-6 col-sm-6 text-left" style="width:75%;">
+                        <a class="btn btn-default" href="?Dy_FenMianJiLuDan&1">分娩记录</a>
+                        <a class="btn btn-default" href="?Dy_BirthProgressRecord">产程记录</a>
+                        <button class="btn btn-normal">产程图</button>
+                        <a class="btn btn-default" href="?Dy_ChanHouTwoHourGCJLB">产后记录</a>
+                        <a class="btn btn-default" href="?Dy_cfssywqd&1">手术用品清单</a>
+                        <a class="btn btn-default" href="?Dy_csyxzmqfb&1">出生证明签发</a>
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-sm-6 text-right" style="width:25%;">
+                        <button class='btn btn-default' onclick='printPdf(1)'>打印预览</button>
+                        <button class='btn btn-default' onclick='printPdf(0)'>打印</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="btn-box">
+            <button class='btn btn-default' onclick='printPdf(1)'>打印预览</button>
+            <button class='btn btn-default' onclick='printPdf(0)'>打印</button>
+        </div>-->
+        <div class="mask"></div>
+        <div class="dialog fenmian">
+            <span class="cls" onclick='clsFenmian()'>×</span>
+            <div>分娩时间：<input class='blurSaveData' id='fenmian' type="datetime-local"></div>
+            <div class="btn-box">
+                <button class="btn btn-default" onclick='clsFenmian()'>返回</button>
+                <button class="btn btn-default" onclick='otherSaveData(this);' close='true'>保存</button>
+            </div>
+        </div>
+        <!-- 录入记录 -->
+        <div class="dialog recordbox">
+            <h6>录入</h6>
+            <div class="dia-table-wapper">
+                <ul class='dia-list'>
+                    <li>记录时间</li>
+                    <li>宫口</li>
+                    <li>胎头</li>
+                    <li>胎心</li>
+                    <li>宫缩持续</li>
+                    <li>宫缩间歇</li>
+                    <li>宫缩强度</li>
+                    <li>签名</li>
+                    <li>操作</li>
+                </ul>
+                <div class="dia-list-box" id='record-dom'></div>
+            </div>
+            <div class="btn-box">
+                <button class="btn btn-default" onclick='controlWriteMain("hide");'>返回</button>
+                <button class="btn btn-default" onclick='addItem();'>增加</button>
+                <button class="btn btn-default" onclick='saveRecord();'>保存</button>
+            </div>
+        </div>
+        <div style="text-align: center; font-size: 20px; font-weight: bold; margin-top: 20px; margin-bottom: 20px;">
+            <span>
+                产 程 图 表
+            </span>
+        </div>
+        <table class='printTable pure-table pure-table-bordered'>
+            <style>
+                .pure-table {
+                    border-collapse: collapse;
+                    border-spacing: 0;
+                    empty-cells: show;
+                    border: 1px solid #333
+                }
+
+                .pure-table caption {
+                    color: #000;
+                    font: italic 85%/1 arial, sans-serif;
+                    padding: 1em 0;
+                    text-align: center
+                }
+
+                .pure-table td,
+                .pure-table th {
+                    border-left: 1px solid #333;
+                    border-width: 0 0 0 1px;
+                    font-size: inherit;
+                    margin: 0;
+                    overflow: visible;
+                    padding: .5em .5em
+                }
+
+                .pure-table td:first-child,
+                .pure-table th:first-child {
+                    border-left-width: 0
+                }
+
+                .pure-table thead {
+                    background-color: #e0e0e0;
+                    color: #000;
+                    text-align: left;
+                    vertical-align: bottom
+                }
+
+                .pure-table td {
+                    background-color: transparent
+                }
+
+                .pure-table-odd td,
+                .pure-table-striped tr:nth-child(2n-1) td {
+                    background-color: #f2f2f2
+                }
+
+                .pure-table-bordered td {
+                    border-bottom: 1px solid #333
+                }
+
+                .pure-table-bordered tbody>tr:last-child>td {
+                    border-bottom-width: 0
+                }
+
+                .pure-table-horizontal td,
+                .pure-table-horizontal th {
+                    border-width: 0 0 1px;
+                    border-bottom: 1px solid #cbcbcb
+                }
+
+                .pure-table-horizontal tbody>tr:last-child>td {
+                    border-bottom-width: 0
+                }
+
+                * {
+                    margin: 0;
+                    padding: 0;
+                    border: 0;
+                }
+
+                i {
+                    font-style: normal;
+                }
+
+                ul,
+                li {
+                    list-style: none;
+                }
+
+                .btn-box {
+                    overflow: hidden;
+                    margin-bottom: 20px;
+                    text-align: right;
+                }
+
+                .btn-box button {
+                    margin-left: 5px;
+                }
+
+                .mask {
+                    display: none;
+                    width: 100%;
+                    height: 100%;
+                    position: fixed;
+                    left: 0;
+                    top: 0;
+                    background-color: rgba(0, 0, 0, 0.5);
+                    z-index: 998;
+                }
+
+                .dialog {
+                    display: none;
+                    position: absolute;
+                    left: 50%;
+                    top: 50%;
+                    transform: translate(-50%, -50%);
+                    width: 910px;
+                    min-height: 200px;
+                    overflow: visible;
+                    background-color: #fff;
+                    padding: 0 20px 20px 20px;
+                    box-sizing: border-box;
+                    z-index: 999;
+                }
+
+                .dialog .btn-box {
+                    margin-bottom: 0;
+                }
+
+                .dialog .dia-list {
+                    height: 40px;
+                    border: 1px solid #999;
+                }
+
+                .dialog .dia-list>li {
+                    float: left;
+                    width: 80px;
+                    line-height: 30px;
+                    height: 100%;
+                    box-sizing: border-box;
+                    padding: 5px;
+                    text-align: center;
+                    border-right: 1px solid #999;
+                }
+
+                .dialog .dia-list>li:nth-of-type(8) {
+                    width: 90px;
+                }
+
+                .dialog .dia-list>li:first-of-type {
+                    width: 210px;
+                }
+
+                .dialog .dia-list>li:last-of-type {
+                    border-right: 0;
+                }
+
+                .dialog .dia-list-box {
+                    max-height: 400px;
+                    overflow-y: scroll;
+                }
+
+                .dialog h6 {
+                    font-size: 16px;
+                    text-align: center;
+                    color: #000;
+                }
+
+                .dialog .del {
+                    cursor: pointer;
+                    color: #2273F2;
+                }
+
+                .dialog input {
+                    border: 1px solid #ddd;
+                    height: 26px;
+                    width: 55px;
+                    text-align: center;
+                }
+
+                .dialog input.rtime {
+                    width: 190px;
+                }
+
+                .dialog.fenmian {
+                    width: 400px;
+                    min-height: 100px;
+                    padding: 36px 0 0 64px;
+                    box-sizing: border-box;
+                }
+
+                .dialog.fenmian input {
+                    width: 200px;
+                    border: 1px solid #ddd;
+                }
+
+                .dialog.fenmian .cls {
+                    display: inline-block;
+                    width: 30px;
+                    height: 30px;
+                    text-align: center;
+                    line-height: 30px;
+                    font-size: 24px;
+                    position: absolute;
+                    right: 5px;
+                    top: 5px;
+                    color: #666;
+                    cursor: pointer;
+                }
+
+                .dialog.fenmian .cls:hover {
+                    color: #000;
+                }
+
+                .dialog.fenmian .btn-box {
+                    margin: 20px 20px 20px 0;
+                }
+
+                .maternity-form {
+                    overflow: hidden;
+                    width: 1005px;
+                    margin: 10px 0;
+                    height: 1100px;
+                }
+
+                .printTable table {
+                    width: 100%;
+                }
+
+                .printTable tr>td:nth-of-type(1) {
+                    width: 120px;
+                }
+
+                .printTable td.nopadding {
+                    padding: 0;
+                }
+
+                .printTable .tit {
+                    text-align: center;
+                    margin-bottom: 10px;
+                    line-height: 30px;
+                }
+
+                .printTable .tit h1 {
+                    font-size: 22px;
+                }
+
+                .printTable .tit h2 {
+                    font-size: 18px;
+                }
+
+                .printTable .btm-line {
+                    position: absolute;
+                    width: 100%;
+                    height: 1px;
+                    background-color: #000;
+                    left: 0;
+                    bottom: 9px;
+                }
+
+                .printTable .line-desc {
+                    height: 410px;
+                    width: 117px;
+                    position: relative;
+                }
+
+                .printTable .line-desc .symbol-text {
+                    position: absolute;
+                    top: 20px;
+                    left: 30px;
+                    width: 60px;
+                    height: 300px;
+                    font-size: 14px;
+                    text-align: center;
+                }
+
+                .printTable .line-desc .symbol-text p {
+                    width: 20px;
+                    height: 100%;
+                    line-height: 30px;
+                    float: left;
+                }
+
+                .printTable .line-desc .symbol-text .red-circle {
+                    box-sizing: border-box;
+                    display: inline-block;
+                }
+
+                .printTable .line-desc .symbol-text .blue-x {
+                    display: inline-block;
+                }
+
+                .printTable .line-desc span.time-tit {
+                    border-top: 1px solid #000;
+                    display: block;
+                    width: 100%;
+                    box-sizing: border-box;
+                    height: 30px;
+                    line-height: 30px;
+                    text-align: center;
+                    position: absolute;
+                    right: 0;
+                    bottom: 0;
+                }
+
+                .printTable .line-desc .sort {
+                    position: absolute;
+                    right: 0;
+                    top: 1px;
+                    width: 20px;
+                    height: calc(100 - 30px);
+                    font-size: 14px;
+                }
+
+                .printTable .line-desc .sort i {
+                    display: block;
+                    text-align: center;
+                    height: 12px;
+                    line-height: 12px;
+                    margin-bottom: 25px;
+                    font-size: 12px;
+                }
+
+                .printTable .data-list {
+                    margin-left: 20px;
+                    min-height: 37px;
+                    overflow: hidden;
+                    line-height: 37px;
+                    margin-bottom: 0;
+                    font-size: 12px;
+                }
+
+                .printTable .data-list li {
+                    float: left;
+                    min-height: 43px;
+                    width: 28px;
+                    text-align: center;
+                    box-sizing: border-box;
+                    border-right: 1px solid #333;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+                    padding: 3px 0;
+                    white-space: nowrap;
+                }
+
+                .printTable .data-list li:first-of-type {
+                    border-left: 1px solid #333;
+                }
+
+                .printTable .data-list.more-height li {
+                    height: 55px;
+                    line-height: 14px;
+                }
+
+                .printTable .data-list.more-height-year li {
+                    height: 86px;
+                    line-height: 14px;
+                }
+
+                .printTable .data-list.more-height-time li {
+                    height: 55px;
+                    line-height: 14px;
+                }
+
+                .tarea {
+                    width: 100%;
+                    height: 50px;
+                    line-height: 20px;
+                    resize: none;
+                    padding: 2px 5px;
+                    box-sizing: border-box;
+                }
+
+                .yin-wapper {
+                    height: 700px;
+                }
+
+                .yin-wapper .yin-box {
+                    float: left;
+                    width: 50%;
+                    height: 100%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+
+                .yin-wapper h6 {
+                    float: left;
+                    width: 30px;
+                    font-size: 24px;
+                    margin-right: 20px;
+                }
+
+                .yin-wapper .box {
+                    width: 400px;
+                    height: 600px;
+                    border: 1px solid #000;
+                }
+
+                .flexstyle {
+                    display: flex;
+                    justify-content: flex-start;
+                    align-items: center;
+                }
+
+                .flexstyle input {
+                    border: 1px solid #ddd;
+                    height: 30px;
+                    width: 40px;
+                    text-align: center;
+                }
+
+                .flexstyle input:nth-of-type(1) {
+                    margin-right: 2px;
+                }
+
+                .flexstyle input:nth-of-type(2) {
+                    margin-left: 2px;
+                }
+
+                .check_options {
+                    display: inline-block;
+                    vertical-align: middle;
+                }
+            </style>
+            <tbody>
+                <tr>
+                    <td colspan="2">姓名：<span id='pname'></span></td>
+                    <!-- <td><span id='pinhospital'></span></td> -->
+                    <!-- <td><input class='blurSaveData' id='rushiTime' type="datetime-local" value=""></td> -->
+                    <td>床号：<span id='pbed'></span></td>
+                    <td>住院号：<span id='InpatientNo'></span></td>
+                </tr>
+                <tr>
+                    <td colspan="2">新生儿情况</td>
+                    <td colspan="2">
+                        <div class="flexstyle">一分钟评分&nbsp;<input type="text" class='blurSaveData isxueya fenzhong_one'>
+                            &nbsp;&nbsp;&nbsp;&nbsp;五分钟评分&nbsp;<input type="text"
+                                class='blurSaveData isxueya fenzhong_five'>
+                            &nbsp;&nbsp;&nbsp;&nbsp;性别&nbsp;<input type="text" class='blurSaveData isxueya xingbie'>
+                            &nbsp;&nbsp;&nbsp;&nbsp;体重&nbsp;<input type="text"
+                                class='blurSaveData isxueya tizhong'>&nbsp;g
+                            &nbsp;&nbsp;&nbsp;&nbsp;身长&nbsp;<input type="text"
+                                class='blurSaveData isxueya shenchang'>&nbsp;cm</div>
+                    </td>
+                    <!-- <td>姓名：<span id='pname'></span></td>
+                    <td><div class="flexstyle">入室血压：<input type="text" class='blurSaveData isxueya xueya_di'>/<input class='blurSaveData isxueya xueya_gao' type="text">mmHg</div></td> -->
+                </tr>
+                <tr>
+                    <td colspan="2">分娩方式</td>
+                    <td colspan="2">
+                        <div>
+                            <input type="checkbox" name="FenMianFangShi" class="check_options"
+                                value="顺产" /><label>顺产</label> &nbsp;&nbsp;&nbsp;&nbsp;
+                            <input type="checkbox" name="FenMianFangShi" class="check_options" value="产钳" />产钳
+                            &nbsp;&nbsp;&nbsp;&nbsp;
+                            <input type="checkbox" name="FenMianFangShi" class="check_options" value="胎吸" />胎吸
+                            &nbsp;&nbsp;&nbsp;&nbsp;
+                            <input type="checkbox" name="FenMianFangShi" class="check_options" value="臀位牵引" />臀位牵引
+                            &nbsp;&nbsp;&nbsp;&nbsp;
+                            <input type="checkbox" name="FenMianFangShi" class="check_options" value="助产" />助产
+                            &nbsp;&nbsp;&nbsp;&nbsp;
+                            <input type="checkbox" name="FenMianFangShi" class="check_options" value="剖腹产" />剖腹产
+                            &nbsp;&nbsp;&nbsp;&nbsp;
+                        </div>
+                    </td>
+                    <!-- <td>姓名：<span id='pname'></span></td>
+                    <td><div class="flexstyle">入室血压：<input type="text" class='blurSaveData isxueya xueya_di'>/<input class='blurSaveData isxueya xueya_gao' type="text">mmHg</div></td> -->
+                </tr>
+                <!-- <tr>
+                    <td>主要病情<br>处理</td>
+                    <td colspan="3" class='nopadding'>
+                        <textarea class='blurSaveData tarea' name="" id="pDisease"></textarea>
+                    </td>
+                </tr> -->
+                <tr>
+                    <td style='padding:0'>
+                        <div class='line-desc'>
+                            <div class="symbol-text">
+                                <p style='margin-right:10px;'><i class='red-circle'></i>红圈v宫口张开︵<br>厘米<br>︶</p>
+                                <p><i class='blue-x'></i>蓝叉v胎头下降︵<br>厘米<br>︶</p>
+                            </div>
+                            <p class="sort">
+                                <i>10</i>
+                                <i>9</i>
+                                <i>8</i>
+                                <i>7</i>
+                                <i>6</i>
+                                <i>5</i>
+                                <i>4</i>
+                                <i>3</i>
+                                <i>2</i>
+                                <i>1</i>
+                                <i>0</i>
+                            </p>
+                            <span class="time-tit">产程小时</span>
+                        </div>
+                    </td>
+                    <td colspan="3" style="padding:0;padding-bottom:10px;width:880px; position: relative;">
+                        <div class="linebox" id='linebox' style='width:880px; height:400px; position: relative;'></div>
+                        <img id='lineImg' src="" alt=""
+                            style='display:none;top:0;left:0;/*position: absolute; display:inline-block;*/  width:880px;height:400px;'>
+                        <hr class='btm-line'>
+                    </td>
+                </tr>
+                <tr>
+                    <td>观察记录(日期)</td>
+                    <td colspan="3" class='nopadding'>
+                        <ul class='data-list more-height-year' id='timeRH'></ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td>观察记录(时间)</td>
+                    <td colspan="3" class='nopadding'>
+                        <ul class='data-list more-height-time' id='timeRM'></ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td>血压</td>
+                    <td colspan="3" class='nopadding'>
+                        <ul class='data-list more-height' id='cl_xueya'></ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td>胎心(次/分)</td>
+                    <td colspan="3" class='nopadding'>
+                        <ul class='data-list more-height' id='taixin'></ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td>宫缩持续</td>
+                    <td colspan="3" class='nopadding'>
+                        <ul class='data-list more-height' id='gs_chixu'></ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td>宫缩间歇</td>
+                    <td colspan="3" class='nopadding'>
+                        <ul class='data-list' id='gs_jianxie'></ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td>宫缩强度</td>
+                    <td colspan="3" class='nopadding'>
+                        <ul class='data-list more-height' id='gs_qiangdu'></ul>
+                    </td>
+                </tr>
+                <!-- <tr>
+                    <td>处理</td>
+                    <td colspan="3" class='nopadding'>
+                        <ul class='data-list more-height' id='chulicuoshi'></ul>
+                    </td>
+                </tr> -->
+                <tr>
+                    <td>签名</td>
+                    <td colspan="3" class='nopadding'>
+                        <ul class='data-list more-height' id='qianming' style='line-height:13px;'></ul>
+                    </td>
+                </tr>
+                <!-- <tr>
+                    <td>特殊情况<br>记&nbsp;&nbsp;&nbsp;&nbsp;录</td>
+                    <td colspan="3" class='nopadding'>
+                        <textarea class='blurSaveData tarea' name="" id="pSpecial"></textarea>
+                    </td>
+                </tr> -->
+            </tbody>
+        </table>
+    </div>
+    <script type="text/javascript" src="../../js/lib/dateAlert.js"></script>
+    <script src="../../js/lib/moment.min.js"></script>
+    <script src="../../js/lib/echarts.min.js"></script>
+    <script>
+        var userInfo = JSON.parse($main.getCookie('UserInfo'));
+        var canvasImg = new Image();
+        var currLineData = [];   //旧的胎头宫口数据
+        var isSaveLineData = true;  //是否是保存胎头宫口数据
+        var newMoveTime = ''   //最新发动时间
+        var fenmianTime = '';   //分娩时间   YYYY-MM-DD HH:mm
+        var fenmianHM = '';  //分娩年与日是啊你  xx时xx分
+
+        $('#pname').text(onePatient.PatientName);   //绑定患者名称
+        $('#pbed').text(onePatient.BedNo);  //绑定床位号
+        /**输入分娩时间**/
+        function inputOutTime() {
+            $('.mask').show();
+            $('.fenmian').show();
+        }
+        function clsFenmian() {
+            $('.mask').hide();
+            $('.fenmian').hide();
+        }
+        /**切换病人信息**/
+        function setInpatientNo() {
+            //获取病人信息
+            $ajax.request({
+                host: $ajax.DATA_HOST,
+                type: 'get',
+                url: '/PatientInfo/GetPatientDetailInfo?patientCode=' + onePatient.PatientCode,
+                callback: function (ret) {
+                    if (ret.Status == 1) {
+                        sessionStorage.setItem("info", JSON.stringify(ret.Data))
+                        // setInpatientNo();
+                        $("#InpatientNo").text(JSON.parse(sessionStorage.getItem("info")).InpatientNo.replace("Pa;", ""))
+                    }
+                }
+            });
+        }
+        setInpatientNo();
+        function printPdf(num) {
+            $('.blurSaveData').each(function () {
+                var domType = $(this).attr('id');
+                var thisVal = $(this).val();
+                if (domType && domType == 'rushiTime') {
+                    thisVal = thisVal == '' ? "" : thisVal.split('T')[0] + ' ' + thisVal.split('T')[1];
+                }
+                if ($(this).hasClass('isxueya')) {
+                    thisVal = '血压:' + $('.xueya_di').val() + '/' + $('.xueya_gao').val() + ' mmHg';
+                }
+                $(this).parent().html('').append('<p>' + thisVal + '</p>');
+            })
+            $('.btm-line').hide();
+            $(".linebox").hide()
+            $("#lineImg").show()
+            LODOP = getLodop()
+            LODOP.PRINT_INIT("");
+            LODOP.SET_PRINT_PAGESIZE(1, 0, 0, "A4"); //1竖版 2横版
+            LODOP.SET_PRINT_MODE("FULL_WIDTH_FOR_OVERFLOW", true); //宽度溢出缩放//双面打印 login页面存Cookie
+            LODOP.ADD_PRINT_TABLE(40, 10, "RightMargin:0.9cm", 1500, document.getElementsByClassName("printTable")[0].outerHTML);
+            LODOP.ADD_PRINT_TEXT(10, 435, 300, 100, "产程监护记录单");
+            LODOP.SET_PRINT_STYLEA(0, "FontSize", 16);
+            LODOP.SET_PRINT_STYLEA(0, "ItemType", 1);
+            LODOP.SET_PRINT_STYLEA(0, 'Stretch', 2)
+            // console.log(document.getElementsByClassName("printTable")[0].outerHTML);
+            setTimeout(function () {
+                if (num) {
+                    LODOP.PREVIEW();
+                } else {
+                    LODOP.PRINT();
+                }
+            }, 1000);
+            setTimeout(function () {
+                location.reload();
+            }, 1000);
+        }
+
+
+        //录入dialog
+        function controlWriteMain(showtype) {
+            if (showtype == 'show') {
+                $('.mask').show();
+                $('.recordbox').show();
+                // var recordDom=$('#record-dom'),
+                // trList=recordDom.find('.item');
+                var recordDom = $('.dia-list-box'),
+                    trList = recordDom.find('.item');
+                //dia-list-box
+                if (trList.length == 0) addItem();
+            } else {
+                $('.mask').hide();
+                $('.recordbox').hide();
+            }
+        }
+        //新增条数
+        function addItem(item) {
+            var currHm = moment().format('YYYY-MM-DDTHH:mm');
+            var imain = {
+                Id: '',
+                RecordTime: currHm,
+                GongKou: '',
+                FetalHead: '',
+                FetalHeart: '',
+                UterineContraction: '',
+                ContractionInterval: '',
+                StrengthContraction: '',
+                Systolic: '',  //收缩压
+                Diastolic: '', //舒张压
+                ExceptionalCase: '',
+                AutoGraph: userInfo.UserName,
+                CreateUserId: userInfo.Id,
+                EditUserId: userInfo.Id,
+            }
+            if (item) {
+                var imain = {
+                    Id: item.Id,
+                    RecordTime: item.RecordTime,
+                    GongKou: item.GongKou,
+                    FetalHead: item.FetalHead,
+                    FetalHeart: item.FetalHeart,
+                    UterineContraction: item.UterineContraction,
+                    ContractionInterval: item.ContractionInterval,
+                    StrengthContraction: item.StrengthContraction,
+                    Systolic: '',  //收缩压
+                    Diastolic: '', //舒张压
+                    ExceptionalCase: item.ExceptionalCase,
+                    AutoGraph: item.AutoGraph,
+                    CreateUserId: item.CreateUserId,
+                    EditUserId: item.EditUserId,
+                }
+            }
+            // 宫口数据绑定
+            var _gongkouHtml = '<option value="">请选择</option>';
+            for (var i = 0; i < 11; i++) {
+                if (imain.GongKou !== "" && i == imain.GongKou) {
+                    _gongkouHtml += '<option selected="selected" value="' + i + '">' + i + '</option>'
+                } else {
+                    _gongkouHtml += '<option value="' + i + '">' + i + '</option>'
+                }
+            }
+            // 胎头数据绑定
+            var _taitouHtml = '<option value="">请选择</option>';
+            for (var i = -5; i < 6; i++) {
+                var _i = i > 0 ? '+' + i : i;
+                if (imain.FetalHead !== "" && _i == imain.FetalHead) {
+                    _taitouHtml += '<option selected="selected" value="' + _i + '">' + _i + '</option>'
+                } else {
+                    _taitouHtml += '<option value="' + _i + '">' + _i + '</option>'
+                }
+            }
+            //宫缩强度绑定
+            var _gongsuoHtml = '<option value="">请选择</option>',
+                _valArr = ['强', '中强', '中', '中弱', '弱', '无宫缩', '不规则'];
+            _valArr.forEach(function (item) {
+                if (imain.StrengthContraction !== "" && imain.StrengthContraction == item) {
+                    _gongsuoHtml += '<option selected="selected">' + item + '</option>';
+                } else {
+                    _gongsuoHtml += '<option>' + item + '</option>';
+                }
+            })
+            var itemHtml = '<ul class="dia-list item">' +
+                '<li>' +
+                '<input name="Id" type="hidden" value="' + imain.Id + '">' +
+                '<input name="CreateUserId" type="hidden" value="' + imain.CreateUserId + '">' +
+                '<input name="EditUserId" type="hidden" value="' + imain.EditUserId + '">' +
+                '<input class="rtime" name="RecordTime" type="datetime-local" value="' + imain.RecordTime + '">' +
+                '</li>' +
+                '<li>' +
+                '<select name="GongKou" id="">' + _gongkouHtml + '</select>' +
+                '</li>' +
+                '<li>' +
+                '<select name="FetalHead" id="" value="' + imain.FetalHead + '">' + _taitouHtml + '</select>' +
+                '</li>' +
+                '<li><input type="text" name="FetalHeart" value="' + imain.FetalHeart + '"></li>' +
+                '<li><input type="text" name="UterineContraction" value="' + imain.UterineContraction + '"></li>' +
+                '<li><input type="text" name="ContractionInterval" value="' + imain.ContractionInterval + '"></li>' +
+                '<li><select name="StrengthContraction" id="">' + _gongsuoHtml + '"></select></li>' +
+                '<li><input type="text" name="AutoGraph" value="' + imain.AutoGraph + '"></li>' +
+                '<li><span class="del">删除</span></li>' +
+                '</ul>';
+            $('.dia-list-box').append(itemHtml);
+        }
+        //删除
+        $('.dia-list-box').on('click', '.del', function () {
+            var delItem = $(this).parents('.dia-list');
+            delItem.remove();
+        })
+        //dialog保存数据
+        function saveRecord() {
+            isSaveLineData = true;
+            // saveDataToApi(saveLineDataArr());
+            controlWriteMain('hide');
+        }
+
+
+        $('.check_options').on('change', function () {
+            // alert("go")
+            // debugger
+            isSaveLineData = false;
+            saveDataToApi(currLineData);
+        });
+
+        //发动时间、病情处理、特殊处理、血压、分娩时间保存数据
+        $('.blurSaveData').on('blur', function () {
+            otherSaveData(this);
+        })
+        function otherSaveData(tag) {
+            var xueyaOver = true;
+            if ($(this).hasClass('isxueya')) {
+                var dixueya = $('.xueya_di').val(),
+                    gaoxueya = $('.xueya_gao').val();
+                if (dixueya != '' && gaoxueya == '' || dixueya == '' && gaoxueya != '') xueyaOver = false;
+            }
+            if (!xueyaOver) {
+                $alert.show({
+                    type: 'error',
+                    text: "请输入完整的血压~",
+                    positions: "center",
+                    duration: 1000
+                });
+                return;
+            }
+            isSaveLineData = false;
+            // if(newMoveTime==''){
+            // 	$alert.show({
+            // 		type: 'error',
+            // 		text: "请先填写发动时间~",
+            // 		positions: "center",
+            // 		duration: 1000
+            // 	});
+            // 	return;
+            // }
+            saveDataToApi(currLineData);
+            if ($(this).attr('close')) {
+                clsFenmian();
+            }
+        }
+        /*function saveLineDataArr(){  //取到批量录入数据
+            var recordDom=$('.dia-list-box'),
+                trList=recordDom.find('.item'),
+                dataList=[],
+                dataOk=true,
+                timeOk=true,
+                timeOk2=true,
+                timeOk3=true;
+            newMoveTime=$('#moveTime').val();
+            if(trList.length>0){
+                trList.each(function (){
+                    var _input=$(this).find('input'),
+                        _select=$(this).find('select');
+                    dataList.push({})
+                    _input.each(function (){
+                        var _key=$(this).attr('name'),
+                            _val=$(this).val();
+                        dataList[dataList.length-1][_key]=_val;
+                    });
+                    _select.each(function (){
+                        var _key=$(this).attr('name'),
+                            _val=$(this).val();
+                        dataList[dataList.length-1][_key]=_val;
+                    });
+                })
+                dataList.forEach(function (item,index){
+                    if(item.GongKou==""||item.FetalHead==""){
+                        dataOk=false;
+                    };
+                    if(item.RecordTime==""){
+                        timeOk=false;
+                    }
+                    if(newMoveTime==''){
+                        timeOk2=false;
+                    }
+                    var limitTime=moment(item.RecordTime).diff(moment(newMoveTime))/1000/60/60;   //不能大于发动时间30个小时
+                    console.log(limitTime)
+                    if(moment(newMoveTime).diff(moment(item.RecordTime))>0||limitTime>29.5){
+                        timeOk3=false;
+                    }
+                    item.Sort=index;
+                })
+            };
+            if(!timeOk){
+                $alert.show({
+                    type: 'error',
+                    text: "请填写记录时间~",
+                    positions: "center",
+                    duration: 1000
+                });
+                return;
+            }
+            if(!timeOk2){
+                $alert.show({
+                    type: 'error',
+                    text: "请先填写发动时间~",
+                    positions: "center",
+                    duration: 1000
+                });
+                return;
+            }
+            if(!timeOk3){
+                $alert.show({
+                    type: 'error',
+                    text: "记录时间不能小于发动时间,且不能超过发动时间30个小时~",
+                    positions: "center",
+                    duration: 1000
+                });
+                return;
+            }
+            if(!dataOk){
+                $alert.show({
+                    type: 'error',
+                    text: "请填写完整的胎头和宫口数据~",
+                    positions: "center",
+                    duration: 1000
+                });
+                return;
+            }
+            return dataList;
+        }*/
+        //保存数据到接口
+        function saveDataToApi(sdata) {
+            // var moveTime = '',  //发动时间
+            //     fenmian = $('#fenmian').val(),  //分娩时间
+            //     rushiTime = $('#rushiTime').val(),  //入室时间
+            //     pDisease = $('#pDisease').val(),  //主要病情处理
+            //     pSpecial = $('#pSpecial').val(),  //特殊记录
+            //     xueya_di = $('.xueya_di').val(), //收缩压
+            //     xueya_gao = $('.xueya_gao').val();   //舒张压
+            var pingFenOne = $('.fenzhong_one').val();
+            var pingFenFive = $('.fenzhong_five').val();
+            var xingbie = $('.xingbie').val();
+            var tizhong = $('.tizhong').val();
+            var shenchang = $('.shenchang').val();
+            //#region 分娩方式
+            var fenMianFangShi = "";
+            $('input:checkbox[name=FenMianFangShi]:checked').each(function () {
+                // alert($(this).val());
+                fenMianFangShi += $(this).val() + ",";
+            });
+            //#endregion
+
+            if (isSaveLineData) {
+                if (!sdata || sdata.length < 1) return;
+            } else {
+                sdata = currLineData
+            }
+            var params = {
+                "OrgCode": onePatient.OrgCode,
+                "PatientCode": onePatient.PatientCode,
+                "MaintainModel": [],
+                // "StartTime": moveTime,
+                // "MainTreatment": pDisease,
+                // "ExceptionalCase": pSpecial,
+                // "Systolic": xueya_di,
+                // "Diastolic": xueya_gao,
+                // "DeliveryTime": fenmian,
+                "PingFenOne": pingFenOne,
+                "PingFenFive": pingFenFive,
+                "Sex": xingbie,
+                "Weight": tizhong,
+                "Height": shenchang,
+                "FenMianFangShi": fenMianFangShi
+            }
+            // console.log(params)
+
+            $ajax.request({
+                host: $ajax.DOC_HOST,
+                type: 'post',
+                data: params,
+                url: '/api/NewbornLabor/MaintainNewbornLabor',
+                callback: function (ret) {
+                    console.log('----++++', ret)
+                    // getLineData();
+
+                }
+            });
+        }
+
+        //筛选宫口跟胎头不为空的数据（筛选 产程图绘制 有意义的数据；宫口、胎头不为空、宫缩强度不为无宫缩、不规则，并且是从最后一条这俩数据的第一条数据开始提取）
+        function filterRealData(data) {
+            if (!data || data.length < 1) return [];
+            var newData = [];
+            var index = -1;
+            data.forEach(function (item, i) {
+                if (item.BirGongSuoQiangDu == '无宫缩' || item.BirGongSuoQiangDu == '不规则')
+                    index = i;
+            })
+            for (var i = index + 1; i < data.length; i++) {
+                var item = data[i];
+                if (item.BirGongKouDaXiao !== "" && item.xlgdoption !== "" && !isNaN(item.BirGongKouDaXiao))
+                    newData.push(item);
+            }
+            return newData;
+        }
+        //提取折线图数据
+        function tranceLineData(olddata, dname, t1) {
+            if (!olddata || olddata.length < 1) return;
+            var lineData = [];
+            if (dname == 'BirGongKouDaXiao') {
+                lineData = [[0, 0]]
+            } else if (dname = 'xlgdoption') {
+                lineData = [[0, -5]]
+            }
+            var realData = filterRealData(olddata);
+            realData.forEach(function (item) {
+                var _val = item[dname];
+                if (dname == "xlgdoption")
+                    _val = splitS(item[dname]);
+
+                lineData.push([
+                    calcTimeNum(item.date, t1),
+                    _val
+                ])
+            });
+            function splitS(str) {
+                if (!str) return ""
+                return str.split('s')[1];
+            }
+            return lineData;
+        }
+        /**时间差值时、分**/
+        function calcTimeNum(t1, t2) {  //t1为被减数时间，t2为减数时间
+            var _s = moment(t1).diff(moment(t2)) / 1000;
+            var _h = parseInt(_s / 60 / 60),
+                _m = (_s - _h * 60 * 60) / 60,
+                __m = _m * 100 / 60,
+                ___m = parseInt(__m),
+                ____m = ___m < 10 ? '0' + ___m : ___m;
+            return parseFloat(_h + '.' + ____m).toFixed(2);
+        }
+        //时间转数字比大小
+        function timeToNumber(t) {
+            var n1 = t.split(':')[0],
+                n2 = t.split(':')[1];
+            return parseInt(n1 + n2)
+        }
+        /**时间提取时分**/
+        function getHourMinute(t, type) {
+            if (!t) return '';
+            var t = moment(t).format('YYYY-MM-DDTHH:mm')
+            var strT = /T/,
+                val = '';
+            if (!strT.test(t)) return;
+            if (type == 1) {
+                val = t.split('T')[1].split(':')[0];
+            } else if (type == 2) {
+                val = t.split('T')[1].split(':')[1];
+            }
+            return val;
+        }
+        /**提取产程图的年月日及时分**/
+        function getChanChengTuHourMinute(t, type) {
+            if (!t) return '';
+            var t = moment(t).format('YYYY-MM-DDTHH:mm')
+            var strT = /T/,
+                val = '';
+            if (!strT.test(t)) return;
+            if (type == 1) {
+                val = t.split('T')[1].split(':')[0];
+                let wg_year = t.split('T')[0];
+                let wg_year_array = wg_year.split('-');
+                val = wg_year_array[0].substring(0, 2) + "<br>" + wg_year_array[0].substring(2, 4) + "<br>|<br>" + wg_year_array[1] + "<br>|<br>" + wg_year_array[2];
+            } else if (type == 2) {
+                let wg_time = t.split('T')[1];
+                val = wg_time.split(':')[0] + "<br>:<br>" + wg_time.split(':')[1];
+            }
+            return val;
+        }
+        function timeStrGetHourMinute(t) {
+            if (!t) return '';
+            var t = moment(t).format('YYYY-MM-DDTHH:mm')
+            var hms = t.split('T')[1],
+                h = hms.split(':')[0],
+                m = hms.split(':')[1],
+                hm = h + '时' + m + '分';
+            return hm;
+        }
+        //获取发动时间、分娩时间
+        function getMoveTime() {
+            var _data = {
+                code: "Dy_FenMianJiLuDan",
+                cstId: onePatient.PatientCode,
+                channel: 0,
+                beginDate: "",
+                endData: ""
+            }
+            $ajax.request({
+                host: $ajax.DOC_HOST,
+                type: 'post',
+                data: _data,
+                url: '/api/FormTemplate/LoadDynamicDataByUserId',
+                callback: function (ret) {
+                    console.log('发动时间', ret);
+                    if (ret.Data && ret.Data.length > 0) {
+                        newMoveTime = ret.Data[0].fadongDate;
+                        fenmianTime = ret.Data[0].mianchuDate;
+                    };
+                    getRecordData();  //获取产程记录单数据
+                }
+            })
+        }
+        getMoveTime();
+        //获取产程记录单数据
+        function getRecordData() {
+            var _data = {
+                code: "Dy_BirthProgressRecord",
+                cstId: onePatient.PatientCode,
+                channel: 0,
+                beginDate: "2010-01-01",
+                endData: moment().add(1, 'days').format('YYYY-MM-DD'),
+                Sort: "asc"
+            }
+            $ajax.request({
+                host: $ajax.DOC_HOST,
+                type: 'post',
+                data: _data,
+                url: '/api/FormTemplate/LoadDynamicDataByUserId',
+                callback: function (ret) {
+                    console.log('产程记录数据', ret);
+                    var gongkou = [],
+                        taitou = [],
+                        fenmian = [];
+                    fenmianHM = timeStrGetHourMinute(fenmianTime);
+                    fenmian = fenmianTime == "" ? [] : [[calcTimeNum(fenmianTime, newMoveTime), 9]];    //分娩位置
+                    if (ret.Data && ret.Data.length > 0) {
+                        // currLineData=ret.Data.NewbornLaborData;
+                        // newMoveTime=ret.Data.StartTime;
+                        gongkou = tranceLineData(ret.Data, 'BirGongKouDaXiao', newMoveTime);  //宫口张开
+                        if (gongkou.length > 0 && fenmian.length > 0) {
+                            var lastGongKou = [fenmian[0][0], "10"];
+                            gongkou.push(lastGongKou);
+                        }
+
+                        taitou = tranceLineData(ret.Data, 'xlgdoption', newMoveTime);  //抬头下降
+                        if (taitou.length > 0 && fenmian.length > 0) {
+                            var lastTaiTou = [fenmian[0][0], "5"];
+                            taitou.push(lastTaiTou);
+                        }
+                        var timeRH = '', //记录时
+                            timeRM = '', //记录分
+                            taixinRecord = '',  //胎心次数
+                            qianMing = '',  //签名
+                            gs_chixu = '',  //宫缩持续
+                            gs_jianxie = '',  //宫缩间歇
+                            gs_qiangdu = '',  //宫缩强度
+                            // chuli_cuoshi = '',  //处理措施
+                            cl_xueya = '',  //血压
+                            liLength = 0;
+                        // var trItems=$('#record-dom').find('.item');
+                        // trItems.each(function (){
+                        // 	$(this).remove();
+                        // })
+                        /**名字加换行符**/
+                        function strAddBr(str) {
+                            if (str == '') return "";
+                            var resultStr = '';
+                            for (var i = 0; i < str.length; i++) {
+                                resultStr += (str[i] + '<br />')
+                            };
+                            return resultStr;
+                        }
+
+                        function strAddXueYa(str) {
+                            if (str == '') return "";
+                            var resultStr = '';
+                            var x_xueya = str.split('/');
+                            resultStr = x_xueya[0] + "<br>/<br>" + x_xueya[1];
+                            return resultStr;
+                        }
+
+                        function strAddGongSuoChiXu(str) {
+                            if (str == '') return "";
+
+                            return str.split('-')[0] + '<br>|<br>' + str.split('-')[1]
+                        }
+
+                        /*胎心分离短横线(-)*/
+                        function taixinAddBr(str) {
+                            var resultTaiXin = '';
+                            var taiXinArray = str.split('-');
+                            if (taiXinArray.length > 0) {
+                                for (var i = 0; i < taiXinArray.length; i++) {
+                                    if (i == taiXinArray.length - 1)
+                                        resultTaiXin += taiXinArray[i];
+                                    else
+                                        resultTaiXin += taiXinArray[i] + '<br />-<br />';
+                                }
+                            }
+                            return resultTaiXin;
+                        }
+
+                        var timeArr = [],
+                            currTimeVal = 0,
+                            syncNum = 1;
+                        var realData = filterRealData(ret.Data);
+                        realData.forEach(function (item, index) {
+                            var _time = parseInt(calcTimeNum(item.date, newMoveTime))
+                            // addItem(item);
+                            // console.log(_time)
+                            if (timeRH == "") {
+                                timeRH += '<li>' + getChanChengTuHourMinute(newMoveTime, 1) + '</li>'
+                                timeRM += '<li>' + getChanChengTuHourMinute(newMoveTime, 2) + '</li>'
+                                taixinRecord += '<li></li>'
+                                qianMing += '<li></li>'
+                                cl_xueya += '<li></li>'
+                                // chuli_cuoshi += '<li></li>'
+                                gs_chixu += '<li></li>'
+                                gs_jianxie += '<li></li>'
+                                gs_qiangdu += '<li></li>'
+
+                                for (var i = 1; i < _time; i++) {
+                                    timeRH += '<li></li>'
+                                    timeRM += '<li></li>'
+                                    taixinRecord += '<li></li>'
+                                    qianMing += '<li></li>'
+                                    cl_xueya += '<li></li>'
+                                    // chuli_cuoshi += '<li></li>'
+                                    gs_chixu += '<li></li>'
+                                    gs_jianxie += '<li></li>'
+                                    gs_qiangdu += '<li></li>'
+                                    liLength++;
+                                }
+                                timeRH += '<li>' + getChanChengTuHourMinute(item.date, 1) + '</li>'
+                                timeRM += '<li>' + getChanChengTuHourMinute(item.date, 2) + '</li>'
+                                taixinRecord += '<li>' + taixinAddBr(item.BirTaiXinYinCiShu) + '</li>'
+                                qianMing += '<li>' + strAddBr(item.InUserName) + '</li>'
+                                cl_xueya += '<li>' + strAddXueYa(item.BirXueYa) + '</li>'
+                                // chuli_cuoshi += '<li>' + strAddBr(item.tsjl) + '</li>'
+                                gs_chixu += '<li>' + strAddGongSuoChiXu(item.BirGongSuoChiXu) + '</li>'
+                                gs_jianxie += '<li>' + item.BirGongSuoJianXie + '</li>'
+                                gs_qiangdu += '<li>' + strAddBr(item.BirGongSuoQiangDu) + '</li>'
+                                liLength++;
+                            } else {
+                                for (var i = parseInt(calcTimeNum(realData[index - 1].date, newMoveTime)) + syncNum; i < _time; i++) {
+                                    if (liLength < 30) {
+                                        timeRH += '<li></li>'
+                                        timeRM += '<li></li>'
+                                        taixinRecord += '<li></li>'
+                                        qianMing += '<li></li>'
+                                        cl_xueya += '<li></li>'
+                                        // chuli_cuoshi += '<li></li>'
+                                        gs_chixu += '<li></li>'
+                                        gs_jianxie += '<li></li>'
+                                        gs_qiangdu += '<li></li>'
+                                        liLength++;
+                                    }
+                                }
+                                if (liLength < 30) {
+                                    timeRH += '<li>' + getChanChengTuHourMinute(item.date, 1) + '</li>'
+                                    timeRM += '<li>' + getChanChengTuHourMinute(item.date, 2) + '</li>'
+                                    taixinRecord += '<li>' + taixinAddBr(item.BirTaiXinYinCiShu) + '</li>'
+                                    qianMing += '<li>' + strAddBr(item.InUserName) + '</li>'
+                                    cl_xueya += '<li>' + strAddXueYa(item.BirXueYa) + '</li>'
+                                    // chuli_cuoshi += '<li>' + strAddBr(item.tsjl) + '</li>'
+                                    gs_chixu += '<li>' + strAddGongSuoChiXu(item.BirGongSuoChiXu) + '</li>'
+                                    gs_jianxie += '<li>' + item.BirGongSuoJianXie + '</li>'
+                                    gs_qiangdu += '<li>' + strAddBr(item.BirGongSuoQiangDu) + '</li>'
+                                    liLength++;
+                                }
+                            }
+                            if (currTimeVal == _time) {
+                                syncNum++;
+                            } else {
+                                currTimeVal = _time;
+                                syncNum = 1;
+                            }
+                            if (index == ((realData).length - 1) && liLength < 30) {
+                                for (var i = 0; i < (30 - (liLength + 1)); i++) {
+                                    timeRH += '<li></li>'
+                                    timeRM += '<li></li>'
+                                    taixinRecord += '<li></li>'
+                                    qianMing += '<li></li>'
+                                    cl_xueya += '<li></li>'
+                                    // chuli_cuoshi += '<li></li>'
+                                    gs_chixu += '<li></li>'
+                                    gs_jianxie += '<li></li>'
+                                    gs_qiangdu += '<li></li>'
+                                }
+                            }
+                        });
+                        $('#timeRH').html(timeRH)
+                        $('#timeRM').html(timeRM)
+                        $('#taixin').html(taixinRecord)
+                        $('#qianming').html(qianMing)
+                        $('#cl_xueya').html(cl_xueya)
+                        // $('#chulicuoshi').html(chuli_cuoshi)
+                        $('#gs_chixu').html(gs_chixu)
+                        $('#gs_jianxie').html(gs_jianxie)
+                        $('#gs_qiangdu').html(gs_qiangdu)
+                    };
+                    createLine(gongkou, taitou, fenmian);
+                    $('#fenmian').val(getLocalTime(fenmianTime));
+                    if (newMoveTime == '') {
+                        $('#moveTime').text('未填写');
+                    } else {
+                        $('#moveTime').text(moment(newMoveTime).format('YYYY-MM-DD HH:mm:ss'));
+                    }
+                    function getLocalTime(t) {
+                        return moment(t).format('YYYY-MM-DDTHH:mm:ss');
+                    }
+                }
+            });
+        }
+        //获取数据
+        function getLineData() {
+            $ajax.request({
+                host: $ajax.DOC_HOST,
+                type: 'get',
+                data: {},
+                url: '/api/NewbornLabor/GetNewbornLabor?patientCode=' + onePatient.PatientCode + '&orgCode=' + onePatient.OrgCode,
+                callback: function (ret) {
+                    console.log('----++++', ret)
+                    // $('#rushiTime').val(getLocalTime(ret.Data.AdmissionTime));  //入室时间
+                    // $('#pDisease').val(ret.Data.MainTreatment);  //主要病情
+                    // $('#pSpecial').val(ret.Data.ExceptionalCase);  //特殊情况
+                    // $('.xueya_di').val(ret.Data.Systolic);   //低血压
+                    // $('.xueya_gao').val(ret.Data.Diastolic);  //高血压
+                    $('.fenzhong_one').val(ret.Data.PingFenOne);   //低血压
+                    $('.fenzhong_five').val(ret.Data.PingFenFive);  //高血压
+                    $('.xingbie').val(ret.Data.Sex);   //低血压
+                    $('.tizhong').val(ret.Data.Weight);  //高血压
+                    $('.shenchang').val(ret.Data.Height);   //低血压
+
+                    if (ret.Data.FenMianFangShi != "") {
+                        var fenMfsArray = ret.Data.FenMianFangShi.split(',');
+                        // var fenMfsArray = "胎吸,剖腹产".split(',');
+                        $('input:checkbox[name=FenMianFangShi]').each(function () {
+                            if (fenMfsArray.indexOf($(this).val()) != -1) {
+                                $(this).prop('checked', true);
+                            }
+                        });
+                    }
+
+                    function getLocalTime(t) {
+                        return moment(t).format('YYYY-MM-DDTHH:mm:ss');
+                    }
+                }
+            });
+        }
+        getLineData();
+        createLine();
+        function createLine(gongkou, taitou, fenmian) {
+            var gongkou = gongkou || [],
+                taitou = taitou || [],
+                fenmian = fenmian || [];
+            var myChart = echarts.init(document.getElementById('linebox'));
+            var symbolSize = 15;
+            var points = [];
+            option = {
+                tooltip: {
+                    formatter: function (params) {
+                        // console.log(params)
+                        var showTxt = '';
+                        if (params.data[0] == 0) {
+                            showTxt = '发动时间'
+                        } else {
+                            showTxt = params.seriesName + ':' + params.value[1]
+                        }
+                        return showTxt;
+                    }
+                },
+                color: ['blue', 'red', 'red'],
+                grid: {
+                    left: '0%',
+                    right: '0%',
+                    top: '2%',
+                    bottom: '0%',
+                    containLabel: true
+                },
+                xAxis: {
+                    type: 'value',
+                    min: 0,
+                    max: 30,
+                    maxInterval: 1,
+                    axisLine: { show: true },
+                    axisTick: {
+                        show: true
+                    },
+                    splitLine: {
+                        show: true,
+                        lineStyle: {
+                            color: ['#315070'],
+                            width: 1,
+                            type: 'solid'
+                        }
+                    }
+                },
+                yAxis: [
+                    {
+                        type: 'value',  //category
+                        maxInterval: 1,
+                        min: '-5',
+                        max: '+5',
+                        name: '',
+                        inverse: true,
+                        axisLine: { show: true },
+                        axisTick: {
+                            show: true
+                        },
+                        splitLine: {
+                            show: true,
+                            lineStyle: {
+                                color: ['#315070'],
+                                width: 1,
+                                type: 'solid'
+                            }
+                        }
+                    },
+                    {
+                        type: 'value',
+                        show: false,
+                        name: '',
+                        maxInterval: 1,
+                        min: 0,
+                        max: 10,
+                        axisLine: { show: true },
+                        axisTick: {
+                            show: true
+                        },
+                        splitLine: {
+                            show: true
+                        }
+                    }
+                ],
+                series: [
+                    {
+                        yAxisIndex: 0,
+                        name: '胎头下降',
+                        type: 'line',
+                        //smooth: true,
+                        symbolSize: symbolSize,
+                        data: taitou,
+                        symbol: (rawValue, params) => {
+                            var taitouImg = 'image://data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAC20lEQVR4Xu2byXLUMBRFz/0PVvwEa9asKeYwhmHBFOYxCWOYCVAU8zyzptiy5CP4l6aaIkXT/WRLttWYfs4uZb2ne66fLNlSC+d/cs5PZ0BXAc4d6IaAXQC9ZcB9YDkwD/r8/xVKbw6YBr4CC6AfFkOgAnqrgU8DAWtAg/+33I9f8LMDIveB7qYYsAL4PhSwFvSx5eTACHxf8krQtwQD+k3NROtAH9prgql5DjQf0lzyEDQTrge9b58JptZZ0LkirRGzgJl4A+hde0wwNZ4FnS/TGGFAcDi0xAQT/gzoQhl8/3qkAUETNoLexnSUp009+EQDgiZsAr3JA1iU1YQ/DbqYoiWhApbSmh1PgV6ndFyvranhFOhSat4KBgQrYTPoVaqA9PYm/EnQ5fRcSc+A4fSmkC2gl1WExMWYfZ4ALcTFj7aqWAGFw2Er6EVVQeE4E/446EqdvmoaEBwO20DP6wj7O9aEPwa6WrePBgzIbYIJfxR0rS58hWkweVraDnpWXWhe+IYNCFbCDtDTdBNM+COg6+m5whENDYHBDkzh06An8cLNHIdBN+JzxLXMYECwEnaCHpfLMuEPgW6Wx6a3yGRA0IRdoEeJU90M6FY6WlxERgOCJuwGPRyVZ975g6DbcSjVWmU2IGjCHtCDP5JN+AOgxWpY8VFjMKDMhH8Hn2EaTF4nfAFWDUXtB92Jv4f1Wo6pApZEmnd7kCD4+boe5ljXAWVSgybsBd0ri276+pgrIPg86F/wYIDrIWDCe3kImvC/1wITPw0WwRfODpOwEDLhvSyFTXgvL0MmvJfXYdcfREx4L5/ETHgvH0VN+Ib2BvJ+GW7gXSAnfOE6oQ0bIya8l60x15ujJryX7XET3ssBCRPeyxEZE97LISkT3ssxuTbDF64TmjgoacJ7OSprwns5LN3zfly++8GE95/MNL0B1d58DbwOtxcuRllnQIxLk9ymq4BJvrsxbD8BG+4qUOwAa+cAAAAASUVORK5CYII=';
+                            if (params.dataIndex == 0 || params.dataIndex == taitou.length - 1)
+                                taitouImg = 'image://../../images/lucency.png';
+                            return taitouImg;
+                        }
+                    },
+                    {
+                        yAxisIndex: 1,
+                        name: '宫口开张',
+                        type: 'line',
+                        //smooth: true,
+                        symbolSize: symbolSize,
+                        data: gongkou,
+                        symbol: (rawValue, params) => {
+                            var gongkouImg = 'emptyCircle';
+                            if (params.dataIndex == 0 || params.dataIndex == gongkou.length - 1)
+                                gongkouImg = 'image://../../images/lucency.png';
+
+                            var sameGongKou = gongkou[params.dataIndex][1];
+                            var sameTaiTou = taitou[params.dataIndex][1];
+                            if ((parseFloat(sameGongKou) + parseFloat(sameTaiTou)) == 5)
+                                gongkouImg = 'image://../../images/quancha.png';
+
+                            return gongkouImg;
+                        },
+                    },
+                    {
+                        yAxisIndex: 1,
+                        type: 'line',
+                        symbol: 'image://../../images/arrows.png',
+                        symbolSize: [10, 40],
+                        symbolOffset: [0, -20],
+                        //symbolRotate: '180',
+                        data: fenmian,
+                        itemStyle: {
+                            normal: {
+                                label: {
+                                    show: true,
+                                    position: 'bottom',
+                                    offset: [5, 40],
+                                    rotate: '-90',
+                                    formatter: function () {
+                                        return '分娩:' + fenmianHM;
+                                    }
+                                }
+                            }
+                        },
+                        tooltip: {
+                            show: false
+                        }
+                    }
+
+                ]
+            };
+
+            // 使用刚指定的配置项和数据显示图表。
+            myChart.setOption(option);
+            setTimeout(function () {
+                var imgsrc = myChart.getDataURL();
+                $('#lineImg').attr('src', imgsrc);
+            }, 1500)
+        }
+    </script>
+</body>
+
+</html>

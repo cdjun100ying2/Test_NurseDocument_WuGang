@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>出入院查询</title>
+		<link rel="stylesheet" type="text/css" href="../../css/LeaveHospital.css">
+	</head>
+	<body>
+		<div class="con">
+			<div class="con-header">
+				<form class="form-inline">
+					<div class="form-group">
+						<label for="selectWrapper">开始</label>
+						<input id="from2" type="text" inputType="date" class="form-control" aria-describedby="basic-addon1" placeholder="请选择日期"
+						 input-date="">
+					</div>
+					<div class="form-group">
+						<label for="selectWrapper">结束</label>
+						<input id="to2" type="text" inputType="date" class="form-control" aria-describedby="basic-addon1" placeholder="请选择日期">
+					</div>
+					<div class="form-group">
+						<label for="selectWrapper">科室</label>
+						<select id="organization2" class="selectks" title="请选择科室">
+						</select>
+					</div>
+					<div class="form-group" style="float: right;">
+						<button id="search2" type="button" class="btn btn-primary">查询</button>
+					</div>
+				</form>
+			</div>
+			<div class="con-body">
+				<table class="table" id="LeaveTable">
+
+				</table>
+			</div>
+			<div class="con-footer">
+				<div id="bluePagination2" style="float: right;">
+
+				</div>
+			</div>
+		</div>
+	</body>
+</html>
+<script type="text/javascript" src="../../js/lib/calendar.js"></script>
+<script type="text/javascript" src="../../js/lib/dateAlert.js"></script>
+<script type="text/javascript" src="../../js/lib/loading.js"></script>
+<script type="text/javascript" src="../../js/lib/modal.js"></script>
+<script type="text/javascript" src="../../js/lib/alert.js"></script>
+<script type="text/javascript" src="../../js/lib/pagination.js"></script>
+<script type="text/javascript" src="../../js/table-tool.js"></script>
+<script type="text/javascript">
+	var post = {
+		"OrgCode": $main.OrgIdOrgId().OrgCode,
+		"BeginDate": "",
+		"EndDate": "",
+		"PageIndex": 1,
+		"PageSize": 10,
+		"Sign": "string",
+		"AppKey": "string",
+		"TimeStamp": "string"
+	};
+	var i = 0;
+	var columns = [{
+		checkbox: true,
+		width: "2%",
+	}, {
+		field: "InpatientNo",
+		title: "住院号",
+		width: "10%",
+	}, {
+		field: "PatientName",
+		title: "姓名",
+		width: "6%",
+	}, {
+		field: "Sex",
+		title: "性别",
+		width: "3%",
+	}, {
+		field: "OutType",
+		title: "类型",
+		width: "6%",
+	}, {
+		field: "OutHospatilDate",
+		title: "出院时间",
+		width: "10%",
+	}, {
+		field: "DutyDoctorName",
+		title: "责任医生",
+		width: "10%",
+	}, {
+		field: "Diagenose",
+		title: "诊断结果",
+		width: "40%",
+	}];
+	$(function() {
+		//设置初始查询日期
+		var from2 = new Date().addDays(-7).format("yyyy-MM-dd");
+		var to = new Date().format("yyyy-MM-dd");
+		$("#from2").val(from2);
+		$("#from2").attr("input-date", from2)
+		$("#to2").val(to);
+		//初始化表格
+		$("#LeaveTable").bootstrapTable(getTableOptions(columns));
+		//查询所有科室
+		var requestOption = {
+			type: 'get',
+			callback: insertOrganization,
+			url: '/UserInfo/GetOrganByUserCode?userCode=' + $main.getLocalData().LoginName
+		};
+		$ajax.request(requestOption);
+		//默认查询患者
+		post.BeginDate = from2;
+		post.EndDate = to;
+		requestOption = {
+			type: 'post',
+			callback: requestSuccess,
+			url: '/PatientInfo/GetPatientOutInfoPage',
+			data: post
+		};
+		$ajax.request(requestOption);
+		//绑定查询按钮
+		$("#search2").click(function(node) {
+			updatePost();
+			requestOption.data = post;
+			$ajax.request(requestOption);
+		});
+		/**
+		setTimeout(function(){
+			//刷新select组件
+			$('.selectpicker').selectpicker('refresh');
+		}, 200);
+
+		setTimeout(function(){
+			//刷新select组件
+			$('.selectks').selectpicker('refresh');
+		}, 200);
+		*/
+
+		$pagination.init({
+			el: "bluePagination2",
+			count: 0
+		}, function(index) {
+			console.log('当前请求页面' + index);
+			//默认查询患者
+			post.PageIndex = index;
+			requestOption = {
+				type: 'post',
+				callback: requestSuccess,
+				url: '/PatientInfo/GetPatientOutInfoPage',
+				data: post
+			};
+			$ajax.request(requestOption);
+		});
+	});
+
+	function requestSuccess(ret) {
+		$("#LeaveTable").bootstrapTable('removeAll');
+		var list = [];
+		if (ret.Data === null) {
+			$pagination.buildPageArr(0);
+		} else {
+			list = ret.Data.Items;
+			for (i = 0; i < list.length; i++) {
+				if (list[i].Sex === 1)
+					list[i].Sex = '男';
+				else
+					list[i].Sex = '女';
+				list[i].OutHospatilDate = $main.returnDate(list[i].OutHospatilDate, 'yyyy-MM-dd');
+				$("#LeaveTable").bootstrapTable('insertRow', {
+					index: 0,
+					row: list[i]
+				});
+			}
+			$pagination.buildPageArr(ret.Data.TotalPageCount);
+		}
+
+	}
+
+	function insertOrganization(ret) {
+		var option = '';
+		var list = ret['Data'];
+		for (i = 0; i < list.length; i++) {
+			if ($main.OrgIdOrgId().OrgCode == list[i]['OrganCode']) {
+				option += '<option value="' + list[i]['OrganCode'] + '" selected>' + list[i]['OrganName'] + '</option>';
+			} else {
+				option += '<option value="' + list[i]['OrganCode'] + '">' + list[i]['OrganName'] + '</option>';
+			}
+		}
+		$("#organization2").html(option);
+		$("#organization2").selectpicker('refresh');
+	}
+
+	function updatePost() {
+		post['OrgCode'] = $("#organization2").val();
+		post['BeginDate'] = $("#from2").val();
+		post['EndDate'] = $("#to2").val();
+	}
+</script>

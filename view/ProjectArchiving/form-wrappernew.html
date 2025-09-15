@@ -1,0 +1,533 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta HTTP-EQUIV="pragma" content="no-cache">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap.css">
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap-select.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap-table.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/iconfont.css">
+    <link rel="stylesheet" type="text/css" href="../../css/form-wrapper.css">
+    <link rel="stylesheet" type="text/css" href="../../css/main.css">
+    <title>护理文书</title>
+
+    <style>
+        .input-group {
+            margin-top: 5px;
+        }
+
+        .input-group {
+            margin-top: 2px;
+        }
+
+        .panel-body {
+            padding: 5px;
+        }
+
+        .wrapper .wrapper-left .tab-select .active::after {
+            position: absolute;
+            width: auto;
+            height: 2px;
+            background-color: #2273F2;
+            bottom: -10px;
+            left: 5px;
+            right: 5px;
+            content: "";
+        }
+
+        .input-group-order {
+            cursor: pointer;
+            border: none;
+            margin-left: 5px;
+        }
+
+        .order-span {
+            width: 50px;
+        }
+
+        .order-title {
+        }
+    </style>
+</head>
+
+<body>
+    <div id="nav"></div>
+    <div class="wrapper container-fluid">
+
+        <div class="wrapper-left patient-wrapper"></div>
+
+        <!--右侧内容区域-->
+		<button type="button" class="btn btn-primary" onclick="wsgd()">
+			文书归档
+		</button>
+		<div id="context">
+		    <div class="wrapper-right">
+				<!--右侧头部标题-->
+				<div class="panel panel-default header-top">
+					<div class="panel-body text-center blue-padded-t-15 blue-padded-b-15" style="padding-top: 6px !important; padding-bottom: 6px !important;">
+						<strong class="FormTitle">入院评估单</strong>
+						<!-- <strong class="" onclick="rypgComponent()">入院评估单</strong> -->
+						<!-- <strong class="" onclick="ycfxpgComponent()">压疮风险评估单</strong>
+							<strong class="" onclick="crltjComponent()">出入量统计评估单</strong> -->
+					</div>
+				</div>
+				<!--右侧内容区域-->
+				<div class="header-content" style="padding-left:10px ;background-color: #fff;">
+
+				</div>
+			</div>
+		</div>
+    </div>
+</body>
+<script type="text/javascript" src="../../js/jquery.1.10.2.js"></script>
+<script type="text/javascript" src="../../js/bootstrap.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-select.min.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-table.min.js"></script>
+<!-- <script type="text/javascript" src="../../js/lib/jquery.resizableColumns.min.js"></script> -->
+<!-- <script type="text/javascript" src="../../js/lib/bootstrap-table-resizeble.js"></script> -->
+<script type="text/javascript" src="../../js/lib/colResizable-1.6.min.js"></script>
+<script type="text/javascript" src="../../js/lib/drop.js"></script>
+<script type="text/javascript" src="../../js/lib/modal.js"></script>
+<script type="text/javascript" src="../../js/lib/alert.js"></script>
+<script type="text/javascript" src="../../js/lib/pagination.js"></script>
+<script type="text/javascript" src="../../js/lib/main.js"></script>
+<script type="text/javascript" src="../../js/lib/loading.js"></script>
+<script type="text/javascript" src="../../js/lib/host.js"></script>
+<script type="text/javascript" src="../../js/lib/calendar.js"></script>
+<script type="text/javascript" src="../../js/lib/dateAlert.js"></script>
+<script type="text/javascript" src="../../js/lib/patient-list.js"></script>
+<script type="text/javascript" src="../../js/lib/canvas.js"></script>
+<script type="text/javascript" src="../../js/lib/jspdf.min.js"></script>
+<script type="text/javascript" src="../../js/lib/html5.js"></script>
+<script type="text/javascript">
+    var infoData;
+    var hljldbeindate;
+    var hljldenddate
+    var userIndex;
+    var Frequency = 0;
+    $main.nav({
+        nav: '护理文书',
+        notice: {
+            link: '#'
+        },
+        branch: '../../images/logo.png',
+        el: '#nav'
+    });
+    //全部的患者
+    var allPatient = [];
+    //一个患者
+    var onePatient;
+    var dd = -1;
+
+    $(function () {
+        $patientBar.init({
+            ele: '.patient-wrapper',
+            afterMounted: function () {
+                //获取全部患者数据
+                allPatient = $patientBar.allPatient;
+
+                //获取存在缓存中的历史记录患者信息
+                var historyIndex = localStorage.getItem('userIndex');
+                //判断是否有历史记录患者信息,没有就默认加载第一条
+                if (Number(historyIndex) > -1) {
+                    //全局患者对象赋值
+                    onePatient = allPatient[Number(historyIndex)];
+                    //列表定位到该患者
+                    $patientBar.chooseOne(Number(historyIndex));
+                    //渲染该患者的相关表单页面
+                    chooseItem();
+                } else {
+                    onePatient = $patientBar.oneItem();
+                    chooseItem();
+                }
+            },
+            onclickItem: function (item, ele) {
+			window.$main.updateHuLiMenu();
+                onePatient = item;
+                localStorage.setItem("onePatientCode", JSON.stringify(item));
+                var thisIndex = $(ele).attr('data-index');
+                localStorage.setItem("userIndex", thisIndex);
+                chooseItem();
+            }
+        });
+        formComponent();
+        $('#patientBox').height($(window).height() - 60 - 5 - 64 - 51 - 57)
+		setTimeout(function(){
+		     bianju();
+        },1000);
+        
+    });
+
+     function bianju(){
+	   var kd = $("#patientBox").scrollTop();
+	   $("#patientBox").find("li").each(function(i,val){
+	     if($(this).attr("class") == "active"){
+		   if(i - 26 >0){
+		      $("#patientBox").animate ({scrollTop:(i-26) * 35 + 300},500);
+		   }
+		   
+		 }
+	   })
+	 }
+
+    //获取次数
+    function getFrequency(code, onePatient, beginDate, endData, Frequency) {
+        $ajax.request({
+            host: $ajax.DOC_HOST,
+            type: 'get',
+            url: '/api/FormTemplate/GetDynamicFormCount?code=' + location.href.split("?")[1].split("&")[0] + '&patientCode=' + sessionStorage.getItem('PatientCode') + '&channel=0',
+            callback: function (ret) {
+                Frequency = ret.Data
+                requertLoadForm(code, onePatient, beginDate, endData, Frequency);
+            }
+        })
+    }
+
+    function chooseItem() {
+        var exp = new Date(onePatient.InHospatilDate);
+        exp = exp.format('yyyy-MM-dd');
+        sessionStorage.setItem("PatientCode", onePatient.PatientCode);
+        sessionStorage.setItem("InHospatilDate", exp);
+        var locationData = location.href.split("?")[1];
+        var code = ''
+        var isTable = ''
+        if (locationData == undefined) {
+            code = 'hlws';
+            isTable = ''
+        } else {
+            code = locationData.split("&")[0];
+            isTable = locationData.split("&")[1]
+        }
+        if (code == "hlws" || code == "crltj" || code == undefined) {
+            //console.log('=====++++')
+            $ajax.request({
+                host: $ajax.DATA_HOST,
+                type: 'get',
+                url: '/PatientInfo/GetPatientDetailInfo?patientCode=' + onePatient.PatientCode,
+                callback: function (ret) {
+                    if (ret.Status == 1) {
+                        infoData = ret.Data;
+                        sessionStorage.setItem("info", JSON.stringify(ret.Data))
+                        hljld()
+                    }
+                }
+            });
+        } else if (code == "birth_record") {
+            birthRecord()
+        } else if (code == "seal") {
+            matherSonSeal()
+        } else if (code == 'newbornRecord') {
+            $(".FormTitle").html("新生儿记录单")
+            newbornRecord()
+        } else {
+            var beginDate
+            var endData
+            if (isTable != "1") {
+                beginDate = $("#beginTime").val()
+                endData = $("#endTime").val()
+                requertLoadForm(code, onePatient, beginDate, endData, Frequency);
+            } else {
+                beginDate = "";
+                endData = "";
+                //调用表单共有多少次数据（针对表单多条数据情况）
+                getFrequency(code, onePatient, beginDate, endData, Frequency);
+            }
+        }
+    }
+
+    function requertLoadForm(code, onePatient, beginDate, endData, Frequency) {
+		var selectName = $("#orgSelect").attr("title");
+        var orgCode;
+        $("#orgSelect").children().each(function () {
+            if ($(this).html() == selectName) {
+                orgCode = $(this).attr("value");
+                return;
+            }
+
+        })
+        var paramter = {
+            code: code,
+            cstId: onePatient.PatientCode,
+            channel: 0,
+            beginDate: beginDate,
+            endData: endData,
+            Frequency: Frequency
+        }
+		if (window.location.href.split('?')[1].split('&')[1] == undefined) {
+            paramter["OrgCode"] = orgCode;
+        }
+
+        //获取html
+        $ajax.request({
+            host: $ajax.DOC_HOST,
+            type: 'post',
+            url: '/api/FormTemplate/LoadDynamicForm',
+            data: paramter,
+            callback: function (ret) {
+                if (ret.Status == 1) {
+                    sessionStorage.setItem("html", ret.Data.Template)
+                    sessionStorage.setItem("formId", ret.Data.FormID)
+                    //获取患者基本信息
+                    $ajax.request({
+                        host: $ajax.DATA_HOST,
+                        type: 'get',
+                        url: '/PatientInfo/GetPatientDetailInfo?patientCode=' + onePatient.PatientCode,
+                        callback: function (ret) {
+                            if (ret.Status == 1) {
+                                infoData = ret.Data;
+                                sessionStorage.setItem("info", JSON.stringify(ret.Data))
+                                formComponent()
+                            }
+                        }
+                    });
+                }
+            }
+        });
+
+    }
+
+
+    function formComponent() {
+        $.get('./form-con.html', {}, function (ret) {
+            $('.wrapper-right .header-content').html(ret);
+        });
+    }
+
+    //护理记录单
+    function hljld() {
+        $.get('./wrapperList.html', {}, function (ret) {
+            $('.wrapper-right .header-content').html(ret);
+        });
+    }
+    //产程护理记录单
+    function birthRecord() {
+        $('.FormTitle').html('产程监护记录单')
+        $.get('./birth-record-form.html', {}, function (ret) {
+            $('.wrapper-right .header-content').html(ret);
+        });
+    }
+    //母子印章
+    function matherSonSeal() {
+        $('.FormTitle').html('母子印章')
+        $.get('./mather-son-seal.html', {}, function (ret) {
+            $('.wrapper-right .header-content').html(ret);
+        });
+    }
+    //护理记录单
+    function newbornRecord() {
+        $.get('./form-newbornRecord.html', {}, function (ret) {
+            $('.wrapper-right .header-content').html(ret);
+        });
+    }
+    //入院评估单
+    function rypgComponent() {
+        $.get('./rypg-form.html', {}, function (ret) {
+            // console.log(ret);
+            $('.wrapper-right .header-content').html(ret);
+        });
+    }
+    //压疮风险评估
+    function ycfxpgComponent() {
+        $.get('./ycfxpg-form.html', {}, function (ret) {
+            // console.log(ret);
+            $('.wrapper-right .header-content').html(ret);
+        });
+    }
+    //出入量统计
+    function crltjComponent() {
+        $.get('./crltj-form.html', {}, function (ret) {
+            // console.log(ret);
+            $('.wrapper-right .header-content').html(ret);
+        });
+    }
+
+    //日期选择回调
+    function calendarCallback(param) {
+
+    }
+	
+	function wsgd(){
+	  zdyqingqiu("自定义","dbo.zdy",0);
+	}
+	
+	function zdyqingqiu(TableName,TableCode,dex){
+	     //判断是横式表单还是竖式表单
+		 debugger
+		 var domduixiang = $("#DTtemplate");
+		 if(domduixiang.length <= 0){
+		    //获取竖式表单次数
+			//var count = $("#choosecount").find("li");
+			
+		    //竖式表单
+			<!-- var Formheight = 110; -->
+		    <!-- Formheight += $("#VerticalTable")[0].offsetHeight; -->
+			<!-- $(".wrapper-right").css("height",Formheight);  -->
+		 }else{
+		   //为横式表单
+		   <!-- var height = 150; -->
+		   <!-- height += $("#DTable")[0].offsetHeight; -->
+		   <!-- var dtheight = $("#DTtemplate").find("tbody").find("tr"); -->
+		   <!-- for(var u=0;u<dtheight.length;u++){ -->
+		      <!-- height += dtheight[u].offsetHeight; -->
+		   <!-- } -->
+		   <!-- $("#form-inline").css("opacity","0"); -->
+		   <!-- $(".wrapper-right").css("height",height+800); -->
+		   <!-- $(".tableWrap").css("height",height+800); -->
+		   <!-- $("#DTable").find("thead").find("tr").find("td").css("border","2px solid #000"); -->
+		   <!-- $("#DTtemplate").find("tbody").find("tr").find("td").css("border","2px solid #000"); -->
+		 }
+		 
+	     if(TableName == null){
+		    return
+		 }	
+        
+	    var target = $("#context");
+        //var hshi = window.frames["vhtml"].document.getElementById("DTtemplate").children[0].children;
+        <!-- var number = 1; -->
+		<!-- if(number != 1){ -->
+		  <!-- return; -->
+		<!-- } -->
+
+        html2canvas(target, {
+		    dpi: 172,//导出pdf清晰度
+            background: "#FFFFFF",
+            onrendered: function (canvas) {
+			    debugger
+                var contentWidth = canvas.width;
+                var contentHeight = canvas.height;
+
+                //一页pdf显示html页面生成的canvas高度;
+                var pageHeight = contentWidth / 841.89 * 592.28;
+
+
+                //未生成pdf的html页面高度
+                var leftHeight = contentHeight;
+                //页面偏移
+                var position = 0;
+                //a4纸的尺寸[595.28,841.89]，html页面生成的canvas在pdf中图片的宽高
+                //var imgWidth = 595.28;
+                //var imgHeight = 592.28/contentWidth * contentHeight;
+                var imgWidth = 841.89;
+                var imgHeight = 841.89 / contentWidth * contentHeight;
+
+                var pageData = canvas.toDataURL('image/jpeg', 1.0);
+                //l表示横版，p：纵向 （默认纵向）
+                var pdf = new jsPDF("l", 'pt', 'a4');
+
+                //有两个高度需要区分，一个是html页面的实际高度，和生成pdf的页面高度(841.89)
+                //当内容未超过pdf一页显示的范围，无需分页
+                if (leftHeight < pageHeight) {
+                    pdf.addImage(pageData, 'JPEG', 0, 0, imgWidth, imgHeight);
+                } else {
+                    while (leftHeight > 0) {
+                        pdf.addImage(pageData, 'JPEG', 0, position, imgWidth, imgHeight);
+                        leftHeight -= pageHeight;
+                        //position -= 841.89;
+                        position -= 595.28;
+                        //避免添加空白页
+                        if (leftHeight > 0) {
+                            pdf.addPage();
+                        }
+                    }
+                }
+
+                var tcode = "";
+                if (TableCode.indexOf(".") != -1) {
+                    tcode = TableCode.split(".")[1];
+                } else {
+                    tcode = TableCode;
+                }
+
+                if (tcode.indexOf("Dy_") != -1) {
+                    tcode = tcode.replace("Dy_", "");
+                }
+
+                var pdfData = pdf.output('datauristring');
+                var patientcode = onePatient.PatientCode.split(";")[1];
+                var gdh = 0;
+                if (TableCode == "tempForm") {
+                    gdh = 33;
+                } else {
+                    if (TableName.indexOf("告知书") != -1) {
+                        gdh = 75;
+                    } else if (TableName.indexOf("量表") != -1) {
+                        gdh = 76;
+                    } else if (TableName.indexOf("评估") != -1) {
+                        gdh = 42;
+                    } else if (TableName.indexOf("知情同意书") != -1) {
+                        gdh = 38;
+                    } else {
+                        gdh = 34;
+                    }
+
+                }
+                var file = convertBase64ToFile(pdfData, patientcode + "_" + gdh + "_1_" + TableName + dex);
+                uploadPdf(TableName, TableCode, dex, file);
+                //number++;
+            }
+        })
+
+	}
+	
+	
+	function convertBase64ToFile(urlData, filename) {
+        var arr = urlData.split('base64,');
+        var type = arr[0].match(/:(.*?);/)[1];
+        var fileExt = type.split('/')[1];
+        var bstr = atob(arr[1]);
+        var n = bstr.length;
+        var u8arr = new Uint8Array(n);
+        while (n--) {
+            u8arr[n] = bstr.charCodeAt(n);
+        }
+        return new File([u8arr], filename + "." + fileExt, {
+            type: type
+        });
+    }
+	
+	var number = 1;
+	/**
+     * 上传pdf到服务器
+     * @returns {Promise<void>}
+     */
+    function uploadPdf(TableName, TableCode, dex, file) {
+        let formData = new FormData();
+        formData.append("file", file);
+        formData.append("zyh", onePatient.PatientCode.split(';')[1]);
+        formData.append("xssx", 1);
+        formData.append("fileType", "34");
+        $.ajax({
+            url: "http://192.168.14.146:40000/common/upload2",
+            type: "post",
+            async: true,
+            data: formData,
+            processData: false,
+            contentType: false,
+            headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' },
+            success: function (res) {
+                debugger
+                if (res.code == 200) {
+				    var times =  dex + 1;
+				    //zidingyiForm(jsonData,times);
+				    //$(".loader").css("display", "none");
+					//$("#zhezhaoceng").css("display", "none");
+					alert("归档成功");
+					sessionStorage.clear("newArray");
+					//window.location.reload();
+
+                } else {
+                    //$(".loader").css("display", "none");
+                    //$("#zhezhaoceng").css("display", "none");
+                    alert("归档报错");
+                    //window.location.reload();
+                }
+            }
+        })
+    }
+	
+</script>
+
+</html>

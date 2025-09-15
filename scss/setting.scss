@@ -1,0 +1,236 @@
+@import './base-mixin.scss';
+$text-bg: rgba(0, 0, 0, .2);
+//通用全屏弹性盒子DOM结构
+// <div id="nav"></div>
+// <div class="wrapper container-fluid">
+//     <!--左侧导航栏-->
+//     <div class="wrapper-left">
+//         <!--头部 搜索, tab, radio-->
+//         <div class="header-top">
+//         </div>
+//         <!--患者信息列表-->
+//         <div class="header-content">
+//         </div>
+//     </div>
+//     <!--右侧内容区域-->
+//     <div class="wrapper-right">
+//         <!--右侧头部标题-->
+//         <div class="header-top">
+//         </div>
+//         <!--右侧内容区域-->
+//         <div class="header-content">
+//         </div>
+//     </div>
+// </div>
+.wrapper {
+    color: $gray-black-color;
+    width: 100%;
+    height: 100vh;
+    min-width: 1280px;
+    padding-top: 66px;
+    padding-bottom: 15px;
+    @include blue-box-content(left, top, row);
+    .wrapper-left {
+        width: 0px;
+        height: 100%;
+        background: $text-bg;
+        margin-right: 0px;
+        @include blue-box-content(left, middle, column);
+        .header-top {
+            width: 100%;
+            height: auto;
+        }
+        .header-content {
+            width: 100%;
+            height: 0;
+            flex: 1;
+            -webkit-flex: 1;
+            background-color: $text-bg;
+            overflow: scroll;
+        }
+    }
+    .wrapper-right {
+        width: 0;
+        flex: 1;
+        -webkit-felx: 1;
+        height: 100%;
+        // background-color: $text-bg;
+        @include blue-box-content(left, middle, column);
+        .header-top {
+            width: 100%;
+            height: auto;
+        }
+        .header-content {
+            width: 100%;
+            height: 0;
+            flex: 1;
+            -webkit-flex: 1;
+            background-color: $text-bg;
+            overflow: scroll;
+        }
+    }
+}
+
+.bootstrap-table {
+    thead {
+        background-color: #EFF3FC;
+    }
+}
+
+.tab-select {
+    div.active {
+        position: relative;
+        &::after {
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background-color: $main-color;
+            left: 50%;
+            bottom: -16px;
+            margin-left: -40px;
+            content: "";
+        }
+    }
+}
+
+//护理项设置
+.setting-0-wrapper {
+    height: 100%;
+    width: 100%;
+    .panel {
+        width: 100%;
+    }
+    .panel-body {
+        width: 100%;
+        height: 100%;
+        // background-color: red;
+        @include blue-box-content(left, middle, row);
+        .org-wrap {
+            width: 320px;
+            height: 100%;
+            background-color: #fff;
+            @include blue-box-content(left, top, column);
+            ul.check-list {
+                flex: 1;
+                -webkit-flex: 1;
+                width: 100%;
+                height: 0;
+                margin: 0;
+                padding: 0;
+                list-style: none;
+                border: 1px solid #eee;
+                overflow: scroll;
+                padding-top: 15px;
+                li {
+                    padding-bottom: 15px;
+                    font-size: 14px;
+                    padding-left: 15px;
+                    cursor: pointer;
+                }
+            }
+        }
+        .operation-bar {
+            width: auto;
+            height: auto;
+            margin: 0 30px;
+        }
+        .dpt-wrap {
+            width: 320px;
+            height: 100%;
+            background-color: #fff;
+            @include blue-box-content(left, top, column);
+            .dpt-header {
+                background-color: #EFF3FC;
+                height: 40px;
+                width: 100%;
+                line-height: 40px;
+                padding: 0 15px;
+            }
+            ul.check-list {
+                flex: 1;
+                -webkit-flex: 1;
+                width: 100%;
+                height: 0;
+                margin: 0;
+                padding: 0;
+                list-style: none;
+                border: 1px solid #eee;
+                overflow: scroll;
+                padding-top: 15px;
+                li {
+                    padding-bottom: 15px;
+                    font-size: 14px;
+                    padding-left: 15px;
+                    cursor: pointer;
+                }
+            }
+        }
+    }
+}
+
+label.check-label {
+    display: table-cell;
+    * {
+        vertical-align: middle;
+    }
+}
+
+#btnSearch {
+    cursor: pointer;
+    background-color: $main-color;
+    color: #fff;
+    border: none;
+}
+
+//科室护理项设置
+.setting-1-wrapper {
+    width: 100%;
+    height: 100%;
+    @include blue-box-content(left, left, column);
+    .panel,
+    .panel-default {
+        width: 100%;
+    }
+    .table-wrapper {
+        flex: 1;
+        -webkit-flex: 1;
+        height: 0;
+        overflow: scroll;
+    }
+}
+
+//tab切换菜单
+.tab-select {
+    width: 100%;
+    height: auto;
+    @include blue-box-content(center, middle, row);
+    div {
+        box-sizing: border-box;
+        margin: 0 30px;
+        font-size: 14px;
+        color: #555;
+        font-weight: 600;
+        &.active {
+            position: relative;
+            color: $main-color;
+            &::after {
+                position: absolute;
+                width: 50px;
+                height: 3px;
+                left: 50%;
+                bottom: -16px;
+                margin-left: -25px;
+                border-bottom: 3px solid $main-color;
+                content: "";
+            }
+        }
+    }
+}
+
+.required {
+    &:before {
+        content: "*";
+        color: red;
+        margin-right: 3px
+    }
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta HTTP-EQUIV="pragma" content="no-cache">
+    <!-- <meta http-equiv="X-UA-Compatible" content="ie=edge"> -->
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap.css">
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap-select.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap-table.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/iconfont.css">
+    <link rel="stylesheet" type="text/css" href="../../css/inspection.css">
+    <link rel="stylesheet" type="text/css" href="../../css/main.css">
+    <title>检验检查</title>
+</head>
+
+<body>
+    <div id="nav"></div>
+    <div class="wrapper container-fluid">
+        <!--左侧导航栏-->
+        <div class="wrapper-left patient-wrapper"></div>
+        <!--右侧内容区域-->
+        <div class="wrapper-right">
+            <!--右侧头部标题-->
+            <div class="header-top">
+
+                <div class="panel panel-default">
+                    <div class="panel-body">
+                        <div class="tab-select" id="menuTab"></div>
+                    </div>
+                </div>
+
+            </div>
+            <!--右侧内容区域-->
+            <div class="header-content" id="componentWrapper">
+
+            </div>
+        </div>
+    </div>
+</body>
+<script type="text/javascript" src="../../js/jquery.1.10.2.js"></script>
+<script type="text/javascript" src="../../js/bootstrap.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-select.min.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-table.min.js"></script>
+<script type="text/javascript" src="../../js/lib/drop.js"></script>
+<script type="text/javascript" src="../../js/lib/modal.js"></script>
+<script type="text/javascript" src="../../js/lib/alert.js"></script>
+<script type="text/javascript" src="../../js/lib/pagination.js"></script>
+<script type="text/javascript" src="../../js/lib/main.js"></script>
+<script type="text/javascript" src="../../js/lib/loading.js"></script>
+<script type="text/javascript" src="../../js/lib/host.js"></script>
+<script type="text/javascript" src="../../js/lib/time.js"></script>
+<script type="text/javascript" src="../../js/lib/calendar.js"></script>
+<script type="text/javascript" src="../../js/lib/dateAlert.js"></script>
+<script type="text/javascript" src="../../js/lib/patient-list.js"></script>
+<script type="text/javascript">
+    var GetAuthority;
+
+
+
+    $(function() {
+        $patientBar.init({
+            ele: '.patient-wrapper',
+            onclickItem: function(item, ele) {
+                localStorage.removeItem('CurClickPatientCode');
+                localStorage.setItem('CurClickPatientCode', item.PatientCode);
+                // alert(localStorage.getItem('currentTable')==='examine')
+                var thisIndex = GetAuthority.thisIndex;
+                if (thisIndex == '1') {
+                    //刷新一下右边的tab
+                    GetAuthority.tabMenu.active(thisIndex);
+                    GetAuthority.componentsShow('examine');
+                } else {
+                    //刷新一下右边的tab
+                    GetAuthority.tabMenu.active(thisIndex);
+                    GetAuthority.componentsShow('checkout');
+                }
+
+            }
+        });
+
+        $main.nav({
+            nav: '检验检查',
+            notice: {
+                link: '#'
+            },
+            branch: '../../images/logo.png',
+            el: '#nav'
+        }, function(menus) {
+            GetAuthority = new GetAuthority('检验检查', menus);
+        });
+    });
+</script>
+
+</html>

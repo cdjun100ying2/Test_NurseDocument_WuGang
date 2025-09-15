@@ -1,0 +1,148 @@
+@font-face {
+  font-family: 'iconfont';
+  /* project id 1142052 */
+  src: url("//at.alicdn.com/t/font_1142052_yil47jxac8k.eot");
+  src: url("//at.alicdn.com/t/font_1142052_yil47jxac8k.eot?#iefix") format("embedded-opentype"), url("//at.alicdn.com/t/font_1142052_yil47jxac8k.woff2") format("woff2"), url("//at.alicdn.com/t/font_1142052_yil47jxac8k.woff") format("woff"), url("//at.alicdn.com/t/font_1142052_yil47jxac8k.ttf") format("truetype"), url("//at.alicdn.com/t/font_1142052_yil47jxac8k.svg#iconfont") format("svg"); }
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 10px;
+  background-color: #ffffff; }
+
+::-webkit-scrollbar-thumb {
+  border-radius: 2px;
+  background-color: #2273F2; }
+
+body, html {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0; }
+
+.job-body {
+  margin-top: 15px;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  padding: 56px 0 0 0;
+  box-sizing: border-box; }
+  .job-body .toolbar {
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: #fff;
+    padding: 10px 15px;
+    border: 1px solid #E0E3F3; }
+    .job-body .toolbar .operation {
+      float: right; }
+    .job-body .toolbar .form-group label {
+      padding: 0 10px;
+      font-weight: normal;
+      font-size: 14px; }
+  .job-body .job-con {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    background-color: #fff; }
+    .job-body .job-con .con-left {
+      padding: 10px 15px 0 15px;
+      border: 1px solid #E0E3F3;
+      border-bottom: 0;
+      overflow: auto; }
+      .job-body .job-con .con-left .level0 {
+        position: relative; }
+        .job-body .job-con .con-left .level0 > .node_name {
+          font-weight: bold;
+          font-size: 14px;
+          color: #4A4A4A;
+          padding: 25px; }
+        .job-body .job-con .con-left .level0 > .button {
+          position: absolute;
+          top: 0;
+          left: 0; }
+      .job-body .job-con .con-left .level1 {
+        color: #4A4A4A; }
+    .job-body .job-con .con-right {
+      flex: 1;
+      overflow: auto;
+      position: relative; }
+      .job-body .job-con .con-right .right-title {
+        display: flex;
+        padding: 10px 16px;
+        border-bottom: 1px solid #E0E3F3; }
+        .job-body .job-con .con-right .right-title .hl-title {
+          flex: 1; }
+          .job-body .job-con .con-right .right-title .hl-title label {
+            margin: 0;
+            line-height: 39px;
+            font-weight: normal;
+            margin-left: 15px;
+            font-size: 13px; }
+          .job-body .job-con .con-right .right-title .hl-title h4, .job-body .job-con .con-right .right-title .hl-title label {
+            float: left; }
+        .job-body .job-con .con-right .right-title .edit {
+          line-height: 39px;
+          float: right;
+          cursor: pointer; }
+          .job-body .job-con .con-right .right-title .edit .iconfont {
+            font-size: 22px !important;
+            vertical-align: bottom; }
+      .job-body .job-con .con-right .check {
+        padding: 0 16px 16px 16px; }
+        .job-body .job-con .con-right .check .check-con {
+          padding: 15px 0 0 0; }
+          .job-body .job-con .con-right .check .check-con label {
+            font-weight: normal; }
+          .job-body .job-con .con-right .check .check-con .check-c {
+            padding: 10px;
+            border: 1px solid #E0E3F3;
+            margin-top: 10px; }
+            .job-body .job-con .con-right .check .check-con .check-c .row {
+              margin: 10px; }
+      .job-body .job-con .con-right .disabled input[type=checkbox]:checked {
+        -webkit-appearance: none;
+        background: url("../../images/check-disable.png");
+        width: 20px;
+        height: 20px;
+        vertical-align: bottom;
+        outline: none; }
+      .job-body .job-con .con-right .disabled input[type=checkbox] {
+        -webkit-appearance: none;
+        background: url("../../images/checkbox2.png");
+        width: 20px;
+        height: 20px;
+        vertical-align: bottom;
+        outline: none; }
+      .job-body .job-con .con-right .noDisabled input[type=checkbox]:checked {
+        -webkit-appearance: none;
+        background: url("../../images/checked.png");
+        width: 20px;
+        height: 20px;
+        vertical-align: bottom;
+        outline: none; }
+      .job-body .job-con .con-right .noDisabled input[type=checkbox] {
+        -webkit-appearance: none;
+        background: url("../../images/nochecked.png");
+        width: 20px;
+        height: 20px;
+        vertical-align: bottom;
+        outline: none; }
+      .job-body .job-con .con-right .bottom-btn {
+        display: none; }
+        .job-body .job-con .con-right .bottom-btn button {
+          margin: 0 0 15px 0; }
+
+.required:before {
+  content: "*";
+  color: red;
+  margin-right: 3px; }
+
+#addJobType .reduce, #addJobType .plus {
+  width: 50px !important;
+  min-width: 50px !important; }
+
+#addJobType .number {
+  border-radius: 0;
+  width: 70px !important;
+  text-align: center; }

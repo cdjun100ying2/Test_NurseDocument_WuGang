@@ -1,0 +1,528 @@
+<section class="setting-1-wrapper">
+	<div class="panel panel-default">
+		<div class="panel-body">
+			<div class="row">
+				<div class="col-lg-10 col-md-10 col-sm-10">
+					<div class="form-inline">
+						<div class="form-group">
+							<label>关键字</label>
+							<input type="text" id="SearchKeywords" class="form-control" placeholder="请输入关键字">
+						</div>
+						<div class="form-group">
+							<label>模板分类</label>
+							<select id="nursingType" class="form-control" title="模板分类">
+								<option value="1" data-value="病情观察模板" selected="">病情观察模板</option>
+								<option value="2" data-value="护理措施模板">护理措施模板</option>
+							</select>
+						</div>
+						<div class="form-group">
+							<label>类别</label>
+							<select id="nearseType" class="form-control" title="类别">
+							</select>
+						</div>
+						<button id="btnInssInfo" class="btn btn-normal blue-margin-r-15" onclick="btnInssInfoSearch()">查询</button>
+						<button class="btn btn-normal blue-margin-r-15" onclick="addTemplete();">添加</button>
+						<button class="btn btn-normal blue-margin-r-15" onclick="delTemplete();">删除</button>
+					</div>
+				</div>
+				<div class="col-lg-2 col-md-2 col-sm-2 text-right">
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="panel panel-default table-wrapper">
+		<div class="panel-body">
+			<table class="bootstrap-table" id="table"></table>
+			<div id="bluePagination" style="float: right;"></div>
+		</div>
+	</div>
+</section>
+<script type="text/javascript">
+	var $table;
+	var tableData = [];
+	var PageSize = 10; //每页最大数
+	var PageIndex = 1; //每页最大数
+	var cc = 0;
+	//定义一个查询模型
+	var SerchModel = {
+		"Type": "",
+		"KeyWords": "",
+		"InterOrgId": $main.OrgIdOrgId().OrgCode,
+		"PageIndex": PageIndex,
+		"PageSize": PageSize,
+		"Sort": "0",
+		"NursingType": $('#nursingType').val()
+	}
+
+	$(function() {
+		$('#nursingType').on('change', function() {
+			RenderSelect(); //重新初始化下拉框
+		})
+		$('#nursingType').selectpicker('refresh');
+		RenderSelect(); //初始化下拉框
+		RenderTable(SerchModel);
+
+	});
+
+	//获取病情列表
+	function RenderTable(data) {
+		tableData = [];
+		$ajax.request({
+			type: 'post',
+			url: '/api/IllnessInfo/GetDataByPageExtend',
+			data: data,
+			host: $ajax.DOC_HOST,
+			callback: function(ret) {
+				var InesData = ret.Data.rows;
+				cc = ret.Data.total;
+				pagination(ret.Data.total);
+				if (ret.Status === 1) {
+					if (InesData.length > 0) {
+						for (var i = 0; i < InesData.length; i++) {
+							tableData.push({
+								"Id": InesData[i].Id,
+								"InterOrgId": InesData[i].InterOrgId,
+								"Type": InesData[i].Type,
+								"KeyWord": InesData[i].KeyWord,
+								"NursingType": InesData[i].NursingType,
+								"Content": InesData[i].Content,
+								"CreateUserId": InesData[i].CreateUserId,
+								"CreateDate": $main.returnDate(InesData[i].CreateDate, "yyyy-MM-dd HH:mm:ss"),
+								"EditUserId": InesData[i].EditUserId,
+								"EditDate": $main.returnDate(InesData[i].EditDate, "yyyy-MM-dd HH:mm:ss"),
+								"Sort": InesData[i].Sort,
+								"IsDel": InesData[i].IsDel,
+								"Notes": InesData[i].Notes
+							});
+						}
+					} else {
+						tableData = [];
+					}
+				}
+				tableInit(tableData);
+			}
+		});
+	}
+	//分页器
+	function pagination(pageNum) {
+		if ($('#bluePagination').html() === '') {
+			$pagination.init({
+				el: 'bluePagination',
+				count: pageNum
+			}, function(index) {
+				PageIndex = index;
+				var dataAll = {
+					PageIndex: index,
+					PageSize: PageSize,
+					Sort: '1',
+					KeyWords: "",
+					Type: '',
+					InterOrgId: $main.OrgIdOrgId().OrgCode
+				}
+				RenderTable(dataAll)
+			});
+		} else {
+			$pagination.buildPageArr(pageNum);
+		}
+	}
+
+	function tableInit(data) {
+		$table = $('#table');
+		$table.bootstrapTable('destroy'); //在重新加载表格之前，要将table销毁。
+		var rowOparation = {
+			'click .editItem': function(e, value, row, index) {
+				//调用编辑界面
+				EditInfotion(e, value, row, index);
+
+				$.get('./modal-info-edit.html', {}, function(ret) {
+					var modalOpt = {
+						type: 'normal',
+						session: 'text',
+						title: $('#nursingType option:selected').attr("data-value") + '编辑',
+						content: ret,
+						toggleModal: false
+					};
+					$modal.init(modalOpt, function(obj) {
+						if ($("body").myplugin()) {
+							return;
+						}
+						if (obj.type === 'comfirm') {
+							var nt = $('#nt').val();
+							var ek = $('#eKeyWord').val();
+							var et = $('#eType').val();
+							var ec = $('#eContent').val();
+							if (ek === '' || et === '' || ec === '') {
+								$alert.show({
+									type: 'success',
+									text: "请确保数据都填了！",
+									positions: "center",
+									duration: 1000
+								});
+							} else {
+								//提交到数据库
+								row['KeyWord'] = ek;
+								row['Type'] = et;
+								row['Content'] = ec;
+								row['NursingType'] = nt;
+								row['InterOrgId'] = $main.OrgIdOrgId().OrgCode;
+
+								//    console.log('编辑：'+row)
+								$ajax.request({
+									type: 'post',
+									url: '/api/IllnessInfo/Update',
+									host: $ajax.DOC_HOST,
+									data: row,
+									callback: function(ret) {
+										if (ret.Status === 1) {
+											$alert.show({
+												type: 'success',
+												text: "数据编辑成功！",
+												positions: "center",
+												duration: 1000
+											});
+										} else {
+											$alert.show({
+												type: 'success',
+												text: "数据编辑失败！",
+												positions: "center",
+												duration: 1000
+											});
+											return
+										}
+										$modal.toggle();
+										$table.bootstrapTable('updateRow', {
+											index: index,
+											row: row
+										})
+									}
+								})
+							}
+
+
+						}
+					});
+				});
+			}
+		}
+		$table.bootstrapTable("destroy");
+		$table.bootstrapTable({
+			data: data,
+			dataType: 'json',
+			theadClasses: '',
+			classes: 'table table-bordered',
+			pagination: true, //是否显示分页（*）
+			pageNumber: 1, //初始化加载第一页，默认第一页
+			pageSize: 10, //每页的记录行数（*）
+			pageList: [10, 30, 50, 100], //可供选择的每页的行数（*）
+			striped: true, //是否显示行间隔色
+			columns: [{
+					checkbox: true,
+				},
+				{
+					field: "Id",
+					title: "Id",
+					width: "40px",
+					visible: false
+				},
+				{
+					field: 'KeyWord',
+					title: '关键字',
+					width: "120px",
+				},
+				{
+					field: 'Type',
+					title: '类别',
+					width: "120px",
+				},
+				{
+					field: 'NursingType',
+					title: '模板分类',
+					width: "120px",
+					formatter: function(value, row, index) {
+						if (value == 1) {
+							return "病情观察模板";
+						} else if (value == 2) {
+							return "护理措施模板";
+						} else {
+							return "其他";
+						}
+					}
+				},
+				{
+					field: 'Content',
+					title: '模板简介',
+					width: "900px",
+				},
+				{
+					field: 'CreateUserId',
+					title: '创建者id',
+					width: "40px",
+					visible: false
+				},
+				{
+					field: 'Sort',
+					title: '排序号',
+					width: "40px",
+					visible: false
+				},
+				{
+					field: 'IsDel',
+					title: '是否删除',
+					width: "40px",
+					visible: false
+				},
+				{
+					field: 'Notes',
+					title: '备注',
+					width: "40px",
+					visible: false
+				},
+				{
+					field: 'CreateDate',
+					title: '创建时间',
+					width: "130px",
+				},
+				{
+					field: '',
+					title: '操作',
+					formatter: 'operationBtn',
+					width: "60px",
+					events: rowOparation
+				}
+			],
+			formatNoMatches: function() { // 没有匹配的结果
+				return '没有匹配到任何记录！';
+			}
+		});
+	}
+
+	//初始化下拉框
+	function RenderSelect() {
+		var org = $main.OrgIdOrgId().OrgCode;
+		var nursingType = $('#nursingType').val();
+		if (org !== undefined || org !== '') {
+			$ajax.request({
+				type: 'get',
+				url: '/api/IllnessInfo/GetOrgUnitTypeList?orgUnitId=' + org + '&nursingType=' + nursingType,
+				host: $ajax.DOC_HOST,
+				callback: function(ret) {
+					var editData = ret.Data;
+					$('#nearseType').html('');
+					var html = '<option value="">--请选择--</option>';
+					if (ret.Status === 1) {
+						if (editData.length > 0) {
+							for (var i = 0; i < editData.length; i++) {
+								html += '<option value=' + editData[i] + '>' + editData[i] + '</option>';
+							}
+						}
+					}
+					$('#nearseType').append(html);
+				}
+			});
+		} else {
+			$alert.show({
+				type: 'success',
+				text: "请重写登录",
+				positions: "center",
+				duration: 1000
+			});
+		}
+
+	}
+	//编辑
+	function EditInfotion(e, value, row, index) {
+		// console.log('row：'+JSON.stringify(row))
+		if (row !== null || row !== undefined || row !== '') {
+			if (row.Id.length > 0) {
+				$ajax.request({
+					type: 'get',
+					url: '/api/IllnessInfo/GetDataById?Id=' + row.Id,
+					host: $ajax.DOC_HOST,
+					callback: function(ret) {
+						var editData = ret.Data;
+						if (ret.Status === 1) {
+							// console.log('editData:'+JSON.stringify(editData))
+							if (editData !== undefined) {
+								//给编辑界面中的文本框赋值
+								$('#eKeyWord').val(editData.KeyWord);
+								$('#eType').val(editData.Type);
+								$('#eContent').val(editData.Content);
+								$('#nt').val(editData.NursingType);
+							}
+						}
+					}
+				});
+			}
+		}
+	}
+
+	function btnInssInfoSearch() {
+		//根据关键字和类型进行模糊查询
+		SearchKeywords = $('#SearchKeywords').val();
+		SelectData = $('#nearseType').val();
+
+		SerchModel.KeyWords = SearchKeywords;
+		SerchModel.Type = SelectData;
+		SerchModel.NursingType = $('#nursingType').val();
+		SerchModel.PageIndex = PageIndex;
+		SerchModel.PageSize = PageSize;
+		RenderTable(SerchModel);
+
+	}
+
+	function indexNum(value, row, index) {
+		return '<span class="listIndex">' + (index + 1) + '</span>';
+	}
+
+
+	function operationBtn(value, row, index) {
+		return '<span class="text-blue editItem" style="cursor:pointer">编辑</span>';
+	}
+
+	/**
+	 * 添加模板
+	 * */
+	function addTemplete() {
+		$.get('./modal-info-add.html', {}, function(ret) {
+			var modalOpt = {
+				type: 'normal',
+				session: 'text',
+				title: '添加',
+				content: ret,
+				toggleModal: false
+			};
+			$modal.init(modalOpt, function(obj) {
+				if (obj.type === 'comfirm') {
+					if ($("body").myplugin()) {
+						return;
+					}
+					var data = {
+						"Id": "00000000-0000-0000-0000-000000000000",
+						"InterOrgId": $main.OrgIdOrgId().OrgCode,
+						"Type": $('#aType').val(),
+						"KeyWord": $('#aKeyWord').val(),
+						"Content": $('#aContent').val(),
+						"CreateUserId": "12100000-0000-0000-0000-000000000000",
+						"EditUserId": "ss000000-0200-0010-0000-000001200000",
+						"Sort": 0,
+						"Notes": "无",
+						"NursingType": $('#nt').val(),
+					}
+
+					$ajax.request({
+						type: 'post',
+						url: '/api/IllnessInfo/Add',
+						data: data,
+						host: $ajax.DOC_HOST,
+						callback: function(ret) {
+							if (ret.Status === 1) {
+								$alert.show({
+									type: 'success',
+									text: "添加成功",
+									positions: "center",
+									duration: 1000
+								});
+								$modal.toggle();
+								RenderTable(SerchModel);
+							} else {
+								$alert.show({
+									type: 'success',
+									text: "添加失败",
+									positions: "center",
+									duration: 1000
+								});
+								RenderTable(SerchModel);
+							}
+						}
+					});
+				}
+			});
+		});
+	}
+
+	/**
+	 * 删除模板
+	 * */
+	function delTemplete() {
+		var data = $('#table').bootstrapTable('getSelections');
+		if (data.length < 1) {
+			$alert.show({
+				type: "error",
+				text: "请选择需要删除的数据！",
+				positions: "center",
+				duration: 2000
+			});
+			return;
+		}
+		var dd = [];
+		for (var i = 0; i < data.length; i++) {
+			dd.push(data[i].Id)
+		}
+		$ajax.request({
+			type: 'post',
+			url: '/api/IllnessInfo/DeleteLogic',
+			data: dd,
+			host: $ajax.DOC_HOST,
+			callback: function(ret) {
+				if (ret.Status === 1) {
+					$alert.show({
+						type: 'success',
+						text: "删除成功！",
+						positions: "center",
+						duration: 2000
+					});
+					RenderTable(SerchModel);
+				} else {
+					$alert.show({
+						type: 'success',
+						text: ret.Message,
+						positions: "center",
+						duration: 2000
+					});
+				}
+			}
+		});
+	}
+	//分页
+	// function pagination(pageNum) {
+	// 	if ($('#bluePagination').html() === '') {
+	// 		$pagination.init({
+	// 			el: 'bluePagination',
+	// 			count: pageNum
+	// 		}, function(index) {
+	// 			SerchModel.PageIndex = index;
+	// 			btnInssInfoSearch();
+	// 		});
+	// 	} else {
+	// 		$pagination.buildPageArr(pageNum);
+	// 	}
+	// }
+	//分页器
+	$pagination.init({
+		el: 'bluePagination',
+		count: cc
+	}, function(index) {
+		isOne = false;
+		PageIndex=index;
+		var keyWords = $('#KeyWords').val();
+		var selectType = $('.selectType').val();
+		var list = {
+			PageIndex: index,
+			PageSize: PageSize,
+			Sort: '1',
+			KeyWords: keyWords,
+			Type: selectType,
+			InterOrgId: $main.OrgIdOrgId().OrgCode,
+			NursingType: $('#nursingType').val()
+		}
+		RenderTable(list)
+	});
+
+	function getIndex(value, row, index) {
+		return index;
+	}
+
+	function textOverflow(value, row, index) {
+		return '<span class="templateIntro">' + value + '</span>';
+	}
+</script>

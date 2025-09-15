@@ -1,0 +1,90 @@
+<link rel="stylesheet" type="text/css" href="../../css/frame-edit-pwd.css">
+<section class="container-fluid blue-padded-t-15 blue-padded-b-15" id="pswEditWrapper">
+    <div class="frame-wrapper">
+        <div class="form-item">
+            <div class="form-name">工号</div>
+            <div class="form-value" id="loginName"></div>
+        </div>
+        <div class="form-item">
+            <div class="form-name"><span class="text-red">*</span> 旧密码</div>
+            <div class="form-value">
+                <input type="password" required="required" class="form-control" id="oldPsw" />
+            </div>
+        </div>
+        <div class="form-item">
+            <div class="form-name"><span class="text-red">*</span> 新密码</div>
+            <div class="form-value">
+                <input type="password" required="required" class="form-control" id="newPsw" />
+            </div>
+        </div>
+        <div class="form-item">
+            <div class="form-name"><span class="text-red">*</span> 重复新密码</div>
+            <div class="form-value">
+                <input type="password" required="required" class="form-control" id="repeatNewPsw" />
+            </div>
+        </div>
+    </div>
+</section>
+<script type="text/javascript" src="../../js/lib/required.js"></script>
+<script type="text/javascript">
+    var postOption = {
+        UserCode:'',
+        OldPassword:'',
+        Password:''
+    }
+    var UserData;
+
+    $(function(){
+        UserData = $main.getLocalData();
+        console.log(UserData);
+        $('#loginName').html(UserData.LoginName);
+        postOption['UserCode'] = UserData.UserCode;
+    });
+
+    function editPswPost(obj){
+        if($('#pswEditWrapper').myplugin()){
+            $alert.show({
+                type: "error",
+                text: "密码输入框不能为空",
+                positions: "center",
+                duration: 2000
+            })
+            return;
+        }
+        var oldPsw = $('#oldPsw').val();
+        var newPsw = $('#newPsw').val();
+        var newPswRepeat = $('#repeatNewPsw').val();
+        if(newPsw !== newPswRepeat){
+            $alert.show({
+                type: "error",
+                text: "两次输入的密码不一致",
+                positions: "center",
+                duration: 2000
+            })
+            return;
+        }
+        postOption['OldPassword'] = oldPsw;
+        postOption['Password'] = newPsw;
+        $ajax.request({
+			host:$ajax.Dic_HOST,
+            type: 'POST',
+            url: '/api/user/updatePassword',
+            data: postOption,
+            callback: function(ret){
+                if(ret.Status === 1){
+                    $alert.show({
+                        type: "success",
+                        text: "修改密码成功,请重新登录！",
+                        positions: "center",
+                        duration: 2000
+                    })
+                    $main.clearLocalData();
+					setTimeout(function(){
+						window.location.reload();
+					}, 1000);
+                }
+            }
+        });
+        // $(obj.data.ele).modal('toggle');
+    }
+</script>

@@ -1,0 +1,285 @@
+* {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+i {
+  font-style: normal;
+}
+ul,
+li {
+  list-style: none;
+}
+.btn-box {
+  overflow: hidden;
+  margin-bottom: 20px;
+  text-align: right;
+}
+.btn-box button {
+  margin-left: 5px;
+}
+.mask {
+  display: none;
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  left: 0;
+  top: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 998;
+}
+.dialog {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 910px;
+  min-height: 200px;
+  overflow: visible;
+  background-color: #fff;
+  padding: 0 20px 20px 20px;
+  box-sizing: border-box;
+  z-index: 999;
+}
+.dialog .btn-box {
+  margin-bottom: 0;
+}
+.dialog .dia-list {
+  height: 40px;
+  border: 1px solid #999;
+}
+.dialog .dia-list > li {
+  float: left;
+  width: 80px;
+  line-height: 30px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 5px;
+  text-align: center;
+  border-right: 1px solid #999;
+}
+.dialog .dia-list > li:nth-of-type(8) {
+  width: 90px;
+}
+.dialog .dia-list > li:first-of-type {
+  width: 210px;
+}
+.dialog .dia-list > li:last-of-type {
+  border-right: 0;
+}
+.dialog .dia-list-box {
+  max-height: 400px;
+  overflow-y: scroll;
+}
+.dialog h6 {
+  font-size: 16px;
+  text-align: center;
+  color: #000;
+}
+.dialog .del {
+  cursor: pointer;
+  color: #2273F2;
+}
+.dialog input {
+  border: 1px solid #ddd;
+  height: 26px;
+  width: 55px;
+  text-align: center;
+}
+.dialog input.rtime {
+  width: 190px;
+}
+.dialog.fenmian {
+  width: 400px;
+  min-height: 100px;
+  padding: 36px 0 0 64px;
+  box-sizing: border-box;
+}
+.dialog.fenmian input {
+  width: 200px;
+  border: 1px solid #ddd;
+}
+.dialog.fenmian .cls {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  text-align: center;
+  line-height: 30px;
+  font-size: 24px;
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  color: #666;
+  cursor: pointer;
+}
+.dialog.fenmian .cls:hover {
+  color: #000;
+}
+.dialog.fenmian .btn-box {
+  margin: 20px 20px 20px 0;
+}
+.maternity-form {
+  overflow: hidden;
+  width: 1005px;
+  margin: 10px 0;
+  height: 1100px;
+}
+.printTable table {
+  width: 100%;
+}
+.printTable tr > td:nth-of-type(1) {
+  width: 120px;
+}
+.printTable td.nopadding {
+  padding: 0;
+}
+.printTable .tit {
+  text-align: center;
+  margin-bottom: 10px;
+  line-height: 30px;
+}
+.printTable .tit h1 {
+  font-size: 22px;
+}
+.printTable .tit h2 {
+  font-size: 18px;
+}
+.printTable .btm-line {
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background-color: #000;
+  left: 0;
+  bottom: 9px;
+}
+.printTable .line-desc {
+  height: 410px;
+  width: 117px;
+  position: relative;
+}
+.printTable .line-desc .symbol-text {
+  position: absolute;
+  top: 20px;
+  left: 30px;
+  width: 60px;
+  height: 300px;
+  font-size: 14px;
+  text-align: center;
+}
+.printTable .line-desc .symbol-text p {
+  width: 20px;
+  height: 100%;
+  line-height: 30px;
+  float: left;
+}
+.printTable .line-desc .symbol-text .red-circle {
+  box-sizing: border-box;
+  display: inline-block;
+}
+.printTable .line-desc .symbol-text .blue-x {
+  display: inline-block;
+}
+.printTable .line-desc span.time-tit {
+  border-top: 1px solid #000;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  height: 30px;
+  line-height: 30px;
+  text-align: center;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+.printTable .line-desc .sort {
+  position: absolute;
+  right: 0;
+  top: 1px;
+  width: 20px;
+  height: calc(100 - 30px);
+  font-size: 14px;
+}
+.printTable .line-desc .sort i {
+  display: block;
+  text-align: center;
+  height: 12px;
+  line-height: 12px;
+  margin-bottom: 25px;
+  font-size: 12px;
+}
+.printTable .data-list {
+  margin-left: 20px;
+  min-height: 37px;
+  overflow: hidden;
+  line-height: 37px;
+  margin-bottom: 0;
+  font-size: 12px;
+}
+.printTable .data-list li {
+  float: left;
+  min-height: 43px;
+  width: 28px;
+  text-align: center;
+  box-sizing: border-box;
+  border-right: 1px solid #333;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3px 0;
+  white-space: nowrap;
+}
+.printTable .data-list li:first-of-type {
+  border-left: 1px solid #333;
+}
+.printTable .data-list.more-height li {
+  height: 55px;
+  line-height: 14px;
+}
+.tarea {
+  width: 100%;
+  height: 50px;
+  line-height: 20px;
+  resize: none;
+  padding: 2px 5px;
+  box-sizing: border-box;
+}
+.yin-wapper {
+  height: 700px;
+}
+.yin-wapper .yin-box {
+  float: left;
+  width: 50%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.yin-wapper h6 {
+  float: left;
+  width: 30px;
+  font-size: 24px;
+  margin-right: 20px;
+}
+.yin-wapper .box {
+  width: 400px;
+  height: 600px;
+  border: 1px solid #000;
+}
+.flexstyle {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+.flexstyle input {
+  border: 1px solid #ddd;
+  height: 30px;
+  width: 40px;
+  text-align: center;
+}
+.flexstyle input:nth-of-type(1) {
+  margin-right: 2px;
+}
+.flexstyle input:nth-of-type(2) {
+  margin-left: 2px;
+}

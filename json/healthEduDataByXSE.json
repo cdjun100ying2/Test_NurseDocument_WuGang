@@ -1,0 +1,111 @@
+{
+    "basicInfo": {
+        "fields": [
+            {
+                "label": "宣教时间",
+                "type": "datetime",
+                "name": "xjShiJian",
+                "default": "now"
+            },
+            {
+                "label": "宣教对象",
+                "type": "checkbox",
+                "name": "xjDuiXiang",
+                "options": [ "患者", "家属" ],
+                "default": [ "患者" ]
+            },
+            {
+                "label": "语种",
+                "type": "checkbox",
+                "name": "xjYuZhong",
+                "options": [ "普通话", "英文", "藏语", "其他" ],
+                "default": [ "普通话" ]
+            },
+            {
+                "label": "接受教育程度",
+                "type": "checkbox",
+                "name": "xjChengDu",
+                "options": [ "能接受", "部分接受", "不能接受" ],
+                "default": [ "能接受" ]
+            },
+            {
+                "label": "宣教方式",
+                "type": "checkbox",
+                "name": "xjFangShi",
+                "options": [ "文字材料（PM）", "录像", "讲解（V）", "示范（D）", "其他" ]
+            },
+            {
+                "label": "宣教评价",
+                "type": "checkbox",
+                "name": "xjPingJia",
+                "options": [ "掌握", "了解", "不知道" ],
+                "default": [ "掌握" ]
+            },
+            {
+                "label": "其他",
+                "type": "text",
+                "name": "OtherNote1",
+                "default": "",
+                "bindToTitle": "$$$$$$"
+            }
+        ],
+        "fieldMapping": {
+            "xjShiJian": "date",
+            "xjFangShi": "FangShi",
+            "xjDuiXiang": "DuiXiang",
+            "xjYuZhong": "YuZhong",
+            "xjChengDu": "ChengDu",
+            "xjPingJia": "PingJia"
+        }
+    },
+    "projectTree": [
+        {
+            "title": "所有健康宣教",
+            "checked": false,
+            "spread": true,
+            "children": [
+                {
+                    "title": "入院教育",
+                    "spread": true,
+                    "children": [
+                        { "title": "病房环境及相关设施" },
+                        { "title": "主管医护人员介绍" },
+                        { "title": "探视时间" },
+                        { "title": "人工喂养指导" }
+                    ]
+                },
+                {
+                    "title": "住院教育",
+                    "spread": true,
+                    "children": [
+                        { "title": "疾病相关护理知识" },
+                        { "title": "喂养指导" },
+                        { "title": "吸氧相关告知" },
+                        { "title": "新生儿生理及护理教育" },
+                        { "title": "母乳喂养相关知识" }
+                    ]
+                },
+                {
+                    "title": "出院教育",
+                    "spread": true,
+                    "children": [
+                        { "title": "儿保建卡须知" },
+                        { "title": "出院喂养指导" },
+                        { "title": "出院用药指导" },
+                        { "title": "新生儿预防接种" }
+                    ]
+                },
+                {
+                    "title": "其他",
+                    "spread": true,
+                    "children": [
+                        { "title": "心理教育" },
+                        { "title": "$$$$$$" }
+                    ]
+                }
+            ]
+        }
+    ],
+    "contentFieldName": "inXuanJiaoContent",
+    "contentFieldTitle": "宣教内容"
+}

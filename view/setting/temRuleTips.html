@@ -1,0 +1,626 @@
+<div class="doctor-wrapper">
+	<div class="wrapper-left">
+		<div class="panel panel-default header-top">
+			<div class="panel-body">
+				<div class="row">
+					<div class="col-lg-8 col-md-8 col-sm-8 col-xs-8 text-blue nearse-title">
+						<span class="blue-padded-l-10">规则类型</span>
+					</div>
+					<!-- <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4 text-blue text-right blue-margin-r-0">
+						<div class="add-btn">+</div>
+					</div> -->
+				</div>
+			</div>
+		</div>
+		<div class="panel panel-default header-content" style="border-top:none;background-color: white;">
+			<div class="panel-body blue-padded-0">
+				<ul class="group-content" id='userInfo'>
+					<!-- <li>
+						泌尿外科护理组
+						<div class="hover-badge">
+							<span class="glyphicon glyphicon-edit blue-margin-r-15"></span>
+							<span class="glyphicon glyphicon-trash"></span>
+						</div>
+					</li> -->
+					<!-- <li data-value='erke' onclick="chooseItem(this)">儿科
+						<div class="hover-badge"></div>
+					</li> -->
+				</ul>
+			</div>
+		</div>
+	</div>
+	<div class="wrapper-right">
+		<div class="panel panel-default header-top">
+			<div class="panel-body">
+				<div class="row">
+					<div class="col-lg-8 col-md-8 col-xs-8 col-sm-8">科室规则列表</div>
+					<div class="col-lg-4 col-md-4 col-xs-4 col-sm-4 text-right">
+						<div id="edit" style="float: right;margin-left: 10px;"><button class="btn btn-normal"
+								onclick="edit();">编辑</button></div>
+						<div id="roleEdit" class=""><button class="btn btn-normal" onclick="roleEdit();">规则编辑</button>
+						</div>
+						<div id="save" class="hide">
+							<div class="form-inline">
+								<strong class="blue-margin-r-15" onclick="checkAll(this);">全选</strong>
+								<button class="btn btn-normal" onclick="save();">保存</button>
+								<button class="btn btn-default" onclick="cancel();">取消</button>
+							</div>
+						</div>
+						<div id="rolesave" class="hide">
+							<div class="form-inline">
+								<button class="btn btn-normal" onclick="rolesave();">保存</button>
+								<button class="btn btn-default" onclick="rolecancel();">取消</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="panel panel-default header-content" style="background-color: white;">
+			<div class="panel-body" id='benInfo'>
+			</div>
+			<div class="panel-body hide" id='roleInfo'>
+				<table class="bootstrap-table table-editabal" id="roleTabel" style="width:100%"></table>
+			</div>
+		</div>
+	</div>
+</div>
+<style>
+	.doctor-wrapper .wrapper-left {
+		width: 200px;
+	}
+
+	.doctor-wrapper .wrapper-left {
+		background-color: white;
+	}
+
+	.doctor-wrapper .wrapper-right {
+		background-color: white;
+	}
+
+	.doctor-wrapper .wrapper-right .header-content .panel-body .form-item {
+		width: 238px;
+		height: 40px;
+		line-height: 40px;
+		text-align: center;
+		background-color: #F6F9FE;
+		border: 1px solid #E0E3F3;
+		color: #4A4A4A;
+		margin: 7.5px;
+		border-radius: 4px;
+		cursor: pointer;
+	}
+
+	.doctor-wrapper .wrapper-right .header-content .panel-body .form-item.active {
+		background-color: #2273F2;
+		border: none;
+		color: #fff;
+	}
+
+	.bootstrap-table {
+		width: 100% !important;
+		margin-top: 400px !important;
+	}
+</style>
+<script src="../../js/lib/table-edit.temRole.js"></script>
+<script type="text/javascript">
+	//全部的科室数据
+	var allForm = [];
+	//编辑前原始选中数据
+	var beforeEditData = [];
+	//编辑后选中的科室数据
+	var checkedForm = [];
+	//选择的科室
+	var roleKey = '';
+
+	var orgList = [];
+
+	var data = {
+		"PageIndex": 1,
+		"PageSize": 50,
+		"Channel": -1,
+		"Status": 2
+	}
+
+	//获取所有的科室规则(字典)
+	$ajax.request({
+		host: $ajax.Dic_HOST,
+		type: 'get',
+		url: '/api/systemCodeController/getCodeListByType?type=temp',
+		callback: function (ret) {
+			var len = ret.Data;
+			if (len.length > 0) {
+				for (var i = 0; i < len.length; i++) {
+					var dd = '<li data-value=' + len[i].Code + ' onclick="chooseItem(this)">' + len[i].Name +
+						'<div class="hover-badge"></div></li>'
+					$('#userInfo').append(dd)
+				}
+			}
+		}
+	});
+
+	/**
+	 * 规则选择
+	 */
+	function chooseItem(obj) {
+		$('#benInfo').removeClass('hide');
+		$('#edit').removeClass('hide');
+		$('#roleEdit').removeClass('hide');
+
+		$('#roleInfo').addClass('hide');
+		$('#save').addClass('hide');
+		$('#rolesave').addClass('hide');
+		activeCls(obj);
+	}
+
+	//获取所有的科室
+	$ajax.request({
+		host: $ajax.DATA_HOST,
+		type: 'get',
+		url: '/Organization/GetOrganizationAll',
+		callback: function (ret) {
+			var len = ret.Data;
+			allForm = len;
+			if (ret.Status == 1) {
+				if (len.length > 0) {
+					for (var i = 0; i < len.length; i++) {
+						$('#benInfo').append('<div class="form-item" data-index="' + i + '" data-value=' + len[i].OrgCode + '>' +
+							len[i].OrgName +
+							'</div>')
+					}
+				}
+			}
+		}
+	});
+
+	/**
+	 * 科室选择事件
+	 */
+	function formItemClick() {
+		var listGroup = $('.header-content').find('.form-item');
+		listGroup.each(function (i, e) {
+			$(e).click(function () {
+				var hasCls = $(this).hasClass('active');
+				var thisIndex = $(this).attr('data-index');
+				//在所有科室数据中取到该科室数据
+				var thisData = allForm[thisIndex];
+				if (hasCls) {
+					$(this).removeClass('active');
+					//该科室数据在已选择的数据里的索引值
+					var checkedIndex = checkedForm.indexOf(thisData);
+					checkedForm.splice(checkedIndex, 1);
+				} else {
+					$(this).addClass('active');
+					checkedForm.push(thisData);
+				}
+			});
+		});
+	}
+
+	/**
+	 * 移除科室选择事件
+	 */
+	function formItemClickUnbind() {
+		var listGroup = $('.header-content').find('.form-item');
+		listGroup.each(function (i, e) {
+			$(e).unbind('click');
+		});
+	}
+
+	/**
+	 * 规则列表选中CSS样式 
+	 */
+	function activeCls(obj) {
+		var listGruop = $('#userInfo').find('li');
+		listGruop.each(function (i, e) {
+			$(e).removeClass('active');
+		});
+		$(obj).addClass('active');
+		roleKey = obj.getAttribute('data-value');
+
+		//根据体温录入所有的科室
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'get',
+			url: '/api/RoleRelationOrg/GetAllOrgCodeByRoleKey?roleKey=' + roleKey,
+			data: data,
+			callback: function (ret) {
+				//console.log(ret.Data)
+				activeClsClick(ret.Data)
+			}
+		});
+	}
+
+	/**
+	 * 点击操作员 科室选择 事件
+	 */
+	function activeClsClick(data) {
+		orgList = [];
+		checkedForm = [];
+		var listGroup = $('.header-content').find('.form-item');
+		listGroup.removeClass('active');
+		if (data.length > 0) {
+			for (var j = 0; j < data.length; j++) {
+				listGroup.each(function (i, e) {
+					var dd = $(e).context.dataset.value
+					var thisIndex = $(this).attr('data-index');
+					//在所有科室数据中取到该科室数据
+					var thisData = allForm[thisIndex];
+					if (data[j].OrgCode == dd) {
+						orgList.push(data[j].OrgCode)
+						$(this).addClass('active');
+						checkedForm.push(thisData);
+					}
+				});
+			}
+		}
+	}
+
+	/**
+	 *  编辑
+	 */
+	function edit() {
+		formItemClick();
+		beforeEdit();
+		$('#edit').toggleClass('hide');
+		$('#roleEdit').toggleClass('hide');
+
+		$('#save').toggleClass('hide'); //规则保存按钮
+	}
+
+	/**
+	 * 规则编辑
+	 */
+	function roleEdit() {
+		if (roleKey == '') {
+			$alert.show({
+				type: "error",
+				text: "请选择需要操作的规则类型！",
+				positions: "center",
+				duration: 2000
+			});
+			return;
+		}
+		if (orgList.length < 1) {
+			$alert.show({
+				type: "error",
+				text: "请先选择科室！",
+				positions: "center",
+				duration: 2000
+			});
+			return;
+		}
+
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'get',
+			url: '/api/RoleRelationSet/GetRoleRelationSetData?roleKey=' + roleKey,
+			callback: function (ret) {
+				var len = ret.Data
+				if (len.length > 0) {
+					tableInit(len);
+				} else {
+					var roledata = [{
+						"RoleNo": '0',
+						"RoleName": '新入',
+						"MeasureNumber": '0',
+						"MeasureCycle": '0',
+						"LowTemperature": '0',
+						"HighTemperature": '0'
+					}, {
+						"RoleNo": '1',
+						"RoleName": '正常',
+						"MeasureNumber": '0',
+						"MeasureCycle": '0',
+						"LowTemperature": '0',
+						"HighTemperature": '0'
+					}, {
+						"RoleNo": '2',
+						"RoleName": '病危',
+						"MeasureNumber": '0',
+						"MeasureCycle": '0',
+						"LowTemperature": '0',
+						"HighTemperature": '0'
+					}, {
+						"RoleNo": '3',
+						"RoleName": '病重',
+						"MeasureNumber": '0',
+						"MeasureCycle": '0',
+						"LowTemperature": '0',
+						"HighTemperature": '0'
+					}, {
+						"RoleNo": '4',
+						"RoleName": '转科',
+						"MeasureNumber": '0',
+						"MeasureCycle": '0',
+						"LowTemperature": '0',
+						"HighTemperature": '0'
+					}, {
+						"RoleNo": '5',
+						"RoleName": '手术',
+						"MeasureNumber": '0',
+						"MeasureCycle": '0',
+						"LowTemperature": '0',
+						"HighTemperature": '0'
+					}, {
+						"RoleNo": '6',
+						"RoleName": '分娩',
+						"MeasureNumber": '0',
+						"MeasureCycle": '0',
+						"LowTemperature": '0',
+						"HighTemperature": '0'
+					}, {
+						"RoleNo": '7',
+						"RoleName": '发热',
+						"MeasureNumber": '0',
+						"MeasureCycle": '0',
+						"LowTemperature": '0',
+						"HighTemperature": '0'
+					}, {
+						"RoleNo": '8',
+						"RoleName": '高热',
+						"MeasureNumber": '0',
+						"MeasureCycle": '0',
+						"LowTemperature": '0',
+						"HighTemperature": '0'
+					}, {
+						"RoleNo": '9',
+						"RoleName": '转正常',
+						"MeasureNumber": '0',
+						"MeasureCycle": '0',
+						"LowTemperature": '0',
+						"HighTemperature": '0'
+					},]
+					tableInit(roledata);
+				}
+			}
+		});
+
+		$('#benInfo').addClass('hide'); //隐藏科室列表
+
+		$('#edit').toggleClass('hide'); //隐藏编辑按钮
+		$('#roleEdit').toggleClass('hide'); //隐藏规则编辑按钮
+		$('#roleInfo').toggleClass('hide'); //table显示
+		$('#rolesave').toggleClass('hide'); //规则保存按钮
+	}
+
+	/**
+	 * 获取编辑前数据
+	 */
+	function beforeEdit() {
+		//初始化 全局变量 编辑前数据,和选中的数据
+		beforeEditData = [];
+		checkedForm = [];
+		$('#benInfo').find('.active').each(function (i, e) {
+			var thisIndex = $(e).attr('data-index');
+			beforeEditData.push(allForm[thisIndex]);
+		});
+		checkedForm = beforeEditData.slice(0);
+	}
+
+	/**
+	 * 保存
+	 */
+	function save() {
+		orgList = [];
+		if (roleKey == '') {
+			$alert.show({
+				type: "error",
+				text: "请选择需要操作的规则类型！",
+				positions: "center",
+				duration: 2000
+			});
+			return;
+		}
+		var data = [];
+
+		if (checkedForm.length > 0) {
+			for (var i = 0; i < checkedForm.length; i++) {
+				orgList.push(checkedForm[i].OrgCode);
+				data.push({
+					Id: '00000000-0000-0000-0000-000000000000',
+					TermKey: roleKey,
+					OrgCode: checkedForm[i].OrgCode,
+				})
+			}
+		} else {
+			data.push({
+				Id: '00000000-0000-0000-0000-000000000000',
+				TermKey: roleKey,
+				OrgCode: '',
+			})
+		}
+
+		//-科室-自定义表单管理(增加)
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'post',
+			url: '/api/RoleRelationOrg/Add',
+			data: data,
+			callback: function (ret) {
+				//console.log(ret.Message)
+				$alert.show({
+					type: "success",
+					text: ret.Message,
+					positions: "center",
+					duration: 1000
+				});
+			}
+		});
+		formItemClickUnbind();
+		$('#edit').toggleClass('hide');
+		$('#save').toggleClass('hide');
+		$('#roleEdit').toggleClass('hide');
+	}
+
+	/**
+	 * 规则保存
+	 */
+	function rolesave() {
+		if (roleKey == '') {
+			$alert.show({
+				type: "error",
+				text: "请选择需要操作的规则类型！",
+				positions: "center",
+				duration: 2000
+			});
+			return;
+		}
+		if (orgList.length < 1) {
+			$alert.show({
+				type: "error",
+				text: "请先选择科室！",
+				positions: "center",
+				duration: 2000
+			});
+			return;
+		}
+		setTimeout(function () {
+			var data = $('#roleTabel').bootstrapTable('getData');
+			var dd = {
+				RoleKey: roleKey,
+				OrgList: orgList,
+				RoleList: data
+			}
+			//console.log(dd)
+
+			$ajax.request({
+				host: $ajax.DOC_HOST,
+				type: 'post',
+				url: '/api/RoleRelationSet/Add',
+				data: dd,
+				callback: function (ret) {
+					//console.log(ret.Message)
+					$alert.show({
+						type: "success",
+						text: ret.Message,
+						positions: "center",
+						duration: 1000
+					});
+				}
+			});
+			formItemClickUnbind();
+			$('#edit').addClass('hide');
+			$('#save').addClass('hide');
+			$('#rolesave').removeClass('hide');
+			$('#roleEdit').addClass('hide');
+		}, 300)
+	}
+
+	/**
+	 * 取消 
+	 */
+	function cancel() {
+		formItemClickUnbind();
+		$('#edit').toggleClass('hide');
+		$('#save').toggleClass('hide');
+		$('#roleEdit').toggleClass('hide'); //隐藏规则编辑按钮
+		recoveryCheckedData();
+	}
+
+	/**
+	 * 规则取消 
+	 */
+	function rolecancel() {
+		$('#benInfo').toggleClass('hide'); //隐藏科室列表
+
+		$('#edit').toggleClass('hide'); //隐藏编辑按钮
+		$('#roleEdit').toggleClass('hide'); //隐藏规则编辑按钮
+		$('#roleInfo').toggleClass('hide'); //
+		$('#rolesave').toggleClass('hide');
+	}
+	/**
+	 * 点击取消按钮,恢复数据到编辑前的状态
+	 */
+	function recoveryCheckedData() {
+		var listGroup = $('#benInfo .form-item');
+		listGroup.removeClass('active');
+		beforeEditData.forEach(function (item) {
+			var thisIndex = allForm.indexOf(item);
+			$(listGroup[thisIndex]).addClass('active');
+		});
+		checkedForm = beforeEditData.slice(0);
+	}
+
+	/**
+	 *  全选
+	 */
+	function checkAll(e) {
+		var text = $(e).html();
+		var listGroup = $('#benInfo').find('.form-item');
+		if (text === '全选') {
+			//全选
+			$(e).html('取消全选');
+			selectAllForm(listGroup, 'select');
+			checkedForm = [];
+			checkedForm = allForm.slice(0);
+		} else {
+			//取消全选
+			$(e).html('全选');
+			selectAllForm(listGroup, 'remove');
+			checkedForm = [];
+		}
+	}
+
+	/**
+	 * 选中所有科室 
+	 */
+	function selectAllForm(obj, type) {
+		if (type === 'select') {
+			obj.each(function (i, e) {
+				$(e).addClass('active');
+			});
+		} else if (type === 'remove') {
+			obj.each(function (i, e) {
+				$(e).removeClass('active');
+			});
+		}
+	}
+
+	/**
+	 * tableEdit初始化
+	 */
+	function tableInit(data) {
+		// bootstraptabel初始化(可编辑)
+		var newCol = [];
+		newCol.push({
+			Code: "RoleName",
+			Name: "体温规则状态",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			Width: 310
+		}, {
+			Code: "MeasureNumber",
+			Name: "测量次数",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			Width: 310
+		}, {
+			Code: "MeasureCycle",
+			Name: "测量周期",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			Width: 310
+		}, {
+			Code: "LowTemperature",
+			Name: "体温低值",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			Width: 310
+		}, {
+			Code: "HighTemperature",
+			Name: "体温高值",
+			ParentId: "00000000-0000-0000-0000-000000000000",
+			Width: 310
+		});
+		$tableEdit.init({
+			el: '#roleTabel',
+			//rowCheck: true,
+			readOnly: ['RoleName'],
+			columns: newCol,
+			//rowspan: 1,
+
+			data: data,
+			dbOnClickRow: function (row, $element) {
+				//getPatientRecordTips(row)//提示
+				//console.log(row) //PatientCode
+			}
+		});
+	}
+</script>

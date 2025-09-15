@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, minimum-scale=1, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="renderer" content="webkit">
+    <link rel="stylesheet" type="text/css" href="../css/bootstrap.css">
+    <link rel="stylesheet" type="text/css" href="../css/main.css">
+    <title>model-frame</title>
+    <style>
+        #pagesWrapper{
+            height: 385px;
+        }
+    </style>
+</head>
+<body>
+    <h2 id="modalHeader"></h2>
+    <button class="btn btn-normal" id="modal">弹出按钮</button>
+</body>
+<script type="text/javascript" src="../js/jquery.1.10.2.js"></script>
+<script type="text/javascript" src="../js/bootstrap.js"></script>
+<script type="text/javascript" src="../js/lib/main.js"></script>
+<script type="text/javascript" src="../js/lib/modal.js"></script>
+<script type="text/javascript">
+    var modalHeader = null;
+    /**
+     * 模态框插件
+     * options{
+     *      type模态框大小（large,small,normal）,默认normal
+     *      title标题
+     *      content内容
+     * }
+     * 模态框的回调函数，形参obj附带了事件类型（show显示，hide隐藏，cancel取消，comfirm确认）
+     * 以及事件类型为show和hide时，data对象传递了该方法的原型链
+     */
+    var modalOpt = {
+        type: 'normal',
+        session: 'frame',
+        title: '这是一个测试的标题',
+        content: '<h1>hello world</h1>'
+    }
+    var Modal = new Modal(modalOpt,function(obj){
+        console.log(obj);
+        if(obj.type === 'comfirm'){
+            console.log(modalHeader);
+            $('#modalHeader').html(modalHeader);
+        }
+    });
+    document.getElementById('modal').addEventListener('click',function(){
+        Modal.toggle();
+    });
+</script>
+</html>

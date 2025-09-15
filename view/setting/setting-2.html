@@ -1,0 +1,297 @@
+<section class="setting-1-wrapper">
+	<div class="panel panel-default">
+		<div class="panel-body">
+			<div class="form-inline">
+				<div class="form-group">
+					<label>名称/代码</label>
+					<input id="keyWord" type="text" class="form-control" placeholder="请输入关键字">
+				</div>
+				<div class="form-group">
+					<label>组名</label>
+					<input id="note" type="text" class="form-control" placeholder="请输入组名">
+				</div>
+				<div class="form-group">
+					<label>护理项类型</label>
+					<select id="nearseType" title="护理项类型">
+						<option value="-1">全部</option>
+						<option value="0">生命体征</option>
+						<option value="1">出入量</option>
+						<option value="10">其它</option>
+					</select>
+				</div>
+				<button class="btn btn-normal blue-margin-r-15" onclick="btnSearch()">查询</button>
+			</div>
+		</div>
+	</div>
+	<div class="panel panel-default table-wrapper">
+		<div class="panel-body">
+			<table class="bootstrap-table" id="table"></table>
+			<div id="bluePagination" style="float: right;"></div>
+		</div>
+	</div>
+</section>
+<script type="text/javascript">
+	var $table;
+	var parameter = {
+		PageIndex: 1,
+		PageSize: 10,
+		Sort: '',
+		Keyword: '',
+		Value: '',
+		HisOrgId: '126',
+		Type: ''
+	};
+
+	var editQyData = { //编辑数据模型
+		"Code": "string",
+		"ParentId": "string",
+		"Name": "string",
+		"Type": 0,
+		"ShowType": 0,
+		"GroupCode": "string",
+		"GroupName": "string",
+		"Sort": 0,
+		"Notes": "string"
+	}
+
+	$(function() {
+		$('#groupName').selectpicker('refresh');
+		$('#nearseType').selectpicker('refresh');
+		getAllObj('', '', '');
+	});
+
+	/*
+	 *查询事件
+	 */
+	function btnSearch() {
+		var keyword = $('#keyWord').val();
+		var value = $('#note').val();
+		var type = $('#nearseType').val();
+
+		parameter.Keyword = '';
+		parameter.Value = '';
+		parameter.Type = '';
+
+		getAllObj(keyword, value, type);
+	}
+
+
+	function getAllObj(keyword, value, type) {
+
+		parameter.Keyword = keyword;
+		parameter.Value = value;
+		parameter.Type = type;
+
+		/*
+		 *分页获取科室护理项
+		 */
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'Post',
+			url: '/api/NursePorject/GetDataApplyByPageExtend',
+			data: parameter,
+			callback: function(ret) {
+				tableInit(ret.Data[0].Items);
+				$table.bootstrapTable('load', ret.Data[0].Items);
+				// console.log(ret.Data[0].TotalRecord)
+				pagination(ret.Data[0].TotalRecord);
+			}
+		});
+	}
+
+	function tableInit(data) {
+		$table = $('#table');
+		$table.bootstrapTable('destroy'); //在重新加载表格之前，要将table销毁。
+		var rowOparation = {
+			'click .editItem': function(e, value, row, index) {
+				$.get('./modal-qyinfo-edit.html', {}, function(ret) {
+					var modalOpt = {
+						type: 'normal',
+						session: 'text',
+						title: '全院护理信息项编辑',
+						content: ret,
+						toggleModal: false
+					};
+
+					$modal.init(modalOpt, function(obj) {
+						if (obj.type === 'comfirm') {
+							var groupCode = $('#GroupCode').val();
+							var groupName = $('#GroupName').val();
+							if (groupCode === '' && groupName != '') {
+								$alert.show({
+									type: "error",
+									text: "分组号必填！",
+									positions: "center",
+									duration: 2000
+								});
+								return;
+							} else if (groupCode != '' && groupName === '') {
+								$alert.show({
+									type: "error",
+									text: "分组名称必填！",
+									positions: "center",
+									duration: 2000
+								});
+								return;
+							}
+							editQyData.Code = $('#eCode').val();
+							editQyData.ParentId = row.ParentId;
+							editQyData.Name = $('#eName').val();
+							editQyData.Type = $('#eType').val(); //护理类型
+							editQyData.ShowType = $('#eShowType').attr('data-value'); //类别
+							editQyData.GroupCode = groupCode;
+							editQyData.GroupName = groupName;
+							editQyData.Sort = $('#eSort').val();
+							editQyData.Notes = $('#eNotes').val();
+
+							// console.log('editQydata：'+JSON.stringify(editQyData));
+
+							$ajax.request({
+								type: 'post',
+								url: '/api/NursePorject/Update',
+								host: $ajax.DOC_HOST,
+								data: editQyData,
+								callback: function(ret) {
+									if (ret.Status === 1) {
+										$modal.toggle();
+										$table.bootstrapTable('updateRow', {
+											index: index,
+											row: editQyData
+										})
+									} else {
+										$modal.toggle();
+										$table.bootstrapTable('updateRow', {
+											index: index,
+											row: editQyData
+										})
+									}
+								}
+							})
+						}
+					});
+
+					EditqyRow(e, value, row, index);
+				});
+			}
+		}
+		$table.bootstrapTable({
+			data: data,
+			dataType: 'json',
+			theadClasses: '',
+			classes: 'table table-bordered',
+			columns: [{
+					formatter: 'indexNum'
+				},
+				{
+					field: 'Code',
+					title: '代码'
+				},
+				{
+					field: 'Name',
+					title: '护理项名称'
+				},
+				{
+					field: 'ShowType',
+					title: '类别',
+					formatter: function(value, row, index, fieid) {
+						if (value == 0) {
+							return '文本框';
+						} else {
+							return '下拉框';
+						}
+					}
+				},
+				{
+					field: 'Notes',
+					title: '组名'
+				},
+				{
+					field: 'Type',
+					title: '护理项设置类型',
+					formatter: function(value, row, index, fieid) {
+						if (value == 0) {
+							return '生命体征';
+						} else if (value == 1) {
+							return '出入量';
+						} else {
+							return '其它';
+						}
+					}
+				},
+				{
+					field: 'Sort',
+					title: '排序号'
+				},
+				{
+					field: 'GroupCode',
+					title: '分组编号',
+					formatter: function(value, row, index, fieid) {
+						if (value == '' || value == null)
+							return "";
+						else
+							return value;
+					}
+				},
+				{
+					field: 'GroupName',
+					title: '分组名称',
+					formatter: function(value, row, index, fieid) {
+						if (value == '' || value == null)
+							return "";
+						else
+							return value;
+					}
+				},
+				{
+					field: '',
+					title: '操作',
+					formatter: 'operationBtn',
+					events: rowOparation
+				}
+			],
+			striped: true, //是否显示行间隔色
+			cache: false, //是否使用缓存，默认为true，所以一般情况下需要设置一下这个属性（*）
+			pagination: false, //是否显示分页（*）
+			sortable: false, //是否启用排序
+			sortOrder: "asc", //排序方式
+			sidePagination: "client", //分页方式：client客户端分页，server服务端分页（*）
+			pageNumber: 1, //初始化加载第一页，默认第一页
+			pageSize: 10, //每页的记录行数（*）
+			pageList: [10, 25, 50, 100], //可供选择的每页的行数（*）
+			search: false, //是否显示表格搜索，此搜索是客户端搜索，不会进服务端，所以，个人感觉意义不大
+			strictSearch: true,
+			showColumns: false, //是否显示所有的列
+			showRefresh: false, //是否显示刷新按钮
+			minimumCountColumns: 2, //最少允许的列数
+			clickToSelect: true, //是否启用点击选中行
+			// height: height - 135, //行高，如果没有设置height属性，表格自动根据记录条数觉得表格高度
+			uniqueId: "ID", //每一行的唯一标识，一般为主键列
+			showToggle: false, //是否显示详细视图和列表视图的切换按钮
+			cardView: false, //是否显示详细视图
+			detailView: false, //是否显示父子表
+		});
+	}
+
+	function indexNum(value, row, index) {
+		return '<span class="listIndex">' + (index + 1) + '</span>';
+	}
+
+	function operationBtn(value, row, index) {
+		return '<span class="text-blue editItem" style="cursor:pointer">编辑</span>';
+	}
+
+	//分页
+	function pagination(pageNum) {
+		if ($('#bluePagination').html() === '') {
+			$pagination.init({
+				el: 'bluePagination',
+				count: pageNum
+			}, function(index) {
+				parameter.PageIndex = index;
+				btnSearch();
+			});
+		} else {
+			$pagination.buildPageArr(pageNum);
+		}
+	}
+</script>

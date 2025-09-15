@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta HTTP-EQUIV="pragma" content="no-cache">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>护理文书</title>
+
+    <style>
+        .input-group {
+            margin-top: 5px;
+        }
+
+        .input-group {
+            margin-top: 2px;
+        }
+
+        .panel-body {
+            padding: 5px;
+        }
+
+        .wrapper .wrapper-left .tab-select .active::after {
+            position: absolute;
+            width: auto;
+            height: 2px;
+            background-color: #2273F2;
+            bottom: -10px;
+            left: 5px;
+            right: 5px;
+            content: "";
+        }
+
+        .input-group-order {
+            cursor: pointer;
+            border: none;
+            margin-left: 5px;
+        }
+
+        .order-span {
+            width: 50px;
+        }
+
+        .order-title {
+        }
+    </style>
+</head>
+
+<body>
+	
+    <div id="nav"></div>
+    <div class="wrapper container-fluid">
+        <div class="wrapper-left patient-wrapper"></div>
+
+        <!--右侧内容区域-->
+        <div class="bingli-right" style="z-index:1;">
+             <iframe id="zonghe" src="http://192.168.14.65:8075/webroot/decision/view/form?viewlet=doc%252FForm6.frm" style="width:100%;height:100%;"></iframe>
+        </div>
+    </div>
+	
+</body>
+<script type="text/javascript" src="../../js/jquery.1.10.2.js"></script>
+
+</html>

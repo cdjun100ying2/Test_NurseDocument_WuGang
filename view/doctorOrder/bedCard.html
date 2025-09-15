@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<link rel="stylesheet" type="text/css" href="../../css/bedCard.css">
+</head>
+<style>
+	.bedCard-con .con-body .body-row .row-body .body-content p .border-text {
+		display: inline-block;
+		width: calc(100% - 100px);
+		border-bottom: 1px solid #000000;
+		text-align: center;
+		}
+</style>
+<body>
+	<div class="bedCard-con">
+		<div class="con-header" id='bedManager'>
+			<form class="form-inline">
+				<!-- <span>全部</span>
+				<span class="active">未打印</span>
+				<span>已打印</span> -->
+				<div class="form-group" style="float: right;">
+					<a href="javascript:;" id='bedreload' class="btn btn-default">刷新</a>
+					<button type="button" class="btn btn-primary" onclick="BottlePrint()">打印</button>
+				</div>
+			</form>
+		</div>
+		<div class="con-body">
+			<div class="row conData">
+
+			</div>
+		</div>
+	</div>
+</body>
+
+</html>
+<!-- 床头卡列表 -->
+<script type="text/x-dot-template" id="conHtml">
+	{{ for(var i = 0;i<it.length;i++){  }}
+		<div class="col-lg-3 col-md-4 col-sm-4 col-xs-6" Style="width:33%">
+			<div class="body-row">
+				<div class="row-header">
+					床头卡
+					<input type="checkbox" name="" id="" value="" />
+				</div>
+				<div class="row-body">
+					<div class="body-content">
+						<p><span>姓名:</span>&ensp;<span class="border-text">{{= it[i].name}}</span></p>
+						<p><span>住院号:</span>&ensp;<span class="border-text">{{= it[i].InpatientNo }}</span></p>
+						<p><span>年龄:</span>&ensp;<span class="border-text">{{= it[i].age}}</span></p>
+						<p><span>床号:</span>&ensp;<span class="border-text bedNum">{{= it[i].bedId}}</span></p>
+						<p><span>护理级别:</span>&ensp;<span class="border-text">{{= it[i].hl}}</span></p>
+						<p><span>入院时间:</span>&ensp;<span class="border-text">{{= it[i].data}}</span></p>
+						<p><span>主管医生:</span>&ensp;<span class="border-text">{{= it[i].doctor}}</span></p>
+						<p><span>责任护士:</span>&ensp;<span class="border-text">{{= it[i].hs}}</span></p>
+					</div>
+				</div>
+				<div class="row-footer">
+					<div class="footer-content">
+						<div class="footer-left">
+							<p><span>&ensp;{{= it[i].guoMinShi }}</span></p>
+							<p><span>&ensp;饮食:&ensp;{{= it[i].yinShi }}</span></p>
+							<p><span>&ensp;住院诊断:&ensp;{{= it[i].zhenDuan }}</span></p>
+						</div>
+						<div class="footer-right">
+							<img src="{{= it[i].img}}" >
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		 <!-- 上一个版本的床头卡 -->
+		<!-- <div class="col-lg-3 col-md-4 col-sm-4 col-xs-6">
+			<div class="body-row">
+				<div class="row-header">
+					床头卡
+					<input type="checkbox" name="" id="" value="" />
+				</div>
+				<div class="row-body">
+					<div class="body-left">
+						<img src="{{= it[i].img}}" >
+					</div>
+					<div class="body-right">
+						<p>{{= it[i].ks}}&ensp;<span class="bedNum">{{= it[i].bedId}}</span></p>
+						<p>{{= it[i].hl}}</p>
+						<p>{{= it[i].name}}&ensp;|&ensp;{{= it[i].sex}}&ensp;|&ensp;{{= it[i].age}}</p>
+					</div>
+				</div>
+				<div class="row-footer">
+					<div class="row footer-con">
+						<div class="col-xs-5 row-content">
+						责医:&ensp;{{= it[i].doctor}}
+						</div>
+						<div class="col-xs-7 row-content">
+							责护:&ensp;{{= it[i].hs}}
+						</div>
+					</div>
+					<div class="row footer-con">
+						<div class="col-xs-5 row-content">
+							饮食:&ensp;{{= it[i].sw}}
+						</div>
+						<div class="col-xs-7 row-content">
+							入院时间:&nbsp;{{= it[i].data}}
+						</div>
+					</div>
+				</div>
+			</div>
+		</div> -->
+	{{ } }}
+</script>
+<script type="text/javascript" src="../../js/lib/calendar.js"></script>
+<script type="text/javascript" src="../../js/lib/dateAlert.js"></script>
+<script type="text/javascript" src="../../js/pqprint/js/CreateControl.js"></script>
+<script type="text/javascript" src="../../js/pqprint/js/GRInstall.js"></script>
+<script type="text/javascript" src="../../js/pqprint/js/ReportGeneral.js"></script>
+<script type="text/javascript">
+	$(function () {
+		var patientList = []; //已打印患者
+
+		var status = "全部"; //状态
+		//pageStatus = false;
+		/**
+		 * 点击打印、未打印、全部事件
+		 * */
+		$('#bedManager').on('click', 'span', function () {
+			if ($(this).text() == "全部") {
+				status = $(this).text();
+				pageStatus = true;
+				GetWristband();
+			} else {
+				pageStatus = true;
+				status = $(this).text();
+				/**
+				 * 获取所有的患者腕带信息
+				 */
+				$ajax.request({
+					host: $ajax.DOC_HOST,
+					type: 'get',
+					url: "/api/AlreadyPrint/GetDataByPageExtend?type=1&orgCode=" + $main.OrgIdOrgId().OrgCode,
+					callback: function (ret) {
+						patientList = ret.Data;
+						GetWristband();
+					},
+				});
+			}
+		})
+		/**
+		 * 刷新事件
+		 * */
+		$('#bedreload').on('click', function () {
+			GetWristband();
+		})
+		//获取腕带信息
+		GetWristband();
+
+		function GetWristband() {
+			var patientCode = "";
+			var url = '/PatientInfo/GetPatientBedCardInfo?OrgCode=' + $main.OrgIdOrgId().OrgCode +
+				'&Sign=111&AppKey=111&TimeStamp=20190505';
+			if(onePatient == undefined)
+			{
+				$(".conData").html('<div style="text-align: center; font-size: 32px; color: red; padding-top: 200px;">请先选择患者</div>');
+				return false;
+			}
+			if (!pageStatus) {
+				patientCode = onePatient.PatientCode;
+				url = '/PatientInfo/GetPatientBedCardInfo?patientCode=' + patientCode +
+					'&OrgCode=' + $main.OrgIdOrgId().OrgCode + '&Sign=111&AppKey=111&TimeStamp=20190505';
+			}
+			$ajax.request({
+				host: $ajax.DATA_CEBTER,
+				type: 'get',
+				url: url,
+				callback: function (ret) {
+					var dd = [];
+					console.log(ret)
+					if (ret.Data.length > 0) {
+						for (var i = 0; i < ret.Data.length; i++) {
+							if (status === "已打印") {
+								var IsHave = false;
+								if (patientList.length > 0) {
+									for (var j = 0; j < patientList.length; j++) {
+										if (ret.Data[i].PatientCode == patientList[j].PatientCode) {
+											IsHave = true;
+											break;
+										}
+									}
+								}
+								if (!IsHave) {
+									continue;
+								}
+							} else if (status === "未打印") {
+								var IsHave = false;
+								if (patientList.length > 0) {
+									for (var j = 0; j < patientList.length; j++) {
+										if (ret.Data[i].PatientCode == patientList[j].PatientCode) {
+											IsHave = true;
+											break;
+										}
+									}
+								}
+								if (IsHave) {
+									continue;
+								}
+							}
+							if (ret.Data[i].BedNo == null) {
+								ret.Data[i].BedNo = '(空)';
+							}
+							var sex = ret.Data[i].Sex;
+							var sexValue = '';
+							switch (sex) {
+								case 0:
+									sexValue = '未知'
+									break;
+								case 1:
+									sexValue = '男'
+									break;
+								case 2:
+									sexValue = '女'
+									break;
+								default:
+									break;
+							}
+							var nurseLevel = ret.Data[i].NurseLevel; //护理等级
+							var nurseLevelValue = '';
+							switch (nurseLevel) {
+								case -1:
+									nurseLevelValue = '无'
+									break;
+								case 1:
+									nurseLevelValue = '一级护理';
+									break;
+								case 2:
+									nurseLevelValue = '二级护理';
+									break;
+								case 3:
+									nurseLevelValue = '三级护理';
+									break;
+								case 4:
+									nurseLevelValue = '特级护理';
+									break;
+								default:
+									break;
+							}
+							dd.push({
+								img: ret.Data[i].QrCode, //../../images/csimg.png
+								ks: ret.Data[i].OrgName,
+								bedId: ret.Data[i].BedNo,
+								hl: ret.Data[i].NurseLevelValue,
+								name: ret.Data[i].PatientName == null ? '' : ret.Data[i].PatientName,
+								sex: sexValue,
+								age: ret.Data[i].Age,
+								doctor: ret.Data[i].DoctorName == null ? '' : ret.Data[i].DoctorName,
+								hs: ret.Data[i].NurseName == null ? '' : ret.Data[i].NurseName,
+								//hs:'',
+								sw: "流失",
+								InpatientNo:ret.Data[i].InpatientNo,
+								data: new Date(ret.Data[i].InHospatilDate).format("yyyy-MM-dd HH:mm"),
+								guoMinShi:ret.Data[i].GuoMinShi,
+								yinShi:ret.Data[i].YinShi,
+								zhenDuan:ret.Data[i].Diagenose
+							})
+
+						}
+						var tpl = doT.template($("#conHtml").html())
+						$(".conData").html(tpl(dd));
+					}
+				}
+			});
+		}
+
+		// var tpl = doT.template($("#conHtml").html())
+		// $(".conData").html(tpl(data));
+
+		//选择床头卡
+		$(".body-row").click(function () {
+			var checked = $(this).children().find("input[type=checkbox]").prop("checked")
+			if (!checked) {
+				$(this).children().find("input[type=checkbox]").prop("checked", true)
+				$(this).css("border", "1px solid #2273F2")
+			} else {
+				$(this).children().find("input[type=checkbox]").prop("checked", false)
+				$(this).css("border", "1px solid #D4D7E1")
+			}
+		})
+
+		$(".con-header span").click(function () {
+			$(this).addClass("active").siblings().removeClass("active")
+		})
+	})
+	//点击打印按钮调起模板
+	function BottlePrint() {
+		var len = $(".conData").children().find("input").length;
+		var index_array = new Array();
+		for (var k = 0; k < len; k++) {
+			if ($(".conData").children().find("input")[k].checked) {
+				var ks = $(".conData").children().find(".bedNum").get(k).innerText;
+				index_array.push(ks);
+			}
+		}
+
+		//var checked = $(".conData").children().find("input")[0].checked;
+		
+
+		var ipUrl = $ajax.configDataCenter.BLUE_API_URL;
+		//var ipUrl = "http://localhost:55435";
+
+		var patientCode = "";
+		patientCode = onePatient.PatientCode;
+		
+		if (index_array.length <= 0 || onePatient == undefined) {
+			$alert.show({
+				type: "error",
+				text: "未有选中行，请先选择要打印的记录！",
+				positions: "center",
+				duration: 300
+			});
+			return;
+		}
+
+		//#region	预览打印
+		var extractUrls = {
+			reportid: "BedsideCardJY",
+			report: urlAddRandomNo("../../../../js/pqprint/grf/BedsideCardJY.grf")
+		};
+	
+		extractUrls.data = ipUrl + `/print/data/DataSouce.ashx?orgCode=${$main.OrgIdOrgId().OrgCode}&patientcode=${patientCode}`;
+
+		InsertPrintViewer(extractUrls);
+
+		return false;
+		//#endregion
+
+		CreateReport("Report");
+		//载入模板
+		SyncReportLoad(Report, urlAddRandomNo("../../../../js/pqprint/grf/BedsideCardJY.grf"));
+		//循环打印开始时调用。grpgsAll 3 生成报表所有数据。		
+		success = Report.BeginLoopPrint(3, true);
+		if (!success) {
+			location.reload()
+			return;
+		}
+		var url = ipUrl + `/print/data/DataSouce.ashx?orgCode=${$main.OrgIdOrgId().OrgCode}&patientcode=${patientCode}`
+		SyncRecordsetData(Report, url);  //载入报表数据
+		Report.LoopPrint(true); //执行一次循环打印
+
+		Report.EndLoopPrint(); //循环打印结束时调用
+		location.reload();
+	};
+
+	
+</script>

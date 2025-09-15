@@ -1,0 +1,227 @@
+//背景颜色
+$pageBg:#F6F6F6;
+//白色
+$white-color:#fff;
+$pageWidth:100%;
+//边框线颜色
+$borderColor:#EBEBEB;
+//导航栏主题颜色
+$main-color:#2273F2;
+$bg-active:#1951DD;
+//panle面板header字体颜色和边线颜色
+$blue-color:#1C63D2;
+$blue-header-line:#2E5BFF;
+//文字
+$gray-text-color:#A4A8B7;
+$gray-black-color:#4A4A4A;
+$gray-middle-black-color:#545454;
+$dark-blue-color:rgba(70, 89, 130, 1);
+$green-color:#5AC800;
+$blue-color:#3B87FF;
+$yellow-color:#D99200;
+//背景
+$gray-bg-color:#F2F2F2;
+//性别颜色
+$red-color:#FA2A2A;
+$man-color:#3079EC;
+//按钮颜色
+$button-normal:#3B87FF;
+$button-normal-border:rgb(51, 120, 230);
+$button-hover:#1E58FE;
+$button-active:rgb(27, 81, 230);
+$button-disabled:#B8D3FF;
+//表单控件边框颜色
+$form-border:#326EFF;
+//提示框样式
+//成功
+$alert-success-bg:#F6FEEE;
+$alert-success-border:#E0FEC5;
+$alert-success-text:#5DA300;
+//错误
+$alert-error-bg:#FFF0F0;
+$alert-error-border:#FEC9C9;
+$alert-error-text:#D33E41;
+//日历文字hover颜色
+$cal-text-hover:#3291FF;
+$cal-text-active:#2273F2;
+
+@mixin circle-base($r,$fs) {
+    width: $r;
+    height: $r;
+    border-radius:50%;
+    text-align: center;
+    line-height: $r;
+    overflow: hidden;
+    vertical-align: middle;
+    span{
+        font-size: $fs;
+    }
+}
+//渐变配置
+@mixin grandient-bg($startColor,$endColor,$bgColor,$fontColor,$coorS,$coorE){
+    background: $bgColor;
+    background-image: -webkit-linear-gradient($coorS, $startColor, $endColor);
+    background-image: -moz-linear-gradient($coorS, $startColor, $endColor);
+    background-image: -ms-linear-gradient($coorS, $startColor, $endColor);
+    background-image: -o-linear-gradient($coorS, $startColor, $endColor);
+    background-image: linear-gradient(to $coorE, $startColor, $endColor);
+    color: $fontColor;
+}
+
+@mixin blue-header($height,$color,$borderColor){
+    height: $height;
+    width: 100%;
+    line-height: $height;
+    position: relative;
+    background-color: #fff;
+    .title,.info{
+        display: inline-block;
+    }
+    .title{
+        color: $color;
+        font-size: 16px;
+        padding-left: 30px;
+        &::before{
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            margin-top: -8px;
+            height: 16px;
+            width: 4px;
+            background-color: $borderColor;
+            content: "";
+        }
+    }
+    .info{
+        font-size: 14px;
+        color: $gray-text-color;
+        margin-left: 15px;
+    }
+    .right{
+        float: right;
+        padding-right: 15px;
+    }
+    border-bottom: 1px solid #E0E3F3;
+}
+
+//弹性盒子
+@mixin blue-box-content($horizontal,$vertical,$direction) {
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -mz-flexbox;
+    @if $direction == column {
+        flex-direction: column;
+        -webkit-flex-direction: column;
+        -moz-box-orient: vertical;
+    } @else if $direction == row {
+        flex-direction: row;
+        -webkit-flex-direction: row;
+        -moz-box-orient: horizontal;
+    }
+    @if $horizontal == left {
+        justify-content: flex-start;
+        -webkit-justify-content: flex-start;
+        -moz-justify-content: flex-start;
+    } @else if $horizontal == center {
+        justify-content: center;
+        -webkit-justify-content: center;
+        -moz-justify-content: center;
+    } @else if $horizontal == between {
+        justify-content: space-between;
+        -webkit-justify-content: space-between;
+        -moz-justify-content: space-between;
+    } @else if $horizontal == around {
+        justify-content: space-around;
+        -webkit-justify-content: space-around;
+        -moz-justify-content: space-around;
+    } @else if $horizontal == right {
+        justify-content: flex-end;
+        -webkit-justify-content: flex-end;
+        -moz-justify-content: flex-end;
+    }
+    @if $vertical == top {
+        align-items: flex-start;
+        -webkit-align-items: flex-start;
+        -moz-align-items: flex-start;
+    } @else if $vertical == middle {
+        align-items: center;
+        -webkit-align-items: center;
+        -moz-align-items: center;
+    } @else if $vertical == bottom {
+        justify-content: flex-end;
+        -webkit-justify-content: flex-end;
+        -moz-justify-content: flex-end;
+    }
+}
+
+@mixin media-valiable($screen) {
+    @if $screen == lg {
+        @media screen and (max-width: 1200px) {
+            display: none;
+        }
+    } @else if $screen == md{
+        @media screen and (max-width: 992px) {
+            display: none;
+        }
+    } @else if $screen == sm{
+        @media screen and (max-width: 768px) {
+            display: none;
+        }
+    }
+} 
+//icon图标
+// @font-face {
+//   font-family: 'iconfont';  /* project id 1142052 */
+//   src: url('//at.alicdn.com/t/font_1142052_yil47jxac8k.eot');
+//   src: url('//at.alicdn.com/t/font_1142052_yil47jxac8k.eot?#iefix') format('embedded-opentype'),
+//   url('//at.alicdn.com/t/font_1142052_yil47jxac8k.woff2') format('woff2'),
+//   url('//at.alicdn.com/t/font_1142052_yil47jxac8k.woff') format('woff'),
+//   url('//at.alicdn.com/t/font_1142052_yil47jxac8k.ttf') format('truetype'),
+//   url('//at.alicdn.com/t/font_1142052_yil47jxac8k.svg#iconfont') format('svg');
+// }
+
+//优化滚动条
+::-webkit-scrollbar {
+    width: 2px;
+    height: 12px;
+    background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    border-radius: 2px;
+    background-color: #2273F2;
+    background: rgba(0,0,0,.3);
+}
+
+
+input[type=checkbox]:checked {
+	-webkit-appearance: none;
+	background: url('../../images/checked.png');
+	width: 20px;
+	height: 20px;
+	outline: none;
+}
+input[type=checkbox] {
+	-webkit-appearance: none;
+	background: url('../../images/nochecked.png');
+	width: 20px;
+	height: 20px;
+	margin:0;
+	outline: none;
+}
+.calendar-wrapper{
+	z-index: 1000000
+}
+.modal-backdrop.in{
+	opacity: .3 !important
+}
+.btn-primary{
+	background-color: #3B87FF
+}
+.alert{
+	z-index: 10000 !important
+}
+.navbar-right .bs3{
+	width: 150px !important
+}

@@ -1,0 +1,332 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>手术交接</title>
+    <meta HTTP-EQUIV="pragma" content="no-cache">
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap.css" />
+    <link rel="stylesheet" type="text/css" href="../../css/iconfont.css" />
+    <link rel="stylesheet" type="text/css" href="../../css/main.css" />
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap-table.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap-editable.css" />
+    <link rel="stylesheet" type="text/css" href="../../css/doctorOrderFrom.css" />
+    <link href="../../css/bootstrap-table.min.css" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap-datetimepicker.min.css" />
+    <script type="text/javascript" src="../../js/lib/drop.js"></script>
+</head>
+<body>
+    <div class="con">
+        <div class="con-body">
+            <table class="table" id="toTable"></table>
+        </div>
+    </div>
+</body>
+</html>
+<script type="text/javascript" src="../../js/lib/calendar.js"></script>
+<script type="text/javascript" src="../../js/lib/dateAlert.js"></script>
+<script type="text/javascript" src="../../js/lib/bootstrap-table-resizeble.js"></script>
+<script type="text/javascript" src="../../js/form/LodopFuncs.js"></script>
+<script type="text/javascript">
+
+    //全局变量 ***如果每次只是发送ajax请求对table进行局部更新，则每次要合并前前都应该清空这三个变量 不然全局变量会一值追加结果
+    var projNameCount = "";
+    var subProjNameCount = "";
+    var phaseCount = "";
+
+    //合并表格
+    function mergeTable(data, tableId) {
+        //每次合并表格前 都要将全局变量清空
+        projNameCount = "";
+        subProjNameCount = "";
+        phaseCount = "";
+        mergeCells(data.rows, 0, data.rows.length, "SurgeryName", $('#' + tableId));
+        //对SurgeryName,SurgeryDate的次数进行分割
+        //去掉末尾的逗号 有时候也可以不用去掉 还是去掉了我这里
+        projNameCount = projNameCount.substring(0, projNameCount.length - 1);
+        subProjNameCount = subProjNameCount.substring(0, subProjNameCount.length - 1);
+        phaseCount = phaseCount.substring(0, phaseCount.length - 1);
+        //console.log(projNameCount+"+"+subProjNameCount+"+"+phaseCount);
+        var strArr1 = projNameCount.split(",");
+        var strArr2 = subProjNameCount.split(",");
+        var strArr3 = phaseCount.split(",");
+        //根据次数进行表格合并
+        //合并SurgeryName
+        var index = 0;
+        for (var i = 0; i < strArr1.length; i++) {
+            var count = strArr1[i] * 1;
+            $('#' + tableId).bootstrapTable('mergeCells', { index: index, field: "SurgeryName", colspan: 1, rowspan: count });
+            index += count;
+        }
+        //合并SurgeryDate
+        var index = 0;
+        for (var i = 0; i < strArr2.length; i++) {
+            var count = strArr2[i] * 1;
+            $('#' + tableId).bootstrapTable('mergeCells', { index: index, field: "SurgeryDate", colspan: 1, rowspan: count });
+            index += count;
+        }
+    }
+
+    //排序后紧挨在一起 进行同名合并
+    /**
+     * 对于表格合并，首先要进行排序，即将同名的属性的记录排序紧挨在一起，这样才能最好的显示出合并想要的效果。
+     * 因为此方法是拿第一个数据与后面的数据依次比较，
+     * 例如，第一条记录的SurgeryName与第二条记录的SurgeryName来进行比较，两者相同，则继续第一条记录的SurgeryName与第三条记录的SurgeryName来进行比较，
+     * 当不相同时，记录下此SurgeryName对应的值出现的次数，然后再开始从第三条记录的SurgeryName与第四条记录的SurgeryName来进行比较，依次循环下去，记
+     * 录下相同内容的值出现的次数，到时候，再根据这些次数来进行合并
+     *
+     * 此方法主要是先拿到每个同名属性的值的相等次数，把次数利用全局变量存下来
+     *
+     * @param datas --表格数据,一般为表格的rows数据
+     * @param startIndex --开始下标
+     * @param size --从开始下标起，到size结束，遍历合并多少个
+     * @param fieldName --计算算哪个列
+     * @param target --table表格对象
+     */
+    function mergeCells(datas, startIndex, size, fieldName, target) {
+        //console.log("startIndex:"+startIndex+"size:"+size+"---合并列:"+fieldName)
+        //声明一个数组计算相同属性值在data对象出现的次数和
+        //这里不能使用map，因为如果涉及到排序后，相同的属性并不是紧挨在一起,那么后面的次数会覆盖前面的次数，故这里用数组
+        var sortArr = new Array();
+        for (var i = startIndex; i < size; i++) {
+            for (var j = i + 1; j < size; j++) {
+                if (datas[i][fieldName] != datas[j][fieldName]) {
+                    //相同属性值不同
+                    if (j - i > 1) {
+                        sortArr.push(j - i);
+                        i = j - 1;
+                        //如果是最后一个元素 把最后一个元素的次数也装进去
+                        if (i == size - 1 - 1) {
+                            sortArr.push(1);
+                        }
+                    } else {
+                        sortArr.push(j - i);
+                        //如果j是最后一个元素 把最后一个元素的次数装进去
+                        if (j == size - 1) {
+                            sortArr.push(1);
+                        }
+                    }
+                    break;
+
+                } else {
+                    //相同属性值相同 直到最后一次的时候才会装 否则在他们的值不同时再装进去
+                    if (j == size - 1) {
+                        sortArr.push(j - i + 1);
+                        //这里的赋值感觉有点多余 算了现就这个样子吧 不影响功能
+                        i = j;
+                    }
+                }
+            }
+        }
+
+        //遍历数组，将值装追加到对应的字符串后面
+        for (var prop in sortArr) {
+            /*这里在ie8上运行的时候 出现坑 最好遍历数组不要用for in 这里我用了就懒得换了
+            下面加上如果prop是indexOf就停止 就解决了ie8出现的问题*/
+            if (prop == "indexOf") {
+                continue;
+            }
+            if (fieldName == "SurgeryName") {
+                var count = sortArr[prop] * 1;
+                projNameCount += count + ",";
+            }
+
+            if (fieldName == "SurgeryDate") {
+                var count = sortArr[prop] * 1;
+                subProjNameCount += count + ",";
+            }
+        }
+
+        for (var prop in sortArr) {
+            if (prop == "indexOf") {
+                continue;
+            }
+            if (fieldName == "SurgeryName") {
+                //console.log("进入SurgeryName--此时开始index-"+startIndex+"--结束index--"+(startIndex+sortArr[prop])*1);
+                startIndex = 0;
+                //SurgeryDate每次进去的startIndex为前面次数的和
+                if (subProjNameCount.length > 0) {
+                    //console.log("subProjNameCount-"+subProjNameCount);
+                    var temp = subProjNameCount.substring(0, subProjNameCount.length - 1);
+                    var strArr1 = temp.split(",");
+                    for (var i = 0; i < strArr1.length; i++) {
+                        var count = strArr1[i] * 1;
+                        startIndex += count;
+                    }
+                }
+
+                if (sortArr[prop] > 1) {
+                    mergeCells(datas, startIndex, startIndex + sortArr[prop], "SurgeryDate", target);
+                } else {
+                    //当SurgeryName的次数为1就不进入循环
+                    subProjNameCount += 1 + ",";
+                    phaseCount += 1 + ",";
+                }
+            }
+            if (fieldName == "SurgeryDate") {
+                startIndex = 0;
+                if (phaseCount.length > 0) {
+                    //console.log("phaseCount-"+phaseCount);
+                    var temp = phaseCount.substring(0, phaseCount.length - 1);
+                    //phaseCount = phaseCount + ",";
+                    var strArr1 = temp.split(",");
+                    for (var i = 0; i < strArr1.length; i++) {
+                        var count = strArr1[i] * 1;
+                        startIndex += count;
+                    }
+                }
+                if (sortArr[prop] > 1) {
+                    //console.log("进入subProj--此时开始index-"+startIndex+"--结束index--"+(startIndex+sortArr[prop])*1);
+                    mergeCells(datas, startIndex, startIndex + sortArr[prop], "SurgeryName", target)
+                } else {
+                    phaseCount += 1 + ",";
+                }
+            }
+        }
+    }
+
+
+
+    var orderType = -1;
+    var approach = "";
+    $table = $("#toTable");
+    var typeselect, cycletype;
+    var myFunc = {
+        init: function () {
+            var height = $(document).height();
+
+            //$table.bootstrapTable("destroy");
+            $table.bootstrapTable({
+                columns: [
+                    [
+                        {
+                            field: "SurgeryName",
+                            title: "手术名称",
+                            width: "200px",
+                            align: "center"
+                        },
+                        {
+                            field: "SurgeryDate",
+                            title: "手术时间",
+                            width: "80px",
+                            align: "center",
+                            formatter: function (value, row, index) {
+                                return new Date(value).format('yyyy-MM-dd hh:mm:ss');
+                            }
+                        },
+                        {
+                            field: "ProcessType",
+                            title: "交接状态",
+                            width: "80px",
+                            align: "center",
+                            formatter: function (value, row, index) {
+                                switch (value) {
+                                    case 1:
+                                        return "科室送出";
+                                        break;
+                                    case 2:
+                                        return "护工接收";
+                                        break;
+                                    case 3:
+                                        return "护工送出";
+                                        break;
+                                    case 4:
+                                        return "手术室接收";
+                                        break;
+                                    case 5:
+                                        return "手术室医生核对";
+                                        break;
+                                    case 6:
+                                        return "手术室送出";
+                                        break;
+                                    case 7:
+                                        return "护工接收";
+                                        break;
+                                    case 8:
+                                        return "护工送出";
+                                        break;
+                                    case 9:
+                                        return "科室接收";
+                                        break;
+                                }
+                            }
+                        },
+                        {
+                            field: "HandoverTime",
+                            title: "交接时间",
+                            width: "80px",
+                            align: "center",
+                            formatter: function (value, row, index) {
+                                return new Date(value).format('yyyy-MM-dd hh:mm:ss');
+                            }
+                        },
+                        {
+                            field: "UserName",
+                            title: "交接人",
+                            width: "80px",
+                            align: "center"
+                        }
+                    ]
+                ],
+                striped: true, //是否显示行间隔色
+                cache: false, //是否使用缓存，默认为true，所以一般情况下需要设置一下这个属性（*）
+                pagination: false, //是否显示分页（*）
+                sortable: false, //是否启用排序
+                sortOrder: "asc", //排序方式
+                sidePagination: "client", //分页方式：client客户端分页，server服务端分页（*）
+                pageNumber: 1, //初始化加载第一页，默认第一页
+                pageSize: 10, //每页的记录行数（*）
+                pageList: [10, 25, 50, 100], //可供选择的每页的行数（*）
+                search: false, //是否显示表格搜索，此搜索是客户端搜索，不会进服务端，所以，个人感觉意义不大
+                strictSearch: true,
+                showColumns: false, //是否显示所有的列
+                showRefresh: false, //是否显示刷新按钮
+                minimumCountColumns: 2, //最少允许的列数
+                clickToSelect: true, //是否启用点击选中行
+                // height: height - 61, //行高，如果没有设置height属性，表格自动根据记录条数觉得表格高度
+                uniqueId: "Id", //每一行的唯一标识，一般为主键列
+                showToggle: false, //是否显示详细视图和列表视图的切换按钮
+                cardView: false, //是否显示详细视图
+                detailView: false, //是否显示父子表
+                // 点击一行事件
+                onClickRow: function (row, element, field) { },
+                onCheck: function (row, element) { },
+                onUnCheck: function (row, element) { },
+                onDblClickRow: function (row, element, field) { },
+                onLoadSuccess: function (row, element, field) {
+                    //console.log("www")
+                    //数据加载成功后 进行合并  这里我只是同名合并projName subProj phase 如果需要合并更多的字段 仿照添加对应的代码就可以了
+                    //mergeTable(data, "toTable");
+                }
+            });
+        },
+        QueryData: function () {
+            var queryData = {
+                "PatientCode": onePatient.PatientCode,
+                "SureryCode": "",
+                "OrgCode": $main.OrgIdOrgId().OrgCode, //组织部门编码
+                "Sign": "string",
+                "AppKey": "string",
+                "TimeStamp": "string"
+            };
+
+            $ajax.request({
+                type: "post",
+                url: '/OperationHandover/OperationHandoverLog_PageEx',
+                data: queryData,
+                async: true,
+                host: 1,
+                callback: function (ret) {
+                    var data = {
+                        rows: ret.Data,
+                        total: ret.Total
+                    };
+
+                    $table.bootstrapTable("load", data);
+                }
+            });
+        }
+    };
+
+    myFunc.init();
+    myFunc.QueryData();
+</script>

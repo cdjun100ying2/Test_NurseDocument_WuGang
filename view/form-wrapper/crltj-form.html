@@ -1,0 +1,117 @@
+<!--表单头部-->
+<div class="panel panel-default form-header">
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-lg-9 col-md-9 col-sm-9 text-left">
+                <div class="form-inline">
+                    <div class="form-group">
+                        <label for="exampleInputEmail1">开始</label>
+                        <input type="text" class="form-control" placeholder="请选择日期">
+                    </div> 
+                    <div class="form-group">
+                        <label for="exampleInputEmail1">结束</label>
+                        <input type="text" class="form-control" placeholder="请选择日期">
+                    </div>
+                    <button class="btn btn-normal blue-margin-r-15">查询</button>
+                    <button class="btn btn-default">删除</button>
+                    <button class="btn btn-default" onclick="modalClinicalMedication();">新增</button>
+                    <button class="btn btn-default" onclick="getData();">提取数据</button>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-3 col-sm-3 text-right">
+                <button class="btn btn-default">打印</button>
+                <button class="btn btn-normal" onclick="save();">保存</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--表单内容区域-->
+<div class="form-content panel panel-default" style="border-top:none;">
+    <button class="btn btn-default" onclick="catheteDrainage()">导管引流</button>
+    <!-- <select class="selectpicker">
+        <option value="1">广东省</option>
+        <option value="2">广西省</option>
+        <option value="3">福建省</option>
+        <option value="4">湖南省</option>
+        <option value="5">山东省</option>                            
+    </select> -->
+</div>
+<script type="text/javascript">
+    function save(){
+        $modal.init({
+            type: 'normal',            
+            session: 'text',            
+            title: '提示',            
+            content: '<span class="glyphicon glyphicon-info-sign blue-padded-r-10 text-yellow"></span><span>基本资料、生活自理能力、风险评估为必填项，请填写 完毕再保存！</span>'
+        },function(ret){
+            console.log(ret);
+            if(ret.type === 'comfirm'){
+                // do something
+            }
+        });
+    }
+
+    /**
+     * 提取数据
+     */
+    function getData(data){
+        $.get('./modal-getData.html',{},function(result){
+            $modal.init({
+                type: 'normal',            
+                session: 'text',            
+                title: '提示',            
+                content: result,
+                hideBtn: true,
+            },function(ret){
+                console.log(ret);
+                if(ret.type === 'comfirm'){
+                    // do something
+                }
+            });
+        });
+    }
+
+    /**
+     * 临床用药选择
+     */
+    function modalClinicalMedication(){
+        $.get('./modal-clinical-medication.html',{},function(result){
+            $modal.init({
+                type: 'normal',            
+                session: 'text',            
+                title: '临床用药选择',            
+                content: result,
+                hideBtn: false,
+            },function(ret){
+                console.log(ret);
+                if(ret.type === 'comfirm'){
+                    // do something
+                }
+            });
+        });
+    }
+
+    /**
+     * 导管引流
+     */
+    function catheteDrainage(){
+        $.get('./modal-catheter-drainage.html',{},function(result){
+            $modal.init({
+                type: 'normal',            
+                session: 'text',            
+                title: '导管引流',            
+                content: result,
+                hideBtn: false,
+            },function(ret){
+                console.log(ret);
+                if(ret.type === 'comfirm'){
+                    // do something
+                }
+            });
+        });
+        setTimeout(function(){
+            //刷新select组件
+            $('.selectpicker').selectpicker('refresh');
+        }, 200);
+    }
+</script>

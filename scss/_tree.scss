@@ -1,0 +1,52 @@
+.tree-menu{
+    .panel{
+        margin-top: 0;
+        border-color: #fff;
+        .panel-heading{
+            background-color: #fff;
+            position: relative;
+            padding-left: 0;
+            a{
+                .iconfont{
+                    font-size: 24px;
+                    vertical-align: middle;
+                }
+                font-size: 14px;
+                font-weight: normal;
+                text-decoration: none;
+                &:hover{
+                    background-color: #EFF3FC;
+                    color: #3291FF;
+                }
+                &.active{
+                    background-color: #EFF3FC;
+                    a{
+                        color: #3291FF;
+                    }
+                    &::before{
+                        top: 14px;
+                        border-left-color: #2273F2;
+                        transform: rotate(-45deg);
+                    }
+                }
+            }
+        }
+        .panel-heading + .panel-collapse > .list-group{
+            border-top: none;
+        }
+    }
+    .panel-collapse{
+        ul{
+            border-top: #fff;
+            li{
+                padding-left: 30px;
+                border: none;
+                cursor: pointer;
+                &:hover{
+                    background-color: #EFF3FC;
+                    color: #3291FF;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,269 @@
+<div class="doctor-wrapper">
+	<div class="wrapper-right">
+		<div class="panel panel-default header-top">
+			<div class="panel-body">
+				<div class="row">
+					<div class="col-lg-8 col-md-8 col-xs-8 col-sm-8">体温单时间节点配置</div>
+					<div class="col-lg-4 col-md-4 col-xs-4 col-sm-4 text-right">
+						<div id="edit" class=""><button class="btn btn-normal" onclick="edit();">编辑</button></div>
+						<div id="save" class="hide">
+							<div class="form-inline">
+								<strong class="blue-margin-r-15" onclick="checkAll(this);">全选</strong>
+								<button class="btn btn-normal" onclick="save();">保存</button>
+								<button class="btn btn-default" onclick="cancel();">取消</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="panel panel-default header-content" style="background-color: white;">
+			<div class="panel-body" id='benInfo'>
+			</div>
+		</div>
+	</div>
+</div>
+<style>
+	.doctor-wrapper .wrapper-left{
+		    background-color: white;
+	}
+	.doctor-wrapper .wrapper-right {
+		background-color: white;
+	}
+	.doctor-wrapper .wrapper-right .header-content .panel-body .form-item {
+	  width: 100px;
+	  height: 40px;
+	  line-height: 40px;
+	  text-align: center;
+	  background-color: #F6F9FE;
+	  border: 1px solid #E0E3F3;
+	  color: #4A4A4A;
+	  margin: 7.5px;
+	  border-radius: 4px;
+	  cursor: pointer; }
+	  .doctor-wrapper .wrapper-right .header-content .panel-body .form-item.active {
+	    background-color: #2273F2;
+	    border: none;
+	    color: #fff; }
+	
+</style>
+<script type="text/javascript">
+	//全部的床位数据
+	var allForm = [];
+	//编辑前原始选中数据
+	var beforeEditData = [];
+	//编辑后选中的床位数据
+	var checkedForm = [];
+	//选择的科室
+	var orgCode = '';
+	//获取所有的科室
+	for (var i = 0; i < 24; i++) {
+		if (i < 10) {
+			var vl = "0" + i + ":00";
+			allForm.push({
+				Sort: i,
+				TimeValue: String(vl)
+			})
+			$('#benInfo').append('<div class="form-item" data-index="' + i + '" data-value="0' + i + ':00">0' + i + ':00</div>');
+			var dd = '<li data-value="0' + i + ':00" onclick="chooseItem(this)">0' + i +
+				':00<div class="hover-badge"></div></li>';
+		} else {
+			var vl = i + ":00";
+			allForm.push({
+				Sort: i,
+				TimeValue: String(vl)
+			})
+			$('#benInfo').append('<div class="form-item" data-index="' + i + '" data-value="' + i + ':00">' + i + ':00</div>');
+			var dd = '<li data-value="' + i + ':00" onclick="chooseItem(this)">' + i +
+				':00<div class="hover-badge"></div></li>';
+		}
+	}
+	GetTimeConfigData();
+
+	function GetTimeConfigData() {
+		checkedForm = [];
+		var listGroup = $('.header-content').find('.form-item');
+		listGroup.removeClass('active');
+		//根据操作员获取所有的床位
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'get',
+			url: '/api/PatrolInfo/GetTimeConfigData',
+			callback: function(ret) {
+				var data = ret.Data;
+				if (data.length > 0) {
+					for (var j = 0; j < data.length; j++) {
+						listGroup.each(function(i, e) {
+							var dd = $(e).context.dataset.value
+							var thisIndex = $(this).attr('data-index');
+							//在所有床位数据中取到该床位数据
+							var thisData = allForm[thisIndex];
+							if (data[j].TimeValue == dd) {
+								$(this).addClass('active');
+								checkedForm.push(thisData);
+							}
+						});
+					}
+				}
+			}
+		});
+	}
+	/**
+	 * 床位选择事件
+	 */
+	function formItemClick() {
+		var listGroup = $('.header-content').find('.form-item');
+		listGroup.each(function(i, e) {
+			$(e).click(function() {
+				var hasCls = $(this).hasClass('active');
+				var thisIndex = $(this).attr('data-index');
+				//在所有床位数据中取到该床位数据
+				var thisData = allForm[thisIndex];
+				if (hasCls) {
+					$(this).removeClass('active');
+					//该床位数据在已选择的数据里的索引值
+					var checkedIndex = checkedForm.indexOf(thisData);
+					checkedForm.splice(checkedIndex, 1);
+				} else {
+					$(this).addClass('active');
+					checkedForm.push(thisData);
+				}
+			});
+		});
+	}
+
+	/**
+	 * 移除床位选择事件
+	 */
+	function formItemClickUnbind() {
+		var listGroup = $('.header-content').find('.form-item');
+		listGroup.each(function(i, e) {
+			$(e).unbind('click');
+		});
+	}
+
+	/**
+	 *  编辑
+	 */
+	function edit() {
+		formItemClick();
+		beforeEdit();
+		$('#edit').toggleClass('hide');
+		$('#save').toggleClass('hide');
+	}
+
+	/**
+	 * 获取编辑前数据
+	 */
+	function beforeEdit() {
+		//初始化 全局变量 编辑前数据,和选中的数据
+		beforeEditData = [];
+		checkedForm = [];
+		$('#benInfo').find('.active').each(function(i, e) {
+			var thisIndex = $(e).attr('data-index');
+			beforeEditData.push(allForm[thisIndex]);
+		});
+		checkedForm = beforeEditData.slice(0);
+	}
+
+	/**
+	 *  保存
+	 */
+	function save() {
+		if (checkedForm.length <= 0) {
+			$alert.show({
+				type: "error",
+				text: "请选择时间节点！",
+				positions: "center",
+				duration: 2000
+			});
+			return;
+		}
+		var data = [];
+		for (var i = 0; i < checkedForm.length; i++) {
+			data.push({
+				TimeValue: checkedForm[i].TimeValue,
+				TimeLength: checkedForm.length,
+				Sort: checkedForm[i].Sort
+			})
+		}
+		//console.log(data)
+		//return
+		//-体温单时间节点管理管理(增加)
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'post',
+			url: '/api/PatrolInfo/AddTimeConfig',
+			data: data,
+			callback: function(ret) {
+				$alert.show({
+					type: "success",
+					text: ret.Message,
+					positions: "center",
+					duration: 1000
+				});
+			}
+		});
+		formItemClickUnbind();
+		$('#edit').toggleClass('hide');
+		$('#save').toggleClass('hide');
+	}
+
+	/**
+	 * 取消 
+	 */
+	function cancel() {
+		formItemClickUnbind();
+		$('#edit').toggleClass('hide');
+		$('#save').toggleClass('hide');
+		recoveryCheckedData();
+	}
+
+	/**
+	 * 点击取消按钮,恢复数据到编辑前的状态
+	 */
+	function recoveryCheckedData() {
+		var listGroup = $('#benInfo .form-item');
+		listGroup.removeClass('active');
+		beforeEditData.forEach(function(item) {
+			var thisIndex = allForm.indexOf(item);
+			$(listGroup[thisIndex]).addClass('active');
+		});
+		checkedForm = beforeEditData.slice(0);
+	}
+
+	/**
+	 *  全选
+	 */
+	function checkAll(e) {
+		var text = $(e).html();
+		var listGroup = $('#benInfo').find('.form-item');
+		if (text === '全选') {
+			//全选
+			$(e).html('取消全选');
+			selectAllForm(listGroup, 'select');
+			checkedForm = [];
+			checkedForm = allForm.slice(0);
+		} else {
+			//取消全选
+			$(e).html('全选');
+			selectAllForm(listGroup, 'remove');
+			checkedForm = [];
+		}
+	}
+
+	/**
+	 * 选中所有床位 
+	 */
+	function selectAllForm(obj, type) {
+		if (type === 'select') {
+			obj.each(function(i, e) {
+				$(e).addClass('active');
+			});
+		} else if (type === 'remove') {
+			obj.each(function(i, e) {
+				$(e).removeClass('active');
+			});
+		}
+	}
+</script>

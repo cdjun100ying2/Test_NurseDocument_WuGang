@@ -1,0 +1,210 @@
+@import './base-mixin.scss';
+$text-bg: #fff;
+.wrapper{
+    color: $gray-black-color;
+    width: 100%;
+    height: 100vh;
+    background-color: #f6f6f6;
+    padding-top: 66px;
+    padding-bottom: 15px;
+    @include blue-box-content(left,top,row);
+    .wrapper-right{
+        width: 0;
+        flex: 1;
+        -webkit-felx: 1;
+        height: 100%;
+        background-color: $text-bg;
+        @include blue-box-content(left,middle,column);
+        .header-top{
+            width: 100%;
+            height: auto;
+        }
+        .header-content{
+            width: 100%;
+            height: 0;
+            flex: 1;
+            -webkit-flex: 1;
+            background-color: $text-bg;
+            overflow: scroll;
+        }
+    }
+}
+
+.wrapper{
+    .wrapper-right{
+        .header-content{
+            @include blue-box-content(left,middle,column);
+            width: 100%;
+            .form-header{
+                width: 100%;
+                height:auto;
+            }
+            .form-content{
+                width: 100%;
+                height: 0;
+                flex: 1;
+                -webkit-flex:1;
+                overflow: scroll;
+            }
+        }
+    }
+}
+
+.tab-menu{
+    .active{
+        position: relative;
+        color: $main-color;
+        &::after{
+            position: absolute;
+            left:50%;
+            height: 4px;
+            width: 60px;
+            margin-left: -30px;
+            bottom: -16px;
+            background: $main-color;
+            content: "";
+        }
+    }
+}
+
+
+.component-wrapper{
+    width: 100%;
+    height: 100%;
+    margin-top: 15px;
+    @include blue-box-content(left,middle,column);
+    .table-wrapper{
+        width: 100%;
+        height: 0;
+        flex: 1;
+        -webkit-flex: 1;
+        overflow: scroll;
+    }
+}
+
+.bootstrap-table{
+    thead{
+        background-color: #EFF3FC;
+    }
+    .checkout,.tableRowOparation{
+        cursor: pointer;
+    }
+}
+
+//tab切换菜单
+#menuTab{
+    width: 100%;
+    height: auto;
+    @include blue-box-content(center,middle,row);
+    div{
+        cursor: pointer;
+        box-sizing: border-box;
+        margin: 0 30px;
+        font-size: 14px;
+        color: #555;
+        font-weight: 600;
+        &.active{
+            position: relative;
+            color: $main-color;
+            &::after{
+                position: absolute;
+                width: 50px;
+                height: 3px;
+                left: 50%;
+                bottom: -16px;
+                margin-left: -25px;
+                border-bottom: 3px solid $main-color;
+                content: "";
+            }
+        }
+    }
+}
+
+.wrapper-left{
+    width: 240px;
+    height: 100%;
+    background: $text-bg;
+    margin-right: 15px;
+    @include blue-box-content(left,middle,column);
+    .header-top{
+        width: 100%;
+        height: auto;
+    }
+    .header-content{
+        width: 100%;
+        height: 0;
+        flex: 1;
+        -webkit-flex: 1;
+        background-color: $text-bg;
+        overflow: scroll;
+    }
+}
+.wrapper-left{
+    .input-group-addon{
+        cursor: pointer;
+        background-color: $main-color;
+        color:#fff;
+        border: none;
+    }
+    //tab选择器
+    .tab-select{
+        .active{
+            color: $main-color;
+            position: relative;
+            &::after{
+                position: absolute;
+                width: auto;
+                height: 2px;
+                background-color: $main-color;
+                bottom:-15px;
+                left: 5px;
+                right:5px;
+                content: "";
+            }
+        }
+    }
+    //患者列表
+    .sicker-list{
+        margin:0;
+        padding-top: 15px;
+        padding-bottom:15px;
+        list-style: none !important;
+        background-color: #fff;
+        border-left: 1px solid #ddd;
+        border-right: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        box-sizing: border-box;
+        li{
+            list-style: none;
+            height: 30px;
+            width: 100%;
+            font-size: 14px;
+            line-height: 30px;
+            color: #333;
+            cursor: pointer;
+            .sicker-bed{
+                display: inline-block;
+                width: 40px;
+                text-align: center;
+                vertical-align: middle;
+            }
+            .sicker-name{
+                display: inline-block;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 70px;
+                vertical-align: middle;
+            }
+            &.active{
+                background-color: #EFF3FC;
+                color: $main-color;
+            }
+            .is-new{
+                color: $green-color;
+                float: right;
+                padding-right: 15px;
+            }
+        }
+    }
+}

@@ -1,0 +1,458 @@
+﻿<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>腕带打印</title>
+		<link rel="stylesheet" type="text/css" href="../../css/Wristband.css">
+	</head>
+	<body>
+		<div class="Wristband-con">
+			<div class="con-header" id='wdbedManager'>
+				<form class="form-inline">
+					<span>全部</span>
+					<span class="active">未打印</span>
+					<span>已打印</span>
+					<div class="form-group" id='btnTemplate' style="float: right;">
+						<a href="javascript:void(0)" id='wristband' class="btn btn-default">刷新</a>
+						<!-- <button id="preview" type="button" class="btn btn-default">预览</button> -->
+						<!-- <button id='printWristband' type="button" class="btn btn-primary">打印</button> -->
+					</div>
+				</form>
+			</div>
+			<div class="con-body">
+				<div class="row conData">
+
+				</div>
+			</div>
+		</div>
+
+		<button class="btn btn-primary btn-lg" data-toggle="modal" data-target="#dayinanniu" style="display: none;">按钮</button>
+		<div class="modal fade" id="dayinanniu" tabindex="-1" role="dialog" aria-labelledby="dayinanniuLabel" aria-hidden="true">
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<div class="modal-header">
+						<button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+					</div>
+					<div class="modal-body">不存在该打印机！</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+						<button type="button" class="btn btn-primary" data-dismiss="modal">确定</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>
+<!-- 腕带列表 -->
+<script type="text/x-dot-template" id="wdHtml">
+	{{ for(var i = 0;i<it.length;i++) {  }}
+	<div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+		<div class="row-con">
+			<input type="checkbox" name="check" id="" value="" />
+			<div class="con-body">
+				<div class="row">
+					<div class="col-xs-3">
+					    <p class="qrCode" style="display:none">{{= it[i].qrCode}}</p>
+					    <p class="code" style="display:none">唯一标识：{{= it[i].code}}</p>
+						<p class="bedId">床号：{{= it[i].bedId}}</p>
+						<p class="Name">姓名：{{= it[i].name}}</p>
+						<p class="age">年龄：{{= it[i].age}}</p>
+						<p class="sex">性别：{{= it[i].sex}}</p>
+					</div>
+					<div class="col-xs-3">
+						<p class="zyId">住院号：{{= it[i].zyId}}</p>
+						<p>病人ID：{{= it[i].ID}}</p>
+						<p>护理等级：{{= it[i].dj}}</p>
+						<p class="kb">科别：{{= it[i].kb}}</p>
+					</div>
+					<div class="col-xs-3">
+						<p>责任医生：{{= it[i].doctor}}</p>
+						<p>责任护士：{{= it[i].hs}}</p>
+						<p>费别：{{= it[i].type}}</p>
+						<p>入院日期：{{= it[i].date}}</p>
+					</div>
+					<div class="col-xs-3">
+						<img id='' src={{= it[i].qrCode}} style="padding-top: 10px;" />
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	{{ } }}
+</script>
+<script type="text/javascript" src="../../js/lib/doT.min.js"></script>
+<script type="text/javascript" src="../../js/lib/loading.js"></script>
+<script type="text/javascript" src="../../js/lib/time.js"></script>
+<script type="text/javascript" src="../../js/lib/alert.js"></script>
+<script type="text/javascript" src="../../js/form/LodopFuncs.js"></script>
+<script type="text/javascript" id="jsCommand">
+	var patientInfo = [];
+	$(function() {
+		var patientList = []; //已打印患者
+		var printTemplate = []; //打印模板
+		var status = "未打印"; //状态
+		$('#wristband').on('click', function() {
+			GetWristband()
+		})
+		/**
+		 * 点击打印、未打印、全部事件
+		 * */
+		$('#wdbedManager').on('click', 'span', function() {
+			if ($(this).text() == "全部") {
+				status = $(this).text();
+				pageStatus = true;
+				GetWristband();
+			} else {
+				pageStatus = true;
+				status = $(this).text();
+				/**
+				 * 获取所有的患者腕带信息
+				 */
+				$ajax.request({
+					host: $ajax.DOC_HOST,
+					type: 'get',
+					url: "/api/AlreadyPrint/GetDataByPageExtend?type=2&orgCode=" + $main.OrgIdOrgId().OrgCode,
+					callback: function(ret) {
+						patientList = ret.Data;
+						GetWristband();
+					},
+				});
+			}
+		})
+		GetWristband()
+		//获取腕带信息
+		function GetWristband() {
+			var patientCode = "";
+			var url = '/PatientInfo/GetPatientWristBandInfo?OrgCode=' + $main.OrgIdOrgId().OrgCode +
+				'&Sign=111&AppKey=111&TimeStamp=20190505';
+			if (!pageStatus) {
+				patientCode = onePatient.PatientCode;
+				url = '/PatientInfo/GetPatientWristBandInfo?patientCode=' + patientCode +
+					'&OrgCode=' + $main.OrgIdOrgId().OrgCode + '&Sign=111&AppKey=111&TimeStamp=20190505';
+			}
+
+			/**
+			 * 获取所有的患者腕带信息
+			 */
+			$ajax.request({
+				host: $ajax.DATA_CEBTER,
+				type: 'get',
+				url: url,
+				callback: function(ret) {
+					var dd = [];
+					if (ret.Data.length > 0) {
+						for (var i = 0; i < ret.Data.length; i++) {
+							if (status === "已打印") {
+								var IsHave = false;
+								if (patientList.length > 0) {
+									for (var j = 0; j < patientList.length; j++) {
+										if (ret.Data[i].PatientCode == patientList[j].PatientCode) {
+											IsHave = true;
+											break;
+										}
+									}
+								}
+								if (!IsHave) {
+									continue;
+								}
+							} else if (status === "未打印") {
+								var IsHave = false;
+								if (patientList.length > 0) {
+									for (var j = 0; j < patientList.length; j++) {
+										if (ret.Data[i].PatientCode == patientList[j].PatientCode) {
+											IsHave = true;
+											break;
+										}
+									}
+								}
+								if (IsHave) {
+									continue;
+								}
+							}
+							if (ret.Data[i].BedNo == null) {
+								ret.Data[i].BedNo = '(空)';
+							}
+							var sex = ret.Data[i].Sex;
+							var sexValue = '';
+							switch (sex) {
+								case 0:
+									sexValue = '未知'
+									break;
+								case 1:
+									sexValue = '男'
+									break;
+								case 2:
+									sexValue = '女'
+									break;
+								default:
+									break;
+							}
+							var nurseLevel = ret.Data[i].NurseLevel; //护理等级
+							var nurseLevelValue = '';
+							switch (nurseLevel) {
+								case -1:
+									nurseLevelValue = '无'
+									break;
+								case 1:
+									nurseLevelValue = '一级护理';
+									break;
+								case 2:
+									nurseLevelValue = '二级护理';
+									break;
+								case 3:
+									nurseLevelValue = '三级护理';
+									break;
+								case 4:
+									nurseLevelValue = '特级护理';
+									break;
+								default:
+									break;
+							}
+							dd.push({
+								qrCode: ret.Data[i].QrCode,
+								code: ret.Data[i].PatientCode,
+								bedId: ret.Data[i].BedNo,
+								name: ret.Data[i].PatientName,
+								age: ret.Data[i].Age,
+								sex: sexValue,
+								zyId: ret.Data[i].InpatientNo,
+								ID: ret.Data[i].InpatientNo,
+								dj: nurseLevelValue,
+								kb: ret.Data[i].OrgName,
+								doctor: ret.Data[i].DoctorName == null ? '无' : ret.Data[i].DoctorName,
+								hs: ret.Data[i].NurseName == null ? '无' : ret.Data[i].NurseName,
+								type: ret.Data[i].FeeType,
+								date: $.myTime.UnixToDate(ret.Data[i].InHospatilDate / 1000, true)
+							})
+						}
+					}
+					var tpl = doT.template($("#wdHtml").html())
+					$(".conData").html(tpl(dd));
+				}
+			});
+		}
+
+		/**
+		 * 腕带打印事件
+		 * */
+		$('#printWristband').on('click', function() {
+			patientInfo = [];
+			$('input[name = check]').each(function() {
+				var isCheck = $(this).prop('checked')
+				if (isCheck) {
+					var name = $(this).siblings().find('.Name').html().split('：')[1]
+					var bedId = $(this).siblings().find('.bedId').html().split('：')[1]
+					var age = $(this).siblings().find('.age').html().split('：')[1]
+					var zyId = $(this).siblings().find('.zyId').html().split('：')[1]
+					var kb = $(this).siblings().find('.kb').html().split('：')[1]
+					var sex = $(this).siblings().find('.sex').html().split('：')[1]
+					var code = $(this).siblings().find('.code').html().split('：')[1]
+					var qrCode = $(this).siblings().find('.qrCode').html()
+					patientInfo.push({
+						code: code,
+						name: name,
+						bedId: bedId,
+						age: age,
+						zyId: zyId,
+						kb: kb,
+						sex: sex,
+						qrCode: qrCode
+					})
+				}
+			})
+			if (patientInfo.length < 1) {
+				$alert.show({
+					type: 'error',
+					text: '请选择需要打印腕带的患者信息！',
+					positions: 'center',
+					duration: 3000
+				});
+			}
+			patientInfo.forEach(function(e) {
+				(function(item) {
+					var bed = item.bedId;
+					if (bed.indexOf('_') != -1) {
+						bed = bed.substring(bed.indexOf('_') + 1);
+					}
+					LODOP = getLodop();
+					LODOP.PRINT_INIT('0');
+					LODOP.SET_PRINT_MODE('PRINT_NOCOLLATE', 1);
+					//LODOP.ADD_PRINT_SETUP_BKIMG('URL:http://m.nurse.com/images/wristbands/gls_cr_bg.jpg');
+					LODOP.SET_SHOW_MODE('BKIMG_LEFT', 1);
+					LODOP.SET_SHOW_MODE('BKIMG_TOP', 1);
+					//LODOP.SET_SHOW_MODE('BKIMG_WIDTH','279.93mm');
+					//LODOP.SET_SHOW_MODE('BKIMG_HEIGHT','29.9mm');
+					//LODOP.SET_SHOW_MODE('BKIMG_IN_PREVIEW',true);
+					LODOP.ADD_PRINT_TEXT(16, 20, 127, 20, '姓名：' + item.name);
+					LODOP.SET_PRINT_STYLEA(0, 'FontSize', 12);
+					LODOP.ADD_PRINT_TEXT(16, 126, 75, 20, '性别：' + item.sex);
+					LODOP.SET_PRINT_STYLEA(0, 'FontSize', 12);
+					LODOP.ADD_PRINT_TEXT(41, 20, 95, 20, '年龄：' + item.age);
+					LODOP.SET_PRINT_STYLEA(0, 'FontSize', 12);
+					LODOP.ADD_PRINT_TEXT(41, 126, 160, 20, '科室：' + item.kb);
+					//LODOP.ADD_PRINT_TEXT(41, 126, 128, 30, '科室：' + item.kb);
+					LODOP.SET_PRINT_STYLEA(0, 'FontSize', 12);
+					LODOP.ADD_PRINT_TEXT(66, 20, 95, 20, '床位：' + bed);
+					LODOP.SET_PRINT_STYLEA(0, 'FontSize', 12);
+					LODOP.ADD_PRINT_TEXT(66, 126, 209, 20, '住院号：' + item.zyId);
+					LODOP.SET_PRINT_STYLEA(0, 'FontSize', 12);
+					LODOP.ADD_PRINT_IMAGE(18, 280, 78, 78, 'URL:' + item.qrCode);
+					LODOP.SET_PRINT_STYLEA(0, 'Stretch', 2);
+					LODOP.PREVIEW();
+					return
+					if (LODOP.SET_PRINTER_INDEX('blue_wdprint')) {
+						if (isPrint) {
+							LODOP.PRINT();
+						}
+						if (isView) {
+							LODOP.PREVIEW();
+						}
+						if (isMainTain) {
+							LODOP.PRINT_SETUP();
+						}
+					} else {
+						// alert('不存在该打印机！');
+						$('#dayinanniu').modal('show')
+					}
+				})(e);
+			});
+			return
+			$("input[name=check]").each(function() {
+				var isCheck = $(this).prop("checked")
+				if (isCheck) {
+					var name = $(this).siblings().find(".Name").html().split("：")[1]
+					var bedId = $(this).siblings().find(".bedId").html().split("：")[1]
+					var age = $(this).siblings().find(".age").html().split("：")[1]
+					var zyId = $(this).siblings().find(".zyId").html().split("：")[1]
+					var kb = $(this).siblings().find(".kb").html().split("：")[1]
+					var sex = $(this).siblings().find(".sex").html().split("：")[1]
+					var code = $(this).siblings().find(".code").html().split("：")[1]
+					var qrCode = $(this).siblings().find(".qrCode").html()
+					patientInfo.push({
+						code: code,
+						name: name,
+						bedId: bedId,
+						age: age,
+						zyId: zyId,
+						kb: kb,
+						sex: sex,
+						qrCode: qrCode
+					})
+				}
+			});
+			if (patientInfo.length > 0) {
+				var dd = [];
+				for (var i = 0; i < patientInfo.length; i++) {
+					dd.push({
+						PatientCode: patientInfo[i].code,
+						Type: 2,
+						OrgCode: $main.OrgIdOrgId().OrgCode
+					})
+				}
+				return
+				/**
+				 * 已打印信息
+				 */
+				$ajax.request({
+					host: $ajax.DOC_HOST,
+					type: 'post',
+					url: "/api/AlreadyPrint/Add",
+					data: dd,
+					callback: function(ret) {
+
+					},
+				});
+			} else {
+				$alert.show({
+					type: "error",
+					text: "请选择需要打印腕带的患者信息！",
+					positions: "center",
+					duration: 3000
+				});
+			}
+		})
+
+		//选择腕带
+		$(".conData").off("click").on('click', '.row-con', function(e) {
+			var checked = $(this).children("input").prop("checked")
+			if (!checked) {
+				$(this).children("input").prop("checked", true)
+				$(this).css("border", "1px solid #2273F2")
+			} else {
+				$(this).children("input").prop("checked", false)
+				$(this).css("border", "1px solid #D4D7E1")
+			}
+			return false
+		})
+		//获取打印模板
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'get',
+			url: "/api/PrintTemplate/GetAllListByOrgId?orgCode=" + $main.OrgIdOrgId().OrgCode,
+			callback: function(ret) {
+				printTemplate = ret.Data;
+				var len = ret.Data;
+				if (len.length > 0) {
+					var hh = "";
+					var LODOP; //声明为全局变量
+					for (var i = 0; i < len.length; i++) {
+						$('#btnTemplate').append('<button id="krs_cr' + i + '" type="button" class="btn btn-primary">' + len[i].ButName +
+							'</button>')
+						if (len[i].IsView) {
+							$('#btnTemplate').append('<button id="krs_cr_yl' + i + '" type="button" class="btn btn-primary">' + len[i].ButName +
+								'_预览</button>');
+							// $('#btnTemplate').append('<button onclick=' + len[i].UseFunction + '(0,1,0)' +
+							// 	' type="button" class="btn btn-default">' + len[i].ButName + '预览</button>')
+						}
+						$('#krs_cr' + i).bind('click', {
+								index: i
+							},
+							function(event) {
+								var isPrint = 1;
+								var isView = 0;
+								var isMainTain = 0;
+								var i = event.data.index;
+								var ccc = len[i].FullContent;
+								eval(ccc);
+							});
+						$('#krs_cr_yl' + i).bind('click', {
+								index: i
+							},
+							function(event) {
+								var isPrint = 0;
+								var isView = 1;
+								var isMainTain = 0;
+								var i = event.data.index;
+								var ccc = len[i].FullContent;
+								eval(ccc);
+							});
+						//有一个坑----总是绑定最后一个元素
+						// $('#krs_cr' + i).click(function() {
+						// 	//(1,0,0)
+						// 	var isPrint = 1;
+						// 	var isView = 0;
+						// 	var isMainTain = 0;
+						// 	eval(ccc);
+						// });
+						// $('#krs_cr_yl' + i).click(function() {
+						// 	//(0,1,0)
+						// 	var isPrint = 0;
+						// 	var isView = 1;
+						// 	var isMainTain = 0;
+						// 	eval(ccc);
+						// });
+					}
+
+					//bb_new_print(0, 1, 0);
+				} else {
+					$alert.show({
+						type: "error",
+						text: "无模板信息，请联系管理员！",
+						positions: "center",
+						duration: 3000
+					});
+				}
+			},
+		});
+	});
+</script>

@@ -1,0 +1,8952 @@
+﻿{
+	"ycjkbw": {
+		"title": "部位(面积)",
+		"iscs": "false",
+		"con": [
+			{
+				"titleL": "骶尾部",
+				"typeL": "checkbox",
+				"rCon": [
+					{
+						"titleR": "面积",
+						"typeR": "text"
+					}
+				]
+			},
+			{
+				"titleL": "足跟",
+				"typeL": "checkbox",
+				"rCon": [
+					{
+						"titleR": "面积",
+						"typeR": "text"
+					}
+				]
+			},
+			{
+				"titleL": "内踝",
+				"typeL": "checkbox",
+				"rCon": [
+					{
+						"titleR": "面积",
+						"typeR": "text"
+					}
+				]
+			},
+			{
+				"titleL": "外踝",
+				"typeL": "checkbox",
+				"rCon": [
+					{
+						"titleR": "面积",
+						"typeR": "text"
+					}
+				]
+			},
+			{
+				"titleL": "肘部",
+				"typeL": "checkbox",
+				"rCon": [
+					{
+						"titleR": "面积",
+						"typeR": "text"
+					}
+				]
+			},
+			{
+				"titleL": "肩胛骨",
+				"typeL": "checkbox",
+				"rCon": [
+					{
+						"titleR": "面积",
+						"typeR": "text"
+					}
+				]
+			},
+			{
+				"titleL": "坐骨",
+				"typeL": "checkbox",
+				"rCon": [
+					{
+						"titleR": "面积",
+						"typeR": "text"
+					}
+				]
+			},
+			{
+				"titleL": "耳廓",
+				"typeL": "checkbox",
+				"rCon": [
+					{
+						"titleR": "面积",
+						"typeR": "text"
+					}
+				]
+			},
+			{
+				"titleL": "肩峰",
+				"typeL": "checkbox",
+				"rCon": [
+					{
+						"titleR": "面积",
+						"typeR": "text"
+					}
+				]
+			},
+			{
+				"titleL": "骶部",
+				"typeL": "checkbox",
+				"rCon": [
+					{
+						"titleR": "面积",
+						"typeR": "text"
+					}
+				]
+			},
+			{
+				"titleL": "内膝",
+				"typeL": "checkbox",
+				"rCon": [
+					{
+						"titleR": "面积",
+						"typeR": "text"
+					}
+				]
+			},
+			{
+				"titleL": "外膝",
+				"typeL": "checkbox",
+				"rCon": [
+					{
+						"titleR": "面积",
+						"typeR": "text"
+					}
+				]
+			},
+			{
+				"titleL": "脚板上",
+				"typeL": "checkbox",
+				"rCon": [
+					{
+						"titleR": "面积",
+						"typeR": "text"
+					}
+				]
+			},
+			{
+				"titleL": "枕后",
+				"typeL": "checkbox",
+				"rCon": [
+					{
+						"titleR": "面积",
+						"typeR": "text"
+					}
+				]
+			},
+			{
+				"titleL": "股骨粗隆",
+				"typeL": "checkbox",
+				"rCon": [
+					{
+						"titleR": "面积",
+						"typeR": "text"
+					}
+				]
+			},
+			{
+				"titleL": "肩峰",
+				"typeL": "checkbox",
+				"rCon": [
+					{
+						"titleR": "面积",
+						"typeR": "text"
+					}
+				]
+			},
+			{
+				"titleL": "其他1",
+				"typeL": "checkbox",
+				"rCon": [
+					{
+						"titleR": "部位",
+						"typeR": "text"
+					},
+					{
+						"titleR": "面积",
+						"typeR": "text"
+					}
+				]
+			},
+			{
+				"titleL": "其他2",
+				"typeL": "checkbox",
+				"rCon": [
+					{
+						"titleR": "部位",
+						"typeR": "text"
+					},
+					{
+						"titleR": "面积",
+						"typeR": "text"
+					}
+				]
+			},
+			{
+				"titleL": "其他3",
+				"typeL": "checkbox",
+				"rCon": [
+					{
+						"titleR": "部位",
+						"typeR": "text"
+					},
+					{
+						"titleR": "面积",
+						"typeR": "text"
+					}
+				]
+			},
+			{
+				"titleL": "其他4",
+				"typeL": "checkbox",
+				"rCon": [
+					{
+						"titleR": "部位",
+						"typeR": "text"
+					},
+					{
+						"titleR": "面积",
+						"typeR": "text"
+					}
+				]
+			},
+			{
+				"titleL": "其他5",
+				"typeL": "checkbox",
+				"rCon": [
+					{
+						"titleR": "部位",
+						"typeR": "text"
+					},
+					{
+						"titleR": "面积",
+						"typeR": "text"
+					}
+				]
+			}
+		]
+	},
+	"ttypmc": {
+		"title": "用药名称",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "1*艾瑞昔布片",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "2*尼美舒利片",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "3*布洛芬缓释胶囊",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "4*对乙酰氨基酚片",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "5*双氯芬酸钠栓剂",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "6*酮咯酸氨丁三醇针",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "7*盐酸曲马多缓释片",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "8*曲马多针",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "9*盐酸哌替啶针",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "10*芬太尼针",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "11*地佐辛针",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "12.盐酸羟考酮缓释片",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "13*盐酸羟考酮胶囊",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "14*布托非诺",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "15*吗啡缓释片",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "16*奥施康定",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "17*美施康定",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "18*氯诺昔康",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "19*塞来昔布",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"ttyptj": {
+		"title": "用药途径",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "1*口服",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "2*静脉输液",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "3*静脉注射",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "4*肌肉注射",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "5*皮下注射",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "6*直肠给药",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "7*外用",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "8*静脉泵入",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"BingRenZhuangKuang": {
+		"title": "病人状况",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "意识不清",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "瘫痪",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "癌症晚期",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "长期卧床",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "营养不良",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "老年人(>65岁)",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"yalixingsusfenqi": {
+		"title": "分期",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "枕部",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "耳部",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "肩胛部",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "棘突",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "肩峰",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "手肘",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "髂嵴",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "骶尾部",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "坐骨结节",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "髋部",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "膝部",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "踝部",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "脚后跟",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "足趾",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "背部",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"ttblfy": {
+		"title": "不良反应",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "1*恶心",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "2*呕吐",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "3*便秘",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "4*腹泻",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "5*瘙痒",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "6*口干",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "7*眩晕",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "8*麻木",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "9*抑郁",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "10*焦虑",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "11*发热",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "12*尿潴溜",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "13*其他",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "14*无",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"tengtongbuwei": {
+		"title": "疼痛部位",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "手术部位",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "受伤部位",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "头部",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "腹部",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "胸部",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "四肢",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "背部",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "双上肢",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "双下肢",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "面部",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "臀部",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "其他",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"yingshakusda": {
+		"title": "结局",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "转科",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "出院",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "死亡",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"yingshdfsjhfjakusda": {
+		"title": "损伤",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "未发生压力性损伤",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "发生压力性损伤",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"yingshihuli": {
+		"title": "饮食护理",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "①*禁食",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "②*母乳",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "③*早产儿配方奶",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "④*足月儿配方奶",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑤*其他",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"woweizhind": {
+		"title": "卧位",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "①*仰卧位",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "②*左侧卧位",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "③*右侧卧位",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "④*其他",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"yiqijianceyi": {
+		"title": "仪器监测",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "①*心率、呼吸",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "②*SPO²",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "③*BP",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"BingQingGuanCha": {
+		"title": "病情观察",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "①*体温、心率、呼吸",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "②*SPO²",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "③*BPq1h",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "④*BPq2h",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑤*皮肤粘膜颜色",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑥*皮肤黏膜完好性",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑦*神经系统症状及体征",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑧*呼吸系统症状及体征",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑨*消化系统症状及体征",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"JichuHulI": {
+		"title": "基础护理",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "A*沐浴、护理查体",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "B*擦浴、护理查体",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "C*油浴",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "D*口腔护理 1次/日",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "E*口腔护理 2次/日",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "F*眼部护理 1次/日",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "G*眼部护理 2次/日",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "H*脐部护理 1次/日",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "I*脐部护理 2次/日",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "J*臀部常规护理 8次/日",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "K*输液部位观察",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"aaZhuanKeHuLi": {
+		"title": "专科护理",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "A*入暖箱护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "B*入光疗箱护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "C*鼻饲管置管",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "D*吸氧方式：鼻导管",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "E*氧气管更换 次/日",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "F*吸痰 见机",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "G*翻身 q2h",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "H*拍背 q2h",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "I*雾化治疗 1次/日",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "J*雾化治疗 2次/日",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "K*新生儿抚触 qid",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "L*新生儿抚触 bid",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"XIYANGFANGSHI": {
+		"title": "吸氧方式",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "A*鼻导管",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "B*头罩",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "C*无创呼吸机",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "D*有创呼吸机",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "E*箱内吸氧",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"XIYANGLLOIANG": {
+		"title": "吸氧流量",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "A*1升/分",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "B*0.1--0.3升/分",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "C*3-5升/分",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "D*2升/分",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"XUEYAGJIANCE": {
+		"title": "血糖监测",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "A*qid",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "B*tid",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "C*bid",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "D*qd",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"shdbhzxnh": {
+		"title": "经皮测胆红素测定",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "A*qid",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "B*tid",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "C*bid",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "D*qd",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "E*q²h",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"hulijibie": {
+		"title": "护理级别",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "A*特级护理",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"chuangMianQingK": {
+		"title": "创面情况",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "1*红肿",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "2*渗血渗液（水泡）",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "3*溃烂",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "4*化脓",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "5*坏死",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "6*恶臭",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "7*其他",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"ZhiLiaoAS": {
+		"title": "治疗",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "A*换药（特殊敷料）",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "B*营养支持",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "C*抗感染",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "D*其他",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"LaiYuan": {
+		"title": "来源",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "A*院外带入",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "B*家庭",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "C*养老院",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "D*其他医院",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "E*院内转科",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "F*本科室发生预期压力性损伤",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "G*本科室发生非预期压力性损伤",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"ruyuanxuanjiaoa": {
+		"title": "入院宣教",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "介绍主管医生、主管护士、护士长",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "按护患沟通告知书内容宣教",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"yinshiyuhuodong": {
+		"title": "饮食与活动",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "饮食种类及注意事项 ",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "禁食禁饮的目的",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "戒烟、戒酒的目的",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "卧位选择的目的及注意事项",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "早期活动指导",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "针对疾病的康复功能锻炼的方法、步骤、注意事项",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "其他",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"teshujianchatszlzd": {
+		"title": "特殊检查、特殊治疗指导",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "告知检查的名称、目的",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "检查前的准备、检查配合及检查前后注意事项",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "特殊治疗名称、目的、注意事项（手术、心电监护、吸氧等）",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"yongyaozhidao": {
+		"title": "用药指导",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "药物的名称、作用、不良反应、注意事项",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "输液速度控制及意义",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "必要时向药学人员进行安全用药咨询",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"guanluhuli": {
+		"title": "管道护理",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "管道名称、置管目的",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "管道可能导致的不适及带管注意事项",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"keshijieshao": {
+		"title": "入院教育",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "A*科室环境、设施介绍、住院期间安全教育",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "B*介绍责任医生、责任护士",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "C*孕产妇及新生儿用物准备",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "D*讲解疾病相关知识，取得患者配合，做好心理护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "E*就餐指导、标本留取方法",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "F*其他",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"zhuyuananquan": {
+		"title": "产前及术前宣教",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "A*介绍自然分娩意义（左侧卧位及吸氧的意义）",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "B*分娩先兆的识别（见红、宫缩等）",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "C*自数胎动的方法及意义",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "D*胎膜早破抬高臀部的目的",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "E*说明术前禁食、备皮、用药、插尿管的意义",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"zhidushuoming": {
+		"title": "产后及术后宣教",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "A*讲解预防接种的目的、时间及注意事项",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "B*说明产后早解小便的意义并指导排尿（防止跌伤）",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "C*指导饮食及卧位、床上活动、镇痛等注意事项",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "D*介绍产后子宫收缩、阴道出血的症状及表现",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "E*讲述母乳喂养、母婴同室的好处、指导母乳喂养",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "F*讲解拔尿管的注意事项并指导排尿、下床活动",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "G*讲解取消奶瓶及橡皮奶头的意义",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "H*讲解乳房护理相关知识，发生乳头疼痛、乳房胀痛的原因",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "I*教会防治奶胀、乳头皲裂及人工挤奶的方法",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "J*指导新生儿护理相关知识，(喂养、卧位、皮肤护理、脐部护理等)",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "K*新生儿常见危险情况的预防及应急处理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "L*讲解乳量充足的指标",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "M*告知陪人多对婴儿的影响",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "N*其他",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"peytiguanli": {
+		"title": "出院宣教",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "A*母、婴营养指导、药物指导",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "B*指导恶露的观察、产后伤口的护理方法",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "C*指导性生活、避孕措施、功能锻炼方法",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "D*介绍产后随访的重要性、时间和内容",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "E*新生儿出生证明、预防接种证办理的流程",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "F*新生儿疾病筛查时间及重要性",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "G*讲述纯母乳喂养6个月的重要性",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "H*告知母乳喂养支持电话",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "I*其他",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"anquanzhidao": {
+		"title": "安全指导",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "引起压疮的危险因素、预防措施、配合要点",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "引起跌倒/坠床危险因素、预防措施、配合要点",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "引起误吸、烫伤等的原因及注意事项",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "疾病相关知识（避免诱因等）",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"chuyuanxuanjiao": {
+		"title": "出院宣教",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "出院后治疗用药注意事项",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "康复指导",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "出院随访的联系方式及注意事项",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "征求患者/家属意见，优质护理服务知晓",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "如何预防复发",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "服药时间与方法",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "复发先兆",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "咨询方法",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "指导家属相关事项",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "出院访视相关事项告知",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "心理与康复的关系",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "饮食及注意事项",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "继续药物治疗的注意事项",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "后续治疗",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "带管",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "带管",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "自我检测及自护措施",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "家属与陪护的照护教育",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "腹膜透析",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "PICC",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "造口护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "造口护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "使用助行器上下楼梯",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "复查时间",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "出现异常情况随时复诊等",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "按医嘱复查血常规、肝肾等",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "少去热闹场所，避免感冒等",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "家庭氧疗，无创呼吸机，鼻饲，产后性生活相关知识指导",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "产后避孕的方法",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"uyufagnxiaoguo": {
+		"title": "预防效果",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "未发生跌倒/坠床",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "发生跌倒/坠床",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "再次跌倒/坠床",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"uyufagnxiaoguoaa": {
+		"title": "预防效果",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "A*住院期间未发生跌倒",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "B*住院期间发生跌倒",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "C*住院期间发生2次及以上跌倒",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"buwei": {
+		"title": "部位",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "骶骨",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "髋骨",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "脊柱",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "肩胛",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "肘部",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "膝部",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "外踝",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "足跟",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "枕部",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "耳廓",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "臀部",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "其他",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"tengtongxingzhii": {
+		"title": "疼痛性质",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "钝痛",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "刺痛",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "跳痛",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "胀痛",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "绞痛",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "刀割样疼痛",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "痉挛痛",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "坠痛",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "酸痛",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "牵拉样痛",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "麻木样痛",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "烧灼样痛",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "轻触痛",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "放射性疼痛",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "电击样疼痛",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "其他",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"ttbuliangfanying": {
+		"title": "不良反应",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "无",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "恶心",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "呕吐",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "便秘",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "嗜睡",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "眩晕",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "呼吸抑制",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "尿潴留",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "其他",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"dgyfcs": {
+		"title": "预防措施",
+		"iscs": "false",
+		"con": [
+			{
+				"titleL": "A",
+				"typeL": "checkbox",
+				"rCon": [
+					{
+						"titleR": "妥善固定加强措施",
+						"typeR": ""
+					}
+				]
+			},
+			{
+				"titleL": "B",
+				"typeL": "checkbox",
+				"rCon": [
+					{
+						"titleR": "严格交接班",
+						"typeR": ""
+					}
+				]
+			},
+			{
+				"titleL": "C",
+				"typeL": "checkbox",
+				"rCon": [
+					{
+						"titleR": "告知与宣教",
+						"typeR": ""
+					}
+				]
+			},
+			{
+				"titleL": "D",
+				"typeL": "checkbox",
+				"rCon": [
+					{
+						"titleR": "悬挂防脱管安全标识",
+						"typeR": ""
+					}
+				]
+			},
+			{
+				"titleL": "E",
+				"typeL": "checkbox",
+				"rCon": [
+					{
+						"titleR": "躁动者予以约束(肢体约束情况：上肢；下肢；躯干)",
+						"typeR": ""
+					}
+				]
+			},
+			{
+				"titleL": "F",
+				"typeL": "checkbox",
+				"rCon": [
+					{
+						"titleR": "心理疏导",
+						"typeR": ""
+					}
+				]
+			},
+			{
+				"titleL": "G",
+				"typeL": "checkbox",
+				"rCon": [
+					{
+						"titleR": "镇静镇痛",
+						"typeR": ""
+					}
+				]
+			},
+			{
+				"titleL": "其他",
+				"typeL": "checkbox",
+				"rCon": [
+					{
+						"titleR": "",
+						"typeR": "text"
+					}
+				]
+			}
+		]
+	},
+	"gkyzttjlbTTBW": {
+		"title": "疼痛部位",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "头部",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "右上肢",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "左上肢",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "腹部",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "胸部",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "背部",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "臀部",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "左下肢",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "右下肢",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "全身",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "其他",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"gkyzttjlbTTXZ": {
+		"title": "疼痛性质",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "刀割疼",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "酸胀痛",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "闷胀痛",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "撕扯痛",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "压榨疼",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "牵拉疼",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "烧灼疼",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "针刺疼",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "电击疼",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "切割疼",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "爆裂疼",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "绞疼",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "其他",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"gkyzttjlbYPMC": {
+		"title": "药品名称",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "1*塞来昔布片",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "2*艾瑞昔布片",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "3*尼美舒利片",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "4*布洛芬缓释胶囊",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "5*对乙酰氨基酚片",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "6*双氯芬酸钠栓剂",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "7*酮咯酸氨丁三醇针",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "8*盐酸曲马多缓释片",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "9*曲马多针",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "10*哌替啶针",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "11*芬太尼针",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "12*地佐辛针",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "13*盐酸羟考酮缓释片",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "14*布托非诺针",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "15*奥施康定",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "16*美施康定",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "17*氯诺昔康",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"gkyzttjlbYYTJ": {
+		"title": "药品途径",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "1*口服",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "2*静脉输液",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "3*静脉注射",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "4*肌肉注射",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "5*皮下注射",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "6*直肠给药",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "7*外用",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "8*静脉泵入",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "9*硬膜外给药",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "10*外周神经阻滞",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"JCHLHuLi": {
+		"title": "护理",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "①*擦浴/沐浴",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "②*眼部护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "③*口腔护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "④*脐部护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑤*臀部护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑥*松解鼻塞",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑦*交替翻身q2h",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"ZhuanKeHuLi": {
+		"title": "专科护理",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "①*光疗护理措施",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "②*腹围情况",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "③*经皮胆红素",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "④*新生儿抚触",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑤*非营养性吸吮",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑥*呼吸道管理：有效咳痰、雾化吸入",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑦*观察痰液性状及量",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑧*缺氧情况及安全给氧",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑨*呼吸型态、呼吸衰竭分型",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑩*呼吸机护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑪*气管插管护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑫*口腔干预",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"JianKangJiaoYu": {
+		"title": "健康教育",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "①*入院与家属身份核实",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "②*入院宣教",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "③*入院与家属物品交接",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "④*出院与家属身份核实",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑤*出院宣教",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑥*出院与家属物品交接",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑦*喂养指导",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"GuanDaoHuLi": {
+		"title": "管道护理",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "①*胃管",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "②*尿管",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "③*吸氧管",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "④*静脉导管（留置针、PICC、CVC)",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑤*引流管",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑥*呼吸机相关管道",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑦*气管插管",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑧*气切管道",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"HuanZheAnQuan": {
+		"title": "患者安全",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "①*防坠床",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "②*防压疮",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "③*防管道滑脱",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "④*防烫伤",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑤*安全用药",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑥*防呛奶",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑦*经皮血氧饱和度q1h更换",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑧*q2h检查保护性约束",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑨*其他",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"XSerZYHZJLD": {
+		"title": "级别护理",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "①*特级护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "②*一级护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "③*二级护理",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"JiChuHuLiWY": {
+		"title": "喂养",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "①*禁食",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "②*水",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "③*1：1稀释奶",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "④*配方奶",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑤*母乳",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑥*混合喂养",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"BingQingGuanChaYD": {
+		"title": "病情观察要点",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "①*面色",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "②*囟门",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "③*肌张力",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "④*哭声",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑤*呼吸",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑥*吸吮",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "⑦*神经、呼吸、消化系统症状及体征",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"gkyzttjlbBLFY": {
+		"title": "不良反应",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "1*恶心",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "2*呕吐",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "3*便秘",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "4*腹泻",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "5*瘙痒",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "6*口干",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "7*眩晕",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "8*麻木",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "9*焦虑",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "10*发热",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "11*尿潴留",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "12*其他",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"gkyzttjlbcs": {
+		"title": "措施",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "1*安慰患者",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "2*解释病情",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "3*卧床休息",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "4*患肢摆放",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "5*分散注意力",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "6*冷敷",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "7*热敷",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "8*理疗",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "9*针刺",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "10*放松疗法",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "11*放松疗法",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "12*拒绝治疗",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"ttongbuwei": {
+		"title": "疼痛部位",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "1*头",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "2*颈",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "3*胸",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "4*腹部",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "5*臀部",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "6*上臂",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "7*前臂",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "8*手",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "9*大腿",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "10*小腿",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "11*脚",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "12*背部",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "13*腰骶部",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "左胸",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "右胸",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "左上臂",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "右上臂",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "左前臂",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "右前臂",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "左手",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "右手",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "左大腿",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "右大腿",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "左小腿",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "右小腿",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "左脚",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "右脚",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"tengtongyuanyin": {
+		"title": "疼痛原因",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "1*外科术后伤口、造瘘口、引流管等",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "2*气管插管机械通气",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "3*无创辅助通气",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "4*皮肤破损",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "5*其他",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"hulijibiesss": {
+		"title": "护理级别",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "A*特护",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "B*Ⅰ级",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "C*Ⅱ级",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "D*Ⅲ级",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"ahulijibiesss": {
+		"title": "护理级别",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "特护",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "Ⅰ级",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "Ⅱ级",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "Ⅲ级",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"yiasjdjask": {
+		"title": "饮食护理",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "A*禁食",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "B*禁水",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "C*流质",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "D*半流质",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "E*软食",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "F*普食",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "G*其他",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"ayiasjdjask": {
+		"title": "饮食护理",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "禁食",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "禁水",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "普食",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "高热量",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "高蛋白",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "流质",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "半流",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "软食",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "低蛋白",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "低脂肪",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "低胆固醇",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "低盐",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "无盐低钠",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "高纤维",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "少渣",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"adefffvevr": {
+		"title": "卧位",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "平卧",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "半卧",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "离床活动",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"aadefffvevr": {
+		"title": "卧位",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "平卧",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "半卧",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "离床活动",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"qdewggb": {
+		"title": "仪器监测",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "A*ECG、HR、BP",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "B*SPO2",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"aqdewggb": {
+		"title": "仪器监测",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "心电图、心率、血压",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "血氧饱和度",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"brtbhtyhwecf": {
+		"title": "病情观察",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "A*神志、瞳孔",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "B*肢体活动",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "C*皮肤、粘膜",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "D*伤口渗液、渗血",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "E*肢端循环",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "F*心理状态",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "G*疼痛评估",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"abrtbhtyhwecf": {
+		"title": "病情观察",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "A*神志、瞳孔",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "B*肢体活动",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "C*皮肤、粘膜",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "D*伤口渗液、渗血",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "E*肢端循环",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "F*心理状态",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"xwdefvrgvg": {
+		"title": "基础护理",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "A*晨、晚间护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "B*口腔护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "C*雾化吸入",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"axwdefvrgvg": {
+		"title": "基础护理",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "A*晨、晚间护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "B*口腔护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "C*眼部、臀部、脐部护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "D*新生儿沐浴",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"evrgrthbtyh": {
+		"title": "安全管理",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "A*自理能力评估",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "B*防压力性损伤",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "C*防跌倒/坠床",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"aevrgrthbtyh": {
+		"title": "安全管理",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "A*自理能力评估",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "B*压力性损伤预防",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "C*防跌倒/坠床",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"wcefwcweex": {
+		"title": "管道护理",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "A*引流管护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "B*胃管护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "C*尿管护理",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"awcefwcweex": {
+		"title": "管道护理",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "A*氧气管护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "B*胃管护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "C*呼吸机管路护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "D*尿管护理",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"wcfevrgbh": {
+		"title": "出入量统计",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "A*引流量",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "B*尿量",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "C*24小时入量",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "D*24小时出量",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "E*其他",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"awcfevrgbh": {
+		"title": "出入量统计",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "A*尿量",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "B*24小时入量",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "C*24小时出量",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "D*其他",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"brtbhtyhwecft": {
+		"title": "T",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "q4h",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"abrtbhtyhwecft": {
+		"title": "T",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "q4h",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"brtbhtyhwecp": {
+		"title": "P",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "q1h",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"abrtbhtyhwecp": {
+		"title": "P",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "q1h",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"brtbhtyhwecfbp": {
+		"title": "BP",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "q1h",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"abrtbhtyhwecfbp": {
+		"title": "BP",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "q1h",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"uyufagnxiaoguovte": {
+		"title": "预防效果",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "未发生VTE",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "发生VTE",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "发生PE",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "其他",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"xingwei": {
+		"title": "行为",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "有攻击性",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "非常躁动",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "躁动焦虑",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "有自杀/自伤行为",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "试图拔出管道",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "行为紊乱",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "不安焦虑",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "清醒平静",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"qingxuzhuangt": {
+		"title": "情绪状态",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "平静",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "易激惹",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "情绪激动",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "焦虑",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "抑郁",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"goutong": {
+		"title": "语言",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "正常表述，有效交流",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "胡言乱语",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "言语攻击",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"zhiliao": {
+		"title": "治疗/设备应用",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "无",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "生命支持设备应用",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "非生命支持设备应用",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"hezuochengdu": {
+		"title": "合作程度",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "主动接受治疗护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "激烈抗拒",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "被动接受治疗护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "不配合治疗",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"caiqujiangji": {
+		"title": "已采取的降级技术（多选）",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "语言沟通",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "不激惹患者",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "尊重患者个人空间",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "满足患者合理需求",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "明确患者感受",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"baohuxing": {
+		"title": "保护性约束的原因",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "将要发生危害自身安全",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "将要发生危害他人安全",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "已发生危害自身安全",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "已发生危害他人安全",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "扰乱医疗秩序",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "降级技术无效",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"yueshuzhiqing": {
+		"title": "约束知情同意书",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "不同意",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "已开具医嘱",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "同意并签署",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "紧急情况口头医嘱后面补记",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"buliangshijian": {
+		"title": "不良事件",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "无",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "有",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"duiyueshurenzhi": {
+		"title": "对约束的认知",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "主动正确认知",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "歪曲约束原因",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "有部分认知",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"aguandaohuai": {
+		"title": "因素评估与预防",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "不同意",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "已开具医嘱",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "同意并签署",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "紧急情况口头医嘱后面补记",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"yinsupgyuyuf": {
+		"title": "因素评估与预防",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "应在床边、就餐区、卫生间、盥洗间等跌倒高危区域及腕带上放置防跌倒警示标识",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "将日常用物、呼叫铃放在患者方便取用位置",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "宜减少跌倒风险的因素，如协助肌力、平衡及步态功能训练改善步态不稳",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "使用带轮子的床、轮椅等器具时，静态时应锁定轮锁，转运时应使用安全带或护栏",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "应执行WS/T 431—2013 规定，确定患者需要照护的程度，按实施要求提供护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "应执行跌倒低、中风险的预防措施",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "应有专人24小时看护",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "保持患者在照护者的视线范围内",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "每班床边交接跌倒风险因素及跌倒预防措施的执行情况",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "应将头晕、眩晕引起跌倒的可能性提前告知患者和/或照护者",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "可鼓励患者记录头晕、眩晕病史日记",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "应评估头晕及眩晕感受、诱发因素、持续时间和强度、性质、相关症状、缓解方法",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "应指导患者头晕及眩晕时及时蹲下或扶靠牢固稳定物体",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "宜鼓励患者和/或照护者参加由康复医师实施的前庭疗法",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "如有不同用途的两副以上眼镜，应贴上相应的标签",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "应指导因视力减弱曾有跌倒史或跌倒风险的患者使用单光眼镜",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "护理偏盲患者时，宜站在盲侧，并通过声音等增强患者对空间、位置的感知",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "发现患者存在尚未诊断的视力问题时，应报告医师",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "应观察和询问患者在行走或平衡方面遇到的问题",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "宜鼓励患者参加由康复医师制订的肌力、平衡及步态训练计划，并督促实施",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "应指导患者正确使用助行器等保护性器具",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "对严重骨质疏松、髋关节骨折的患者，可协助佩戴髋部保护器",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "应指导患者体位转换时速度缓慢，避免弯腰后突然站起，减少弯腰动作及弯腰程度",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "应指导患者卧位转为站位时，遵循“三部曲”，即平躺30 s、坐起30 s、站立30 s再行走",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "应指导患者睡眠时抬高床头10℃～30℃，以舒适为宜",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "应指导患者淋浴时水温以37℃～40℃为宜",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "宜对患者有计划进行有氧耐力训练，站立时可行间歇踮脚尖或双下肢交替负重训练",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "宜协助下肢静脉曲张或静脉回流差的患者穿弹力袜、紧身裤或使用绷带等",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "应指导患者一旦发生体位性低血压，或患者体位改变、外出行走出现头晕、肢体无力等不适症 中华护理学会 T/CNAS 18－2020 4 状时，应立即就近坐下或搀扶平躺休息；指导陪同人员按摩四肢并立即呼救",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "宜将患者安置在离厕所较近的区域，或在床旁提供洗漱和如厕的替代设施",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "应观察、识别患者大/小便失禁的原因",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "可对患者进行大小便自控能力训练",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "宜制定如厕计划，对频繁如厕的患者，可使用大/小便失禁护理裤、护理床等",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "应识别并明确告知患者和/或照护者可能增加跌倒风险的药物",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "指导患者服用高跌倒风险药物时，在药效期内宜限制活动",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "应与医师沟通减少使用或及早停用高跌倒风险药物",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "宜根据康复医师评定的认知功能受损情况提供帮助",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "当患者出现精神与行为症状时，应移除周围可能造成伤害的物品",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "对产生幻觉并出现游走或夜间异常行为的患者，夜间可反锁门窗或实施保护性约束",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"yfpaduacs": {
+		"title": "预防措施",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "如无禁忌，应抬高卧床患者的下肢，使下肢高于心脏平面20~ 30cm，避免膝下放置硬枕和过度屈髋",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "应指导和协助卧床患者进行下的主动和被动运动，包括踝泵运动和股四头肌功能锻炼",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "早期活动，尽早下床",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "应规范置入和维护各类静脉内导管",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "在满足治疗需求的前提下，应尽量选择外径最小、创伤最小的输液装置",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "尽量避免患肢和下肢静脉穿刺",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "适当补液、饮水，指导患者每日饮水1500~2500ml",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "改善生活方式，戒烟戒酒，控制血糖、血脂，不久坐",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "手术中采取适当体位及做好术中体温保护",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "抗血栓袜",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "间歇充气加压装置",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "足底加压泵",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "遵医嘱给予抗凝药物",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "健康宣教",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"yachuangcuosi": {
+		"title": "预防措施",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "手术体位摆放规范",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "骨隆突受压部位保护得当",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "严格落实保湿措施",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "手术铺巾干燥、平整",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "重点部位使用高分子聚氨酷凝胶体位垫",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "受压局部粘贴凝胶敷料",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "预先在皮肤受压的支撑点涂抹液体敷料或凡士林,然后再贴凝胶敷料",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "每隔15-30min轻柔按摩骨隆突处或轻拍受压部位",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "在手术允许情况下,适当调整手术床角度,减轻受压部位压力",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"zybryeshixzcs": {
+		"title": "预防措施",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "噎食病员进餐时集中管理，专人看护",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "禁止病人将馒头等固体食物带回病室",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "认真落实噎食风险评估",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "禁止噎食高位病人进食噎食高危物品，如：黏性较强的食物、果冻等",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "做好高危警示标识，工作人员做到心中有数",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "对暴食和抢食病人，安排单独进餐，劝其放慢进食速度，适当控制其食量",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "对年老或药物反应严重，吞咽动作迟缓的病人给予流质或半流饮食",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "病人进完餐后，及时检查病员口腔里是否还有为吞咽的食物，必要时及时清除剩余的食物",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"zhkzsfxpf": {
+		"title": "预防措施",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "白板风险警示标识",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "床尾风险警示标识",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "穿高风险警示马甲",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "安置在重点观察室",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "留陪护，加强陪护安全宣教、告知及签字，防止病人独处",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "责任护士每天与患者交流至少1次，掌握病人心理动态并及时心理疏导",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "责任护士每天与主管医生及心理医生交流患者病情变化",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "落实重点病人巡视及观察制度，随时控制在工作人员视线范围内；及时发现异常言行",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "落实口头、书面、床旁三交接，重点病人做到心中有数",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "加强环境及危险物品的检查与安全管理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "加强药品管理及确保患者服药到位，防止假服药、藏药等行为",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "加强与家属的联系，帮助患者取得家庭社会最大支持，增强生活自信",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "指导病人适当参加康复活动，分散注意力",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "落实重点病人巡视及观察制度，随时控制在工作人员视线范围内；及时发现异常言行",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "尽可能满足患者合理需求",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"zyhzylxsscrcs": {
+		"title": "预防措施",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "评分15-18分:常规措施包括保持皮肤清洁干燥、鼓励患者多下床运动,增加全身营养",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "评分13-14分:在常规措施基础上,定时协助患者翻身,长期卧床者为患者使用气垫床,每日进行温水擦浴,活动全身关节",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "评分≤12分:除以上措施外,可建立翻身卡,床头挂警示标识,严格交接皮肤情况,特殊部位可使用减压材料;履行书面告知,强化患者及家属的压力性损伤相关知识宣教,指导患者或陪护人员直至掌握,使患者及陪护人员积极配合共同做好皮肤安全管理,符合难免压力性损伤条件的进行上报",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "警示标识:评估存在高度危险的患者应在床头牌放置“防压力性损伤”警示标识",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "皮肤护理:给予有效的皮肤保护可以减少压力性损伤的发生率,免除不良刺激,勤清洗、勤更换,禁用碱性护肤品,维持皮肤弱酸性同时保持皮肤适度湿润,在受压部位使用薄膜敷料、水胶体敷料、泡沫敷料等敷料,可以减小卧床患者皮肤承受的剪切力,对于压力性损伤高危患者及高发部位(枕部、颧骨、肩胛、肘部、骶尾部、髖骨、膝盖、内外踝、足跟等),应考虑使用多层硅胶敷料来强化压力性损伤的预防",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "体位与活动:若无禁忌症,对存在风险的患者进行翻身和改变体位,为患者制定翻身和改变体位的时间表:必要时可使用减轻压力的设备:平卧时除非治疗需要,床头角度尽可能低鼓励病人在不影响疾病治疗的情况下,积极活动",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "促进皮肤血液循环:长期卧床患者,应每日进行主动或被动的全范围关节练习,实施温水擦浴促进血液循环;变化体位后可对受压部位进行按摩",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "增进全身营养:常规评价患者体重及口服、肠内肠外摄入的营养是否足够,为有适应症的患者补充额外营养,必要时联系营养科制定膳食计划",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "避免外伤:缺乏神经支配或营养不良时即使很轻的皮肤损伤,也会发生感染,演变成与压力性损伤相似的创面因此要特别注意清除床面座椅上的异物,还应及时修剪指(趾)甲和清洗甲缝以免划伤感染皮肤",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "健康教育:做好压力性损伤相关知识及预防措施的宣教",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"etylxssfxcs": {
+		"title": "预防措施",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "体位转换",
+				"groupFirstValue": "体位转换",
+				"groupChilds": [
+					{
+						"childTitle": "鼓励/监督/协助患者更换体位",
+						"childValue": "鼓励/监督/协助患者更换体位"
+					},
+					{
+						"childTitle": "至少每2小时翻身一次",
+						"childValue": "至少每2小时翻身一次"
+					},
+					{
+						"childTitle": "鼓励/监督/协助离床活动",
+						"childValue": "鼓励/监督/协助离床活动"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "减少摩擦力和剪切力",
+				"groupFirstValue": "减少摩擦力和剪切力",
+				"groupChilds": [
+					{
+						"childTitle": "移动或更换体位时动作轻柔，避免推、拉、拖、拽",
+						"childValue": "移动或更换体位时动作轻柔，避免推、拉、拖、拽"
+					},
+					{
+						"childTitle": "保持半坐卧位，床头摇起应≤30°，特殊情况除外",
+						"childValue": "保持半坐卧位，床头摇起应≤30°，特殊情况除外"
+					},
+					{
+						"childTitle": "侧卧位＞30°，特殊情况除外",
+						"childValue": "侧卧位＞30°，特殊情况除外"
+					},
+					{
+						"childTitle": "高风险部位粘贴密闭敷料保护",
+						"childValue": "高风险部位粘贴密闭敷料保护"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "皮肤护理",
+				"groupFirstValue": "皮肤护理",
+				"groupChilds": [
+					{
+						"childTitle": "每天检查皮肤情况，特别是受压部位",
+						"childValue": "每天检查皮肤情况，特别是受压部位"
+					},
+					{
+						"childTitle": "保持皮肤清洁、干燥，及时清理患者尿夜、大便、汗液等机体排世物和分泌物",
+						"childValue": "保持皮肤清洁、干燥，及时清理患者尿夜、大便、汗液等机体排世物和分泌物"
+					},
+					{
+						"childTitle": "使用pH弱酸性/中性清洗液（温水)，清洁皮肤",
+						"childValue": "使用pH弱酸性/中性清洗液（温水)，清洁皮肤"
+					},
+					{
+						"childTitle": "干性皮肤使用润肤霜",
+						"childValue": "干性皮肤使用润肤霜"
+					},
+					{
+						"childTitle": "浸渍、潮湿区域使用皮肤保护剂隔离浸渍物",
+						"childValue": "浸渍、潮湿区域使用皮肤保护剂隔离浸渍物"
+					},
+					{
+						"childTitle": "有效收集大小便和渗液（留置尿管、纸尿裤、护理垫、造口袋等)",
+						"childValue": "有效收集大小便和渗液（留置尿管、纸尿裤、护理垫、造口袋等)"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "营养支持",
+				"groupFirstValue": "营养支持",
+				"groupChilds": [
+					{
+						"childTitle": "制定营养供给计划，保证合适的热量和蛋白质摄入，营养均衡",
+						"childValue": "制定营养供给计划，保证合适的热量和蛋白质摄入，营养均衡"
+					},
+					{
+						"childTitle": "请营养师会诊",
+						"childValue": "请营养师会诊"
+					},
+					{
+						"childTitle": "肠内营养(进食、鼻词等)",
+						"childValue": "肠内营养(进食、鼻词等)"
+					},
+					{
+						"childTitle": "肠外营养（静脉输入白蛋白、氨基酸、脂肪乳等）评估/调整营养摄入种类/量",
+						"childValue": "肠外营养（静脉输入白蛋白、氨基酸、脂肪乳等）评估/调整营养摄入种类/量"
+					},
+					{
+						"childTitle": "定期监测营养指标",
+						"childValue": "定期监测营养指标"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "落实健康教育",
+				"groupFirstValue": "落实健康教育",
+				"groupChilds": [
+					{
+						"childTitle": "讲解相关知识",
+						"childValue": "讲解相关知识"
+					},
+					{
+						"childTitle": "健康教育效果评价",
+						"childValue": "健康教育效果评价"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "使用减压器具",
+				"groupFirstValue": "使用减压器具",
+				"groupChilds": [
+					{
+						"childTitle": "各种减压床/床垫(如：气垫床、水床、翻身床等）",
+						"childValue": "各种减压床/床垫(如：气垫床、水床、翻身床等）"
+					},
+					{
+						"childTitle": "高风险部位局部使用有减压功能的敷料减压（如：泡沫敷料、水胶体敷料等）",
+						"childValue": "高风险部位局部使用有减压功能的敷料减压（如：泡沫敷料、水胶体敷料等）"
+					},
+					{
+						"childTitle": "根据体位使用体位枕/垫",
+						"childValue": "根据体位使用体位枕/垫"
+					}
+				]
+			}
+		],
+		"con": [
+			{
+				"titleL": "鼓励/监督/协助患者更换体位",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "至少每2小时翻身一次",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "鼓励/监督/协助离床活动",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "移动或更换体位时动作轻柔，避免推、拉、拖、拽",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "保持半坐卧位，床头摇起应≤30°，特殊情况除外",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "侧卧位＞30°，特殊情况除外",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "高风险部位粘贴密闭敷料保护",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "各种减压床/床垫(如：气垫床、水床、翻身床等）",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "高风险部位局部使用有减压功能的敷料减压（如：泡沫敷料、水胶体敷料等）",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "根据体位使用体位枕/垫",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "每天检查皮肤情况，特别是受压部位",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "保持皮肤清洁、干燥，及时清理患者尿夜、大便、汗液等机体排世物和分泌物",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "使用pH弱酸性/中性清洗液（温水)，清洁皮肤",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "干性皮肤使用润肤霜",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "浸渍、潮湿区域使用皮肤保护剂隔离浸渍物",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "有效收集大小便和渗液（留置尿管、纸尿裤、护理垫、造口袋等)",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "制定营养供给计划，保证合适的热量和蛋白质摄入，营养均衡",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "请营养师会诊",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "肠内营养(进食、鼻词等)",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "肠外营养（静脉输入白蛋白、氨基酸、脂肪乳等）评估/调整营养摄入种类/量",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "定期监测营养指标",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "讲解相关知识",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "健康教育效果评价",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"blfxcs": {
+		"title": "预防措施",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "暴力高风险防范措施",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "白板风险警示标识",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "床尾风险警示标识",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "穿高风险警示马甲",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "安置在重点观察室，有专人24h看护，保持患者在照护者的视线范围内",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "当患者出现攻击行为时，应站在患者侧面，保持至少一臂距离，采用语言劝告其终止行为",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "与患者制订规则并提供多种选择，暂时与患者达成共识",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "在降级技术无效时，规范实施保护性约束，并做好约束护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "需要人力支援时，启动紧急呼救设施",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "责任护士落实医、护、心三方沟通，互通患者信息及病情变化",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "落实口头、书面、床旁三交接，做到心中有数",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "加强病员服药管理，督促患者服药到位，防止假服药",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "加强危险物品及环境安全检查等管理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "做好患者基础护理及心理护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "转封闭病区治疗",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "将患者安置于易于观察的病室",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "与其他兴奋患者分开安置",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "与患者共同寻求倾诉方法、离开愤怒的环境、记录感受等其他可替代措施",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "躯体表现：因情绪激动导致的面色潮红或苍白、大汗、呼吸及心率加快、颤抖",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "行为表现：踱步；不安或重复性运动；攥拳、咬牙、夸张或暴力性手势；阻挡逃生通道；再现此前发生紊乱或攻击行为之前的行为",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "言语和思维表现：语速加快，声调变高；对环境表现出明显不满，拒绝沟通；妄想或幻觉流露出攻击内容",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "暴力中风险患者防范措施",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "表情与接触：表情紧张或愤怒；怒目而视或避免目光接触；注意力不集中",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "注意交流及接触技巧，尽量不激惹、刺激患者",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "责任护士落实医、护、心三方沟通，互通患者信息及病情变化",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "落实重点病人巡视观察制度，随时控制在工作人员视线范围内",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "加强危险物品及环境安全检查等管理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "加强病员服药管理，督促患者服药到位，防止假服药",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "落实口头、书面、床旁三交接，做到心中有数",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "鼓励患者参加一些适宜的活动，尽量避开人群聚集地方",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "保证患者住院环境的安静与整洁，让患者有安全感",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "加强健康教育，教会患者表达愤怒情绪的适宜方式",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "保障用药到位，必要时给予药物镇静",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "尽可能满足患者合理需求",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "暴力低风险患者防范措施",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "开展攻击防范知识及疾病认识的宣教",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "帮助患者辨别病态的体验，区分症状与现实，增进现实感",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "按医嘱完成患者服药等治疗，观察治疗效果，防止假服药",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "尊重患者的个人空间，提供温馨安静的环境",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "明确并尽可能满足患者的需求和感受，不激惹患者",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "采取运动、音乐、静观减压、康复活动等方式转移患者注意力，改善情绪",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "为患者提供通讯条件，促进患者与家庭成员之间的交流",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"xespffxcs": {
+		"title": "预防措施",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "皮肤风险评估总分≥13分，建议防范措施如下",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "保持床单位清洁、平整、干燥、柔软(可垫水袋，海绵垫等)",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "每2小时更换体位一次(必要时可增加)，增强患儿营养",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "活动受限、高度水肿患儿需抬高双足、间歇性还原",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "确保各管道、导线，注射器、针头及针帽等不要压在患儿身下及放置在皮肤上",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "经口置胃管患儿，使用粘贴性好伸展性好的胶布固定，保护胶布周围皮肤",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "持续气道正压通气患儿，应用减压敷料保护受压皮肤，密切观察鼻孔，鼻中隔及额颧部受压皮肤",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "气管插管患儿，使用减压敷料保护面颊部胶布粘着处皮肤",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "保持静脉输液通畅，避免静脉输液装置引起皮肤受压(安善固定针柄)",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "使用固定带时，松紧适宜(1-2个手指空间)，去除粘性物时动作轻柔，必要时温水湿润*H护士严格交班并记录",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "一旦发生压力性损伤，立即采取相应措施，上报护理部",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "伤口的清洗时，使用灭菌用水，水的温度需接近患儿体温;生理盐水应加灭菌用水1:1稀释，用注射器缓慢冲洗避免用消毒液消毒压力性损伤伤口;无感染伤口应用水胶体敷料及透明敷料，感染伤口可以用水胶体教科联合抗菌或抗真菌药膏在辐射台上应6-8小时更换敷料，避免敷料干燥",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"dgtlcs": {
+		"title": "预防措施",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "床旁警示标识",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "管道标识",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "安全教育",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "保护性约束",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "加强固定",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "加强巡视交接",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"xinshengerRltj": {
+		"title": "途径",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "静脉注射",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "静脉输入",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "饮入",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "鼻饲",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "口服",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "其他",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "肌注",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "引流",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "静脉泵入",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "皮下",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "皮内",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "舌下含化",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "灌注",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "肛塞",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"ksfttcs": {
+		"title": "预防措施",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "心理安慰",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "卧床休息",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "镇痛泵",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "分散注意力",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "冷敷",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "热敷",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "理疗",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "针刺",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "通知医生",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "知识宣教",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "按摩止痛",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "调整体位",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "其他",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"etddcsfx": {
+		"title": "预防措施",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "床头挂警示标识，重点交接班",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "妥善固定床刹",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "转运患儿一直保持床档拉上状态",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "给予保护性约束",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "加强巡视",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "给予床栏保护",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "保持环境安全如、地面干燥、光线明亮",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "夜班开启夜灯",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "湿拖地时有防滑警示标识",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "清除病房及楼道障碍物",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "教会家长正确使用床栏",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "指导家长给患儿穿合适的衣裤鞋袜",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"yshcssd": {
+		"title": "预防措施",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "发生攻击事件后立即处置,24小时内上报,3天内科室组织讨论,帮助工作人员学习和改进",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "陪伴、安抚患者,告知保护性约束的目的",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "将患者安置在由护士提供不间断照护的病室,保护患者的隐私防止他伤",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "床头交接班(包括护士与护士,护士与医生两个层面交接)",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "保持体位处于功能位,约束带松紧适宜",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "每15-30    min到患者身旁巡视,并评估病情和约束情况1次,每2h活动肢体1次,并做好记录",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "做好基础护理及心理护理,满足患者的生理需求",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "对患者及陪住家属进行解释告知工作和健康教育",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "护士应掌握约束规定：一次约束医嘱白天(8:00 至 20:00)有效时间一般不超过4h,夜间(20:00:00至次日 8:00)一般不超过12h.",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "患者被连续约束或隔离达48h,通知具有副主任或以上职称的医生评估患者,调整患者治疗计划,判断其是否需要继续约束",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "仍然躁动不安,增加约束用具",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "逐渐安静,减少约束用具",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "约束肢体过紧,解除后重新约束",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "约束肢体过松,解除后重新约束",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "经评估,患者能自我管理控制情绪,遵医嘱解除约束",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "其他",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"cwjhl": {
+		"title": "晨/晚间护理",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "整理床单位",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "面部清洁和梳头",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "口腔护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "会阴护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "足部清洁",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "协助患者进食",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"captincs": {
+		"title": "预防措施",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "加强预防静脉栓知识宣教。戒烟限酒,控制血糖、血脂",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "术中、术后适度补液、饮水，避免脱水",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "不久坐、双膝交叉",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "保持大便通畅",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "指导患者如有静脉曲张应尽量减少热敷和按摩患肢",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "减少静脉内膜损伤，尽量避免深静脉穿刺和下肢静脉穿刺输液",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "抬高下肢20-30度（略高于心脏水平），禁止腘窝及小腿下单独垫枕",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "早起活动，尽早下床。被动活动：双下肢不能自主活动的患者给予按摩比目鱼肌、腓肠肌并给予被动踝泵运动。主动运动：卧床、清醒后或麻醉作用消失后，指导患者主动踝泵运动或股四头肌收缩运动",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "遵医嘱使用足底静脉泵、间歇充气加压装置，或穿梯度压力弹力袜",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "遵医嘱使用抗凝药物，做好用药指导，加强出血征象观察",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "加强肺栓塞征象的观察",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "肿胀者每日监测周径",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"szz": {
+		"title": "上肢左",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "颜色正常",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "颜色异常",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "皮温正常",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "皮温异常",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "有水肿",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "无水肿",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "皮肤完整",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "皮肤异常",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"szy": {
+		"title": "上肢左",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "颜色正常",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "颜色异常",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "皮温正常",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "皮温异常",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "有水肿",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "无水肿",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "皮肤完整",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "皮肤异常",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"xzz": {
+		"title": "上肢左",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "颜色正常",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "颜色异常",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "皮温正常",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "皮温异常",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "有水肿",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "无水肿",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "皮肤完整",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "皮肤异常",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"xzyz": {
+		"title": "上肢左",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "颜色正常",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "颜色异常",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "皮温正常",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "皮温异常",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "有水肿",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "无水肿",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "皮肤完整",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "皮肤异常",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"yiszt": {
+		"title": "意识状态",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "3分深昏迷",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "4-8分昏迷",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "9-11分中度意识障碍",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "12-14分轻度意识障碍",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "15分正常清醒",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"jilidj": {
+		"title": "肌力",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "5级：正常肌力",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "4级：肢体能作抗阻力动作，但未达到正常",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "3级：肢体能抵抗重力离开床面，但不能抵抗阻力",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "2级：肢体能在床面上移动，但不能抵抗自身重力，即不能抬起",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "1级：肌肉可收缩，但不能产生动作",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "0级：完全瘫痪",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"bddj": {
+		"title": "磁扣带",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "4",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "3",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "2",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "1",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"budailj": {
+		"title": "布带",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "5",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "4",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "3",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "2",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "1",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"wowz": {
+		"title": "体位",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "平卧式",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "侧卧式",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "半卧位",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "坐位",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"hxms": {
+		"title": "呼吸模式",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "正常",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "异常",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"sfsyy": {
+		"title": "是否适宜",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "是",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "否",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"xgzs": {
+		"title": "相关主诉",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "无",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "有",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"zybrczcs": {
+		"title": "预防措施",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "白板风险警示标识",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "床尾风险警示标识",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "穿警示马甲",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "留存病人全身照片及大头照",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "安置在重点观察室",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "留陪护，加强陪护安全宣教",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "责任护士每天与患者交流至少1次，掌握病人心理动态并及时心理疏导",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "责任护士每天与主管医生及心理医生交流患者病情变化",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "落实重点病人巡视观察制度，随时控制在工作人员视线范围内",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "落实口头、书面、床旁三交接，重点病人做到心中有数",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "病人外出检查治疗时必须经过评估并专人护送，护送途中严密观察，必要时采取增加人员陪同或与工作人员共同固定等防出走方式",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "加强病区环境（尤其门窗）安全检查与管理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "加强危险物品和病区钥匙的管理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "加强病员服药管理，确保患者服药到位",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "指导病人适当参加康复活动，分散注意力",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "加强与家属联系，帮助患者获得最大家庭及社会支持",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "尽可能满足患者合理需求",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"xuanjioaduixiang": {
+		"title": "宣教对象",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "本人",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "配偶",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "父母",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "兄弟姐妹",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "子女",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "外佣/看护",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "母亲",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "父亲",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "其他",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"yuyan": {
+		"title": "语言",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "普通话",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "方言",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "英语",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "盲文",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "身体语",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "哑语",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "其他",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"jiaoyuchengdu": {
+		"title": "教育程度",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "不识字",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "小学",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "初中",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "高中",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "中专",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "大专",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "大学以上",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"jiaoyuxuqiu": {
+		"title": "教育需求",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "十分了解",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "需要复习",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "需要新知识",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"jioayushiji": {
+		"title": "教育时机",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "首次宣教",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "再次宣教",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "否认需要",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "感兴趣",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"xuanjiaofangfa": {
+		"title": "宣教方法",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "书写/印刷",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "口述讨论",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "示范",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"xuexidongji": {
+		"title": "学习动机",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "积极",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "普通",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "低",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"xuexizhangai": {
+		"title": "学习障碍",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "无",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "语言不通",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "视力不良",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "精神状态干扰",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "文化差异",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "经济困难",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "宗教影响",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "其他",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"xuanjioahoupingjia": {
+		"title": "宣教后评价",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "复述宣教内容并/或向宣教者演示",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "部分了解宣教内容或部分能向宣教者演示",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "未能记得宣教内容或未能向宣教者演示",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"huanzhejiashuxuanjioa": {
+		"title": "患者/家属教育需求",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "入院宣教",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "孕产妇入院宣教",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "心理支持",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "相关疾病知识",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "饮食指导",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "体位与活动",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "用药指导",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "自理药物用药指导",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "高危跌倒",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "高危压疮",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "疼痛宣教",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "胸部物理疗法",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "特殊操作治疗与检查",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "术前配合方法",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "伤口管理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "自理药物用药指导",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "康复与功能训练",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "出院宣教",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "造口宣教",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "化疗宣教",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "产后宣教",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "介入宣教",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "静脉血栓栓塞症（VTE）",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "CVC置管宣教",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "PICC置管宣教",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "新生儿入院宣教",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "新生儿出院宣教",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "术前宣教",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "术后宣教",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "入院宣教(精神科)",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "出院宣教(精神科)",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "住院宣教(精神科)",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "检验、检查",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"cscc": {
+		"title": "预防措施",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "安置在离护士站较近的病房",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "夜间加强巡视，监测心率及血压变化",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "尽量留陪护",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "保持大便通畅，预防便秘，避免过度用力排便",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "起床时避免用力过猛",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "保持情绪稳定，规律作息时间，戒烟",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "规律锻炼，避免剧烈运动或长时间运动",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "遵医嘱健康膳食",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "监测并控制血压、血糖、血脂等",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "积极治疗原发疾病，遵医嘱规律用药",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"zybrcdcs": {
+		"title": "预防措施",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "做好警示标识",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "密切观察、严格交接班",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "护理人员关心、理解、安慰患者、尽量不激惹或减轻对患者的激动",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "护理人员注意交流、接触技巧、减轻对患者的刺激",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "必要时给与约束",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "鼓励患者参加一些适宜的活动",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "加强危险物品的管理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "加强病员服药管理，督促患者服药到位",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "保证患者住院环境的安静与整洁，让患者有安全感",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "加强健康教育，教会患者表达愤怒情绪的适宜方式",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"ettswxcs": {
+		"title": "预防措施",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "加强监管",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "严格执行沐浴.喂奶等各项操作规程",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "护士掌握用热时间",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "加强巡视，发现危险因素及时处置",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "加强患者的评估及观察",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "其他",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"tsxsecss": {
+		"title": "预防措施",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "加强监管",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "严格执行沐浴、喂奶等各项操作规程",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "护士掌握用热时注意事项",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "加强巡视，发现危险因素及时处置",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "加强患儿的评估及观察",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "其它",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"xseddzccs": {
+		"title": "预防措施",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "检查环境和设备是否完好，必要时给予警示提示",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "正确使用床栏",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "每天对患儿进行评估及观察",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "加强巡视、患儿床头交接班",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "必要时使用保护性措施",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "加强监管",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "其他",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"wxzxetcs": {
+		"title": "预防措施",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "加强监管",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "正确喂养（姿势、奶量、速度等）",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "必要时给予侧卧位",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "盖被不过口鼻",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "呼吸道不畅时，遵医嘱雾化、吸痰",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "加强对患者评估及观察",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "熟悉患者呛咳、呕吐时的处理方法",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "其它",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"wxxseeecs": {
+		"title": "预防措施",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "加强监管",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "正确喂养（姿势、奶量、速度等）",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "必要时给予侧卧位",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "盖被不过口鼻",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "呼吸道不畅时，遵医嘱雾化、吸痰",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "加强对患者评估及观察",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "熟悉患儿呛咳、呕吐时的处理方法",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "其它",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"shuqianpeihe": {
+		"title": "术前配合方法",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "床上排便",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "有效咳嗽",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "体位训练",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "术前禁食",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"shuhouxanjioa": {
+		"title": "术后宣教",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "讲解留置导管的目的及注意事项",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "翻身、拍背、卧位的目的及方法",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "早期下床活动",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "功能锻炼等",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "其它",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"etzlyf": {
+		"title": "措施",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "按分级护理要求落实护理措施",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "协助进食/喂食",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "进食后漱口/口腔护理bid",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "鼻饲护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "协助床上移动/床上使用便器",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "翻身/拍背",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "晨晚间护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "床上擦浴qd/床上洗头qn",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "留置尿管护理bid",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"bqdj": {
+		"title": "病情等级",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "病危/抢救",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "病重/病情不稳",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "病情稳定/康复期",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"djhll": {
+		"title": "等级护理",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "特级护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "一级护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "二级护理",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "三级护理",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"chanhouxuanjiao": {
+		"title": "产后宣教",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "母乳不足、乳头疼痛处理等，",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "正确的婴儿含接姿势及母乳喂养等",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "母婴分离时如何保持泌乳",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "挤奶的目的与手法",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"bingqdengji": {
+		"title": "病情等级",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "病危/抢救",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "危重/病情不稳",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "病情稳定/康复期",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"chanqianxuanjioa": {
+		"title": "孕产妇入院宣教",
+		"iscs": "true",
+		"con": [
+			{
+				"titleL": "健康教育计划实施记录单",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "左侧卧位和自数胎动的重要性",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "24小时母婴同室，按需哺乳，实行母婴皮肤早接触、早吸吮",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "介绍无痛分娩及导乐分娩的好处",
+				"typeL": "checkbox"
+			},
+			{
+				"titleL": "我院是爱婴医院，禁带三奶（奶瓶、奶粉、奶嘴）",
+				"typeL": "checkbox"
+			}
+		]
+	},
+	"jioayuxiangmu": {
+		"title": "教育项目",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "入院宣教",
+				"groupFirstValue": "入院宣教",
+				"groupChilds": [
+					{
+						"childTitle": "勤洗手",
+						"childValue": "勤洗手"
+					},
+					{
+						"childTitle": "避免接触医疗物品",
+						"childValue": "避免接触医疗物品"
+					},
+					{
+						"childTitle": "病区环境",
+						"childValue": "病区环境"
+					},
+					{
+						"childTitle": "主管医护人员",
+						"childValue": "主管医护人员"
+					},
+					{
+						"childTitle": "探视与陪伴制度",
+						"childValue": "探视与陪伴制度"
+					},
+					{
+						"childTitle": "请假制度",
+						"childValue": "请假制度"
+					},
+					{
+						"childTitle": "电铃使用方法",
+						"childValue": "电铃使用方法"
+					},
+					{
+						"childTitle": "生活休息时间",
+						"childValue": "生活休息时间"
+					},
+					{
+						"childTitle": "患者的权利与义务",
+						"childValue": "患者的权利与义务"
+					},
+					{
+						"childTitle": "腕带的作用",
+						"childValue": "腕带的作用"
+					},
+					{
+						"childTitle": "私人物品保管",
+						"childValue": "私人物品保管"
+					},
+					{
+						"childTitle": "生活物品准备",
+						"childValue": "生活物品准备"
+					},
+					{
+						"childTitle": "沟通渠道",
+						"childValue": "沟通渠道"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "孕产妇入院宣教",
+				"groupFirstValue": "孕产妇入院宣教",
+				"groupChilds": [
+					{
+						"childTitle": "分娩先兆及注意事项",
+						"childValue": "分娩先兆及注意事项"
+					},
+					{
+						"childTitle": "左侧卧位和自数胎动的重要性",
+						"childValue": "左侧卧位和自数胎动的重要性"
+					},
+					{
+						"childTitle": "24小时母婴同室，按需哺乳，实行母婴皮肤早接触、早吸吮",
+						"childValue": "24小时母婴同室，按需哺乳，实行母婴皮肤早接触、早吸吮"
+					},
+					{
+						"childTitle": "介绍无痛分娩及导乐分娩的好处",
+						"childValue": "介绍无痛分娩及导乐分娩的好处"
+					},
+					{
+						"childTitle": "我院是爱婴医院，禁带三奶（奶瓶、奶粉、奶嘴）",
+						"childValue": "我院是爱婴医院，禁带三奶（奶瓶、奶粉、奶嘴）"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "心理支持",
+				"groupFirstValue": "心理支持",
+				"groupChilds": [
+					{
+						"childTitle": "安抚",
+						"childValue": "安抚"
+					},
+					{
+						"childTitle": "劝慰",
+						"childValue": "劝慰"
+					},
+					{
+						"childTitle": "鼓励",
+						"childValue": "鼓励"
+					},
+					{
+						"childTitle": "疏导",
+						"childValue": "疏导"
+					},
+					{
+						"childTitle": "认可",
+						"childValue": "认可"
+					},
+					{
+						"childTitle": "赞同",
+						"childValue": "赞同"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "相关疾病知识",
+				"groupFirstValue": "相关疾病知识",
+				"groupChilds": [
+					{
+						"childTitle": "健康疾病知识",
+						"childValue": "健康疾病知识"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "饮食指导",
+				"groupFirstValue": "饮食指导",
+				"groupChilds": [
+					{
+						"childTitle": "普食",
+						"childValue": "普食"
+					},
+					{
+						"childTitle": "低盐",
+						"childValue": "低盐"
+					},
+					{
+						"childTitle": "低脂",
+						"childValue": "低脂"
+					},
+					{
+						"childTitle": "禁食",
+						"childValue": "禁食"
+					},
+					{
+						"childTitle": "高蛋白",
+						"childValue": "高蛋白"
+					},
+					{
+						"childTitle": "清淡",
+						"childValue": "清淡"
+					},
+					{
+						"childTitle": "母乳",
+						"childValue": "母乳"
+					},
+					{
+						"childTitle": "流食",
+						"childValue": "流食"
+					},
+					{
+						"childTitle": "无渣",
+						"childValue": "无渣"
+					},
+					{
+						"childTitle": "半流质",
+						"childValue": "半流质"
+					},
+					{
+						"childTitle": "糖尿病",
+						"childValue": "糖尿病"
+					},
+					{
+						"childTitle": "混合",
+						"childValue": "混合"
+					},
+					{
+						"childTitle": "低碘",
+						"childValue": "低碘"
+					},
+					{
+						"childTitle": "低嘌呤",
+						"childValue": "低嘌呤"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "体位与活动",
+				"groupFirstValue": "体位与活动",
+				"groupChilds": [
+					{
+						"childTitle": "定时翻身",
+						"childValue": "定时翻身"
+					},
+					{
+						"childTitle": "半卧位",
+						"childValue": "半卧位"
+					},
+					{
+						"childTitle": "肢体主动被动活动",
+						"childValue": "肢体主动被动活动"
+					},
+					{
+						"childTitle": "早期下床活动",
+						"childValue": "早期下床活动"
+					},
+					{
+						"childTitle": "自动体位",
+						"childValue": "自动体位"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "用药指导",
+				"groupFirstValue": "用药指导",
+				"groupChilds": [
+					{
+						"childTitle": "给药目的",
+						"childValue": "给药目的"
+					},
+					{
+						"childTitle": "给药时间",
+						"childValue": "给药时间"
+					},
+					{
+						"childTitle": "给药方法",
+						"childValue": "给药方法"
+					},
+					{
+						"childTitle": "药物作用与副作用",
+						"childValue": "药物作用与副作用"
+					},
+					{
+						"childTitle": "不良反应的观察",
+						"childValue": "不良反应的观察"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "自理药物用药指导",
+				"groupFirstValue": "自理药物用药指导",
+				"groupChilds": [
+					{
+						"childTitle": "给药目的",
+						"childValue": "给药目的"
+					},
+					{
+						"childTitle": "给药时间",
+						"childValue": "给药时间"
+					},
+					{
+						"childTitle": "给药方法",
+						"childValue": "给药方法"
+					},
+					{
+						"childTitle": "药物作用与副作用",
+						"childValue": "药物作用与副作用"
+					},
+					{
+						"childTitle": "不良反应表现",
+						"childValue": "不良反应表现"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "高危跌倒",
+				"groupFirstValue": "高危跌倒",
+				"groupChilds": [
+					{
+						"childTitle": "穿合适裤子及防滑鞋",
+						"childValue": "给药目的"
+					},
+					{
+						"childTitle": "床栏使用",
+						"childValue": "床栏使用"
+					},
+					{
+						"childTitle": "床边呼叫器能触及家属陪护",
+						"childValue": "床边呼叫器能触及家属陪护"
+					},
+					{
+						"childTitle": "改变体位时宜缓慢",
+						"childValue": "改变体位时宜缓慢"
+					},
+					{
+						"childTitle": "挂防跌标示",
+						"childValue": "挂防跌标示"
+					},
+					{
+						"childTitle": "行走时出现不适立即停止并下蹲和呼救",
+						"childValue": "行走时出现不适立即停止并下蹲和呼救"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "高危压疮",
+				"groupFirstValue": "高危压疮",
+				"groupChilds": [
+					{
+						"childTitle": "皮肤护理",
+						"childValue": "皮肤护理"
+					},
+					{
+						"childTitle": "体位与活动",
+						"childValue": "体位与活动"
+					},
+					{
+						"childTitle": "用辅助用品",
+						"childValue": "用辅助用品"
+					},
+					{
+						"childTitle": "辅料使用",
+						"childValue": "辅料使用"
+					},
+					{
+						"childTitle": "合理营养支持",
+						"childValue": "合理营养支持"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "疼痛宣教",
+				"groupFirstValue": "疼痛宣教",
+				"groupChilds": [
+					{
+						"childTitle": "数字疼痛评分方法",
+						"childValue": "数字疼痛评分方法"
+					},
+					{
+						"childTitle": "放松技巧（深呼吸，听音乐等）",
+						"childValue": "放松技巧（深呼吸，听音乐等）"
+					},
+					{
+						"childTitle": "止痛泵使用注意事项",
+						"childValue": "止痛泵使用注意事项"
+					},
+					{
+						"childTitle": "疼痛管理的目的和意义",
+						"childValue": "疼痛管理的目的和意义"
+					},
+					{
+						"childTitle": "指导患者主动参与疼痛管理",
+						"childValue": "指导患者主动参与疼痛管理"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "管道宣教",
+				"groupFirstValue": "管道宣教",
+				"groupChilds": [
+					{
+						"childTitle": "管道的作用与意义",
+						"childValue": "管道的作用与意义"
+					},
+					{
+						"childTitle": "保护管道方法",
+						"childValue": "保护管道方法"
+					},
+					{
+						"childTitle": "避免折叠、牵拉",
+						"childValue": "避免折叠、牵拉"
+					},
+					{
+						"childTitle": "有异常（滑脱、断管等）及时告知",
+						"childValue": "有异常（滑脱、断管等）及时告知"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "胸部物理疗法",
+				"groupFirstValue": "胸部物理疗法",
+				"groupChilds": [
+					{
+						"childTitle": "扣背",
+						"childValue": "扣背"
+					},
+					{
+						"childTitle": "体位引流",
+						"childValue": "体位引流"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "特殊操作治疗与检查",
+				"groupFirstValue": "特殊操作治疗与检查",
+				"groupChilds": [
+					{
+						"childTitle": "禁食",
+						"childValue": "禁食"
+					},
+					{
+						"childTitle": "禁尿",
+						"childValue": "禁尿"
+					},
+					{
+						"childTitle": "禁水",
+						"childValue": "禁水"
+					},
+					{
+						"childTitle": "带水",
+						"childValue": "带水"
+					},
+					{
+						"childTitle": "家属陪同",
+						"childValue": "家属陪同"
+					},
+					{
+						"childTitle": "带药",
+						"childValue": "带药"
+					},
+					{
+						"childTitle": "去除金属物品",
+						"childValue": "去除金属物品"
+					},
+					{
+						"childTitle": "肠道准备",
+						"childValue": "肠道准备"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "术前配合方法",
+				"groupFirstValue": "术前配合方法",
+				"groupChilds": [
+					{
+						"childTitle": "床上排便",
+						"childValue": "床上排便"
+					},
+					{
+						"childTitle": "有效咳嗽",
+						"childValue": "有效咳嗽"
+					},
+					{
+						"childTitle": "体位训练",
+						"childValue": "体位训练"
+					},
+					{
+						"childTitle": "术前禁食",
+						"childValue": "术前禁食"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "伤口管理",
+				"groupFirstValue": "伤口管理",
+				"groupChilds": [
+					{
+						"childTitle": "伤口部位避免淋浴或盆浴",
+						"childValue": "伤口部位避免淋浴或盆浴"
+					},
+					{
+						"childTitle": "保持伤口清洁",
+						"childValue": "保持伤口清洁"
+					},
+					{
+						"childTitle": "敷料干燥",
+						"childValue": "敷料干燥"
+					},
+					{
+						"childTitle": "患肢抬高",
+						"childValue": "患肢抬高"
+					},
+					{
+						"childTitle": "局部避免受压",
+						"childValue": "局部避免受压"
+					},
+					{
+						"childTitle": "有异常（渗液、渗血明显等）及时联系医护人员",
+						"childValue": "有异常（渗液、渗血明显等）及时联系医护人员"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "康复与功能训练",
+				"groupFirstValue": "康复与功能训练",
+				"groupChilds": [
+					{
+						"childTitle": "患肢伸指",
+						"childValue": "患肢伸指"
+					},
+					{
+						"childTitle": "患肢握拳",
+						"childValue": "患肢握拳"
+					},
+					{
+						"childTitle": "患肢肘关节屈伸",
+						"childValue": "患肢肘关节屈伸"
+					},
+					{
+						"childTitle": "患肢抬臂",
+						"childValue": "患肢抬臂"
+					},
+					{
+						"childTitle": "耸肩",
+						"childValue": "耸肩"
+					},
+					{
+						"childTitle": "患肢踝泵",
+						"childValue": "患肢踝泵"
+					},
+					{
+						"childTitle": "患肢肌肉收缩",
+						"childValue": "患肢肌肉收缩"
+					},
+					{
+						"childTitle": "患肢伸膝",
+						"childValue": "患肢伸膝"
+					},
+					{
+						"childTitle": "患肢屈膝",
+						"childValue": "患肢屈膝"
+					},
+					{
+						"childTitle": "患肢屈髋",
+						"childValue": "患肢屈髋"
+					},
+					{
+						"childTitle": "腰背肌锻炼",
+						"childValue": "腰背肌锻炼"
+					},
+					{
+						"childTitle": "扩胸运动",
+						"childValue": "扩胸运动"
+					},
+					{
+						"childTitle": "被动活动",
+						"childValue": "被动活动"
+					},
+					{
+						"childTitle": "直腿抬高",
+						"childValue": "直腿抬高"
+					},
+					{
+						"childTitle": "良肢位摆放",
+						"childValue": "良肢位摆放"
+					},
+					{
+						"childTitle": "向健侧翻身",
+						"childValue": "向健侧翻身"
+					},
+					{
+						"childTitle": "搭桥活动",
+						"childValue": "搭桥活动"
+					},
+					{
+						"childTitle": "吞咽功能训练",
+						"childValue": "吞咽功能训练"
+					},
+					{
+						"childTitle": "言语功能训练",
+						"childValue": "言语功能训练"
+					},
+					{
+						"childTitle": "穿丁字鞋",
+						"childValue": "穿丁字鞋"
+					},
+					{
+						"childTitle": "张口训练",
+						"childValue": "张口训练"
+					},
+					{
+						"childTitle": "肢体康复训练指导",
+						"childValue": "肢体康复训练指导"
+					},
+					{
+						"childTitle": "高压氧治疗",
+						"childValue": "高压氧治疗"
+					},
+					{
+						"childTitle": "间歇导尿",
+						"childValue": "间歇导尿"
+					},
+					{
+						"childTitle": "电动起立床训练",
+						"childValue": "电动起立床训练"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "出院宣教",
+				"groupFirstValue": "出院宣教",
+				"groupChilds": [
+					{
+						"childTitle": "心理与康复的关系",
+						"childValue": "心理与康复的关系"
+					},
+					{
+						"childTitle": "饮食及注意事项",
+						"childValue": "饮食及注意事项"
+					},
+					{
+						"childTitle": "继续药物治疗的注意事项",
+						"childValue": "继续药物治疗的注意事项"
+					},
+					{
+						"childTitle": "后续治疗",
+						"childValue": "后续治疗"
+					},
+					{
+						"childTitle": "带管",
+						"childValue": "带管"
+					},
+					{
+						"childTitle": "功能锻炼",
+						"childValue": "功能锻炼"
+					},
+					{
+						"childTitle": "家属与陪护的照护教育",
+						"childValue": "家属与陪护的照护教育"
+					},
+					{
+						"childTitle": "腹膜透析",
+						"childValue": "腹膜透析"
+					},
+					{
+						"childTitle": "PICC",
+						"childValue": "PICC"
+					},
+					{
+						"childTitle": "造口护理",
+						"childValue": "造口护理"
+					},
+					{
+						"childTitle": "胰岛素笔注射",
+						"childValue": "胰岛素笔注射"
+					},
+					{
+						"childTitle": "使用助行器上下楼梯",
+						"childValue": "使用助行器上下楼梯"
+					},
+					{
+						"childTitle": "复查时间",
+						"childValue": "复查时间"
+					},
+					{
+						"childTitle": "出现异常情况随时复诊等",
+						"childValue": "出现异常情况随时复诊等"
+					},
+					{
+						"childTitle": "按医嘱复查血常规、肝肾等",
+						"childValue": "按医嘱复查血常规、肝肾等"
+					},
+					{
+						"childTitle": "按药物说明正确保存药物",
+						"childValue": "按药物说明正确保存药物"
+					},
+					{
+						"childTitle": "少去热闹场所避免感冒等",
+						"childValue": "少去热闹场所避免感冒等"
+					},
+					{
+						"childTitle": "家庭氧疗",
+						"childValue": "家庭氧疗"
+					},
+					{
+						"childTitle": "无创呼吸机",
+						"childValue": "无创呼吸机"
+					},
+					{
+						"childTitle": "鼻饲",
+						"childValue": "鼻饲"
+					},
+					{
+						"childTitle": "产后性生活相关知识指导",
+						"childValue": "产后性生活相关知识指导"
+					},
+					{
+						"childTitle": "产后避孕的方法",
+						"childValue": "产后避孕的方法"
+					},
+					{
+						"childTitle": "婴儿沐浴时的注意事项",
+						"childValue": "婴儿沐浴时的注意事项"
+					},
+					{
+						"childTitle": "植入物",
+						"childValue": "植入物"
+					},
+					{
+						"childTitle": "纯母乳喂养的时间",
+						"childValue": "纯母乳喂养的时间"
+					},
+					{
+						"childTitle": "上班后母乳喂养的方法及注意事项",
+						"childValue": "上班后母乳喂养的方法及注意事项"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "造口宣教",
+				"groupFirstValue": "造口宣教",
+				"groupChilds": [
+					{
+						"childTitle": "正常造口颜色的判断",
+						"childValue": "正常造口颜色的判断"
+					},
+					{
+						"childTitle": "造口袋更换程序",
+						"childValue": "造口袋更换程序"
+					},
+					{
+						"childTitle": "造口清洗方法",
+						"childValue": "造口清洗方法"
+					},
+					{
+						"childTitle": "常见并发症预防与处理",
+						"childValue": "常见并发症预防与处理"
+					},
+					{
+						"childTitle": "造口患者日常生活指导",
+						"childValue": "造口患者日常生活指导"
+					},
+					{
+						"childTitle": "造口袋储存方法",
+						"childValue": "造口袋储存方法"
+					},
+					{
+						"childTitle": "出院后造口门诊随诊",
+						"childValue": "出院后造口门诊随诊"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "化疗宣教",
+				"groupFirstValue": "化疗宣教",
+				"groupChilds": [
+					{
+						"childTitle": "化疗期间宜多饮水",
+						"childValue": "化疗期间宜多饮水"
+					},
+					{
+						"childTitle": "饮食注意事项",
+						"childValue": "饮食注意事项"
+					},
+					{
+						"childTitle": "预防感冒等",
+						"childValue": "预防感冒等"
+					},
+					{
+						"childTitle": "药物不良反应表现",
+						"childValue": "药物不良反应表现"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "产后宣教",
+				"groupFirstValue": "产后宣教",
+				"groupChilds": [
+					{
+						"childTitle": "母乳不足、乳头疼痛处理等",
+						"childValue": "母乳不足、乳头疼痛处理等"
+					},
+					{
+						"childTitle": "正确的婴儿含接姿势及母乳喂养等",
+						"childValue": "正确的婴儿含接姿势及母乳喂养等"
+					},
+					{
+						"childTitle": "母婴分离时如何保持泌乳",
+						"childValue": "母婴分离时如何保持泌乳"
+					},
+					{
+						"childTitle": "挤奶的目的与手法",
+						"childValue": "挤奶的目的与手法"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "介入宣教",
+				"groupFirstValue": "介入宣教",
+				"groupChilds": [
+					{
+						"childTitle": "术后禁食、禁水6小时",
+						"childValue": "术后禁食、禁水6小时"
+					},
+					{
+						"childTitle": "术后6小时后多喝水",
+						"childValue": "术后6小时后多喝水"
+					},
+					{
+						"childTitle": "术后患肢制动6小时",
+						"childValue": "术后患肢制动6小时"
+					},
+					{
+						"childTitle": "卧床休息24小时",
+						"childValue": "卧床休息24小时"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "静脉血栓栓塞症（VTE）",
+				"groupFirstValue": "静脉血栓栓塞症（VTE）",
+				"groupChilds": [
+					{
+						"childTitle": "讲解VTE的原因、危险因素等",
+						"childValue": "讲解VTE的原因、危险因素等"
+					},
+					{
+						"childTitle": "不能起床者床上勤翻身",
+						"childValue": "不能起床者床上勤翻身"
+					},
+					{
+						"childTitle": "避免久站或坐位时交叉双腿",
+						"childValue": "避免久站或坐位时交叉双腿"
+					},
+					{
+						"childTitle": "术后早期功能锻炼",
+						"childValue": "术后早期功能锻炼"
+					},
+					{
+						"childTitle": "尽早下床活动",
+						"childValue": "尽早下床活动"
+					},
+					{
+						"childTitle": "饮食宜清淡、避免高脂饮食",
+						"childValue": "饮食宜清淡、避免高脂饮食"
+					},
+					{
+						"childTitle": "劝戒烟、戒酒",
+						"childValue": "劝戒烟、戒酒"
+					},
+					{
+						"childTitle": "禁止按摩或搔抓患肢局部",
+						"childValue": "禁止按摩或搔抓患肢局部"
+					},
+					{
+						"childTitle": "避免患肢受压",
+						"childValue": "避免患肢受压"
+					},
+					{
+						"childTitle": "坐位时抬高患肢",
+						"childValue": "坐位时抬高患肢"
+					},
+					{
+						"childTitle": "出现胸痛、呼吸困难及时联系医护人员",
+						"childValue": "出现胸痛、呼吸困难及时联系医护人员"
+					},
+					{
+						"childTitle": "每天离床活动至少3次",
+						"childValue": "每天离床活动至少3次"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "CVC置管宣教",
+				"groupFirstValue": "CVC置管宣教",
+				"groupChilds": [
+					{
+						"childTitle": "患者及家属每天观察穿刺处有无红、痛、肿、渗血渗液等",
+						"childValue": "患者及家属每天观察穿刺处有无红、痛、肿、渗血渗液等"
+					},
+					{
+						"childTitle": "保持局部清洁干燥",
+						"childValue": "保持局部清洁干燥"
+					},
+					{
+						"childTitle": "固定良好",
+						"childValue": "固定良好"
+					},
+					{
+						"childTitle": "管道无反折",
+						"childValue": "管道无反折"
+					},
+					{
+						"childTitle": "导管已滑出体外部分禁止移入体内",
+						"childValue": "导管已滑出体外部分禁止移入体内"
+					},
+					{
+						"childTitle": "每周维护2次",
+						"childValue": "每周维护2次"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "PICC置管宣教",
+				"groupFirstValue": "PICC置管宣教",
+				"groupChilds": [
+					{
+						"childTitle": "患者及家属每天观察穿刺处有无红、痛、肿、渗血渗液等",
+						"childValue": "患者及家属每天观察穿刺处有无红、痛、肿、渗血渗液等"
+					},
+					{
+						"childTitle": "保持局部清洁干燥",
+						"childValue": "保持局部清洁干燥"
+					},
+					{
+						"childTitle": "固定良好",
+						"childValue": "固定良好"
+					},
+					{
+						"childTitle": "管道无反折",
+						"childValue": "管道无反折"
+					},
+					{
+						"childTitle": "导管已滑出体外部分禁止移入体内",
+						"childValue": "导管已滑出体外部分禁止移入体内"
+					},
+					{
+						"childTitle": "每周维护1次",
+						"childValue": "每周维护1次"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "新生儿入院宣教",
+				"groupFirstValue": "新生儿入院宣教",
+				"groupChilds": [
+					{
+						"childTitle": "探视制度",
+						"childValue": "探视制度"
+					},
+					{
+						"childTitle": "确保联系方式通畅",
+						"childValue": "确保联系方式通畅"
+					},
+					{
+						"childTitle": "母乳喂养须知",
+						"childValue": "母乳喂养须知"
+					},
+					{
+						"childTitle": "喂养相关知识",
+						"childValue": "喂养相关知识"
+					},
+					{
+						"childTitle": "外出检查须知",
+						"childValue": "外出检查须知"
+					},
+					{
+						"childTitle": "疫苗接种知识",
+						"childValue": "疫苗接种知识"
+					},
+					{
+						"childTitle": "医保报销须知",
+						"childValue": "医保报销须知"
+					},
+					{
+						"childTitle": "病情了解方式",
+						"childValue": "病情了解方式"
+					},
+					{
+						"childTitle": "主管医护人员",
+						"childValue": "主管医护人员"
+					},
+					{
+						"childTitle": "病区环境",
+						"childValue": "病区环境"
+					},
+					{
+						"childTitle": "腕带的作用",
+						"childValue": "腕带的作用"
+					},
+					{
+						"childTitle": "沟通渠道",
+						"childValue": "沟通渠道"
+					},
+					{
+						"childTitle": "患者的权利与义务",
+						"childValue": "患者的权利与义务"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "新生儿出院宣教",
+				"groupFirstValue": "新生儿出院宣教",
+				"groupChilds": [
+					{
+						"childTitle": "提倡母乳喂养",
+						"childValue": "提倡母乳喂养"
+					},
+					{
+						"childTitle": "保持室内空气新鲜",
+						"childValue": "保持室内空气新鲜"
+					},
+					{
+						"childTitle": "注意保暖",
+						"childValue": "注意保暖"
+					},
+					{
+						"childTitle": "注意脐部护理",
+						"childValue": "注意脐部护理"
+					},
+					{
+						"childTitle": "不能给宝宝挑马牙",
+						"childValue": "不能给宝宝挑马牙"
+					},
+					{
+						"childTitle": "挤宝宝乳头",
+						"childValue": "挤宝宝乳头"
+					},
+					{
+						"childTitle": "按时预防接种",
+						"childValue": "按时预防接种"
+					},
+					{
+						"childTitle": "在医生指导下及时添加辅食、补钙",
+						"childValue": "在医生指导下及时添加辅食、补钙"
+					},
+					{
+						"childTitle": "如有疑问请到当地医院进行咨询或拨打我科电话",
+						"childValue": "如有疑问请到当地医院进行咨询或拨打我科电话"
+					},
+					{
+						"childTitle": "结账所需材料",
+						"childValue": "结账所需材料"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "术前宣教",
+				"groupFirstValue": "术前宣教",
+				"groupChilds": [
+					{
+						"childTitle": "床上排便",
+						"childValue": "床上排便"
+					},
+					{
+						"childTitle": "有效咳痰",
+						"childValue": "有效咳痰"
+					},
+					{
+						"childTitle": "体位训练",
+						"childValue": "体位训练"
+					},
+					{
+						"childTitle": "术前禁食",
+						"childValue": "术前禁食"
+					},
+					{
+						"childTitle": "术前更换宽松棉质衣裤",
+						"childValue": "术前更换宽松棉质衣裤"
+					},
+					{
+						"childTitle": "排空大小便",
+						"childValue": "排空大小便"
+					},
+					{
+						"childTitle": "注意休息",
+						"childValue": "注意休息"
+					},
+					{
+						"childTitle": "避免感冒",
+						"childValue": "避免感冒"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "术后宣教",
+				"groupFirstValue": "术后宣教",
+				"groupChilds": [
+					{
+						"childTitle": "讲解留置导管的目的及注意事项",
+						"childValue": "讲解留置导管的目的及注意事项"
+					},
+					{
+						"childTitle": "翻身、拍背、卧位的目的及方法",
+						"childValue": "翻身、拍背、卧位的目的及方法"
+					},
+					{
+						"childTitle": "早期下床活动",
+						"childValue": "早期下床活动"
+					},
+					{
+						"childTitle": "功能锻炼等",
+						"childValue": "功能锻炼等"
+					},
+					{
+						"childTitle": "其它",
+						"childValue": "其它"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "入院宣教(精神科)",
+				"groupFirstValue": "入院宣教(精神科)",
+				"groupChilds": [
+					{
+						"childTitle": "介绍科室相关人员及住院病人告知书",
+						"childValue": "介绍科室相关人员及住院病人告知书"
+					},
+					{
+						"childTitle": "安全教育",
+						"childValue": "安全教育"
+					},
+					{
+						"childTitle": "家属指导:探视、陪伴规定",
+						"childValue": "家属指导:探视、陪伴规定"
+					},
+					{
+						"childTitle": "危险物品管理制度",
+						"childValue": "危险物品管理制度"
+					},
+					{
+						"childTitle": "吸烟史病员戒烟督导",
+						"childValue": "吸烟史病员戒烟督导"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "出院宣教(精神科)",
+				"groupFirstValue": "出院宣教(精神科)",
+				"groupChilds": [
+					{
+						"childTitle": "如何预防复发",
+						"childValue": "如何预防复发"
+					},
+					{
+						"childTitle": "服药时间与方法",
+						"childValue": "服药时间与方法"
+					},
+					{
+						"childTitle": "复发先兆",
+						"childValue": "复发先兆"
+					},
+					{
+						"childTitle": "咨询方法",
+						"childValue": "咨询方法"
+					},
+					{
+						"childTitle": "指导家属相关事项",
+						"childValue": "指导家属相关事项"
+					},
+					{
+						"childTitle": "出院访视相关事项告知",
+						"childValue": "出院访视相关事项告知"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "住院宣教(精神科)",
+				"groupFirstValue": "住院宣教(精神科)",
+				"groupChilds": [
+					{
+						"childTitle": "根据患者心理问题，并给予相应的心理疏导",
+						"childValue": "根据患者心理问题，并给予相应的心理疏导"
+					},
+					{
+						"childTitle": "让患者安心住院",
+						"childValue": "让患者安心住院"
+					},
+					{
+						"childTitle": "配合治疗",
+						"childValue": "配合治疗"
+					},
+					{
+						"childTitle": "讲解药物治疗的目的",
+						"childValue": "讲解药物治疗的目的"
+					},
+					{
+						"childTitle": "服药与复发的关系",
+						"childValue": "服药与复发的关系"
+					},
+					{
+						"childTitle": "药物副作用与应对",
+						"childValue": "药物副作用与应对"
+					},
+					{
+						"childTitle": "应对失眠、自杀、自伤、焦虑的方法",
+						"childValue": "应对失眠、自杀、自伤、焦虑的方法"
+					},
+					{
+						"childTitle": "MECT术前指导及注意事项",
+						"childValue": "MECT术前指导及注意事项"
+					},
+					{
+						"childTitle": "MECT术后注意事项",
+						"childValue": "MECT术后注意事项"
+					},
+					{
+						"childTitle": "告知各种检查名称、目的及准备事项",
+						"childValue": "告知各种检查名称、目的及准备事项"
+					},
+					{
+						"childTitle": "讲解康复活动的意义及指导",
+						"childValue": "讲解康复活动的意义及指导"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "检验、检查",
+				"groupFirstValue": "检验、检查",
+				"groupChilds": [
+					{
+						"childTitle": "X线检查宣教",
+						"childValue": "X线检查宣教"
+					},
+					{
+						"childTitle": "增强CT检查宣教",
+						"childValue": "增强CT检查宣教"
+					},
+					{
+						"childTitle": "MRI检查宣教",
+						"childValue": "MRI检查宣教"
+					},
+					{
+						"childTitle": "肠镜检查",
+						"childValue": "肠镜检查"
+					},
+					{
+						"childTitle": "灌肠宣教",
+						"childValue": "灌肠宣教"
+					},
+					{
+						"childTitle": "胃镜检查",
+						"childValue": "胃镜检查"
+					},
+					{
+						"childTitle": "肺功能检查中的注意事项",
+						"childValue": "肺功能检查中的注意事项"
+					},
+					{
+						"childTitle": "纤维支气管镜检查",
+						"childValue": "纤维支气管镜检查"
+					},
+					{
+						"childTitle": "超声(肝胆胰脾、肾上腺、腹主动脉旁)",
+						"childValue": "超声(肝胆胰脾、肾上腺、腹主动脉旁)"
+					},
+					{
+						"childTitle": "超声(泌尿系统检查)",
+						"childValue": "超声(泌尿系统检查)"
+					},
+					{
+						"childTitle": "超声(甲状腺或颈动脉检查)",
+						"childValue": "超声(甲状腺或颈动脉检查)"
+					},
+					{
+						"childTitle": "超声(妇产科检查)",
+						"childValue": "超声(妇产科检查)"
+					},
+					{
+						"childTitle": "超声(双下肢动静脉检查)",
+						"childValue": "超声(双下肢动静脉检查)"
+					},
+					{
+						"childTitle": "超声(心超检查)",
+						"childValue": "超声(心超检查)"
+					},
+					{
+						"childTitle": "心电图检查",
+						"childValue": "心电图检查"
+					},
+					{
+						"childTitle": "尿常规",
+						"childValue": "尿常规"
+					},
+					{
+						"childTitle": "24小时尿蛋白定量",
+						"childValue": "超声(24小时尿蛋白定量超检查)"
+					},
+					{
+						"childTitle": "尿培养",
+						"childValue": "尿培养"
+					},
+					{
+						"childTitle": "粪便常规检查标本采集方法",
+						"childValue": "粪便常规检查标本采集方法"
+					},
+					{
+						"childTitle": "痰液标本采集",
+						"childValue": "痰液标本采集"
+					},
+					{
+						"childTitle": "血标本采集",
+						"childValue": "血标本采集"
+					},
+					{
+						"childTitle": "CT检查宣教",
+						"childValue": "CT检查宣教"
+					}
+				]
+			}
+		]
+	},
+	"ZiShaFengXianPingGu": {
+		"title": "预防措施",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "自杀低风险患者护理措施",
+				"groupFirstValue": "自杀低风险患者护理措施",
+				"groupChilds": [
+					{
+						"childTitle": "留陪护，加强陪护安全宣教、告知及签字，住院期间防止病人单独外出。",
+						"childValue": "留陪护，加强陪护安全宣教、告知及签字，住院期间防止病人单独外出。"
+					},
+					{
+						"childTitle": "指导患者拟定适合自己的作息时间表，包括生活起居、社交活动等。",
+						"childValue": "指导患者拟定适合自己的作息时间表，包括生活起居、社交活动等。"
+					},
+					{
+						"childTitle": "指导患者进行放松训练。",
+						"childValue": "指导患者进行放松训练。"
+					},
+					{
+						"childTitle": "指导患者进行生活技能训练，包括人际交往训练、解决问题及应急技能训练等。",
+						"childValue": "指导患者进行生活技能训练，包括人际交往训练、解决问题及应急技能训练等。"
+					},
+					{
+						"childTitle": "应与患者及照顾者进行一对一访谈，寻找患者内、外部资源，争取家庭社会支持系统、社交能力等。",
+						"childValue": "应与患者及照顾者进行一对一访谈，寻找患者内、外部资源，争取家庭社会支持系统、社交能力等。"
+					},
+					{
+						"childTitle": "责任护士每天与患者交流至少1次，并每天与主管医生及心理医生交流患者病情变化。",
+						"childValue": "责任护士每天与患者交流至少1次，并每天与主管医生及心理医生交流患者病情变化。"
+					},
+					{
+						"childTitle": "为患者提供行为治疗和/或个别、团体心理治疗。",
+						"childValue": "为患者提供行为治疗和/或个别、团体心理治疗。"
+					},
+					{
+						"childTitle": "加强环境及危险物品的检查与安全管理。",
+						"childValue": "加强环境及危险物品的检查与安全管理。"
+					},
+					{
+						"childTitle": "加强药品管理及确保患者服药到位，防止假服药、藏药等行为。",
+						"childValue": "加强药品管理及确保患者服药到位，防止假服药、藏药等行为。"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "自杀中风险患者护理措施",
+				"groupFirstValue": "自杀中风险患者护理措施",
+				"groupChilds": [
+					{
+						"childTitle": "对于自杀中风险的患者，应在患者床头卡、护士站设粉色警示标识。",
+						"childValue": "对于自杀中风险的患者，应在患者床头卡、护士站设粉色警示标识。"
+					},
+					{
+						"childTitle": "穿高风险警示马甲。",
+						"childValue": "穿高风险警示马甲。"
+					},
+					{
+						"childTitle": "安置在重点观察室。",
+						"childValue": "安置在重点观察室。"
+					},
+					{
+						"childTitle": "与患者共同制订住院期间的安全计划，包括识别警告信号、寻求护士帮助等。",
+						"childValue": "与患者共同制订住院期间的安全计划，包括识别警告信号、寻求护士帮助等。"
+					},
+					{
+						"childTitle": "应与患者及照顾者进行一对一访谈，寻找患者内、外部资源，争取家庭社会支持系统、社交能力等。",
+						"childValue": "应与患者及照顾者进行一对一访谈，寻找患者内、外部资源，争取家庭社会支持系统、社交能力等。"
+					},
+					{
+						"childTitle": "责任护士每天与患者交流至少1次，并每天与主管医生及心理医生交流患者病情变化。",
+						"childValue": "责任护士每天与患者交流至少1次，并每天与主管医生及心理医生交流患者病情变化。"
+					},
+					{
+						"childTitle": "留陪护，加强陪护安全宣教、告知及签字，防止病人独处。",
+						"childValue": "留陪护，加强陪护安全宣教、告知及签字，防止病人独处。"
+					},
+					{
+						"childTitle": "与患者共同制订情感宣泄的方法。",
+						"childValue": "与患者共同制订情感宣泄的方法。"
+					},
+					{
+						"childTitle": "指导患者列出可在自杀危机期间提供支持的人、机构或场所。",
+						"childValue": "指导患者列出可在自杀危机期间提供支持的人、机构或场所。"
+					},
+					{
+						"childTitle": "为患者提供行为治疗和/或个别、团体心理治疗。",
+						"childValue": "为患者提供行为治疗和/或个别、团体心理治疗。"
+					},
+					{
+						"childTitle": "鼓励患者写出预防自杀的方案并经常复习。",
+						"childValue": "鼓励患者写出预防自杀的方案并经常复习。"
+					},
+					{
+						"childTitle": "鼓励患者进行不少于 12 周的有氧运动，每周不少于 3 次，每次运动时间不少于 30 min。",
+						"childValue": "鼓励患者进行不少于 12 周的有氧运动，每周不少于 3 次，每次运动时间不少于 30 min。"
+					},
+					{
+						"childTitle": "落实重点病人巡视及观察制度，随时控制在工作人员视线范围内；及时发现异常言行。",
+						"childValue": "落实重点病人巡视及观察制度，随时控制在工作人员视线范围内；及时发现异常言行。"
+					},
+					{
+						"childTitle": "落实口头、书面、床旁三交接，重点病人做到心中有数。",
+						"childValue": "落实口头、书面、床旁三交接，重点病人做到心中有数。"
+					},
+					{
+						"childTitle": "加强环境及危险物品的检查与安全管理。",
+						"childValue": "加强环境及危险物品的检查与安全管理。"
+					},
+					{
+						"childTitle": "加强药品管理及确保患者服药到位，防止假服药、藏药等行为。",
+						"childValue": "加强药品管理及确保患者服药到位，防止假服药、藏药等行为。"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "自杀高危与极高危风险患者护理措施",
+				"groupFirstValue": "自杀高危与极高危风险患者护理措施",
+				"groupChilds": [
+					{
+						"childTitle": "对于自杀高风险及以上的患者，应在患者床头卡、护士站设红色警示标识。",
+						"childValue": "对于自杀高风险及以上的患者，应在患者床头卡、护士站设红色警示标识。"
+					},
+					{
+						"childTitle": "穿高风险警示马甲。",
+						"childValue": "穿高风险警示马甲。"
+					},
+					{
+						"childTitle": "安置在重点观察室，床位远离窗户。",
+						"childValue": "安置在重点观察室，床位远离窗户。"
+					},
+					{
+						"childTitle": "24h专人看护，并加强陪护安全宣教、告知及签字，防止病人独处",
+						"childValue": "24h专人看护，并加强陪护安全宣教、告知及签字，防止病人独处"
+					},
+					{
+						"childTitle": "重点关注凌晨、交接班、节假日等自杀的高发时段，以及卫生间、洗漱室、单间病室等高发地点。",
+						"childValue": "重点关注凌晨、交接班、节假日等自杀的高发时段，以及卫生间、洗漱室、单间病室等高发地点。"
+					},
+					{
+						"childTitle": "应关注患者情绪突然改变时的行为变化，如：写遗嘱、赠送自己喜欢的物品，交待银行密码等。",
+						"childValue": "应关注患者情绪突然改变时的行为变化，如：写遗嘱、赠送自己喜欢的物品，交待银行密码等。"
+					},
+					{
+						"childTitle": "针对自杀未遂患者，宜采取认知行为治疗，改变患者负性认知。",
+						"childValue": "针对自杀未遂患者，宜采取认知行为治疗，改变患者负性认知。"
+					},
+					{
+						"childTitle": "为患者提供个别、团体心理治疗，以及适宜于患者的康复治疗。",
+						"childValue": "为患者提供个别、团体心理治疗，以及适宜于患者的康复治疗。"
+					},
+					{
+						"childTitle": "鼓励患者写出预防自杀的方案并经常复习。",
+						"childValue": "鼓励患者写出预防自杀的方案并经常复习。"
+					},
+					{
+						"childTitle": "鼓励患者进行不少于12周的有氧运动，每周不少于3次，每次运动时间不少于30min。",
+						"childValue": "鼓励患者进行不少于12周的有氧运动，每周不少于3次，每次运动时间不少于30min。"
+					},
+					{
+						"childTitle": "落实口头、书面、床旁三交接，重点病人做到心中有数。",
+						"childValue": "落实口头、书面、床旁三交接，重点病人做到心中有数。"
+					},
+					{
+						"childTitle": "加强环境及危险物品的检查与安全管理。",
+						"childValue": "加强环境及危险物品的检查与安全管理。"
+					},
+					{
+						"childTitle": "加强药品管理及确保患者服药到位，防止假服药、藏药等行为。",
+						"childValue": "加强药品管理及确保患者服药到位，防止假服药、藏药等行为。"
+					}
+				]
+			}
+		]
+	},
+	"YaLixssFengXianPingGu": {
+		"title": "预防措施",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "一、轻度危险压力性损伤患者预防措施",
+				"groupFirstValue": "一、轻度危险压力性损伤患者预防措施",
+				"groupChilds": [
+					{
+						"childTitle": "做好压力性损伤相关知识及预防措施的宣教",
+						"childValue": "做好压力性损伤相关知识及预防措施的宣教"
+					},
+					{
+						"childTitle": "保持皮肤清洁干燥",
+						"childValue": "保持皮肤清洁干燥"
+					},
+					{
+						"childTitle": "鼓励患者多下床运动",
+						"childValue": "鼓励患者多下床运动"
+					},
+					{
+						"childTitle": "增加全身营养",
+						"childValue": "增加全身营养"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "二、中度危险压力性损伤患者预防措施",
+				"groupFirstValue": "二、中度危险压力性损伤患者预防措施",
+				"groupChilds": [
+					{
+						"childTitle": "执行压力性损伤低风险的预防措施",
+						"childValue": "执行压力性损伤低风险的预防措施"
+					},
+					{
+						"childTitle": "定时协助患者翻身",
+						"childValue": "定时协助患者翻身"
+					},
+					{
+						"childTitle": "为长期卧床患者使用气垫床等减压设施",
+						"childValue": "为长期卧床患者使用气垫床等减压设施"
+					},
+					{
+						"childTitle": "每日进行主被动全范围关节练习，实施温水擦浴促进血液循环；变化体位后可对受压部位进行按摩",
+						"childValue": "每日进行主被动全范围关节练习，实施温水擦浴促进血液循环；变化体位后可对受压部位进行按摩"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "三、高度/极度危险压力性损伤患者预防措施",
+				"groupFirstValue": "三、高度/极度危险压力性损伤患者预防措施",
+				"groupChilds": [
+					{
+						"childTitle": "执行压力性损伤低、中风险的预防措施",
+						"childValue": "执行压力性损伤低、中风险的预防措施"
+					},
+					{
+						"childTitle": "挂“防压力性损伤”警示标识",
+						"childValue": "挂“防压力性损伤”警示标识"
+					},
+					{
+						"childTitle": "严格交接皮肤情况，特殊部位可使用减压材料",
+						"childValue": "严格交接皮肤情况，特殊部位可使用减压材料"
+					},
+					{
+						"childTitle": "履行书面告知，强化患者及家属的压力性损伤相关知识宣教，指导患者或陪护人员直至掌握，使患者及陪护人员积极配合共同做好皮肤安全管理",
+						"childValue": "履行书面告知，强化患者及家属的压力性损伤相关知识宣教，指导患者或陪护人员直至掌握，使患者及陪护人员积极配合共同做好皮肤安全管理"
+					},
+					{
+						"childTitle": "符合难免压力性损伤条件的进行上报",
+						"childValue": "符合难免压力性损伤条件的进行上报"
+					}
+				]
+			}
+		]
+	},
+	"DieDaoFengXianPingGu": {
+		"title": "预防措施",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "一、基本要求",
+				"groupFirstValue": "一、基本要求",
+				"groupChilds": [
+					{
+						"childTitle": "提供安全的住院环境",
+						"childValue": "提供安全的住院环境"
+					},
+					{
+						"childTitle": "根据评估确定的风险因素，采取针对性的预防措施",
+						"childValue": "根据评估确定的风险因素，采取针对性的预防措施"
+					},
+					{
+						"childTitle": "对跌倒风险因素及风险级别进行动态评估，并及时调整预防措施",
+						"childValue": "对跌倒风险因素及风险级别进行动态评估，并及时调整预防措施"
+					},
+					{
+						"childTitle": "应对患者和/或照护者进行预防跌倒的健康教育，并鼓励主动参与预防措施的制订与实施",
+						"childValue": "应对患者和/或照护者进行预防跌倒的健康教育，并鼓励主动参与预防措施的制订与实施"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "二、低风险跌倒患者预防措施",
+				"groupFirstValue": "二、低风险跌倒患者预防措施",
+				"groupChilds": [
+					{
+						"childTitle": "在跌倒高危区域放置防跌倒警示标识",
+						"childValue": "在跌倒高危区域放置防跌倒警示标识"
+					},
+					{
+						"childTitle": "将日常用物、呼叫铃放在患者方便取用位置",
+						"childValue": "将日常用物、呼叫铃放在患者方便取用位置"
+					},
+					{
+						"childTitle": "协助肌力、平衡及步态功能训练改善步态不稳",
+						"childValue": "协助肌力、平衡及步态功能训练改善步态不稳"
+					},
+					{
+						"childTitle": "使用带轮子的床、轮椅等器具时，静态时应锁定轮锁，转运时应使用安全带或护栏",
+						"childValue": "使用带轮子的床、轮椅等器具时，静态时应锁定轮锁，转运时应使用安全带或护栏"
+					},
+					{
+						"childTitle": "指导患者正确使用助行器等保护性器具",
+						"childValue": "指导患者正确使用助行器等保护性器具"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "三、中风险跌倒患者预防措施",
+				"groupFirstValue": "三、中风险跌倒患者预防措施",
+				"groupChilds": [
+					{
+						"childTitle": "执行跌倒低风险的预防措施",
+						"childValue": "执行跌倒低风险的预防措施"
+					},
+					{
+						"childTitle": "按分级护理要求确定患者需要照护的程度，按实施要求提供护理",
+						"childValue": "按分级护理要求确定患者需要照护的程度，按实施要求提供护理"
+					},
+					{
+						"childTitle": "告知患者离床活动时应有他人陪同",
+						"childValue": "告知患者离床活动时应有他人陪同"
+					},
+					{
+						"childTitle": "对严重骨质疏松、髋关节骨折的患者，可协助佩戴髋部保护器",
+						"childValue": "对严重骨质疏松、髋关节骨折的患者，可协助佩戴髋部保护器"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "四、高风险跌倒患者预防措施",
+				"groupFirstValue": "四、高风险跌倒患者预防措施",
+				"groupChilds": [
+					{
+						"childTitle": "执行跌倒低、中风险的预防措施",
+						"childValue": "执行跌倒低、中风险的预防措施"
+					},
+					{
+						"childTitle": "专人24小时看护",
+						"childValue": "专人24小时看护"
+					},
+					{
+						"childTitle": "保持患者在照护者的视线范围内",
+						"childValue": "保持患者在照护者的视线范围内"
+					},
+					{
+						"childTitle": "每班床边交接跌倒风险因素及跌倒预防措施的执行情况",
+						"childValue": "每班床边交接跌倒风险因素及跌倒预防措施的执行情况"
+					}
+				]
+			}
+		]
+	},
+	"BuLuoSaiTePingGu": {
+		"title": "预防措施",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": " 暴力低风险患者防范措施",
+				"groupFirstValue": " 暴力低风险患者防范措施",
+				"groupChilds": [
+					{
+						"childTitle": "开展攻击防范知识及疾病认识的宣教",
+						"childValue": "开展攻击防范知识及疾病认识的宣教"
+					},
+					{
+						"childTitle": "帮助患者辨别病态的体验，区分症状与现实，增进现实感",
+						"childValue": "帮助患者辨别病态的体验，区分症状与现实，增进现实感"
+					},
+					{
+						"childTitle": "按医嘱完成患者服药等治疗，观察治疗效果，防止假服药",
+						"childValue": "按医嘱完成患者服药等治疗，观察治疗效果，防止假服药"
+					},
+					{
+						"childTitle": "尊重患者的个人空间，提供温馨安静的环境",
+						"childValue": "尊重患者的个人空间，提供温馨安静的环境"
+					},
+					{
+						"childTitle": "明确并尽可能满足患者的需求和感受，不激惹患者",
+						"childValue": "明确并尽可能满足患者的需求和感受，不激惹患者"
+					},
+					{
+						"childTitle": "采取运动、音乐、静观减压、康复活动等方式转移患者注意力，改善情绪",
+						"childValue": "采取运动、音乐、静观减压、康复活动等方式转移患者注意力，改善情绪"
+					},
+					{
+						"childTitle": "为患者提供通讯条件，促进患者与家庭成员之间的交流",
+						"childValue": "为患者提供通讯条件，促进患者与家庭成员之间的交流"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "暴力中风险患者防范措施",
+				"groupFirstValue": "暴力中风险患者防范措施",
+				"groupChilds": [
+					{
+						"childTitle": "表情与接触：表情紧张或愤怒；怒目而视或避免目光接触；注意力不集中",
+						"childValue": "表情与接触：表情紧张或愤怒；怒目而视或避免目光接触；注意力不集中"
+					},
+					{
+						"childTitle": "注意交流及接触技巧，尽量不激惹、刺激患者",
+						"childValue": "注意交流及接触技巧，尽量不激惹、刺激患者"
+					},
+					{
+						"childTitle": "责任护士落实医、护、心三方沟通，互通患者信息及病情变化",
+						"childValue": "责任护士落实医、护、心三方沟通，互通患者信息及病情变化"
+					},
+					{
+						"childTitle": "落实重点病人巡视观察制度，随时控制在工作人员视线范围内",
+						"childValue": "落实重点病人巡视观察制度，随时控制在工作人员视线范围内"
+					},
+					{
+						"childTitle": "加强危险物品及环境安全检查等管理",
+						"childValue": "加强危险物品及环境安全检查等管理"
+					},
+					{
+						"childTitle": "加强病员服药管理，督促患者服药到位，防止假服药",
+						"childValue": "加强病员服药管理，督促患者服药到位，防止假服药"
+					},
+					{
+						"childTitle": "落实口头、书面、床旁三交接，做到心中有数",
+						"childValue": "落实口头、书面、床旁三交接，做到心中有数"
+					},
+					{
+						"childTitle": "鼓励患者参加一些适宜的活动，尽量避开人群聚集地方",
+						"childValue": "鼓励患者参加一些适宜的活动，尽量避开人群聚集地方"
+					},
+					{
+						"childTitle": "保证患者住院环境的安静与整洁，让患者有安全感",
+						"childValue": "保证患者住院环境的安静与整洁，让患者有安全感"
+					},
+					{
+						"childTitle": "加强健康教育，教会患者表达愤怒情绪的适宜方式",
+						"childValue": "加强健康教育，教会患者表达愤怒情绪的适宜方式"
+					},
+					{
+						"childTitle": "保障用药到位，必要时给予药物镇静",
+						"childValue": "保障用药到位，必要时给予药物镇静"
+					},
+					{
+						"childTitle": "尽可能满足患者合理需求",
+						"childValue": "尽可能满足患者合理需求"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "暴力高风险患者防范措施",
+				"groupFirstValue": "暴力高风险患者防范措施",
+				"groupChilds": [
+					{
+						"childTitle": "白板风险警示标识",
+						"childValue": "白板风险警示标识"
+					},
+					{
+						"childTitle": "床尾风险警示标识",
+						"childValue": "床尾风险警示标识"
+					},
+					{
+						"childTitle": "穿高风险警示马甲",
+						"childValue": "穿高风险警示马甲"
+					},
+					{
+						"childTitle": "安置在重点观察室，有专人24h看护，保持患者在照护者的视线范围内",
+						"childValue": "安置在重点观察室，有专人24h看护，保持患者在照护者的视线范围内"
+					},
+					{
+						"childTitle": "当患者出现攻击行为时，应站在患者侧面，保持至少一臂距离，采用语言劝告其终止行为",
+						"childValue": "当患者出现攻击行为时，应站在患者侧面，保持至少一臂距离，采用语言劝告其终止行为"
+					},
+					{
+						"childTitle": "与患者制订规则并提供多种选择，暂时与患者达成共识",
+						"childValue": "与患者制订规则并提供多种选择，暂时与患者达成共识"
+					},
+					{
+						"childTitle": "在降级技术无效时，规范实施保护性约束，并做好约束护理",
+						"childValue": "在降级技术无效时，规范实施保护性约束，并做好约束护理"
+					},
+					{
+						"childTitle": "需要人力支援时，启动紧急呼救设施",
+						"childValue": "需要人力支援时，启动紧急呼救设施"
+					},
+					{
+						"childTitle": "责任护士落实医、护、心三方沟通，互通患者信息及病情变化",
+						"childValue": "责任护士落实医、护、心三方沟通，互通患者信息及病情变化"
+					},
+					{
+						"childTitle": "落实口头、书面、床旁三交接，做到心中有数",
+						"childValue": "落实口头、书面、床旁三交接，做到心中有数"
+					},
+					{
+						"childTitle": "加强病员服药管理，督促患者服药到位，防止假服药",
+						"childValue": "加强病员服药管理，督促患者服药到位，防止假服药"
+					},
+					{
+						"childTitle": "加强危险物品及环境安全检查等管理",
+						"childValue": "加强危险物品及环境安全检查等管理"
+					},
+					{
+						"childTitle": "做好患者基础护理及心理护理",
+						"childValue": "做好患者基础护理及心理护理"
+					},
+					{
+						"childTitle": "转封闭病区治疗",
+						"childValue": "转封闭病区治疗"
+					},
+					{
+						"childTitle": "将患者安置于易于观察的病室",
+						"childValue": "将患者安置于易于观察的病室"
+					},
+					{
+						"childTitle": "与其他兴奋患者分开安置",
+						"childValue": "与其他兴奋患者分开安置"
+					},
+					{
+						"childTitle": "与患者共同寻求倾诉方法、离开愤怒的环境、记录感受等其他可替代措施",
+						"childValue": "与患者共同寻求倾诉方法、离开愤怒的环境、记录感受等其他可替代措施"
+					},
+					{
+						"childTitle": "躯体表现：因情绪激动导致的面色潮红或苍白、大汗、呼吸及心率加快、颤抖",
+						"childValue": "躯体表现：因情绪激动导致的面色潮红或苍白、大汗、呼吸及心率加快、颤抖"
+					},
+					{
+						"childTitle": "行为表现：踱步；不安或重复性运动；攥拳、咬牙、夸张或暴力性手势；阻挡逃生通道；再现此前发生紊乱或攻击行为之前的行为",
+						"childValue": "行为表现：踱步；不安或重复性运动；攥拳、咬牙、夸张或暴力性手势；阻挡逃生通道；再现此前发生紊乱或攻击行为之前的行为"
+					},
+					{
+						"childTitle": "言语和思维表现：语速加快，声调变高；对环境表现出明显不满，拒绝沟通；妄想或幻觉流露出攻击内容",
+						"childValue": "言语和思维表现：语速加快，声调变高；对环境表现出明显不满，拒绝沟通；妄想或幻觉流露出攻击内容"
+					}
+				]
+			}
+		]
+	},
+	"WuXiYeShiPingGu": {
+		"title": "预防措施",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "噎食风险预防措施",
+				"groupFirstValue": "噎食风险预防措施",
+				"groupChilds": [
+					{
+						"childTitle": "根据评估结果，做好高危患者警示标识，做到高风险患者心中有数。",
+						"childValue": "根据评估结果，做好高危患者警示标识，做到高风险患者心中有数。"
+					},
+					{
+						"childTitle": "噎食高风险患者进餐时尽量集中管理，专人看护。",
+						"childValue": "噎食高风险患者进餐时尽量集中管理，专人看护。"
+					},
+					{
+						"childTitle": "对暴食和抢食病人，安排单独进餐，劝其放慢进食速度，适当控制其食量。",
+						"childValue": "对暴食和抢食病人，安排单独进餐，劝其放慢进食速度，适当控制其食量。"
+					},
+					{
+						"childTitle": "禁止病人将馒头等固体食物带回病室。",
+						"childValue": "禁止病人将馒头等固体食物带回病室。"
+					},
+					{
+						"childTitle": "对年老或药物反应严重、吞咽动作迟缓的患者给予流质或半流饮食。",
+						"childValue": "对年老或药物反应严重、吞咽动作迟缓的患者给予流质或半流饮食。"
+					},
+					{
+						"childTitle": "禁止进食噎食高危物品如：黏性较强的食物、果冻、汤圆等。",
+						"childValue": "禁止进食噎食高危物品如：黏性较强的食物、果冻、汤圆等。"
+					},
+					{
+						"childTitle": "病人进完餐后，及时检查病员口腔里是否还有未吞咽的食物，必要时及时清除剩余的食物",
+						"childValue": "病人进完餐后，及时检查病员口腔里是否还有未吞咽的食物，必要时及时清除剩余的食物"
+					},
+					{
+						"childTitle": "做好患者及照护者的健康教育，共同参与噎食防范",
+						"childValue": "做好患者及照护者的健康教育，共同参与噎食防范"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "吞咽障碍导致误吸的预防",
+				"groupFirstValue": "吞咽障碍导致误吸的预防",
+				"groupChilds": [
+					{
+						"childTitle": "指导患者进食过程中采用吞咽技术与方法，进行头部姿势与吞咽动作的调整。进食后应检查口腔，如有食物残留，指导进行多次空吞咽清除，必要时协助清除。",
+						"childValue": "指导患者进食过程中采用吞咽技术与方法，进行头部姿势与吞咽动作的调整。进食后应检查口腔，如有食物残留，指导进行多次空吞咽清除，必要时协助清除。"
+					},
+					{
+						"childTitle": "指导患者进行改善吞咽功能的日常锻炼，包括练习发声、说话、唱歌等。",
+						"childValue": "指导患者进行改善吞咽功能的日常锻炼，包括练习发声、说话、唱歌等。"
+					},
+					{
+						"childTitle": "指导患者进行提高吞咽功能的康复训练",
+						"childValue": "指导患者进行提高吞咽功能的康复训练"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "咳嗽能力减弱导致误吸的预防",
+				"groupFirstValue": "咳嗽能力减弱导致误吸的预防",
+				"groupChilds": [
+					{
+						"childTitle": "采取叩背、体位引流等方法帮助咳嗽能力减弱的患者保持气道通畅。",
+						"childValue": "采取叩背、体位引流等方法帮助咳嗽能力减弱的患者保持气道通畅。"
+					},
+					{
+						"childTitle": "在进食前或更换体位前清除口咽和气道分泌物。进食中及进食后 30 min 内不宜更换体位和气",
+						"childValue": "在进食前或更换体位前清除口咽和气道分泌物。进食中及进食后 30 min 内不宜更换体位和气"
+					},
+					{
+						"childTitle": "气道吸引时宜浅吸引，若吸引效果不佳可行深吸引，按照 T/CNAS 03—2019 的规定执行。",
+						"childValue": "气道吸引时宜浅吸引，若吸引效果不佳可行深吸引，按照 T/CNAS 03—2019 的规定执行。"
+					},
+					{
+						"childTitle": "指导患者进行呼吸肌训练。",
+						"childValue": "指导患者进行呼吸肌训练。"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "胃食管反流导致误吸的预防",
+				"groupFirstValue": "胃食管反流导致误吸的预防",
+				"groupChilds": [
+					{
+						"childTitle": "指导有胃食管反流的患者进食后保持直立位或餐后散步，在睡前 2～3 h 内避免进食，睡眠时抬高床头 15°～20°，可左侧卧位。",
+						"childValue": "指导有胃食管反流的患者进食后保持直立位或餐后散步，在睡前 2～3 h 内避免进食，睡眠时抬高床头 15°～20°，可左侧卧位。"
+					},
+					{
+						"childTitle": "为有胃食管反流的患者选择经空肠管营养，如鼻空肠管、空肠造口术或经皮内镜下小肠造口。",
+						"childValue": "为有胃食管反流的患者选择经空肠管营养，如鼻空肠管、空肠造口术或经皮内镜下小肠造口。"
+					},
+					{
+						"childTitle": "经胃管喂养的速度、频次、量按照 T/CNAS 19—2020 的规定执行",
+						"childValue": "经胃管喂养的速度、频次、量按照 T/CNAS 19—2020 的规定执行"
+					},
+					{
+						"childTitle": "指导肥胖或超重患者减重",
+						"childValue": "指导肥胖或超重患者减重"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "口腔问题导致误吸的预防",
+				"groupFirstValue": "口腔问题导致误吸的预防",
+				"groupChilds": [
+					{
+						"childTitle": "指导或协助患者每日至少 2 次口腔清洁，进食后及时清洁口腔。",
+						"childValue": "指导或协助患者每日至少 2 次口腔清洁，进食后及时清洁口腔。"
+					},
+					{
+						"childTitle": "为有吞咽障碍的患者选择负压式口护牙刷。",
+						"childValue": "为有吞咽障碍的患者选择负压式口护牙刷。"
+					},
+					{
+						"childTitle": "为有胃食管反流的患者选择经空肠管营养，如鼻空肠管、空肠造口术或经皮内镜下小肠造口。",
+						"childValue": "为有胃食管反流的患者选择经空肠管营养，如鼻空肠管、空肠造口术或经皮内镜下小肠造口。"
+					},
+					{
+						"childTitle": "为口腔干燥的患者应用口腔保湿凝胶",
+						"childValue": "为口腔干燥的患者应用口腔保湿凝胶"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "不良进食导致误吸的预防",
+				"groupFirstValue": "不良进食导致误吸的预防",
+				"groupChilds": [
+					{
+						"childTitle": "鼓励患者自主进食，落实经口进食管理技术。",
+						"childValue": "鼓励患者自主进食，落实经口进食管理技术。"
+					},
+					{
+						"childTitle": "喂食时，喂养者应与患者保持视线平行，按照喂养技巧落实。",
+						"childValue": "喂食时，喂养者应与患者保持视线平行，按照喂养技巧落实。"
+					},
+					{
+						"childTitle": "指导患者交替进食流质和固体食物，多次吞咽。",
+						"childValue": "指导患者交替进食流质和固体食物，多次吞咽。"
+					},
+					{
+						"childTitle": "指导患者控制进食总量，少量多餐，避免短时间内大量进食。",
+						"childValue": "指导患者控制进食总量，少量多餐，避免短时间内大量进食。"
+					},
+					{
+						"childTitle": "进食过程中出现呛咳、声音嘶哑、气促、基础血氧饱和度下降≥5%等情况时，应立即暂停进食。",
+						"childValue": "进食过程中出现呛咳、声音嘶哑、气促、基础血氧饱和度下降≥5%等情况时，应立即暂停进食。"
+					},
+					{
+						"childTitle": "出现呕吐时，应协助老人坐起，如病情不允许可协助其侧卧位或仰卧头侧位。",
+						"childValue": "出现呕吐时，应协助老人坐起，如病情不允许可协助其侧卧位或仰卧头侧位。"
+					}
+				]
+			},
+			{
+				"groupFirstTitle": "治疗相关因素导致误吸的预防",
+				"groupFirstValue": "治疗相关因素导致误吸的预防",
+				"groupChilds": [
+					{
+						"childTitle": "尽可能减少使用或停用引起意识水平降低、吞咽功能下降、口咽干燥的药物和治疗措施。",
+						"childValue": "尽可能减少使用或停用引起意识水平降低、吞咽功能下降、口咽干燥的药物和治疗措施。"
+					},
+					{
+						"childTitle": "使用药物改善唾液分泌、吞咽反射能力。",
+						"childValue": "使用药物改善唾液分泌、吞咽反射能力。"
+					}
+				]
+			}
+		]
+	},
+	"JiangYouDieDaoFengXianPingGu": {
+		"title": "常规措施",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "1",
+						"childValue": "预防跌倒健康宣教"
+					},
+					{
+						"childTitle": "2",
+						"childValue": "病房床旁走道障碍消除"
+					},
+					{
+						"childTitle": "3",
+						"childValue": "指导呼叫器使用"
+					},
+					{
+						"childTitle": "4",
+						"childValue": "常用物品放置于患者方便取用处"
+					},
+					{
+						"childTitle": "5",
+						"childValue": "保持地面清洁干燥，告知卫生间防滑措施（洗浴室有人陪伴）"
+					}
+				]
+			}
+		]
+	},
+	"JiangYouDieDaoZhenDuiCuoShi": {
+		"title": "针对性措施",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "1",
+						"childValue": "高危区、床头卡警示标识"
+					},
+					{
+						"childTitle": "2",
+						"childValue": "日常用品放在患者方便取用地方"
+					},
+					{
+						"childTitle": "3",
+						"childValue": "指导病人渐进活动，表要时使用辅助工具"
+					},
+					{
+						"childTitle": "4",
+						"childValue": "注意带轮的床、轮椅静态时的锁定，转运时使用安全带或护栏"
+					},
+					{
+						"childTitle": "5",
+						"childValue": "指导床上使用便器"
+					},
+					{
+						"childTitle": "6",
+						"childValue": "使用约束性保护"
+					},
+					{
+						"childTitle": "7",
+						"childValue": "患者离床活动时应有他人陪同"
+					},
+					{
+						"childTitle": "8",
+						"childValue": "24小时专人看护，保持患者在照护者视线范围"
+					},
+					{
+						"childTitle": "9",
+						"childValue": "每班床旁交接跌倒风险因素及跌倒预防措施的执行情况"
+					}
+				]
+			}
+		]
+	},
+	"JiangYouDieDaoQiTaFengXian": {
+		"title": "其他风险因素的预防措施",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "1",
+						"childValue": "头晕、眩晕"
+					},
+					{
+						"childTitle": "2",
+						"childValue": "视力障碍"
+					},
+					{
+						"childTitle": "3",
+						"childValue": "肌力、平衡及步态异常"
+					},
+					{
+						"childTitle": "4",
+						"childValue": "体位性低血压"
+					},
+					{
+						"childTitle": "5",
+						"childValue": "大/小便失禁且紧急和频繁的排泄"
+					},
+					{
+						"childTitle": "6",
+						"childValue": "使用高跌倒风险药物"
+					},
+					{
+						"childTitle": "7",
+						"childValue": "认知功能障碍"
+					}
+				]
+			}
+		]
+	},
+	"JiangYouYeShiZhiXiCuoShi": {
+		"title": "预防措施",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "1",
+						"childValue": "根据评估结果，遵医嘱给予合理饮食"
+					},
+					{
+						"childTitle": "2",
+						"childValue": "病人集体进餐，护士分桌看护，保证患者在工作人员的视线内进食。新病人入院，需问完病史，进行评估后在护士看护下进食，建议家属请护工，专人看护进食"
+					},
+					{
+						"childTitle": "3",
+						"childValue": "限定一次的进食量，先给一部分，吃完再给。防止病人将食物带回病房"
+					},
+					{
+						"childTitle": "4",
+						"childValue": "了解用药，加强巡视观察，做好提示宣教，及时与医生沟通，严密交接班"
+					},
+					{
+						"childTitle": "5",
+						"childValue": "喂食时要注意体位以半卧位为佳。同时颈部略前倾"
+					},
+					{
+						"childTitle": "6",
+						"childValue": "治疗患者需在完全清楚后方可进食"
+					},
+					{
+						"childTitle": "7",
+						"childValue": "每次吃零食水果时，专人负责看护，严禁将零食水果带入病房"
+					},
+					{
+						"childTitle": "8",
+						"childValue": "做好家属宣教，告知探视制度，带核类、红薯、年糕、鸡蛋等食物不能留给病人。告知家属患者住院风险，需专人看护进食"
+					},
+					{
+						"childTitle": "9",
+						"childValue": "做好陪护人员宣教指导，要求了解相关风险点及注意事项：防噎食"
+					}
+				]
+			}
+		]
+	},
+	"JiangYouChongDongCuoShi": {
+		"title": "预防措施",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "1",
+						"childValue": "强调陪护24小时不离病人，指导家属加强对病人的监护力度"
+					},
+					{
+						"childTitle": "2",
+						"childValue": "必要时转PICU或封闭病房"
+					},
+					{
+						"childTitle": "3",
+						"childValue": "严格交接班，加强巡视"
+					},
+					{
+						"childTitle": "4",
+						"childValue": "避免激惹病人，加强危险物品管理"
+					},
+					{
+						"childTitle": "5",
+						"childValue": "必要时保护性约束或隔离，严格执行相关规定"
+					},
+					{
+						"childTitle": "6",
+						"childValue": "为病人创造安静、舒适的休养环境"
+					},
+					{
+						"childTitle": "7",
+						"childValue": "了解患者心理需求，满足患者合理要求"
+					},
+					{
+						"childTitle": "8",
+						"childValue": "鼓励病人多参与各项康复活动"
+					}
+				]
+			}
+		]
+	},
+	"JiangYouChuZouCuoShi": {
+		"title": "预防措施",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "1",
+						"childValue": "强调陪护24小时不离病人，加强对病人的监护力度"
+					},
+					{
+						"childTitle": "2",
+						"childValue": "必要时转PICU或封闭病房"
+					},
+					{
+						"childTitle": "3",
+						"childValue": "严格交接班，加强巡视"
+					},
+					{
+						"childTitle": "4",
+						"childValue": "鼓励病人多参加集体活动"
+					},
+					{
+						"childTitle": "5",
+						"childValue": "必要时保护性约束或隔离，严格执行相关规定"
+					},
+					{
+						"childTitle": "6",
+						"childValue": "加强交接班，密切注意病人动向"
+					},
+					{
+						"childTitle": "7",
+						"childValue": "做好心理护理"
+					}
+				]
+			}
+		]
+	},
+	"JiangYouZiShaCuoShi": {
+		"title": "预防措施",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "1",
+						"childValue": "专人守护，密切观察，加强对病人的监护力度"
+					},
+					{
+						"childTitle": "2",
+						"childValue": "必要时转PICU或封闭病房"
+					},
+					{
+						"childTitle": "3",
+						"childValue": "必要时保护性约束或隔离，严格执行相关规定"
+					},
+					{
+						"childTitle": "4",
+						"childValue": "做好安全检查，加强危险物品管理，保证环境安全"
+					},
+					{
+						"childTitle": "5",
+						"childValue": "做好心理护理，鼓励病员参加康复活动"
+					},
+					{
+						"childTitle": "6",
+						"childValue": "做好睡眠护理，异常情况及早通知医生"
+					}
+				]
+			}
+		]
+	},
+	"JiangYouVTECuoShi": {
+		"title": "基本预防",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "1",
+						"childValue": "患者教育：进行静脉血栓栓塞症相关知识宣传"
+					},
+					{
+						"childTitle": "2",
+						"childValue": "注意住院期间的护理避免脱水与不必要的制动"
+					},
+					{
+						"childTitle": "3",
+						"childValue": "有创操作动作轻柔精细，尽量微创"
+					},
+					{
+						"childTitle": "4",
+						"childValue": "保证有效循环血量"
+					},
+					{
+						"childTitle": "5",
+						"childValue": "早期活动和功能锻炼：鼓励及早进行主动与被动活动"
+					},
+					{
+						"childTitle": "6",
+						"childValue": "早期进行功能锻炼"
+					}
+				]
+			}
+		]
+	},
+	"JiangYouVTECuoShi1": {
+		"title": "机械预防",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "1",
+						"childValue": "间隙充气加压装置（IP）"
+					},
+					{
+						"childTitle": "2",
+						"childValue": "抗栓弹力袜（AES）"
+					},
+					{
+						"childTitle": "3",
+						"childValue": "足底静脉泵（VFP）"
+					}
+				]
+			}
+		]
+	},
+	"JiangYouVTECuoShi2": {
+		"title": "预防措施",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "1",
+						"childValue": "低分子肝素"
+					},
+					{
+						"childTitle": "2",
+						"childValue": "阿司匹林"
+					},
+					{
+						"childTitle": "3",
+						"childValue": "依偌肝素"
+					},
+					{
+						"childTitle": "4",
+						"childValue": "素达肝素磺"
+					},
+					{
+						"childTitle": "5",
+						"childValue": "那屈肝素"
+					},
+					{
+						"childTitle": "6",
+						"childValue": "低剂量普通肝素"
+					},
+					{
+						"childTitle": "7",
+						"childValue": "磺达肝癸钠"
+					},
+					{
+						"childTitle": "8",
+						"childValue": "利伐沙班"
+					},
+					{
+						"childTitle": "9",
+						"childValue": "达比加群"
+					},
+					{
+						"childTitle": "10",
+						"childValue": "阿呱沙班"
+					},
+					{
+						"childTitle": "11",
+						"childValue": "依度沙班"
+					},
+					{
+						"childTitle": "12",
+						"childValue": "华法林"
+					}
+				]
+			}
+		]
+	},
+	"JiangYouXingChongDongCuoShi": {
+		"title": "基本预防",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "1",
+						"childValue": "安置于工作人员视线范围内，重点监护"
+					},
+					{
+						"childTitle": "2",
+						"childValue": "区域性隔离，男女病人分区域、分房间收治"
+					},
+					{
+						"childTitle": "3",
+						"childValue": "向家属讲明留陪伴的重要性，建议住院期间留陪伴"
+					},
+					{
+						"childTitle": "4",
+						"childValue": "转至相应科室治疗"
+					}
+				]
+			}
+		]
+	},
+	"JiangYouYSYY": {
+		"title": "约束原因",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "A",
+						"childValue": "发生或将要发生自杀、自伤、伤人、毁物、外走及其他扰乱医疗秩序的行为"
+					},
+					{
+						"childTitle": "B",
+						"childValue": "因各种原因患者处于意识障碍状态"
+					},
+					{
+						"childTitle": "C",
+						"childValue": "患者对治疗不合作，心理护理无效。"
+					}
+				]
+			}
+		]
+	},
+	"JiangYouYYBW": {
+		"title": "约束部位",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "A",
+						"childValue": "双上肢"
+					},
+					{
+						"childTitle": "B",
+						"childValue": "四肢"
+					},
+					{
+						"childTitle": "C",
+						"childValue": "胸部"
+					},
+					{
+						"childTitle": "D",
+						"childValue": "腰部"
+					},
+					{
+						"childTitle": "E",
+						"childValue": "单侧上肢"
+					},
+					{
+						"childTitle": "F",
+						"childValue": "单侧下肢"
+					},
+					{
+						"childTitle": "G",
+						"childValue": "双下肢"
+					}
+				]
+			}
+		]
+	},
+	"JiangYouYueJu": {
+		"title": "约具",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "A",
+						"childValue": "约束带"
+					},
+					{
+						"childTitle": "B",
+						"childValue": "约束衣"
+					},
+					{
+						"childTitle": "C",
+						"childValue": "约束椅"
+					}
+				]
+			}
+		]
+	},
+	"JiangYouYiShi": {
+		"title": "意识",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "A",
+						"childValue": "清楚"
+					},
+					{
+						"childTitle": "B",
+						"childValue": "嗜睡"
+					},
+					{
+						"childTitle": "C",
+						"childValue": "意识模糊"
+					},
+					{
+						"childTitle": "D",
+						"childValue": "昏睡"
+					},
+					{
+						"childTitle": "E",
+						"childValue": "谵妄"
+					},
+					{
+						"childTitle": "F",
+						"childValue": "昏迷"
+					}
+				]
+			}
+		]
+	},
+	"JiangYouMianSe": {
+		"title": "面色",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "A",
+						"childValue": "正常"
+					},
+					{
+						"childTitle": "B",
+						"childValue": "异常"
+					}
+				]
+			}
+		]
+	},
+	"JiangYouQingXu": {
+		"title": "情绪",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "A",
+						"childValue": "平稳"
+					},
+					{
+						"childTitle": "B",
+						"childValue": "躁动"
+					},
+					{
+						"childTitle": "C",
+						"childValue": "抑郁"
+					},
+					{
+						"childTitle": "D",
+						"childValue": "焦虑"
+					}
+				]
+			}
+		]
+	},
+	"JiangYouHuXi": {
+		"title": "呼吸",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "A",
+						"childValue": "正常"
+					},
+					{
+						"childTitle": "B",
+						"childValue": "异常"
+					}
+				]
+			}
+		]
+	},
+	"JiangYouPiFuXunHuan": {
+		"title": "皮肤血循环",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "A",
+						"childValue": "完好"
+					},
+					{
+						"childTitle": "B",
+						"childValue": "压红"
+					},
+					{
+						"childTitle": "C",
+						"childValue": "肿胀"
+					},
+					{
+						"childTitle": "D",
+						"childValue": "有破损"
+					}
+				]
+			}
+		]
+	},
+	"JiangYouSongJin": {
+		"title": "松紧度",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "A",
+						"childValue": "适宜"
+					},
+					{
+						"childTitle": "B",
+						"childValue": "调整松紧度"
+					}
+				]
+			}
+		]
+	},
+	"JiangYouTiWei": {
+		"title": "患者体位",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "A",
+						"childValue": "平卧位"
+					},
+					{
+						"childTitle": "B",
+						"childValue": "半坐卧位"
+					},
+					{
+						"childTitle": "C",
+						"childValue": "侧卧位"
+					},
+					{
+						"childTitle": "D",
+						"childValue": "坐位"
+					}
+				]
+			}
+		]
+	},
+	"JiangYouGuanDaoHuLi": {
+		"title": "管道护理",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "A",
+						"childValue": "氧气管护理"
+					},
+					{
+						"childTitle": "B",
+						"childValue": "气管切开护理"
+					},
+					{
+						"childTitle": "C",
+						"childValue": "尿管护理"
+					},
+					{
+						"childTitle": "D",
+						"childValue": "胃管护理"
+					},
+					{
+						"childTitle": "E",
+						"childValue": "引流管护理"
+					}
+				]
+			}
+		]
+	},
+	"JiangYouGuanYaoWYiCX": {
+		"title": "药物依从性",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "A",
+						"childValue": "好"
+					},
+					{
+						"childTitle": "B",
+						"childValue": "一般"
+					},
+					{
+						"childTitle": "C",
+						"childValue": "差"
+					}
+				]
+			}
+		]
+	},
+	"JiangYouZhengZhuang": {
+		"title": "症状",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "A",
+						"childValue": "认知障碍"
+					},
+					{
+						"childTitle": "B",
+						"childValue": "思维障碍"
+					},
+					{
+						"childTitle": "C",
+						"childValue": "情感障碍"
+					},
+					{
+						"childTitle": "D",
+						"childValue": "意志活动障碍"
+					}
+				]
+			}
+		]
+	},
+	"JiangYouGuanBuLiangFanYing": {
+		"title": "不良反应",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "A",
+						"childValue": "困倦"
+					},
+					{
+						"childTitle": "B",
+						"childValue": "头痛"
+					},
+					{
+						"childTitle": "C",
+						"childValue": "心悸"
+					},
+					{
+						"childTitle": "D",
+						"childValue": "震颤"
+					},
+					{
+						"childTitle": "E",
+						"childValue": "流涎"
+					},
+					{
+						"childTitle": "F",
+						"childValue": "口干"
+					},
+					{
+						"childTitle": "G",
+						"childValue": "嗜睡"
+					},
+					{
+						"childTitle": "H",
+						"childValue": "便秘"
+					},
+					{
+						"childTitle": "I",
+						"childValue": "排尿困难"
+					},
+					{
+						"childTitle": "J",
+						"childValue": "静坐不能"
+					},
+					{
+						"childTitle": "K",
+						"childValue": "直立性虚脱"
+					},
+					{
+						"childTitle": "L",
+						"childValue": "无"
+					}
+				]
+			}
+		]
+	},
+	"JiangYouZhiLiaoXiaoGuo": {
+		"title": "治疗效果",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "A",
+						"childValue": "稳定"
+					},
+					{
+						"childTitle": "B",
+						"childValue": "基本稳定"
+					},
+					{
+						"childTitle": "C",
+						"childValue": "不稳定"
+					}
+				]
+			}
+		]
+	},
+	"JiangYouZhiLiaoFangFa": {
+		"title": "治疗方法",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "A",
+						"childValue": "协助打扫卫生"
+					},
+					{
+						"childTitle": "B",
+						"childValue": "协助就餐"
+					},
+					{
+						"childTitle": "C",
+						"childValue": "协助照料病人"
+					},
+					{
+						"childTitle": "D",
+						"childValue": "督促活动"
+					},
+					{
+						"childTitle": "E",
+						"childValue": "心理疏导"
+					}
+				]
+			}
+		]
+	},
+	"JiangYouFanYingOne": {
+		"title": "主要反应（Ⅰ）",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "A",
+						"childValue": "轻度寒战"
+					},
+					{
+						"childTitle": "B",
+						"childValue": "头昏"
+					},
+					{
+						"childTitle": "C",
+						"childValue": "心慌"
+					},
+					{
+						"childTitle": "D",
+						"childValue": "口干"
+					},
+					{
+						"childTitle": "E",
+						"childValue": "鼻堵"
+					},
+					{
+						"childTitle": "F",
+						"childValue": "局部关节疼痛"
+					},
+					{
+						"childTitle": "G",
+						"childValue": "胃痛"
+					},
+					{
+						"childTitle": "H",
+						"childValue": "胸痛"
+					},
+					{
+						"childTitle": "I",
+						"childValue": "其他"
+					}
+				]
+			}
+		]
+	},
+	"JiangYouFanYingTwo": {
+		"title": "副作用（Ⅱ）",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "A",
+						"childValue": "帕金森综合征"
+					},
+					{
+						"childTitle": "B",
+						"childValue": "心律不齐"
+					},
+					{
+						"childTitle": "C",
+						"childValue": "意识障碍"
+					},
+					{
+						"childTitle": "D",
+						"childValue": "癫痫大发作"
+					},
+					{
+						"childTitle": "E",
+						"childValue": "直立性虚脱"
+					},
+					{
+						"childTitle": "F",
+						"childValue": "其他"
+					}
+				]
+			}
+		]
+	},
+	"JiangYyLiXingSunShangPingGu": {
+		"title": "干预措施",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "A",
+						"childValue": "床头悬挂“防压力性损伤”警示牌，严格交接班"
+					},
+					{
+						"childTitle": "B",
+						"childValue": "正确使用预防压力性损伤的用具：1、海绵垫；2、气垫床；3、压力性损伤贴；4、其他"
+					},
+					{
+						"childTitle": "C",
+						"childValue": "正确搬动病人，建立翻身卡，避免局部长期受压"
+					},
+					{
+						"childTitle": "D",
+						"childValue": "注意全身营养"
+					},
+					{
+						"childTitle": "E",
+						"childValue": "保持床单及衣物整洁舒适，保持皮肤清洁与干燥"
+					},
+					{
+						"childTitle": "F",
+						"childValue": "其他"
+					}
+				]
+			}
+		]
+	},
+	"JiangYyJSKHljlHuoDong": {
+		"title": "活动情况",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "A",
+						"childValue": "卧床"
+					},
+					{
+						"childTitle": "B",
+						"childValue": "病室活动"
+					},
+					{
+						"childTitle": "C",
+						"childValue": "病室外活动及工疗室活动"
+					}
+				]
+			}
+		]
+	},
+	"JiangYyJSKHljlZiLi": {
+		"title": "生活自理",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "A",
+						"childValue": "不能自理"
+					},
+					{
+						"childTitle": "B",
+						"childValue": "部分自理"
+					},
+					{
+						"childTitle": "C",
+						"childValue": "完全自理"
+					}
+				]
+			}
+		]
+	},
+	"JiangYyJSKHljlYueSu": {
+		"title": "约束情况",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "A",
+						"childValue": "无"
+					},
+					{
+						"childTitle": "B",
+						"childValue": "有"
+					}
+				]
+			}
+		]
+	},
+	"JiangYyJSKHljlJiChu": {
+		"title": "基础护理",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "A",
+						"childValue": "整理床单元"
+					},
+					{
+						"childTitle": "B",
+						"childValue": "更换衣裤"
+					},
+					{
+						"childTitle": "C",
+						"childValue": "洗漱"
+					},
+					{
+						"childTitle": "D",
+						"childValue": "口腔护理"
+					},
+					{
+						"childTitle": "E",
+						"childValue": "皮肤护理"
+					},
+					{
+						"childTitle": "F",
+						"childValue": "床上擦浴"
+					},
+					{
+						"childTitle": "G",
+						"childValue": "翻身"
+					},
+					{
+						"childTitle": "H",
+						"childValue": "排泄护理"
+					},
+					{
+						"childTitle": "I",
+						"childValue": "会阴护理"
+					}
+				]
+			}
+		]
+	},
+	"JiangYyJSKHljlJiaoYu": {
+		"title": "健康教育",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "A",
+						"childValue": "入院介绍"
+					},
+					{
+						"childTitle": "B",
+						"childValue": "饮食指导"
+					},
+					{
+						"childTitle": "C",
+						"childValue": "药物指导"
+					},
+					{
+						"childTitle": "D",
+						"childValue": "检查指导"
+					},
+					{
+						"childTitle": "E",
+						"childValue": "安全指导"
+					},
+					{
+						"childTitle": "F",
+						"childValue": "活动与康复指导"
+					},
+					{
+						"childTitle": "G",
+						"childValue": "心理指导"
+					},
+					{
+						"childTitle": "H",
+						"childValue": "MECT治疗指导"
+					},
+					{
+						"childTitle": "I",
+						"childValue": "胰岛素低血糖治疗指导"
+					},
+					{
+						"childTitle": "J",
+						"childValue": "出院指导（1、遵医嘱按时按量服药；2、注意劳逸结合；3、避免服用致兴奋性的饮料及食物；4、定期复查血常规及肝功能等）"
+					}
+				]
+			}
+		]
+	},
+	"JiangYyTuoLuoYuanYin": {
+		"title": "脱落原因",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "A",
+						"childValue": "患者/家属自行拔出"
+					},
+					{
+						"childTitle": "B",
+						"childValue": "医护操作不当"
+					},
+					{
+						"childTitle": "C",
+						"childValue": "其他意外因素"
+					}
+				]
+			}
+		]
+	},
+	"JiangYyDaoGuanCuoShi": {
+		"title": "预防措施",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "A",
+						"childValue": "安全教育"
+					},
+					{
+						"childTitle": "B",
+						"childValue": "加强固定"
+					},
+					{
+						"childTitle": "C",
+						"childValue": "管道标识"
+					},
+					{
+						"childTitle": "D",
+						"childValue": "床旁警告牌"
+					},
+					{
+						"childTitle": "E",
+						"childValue": "加强巡视、交接"
+					},
+					{
+						"childTitle": "F",
+						"childValue": "使用约束带"
+					},
+					{
+						"childTitle": "G",
+						"childValue": "其他"
+					}
+				]
+			}
+		]
+	},
+	"JiangYyHouChuLi": {
+		"title": "健康教育",
+		"iscs": "all",
+		"groupFirst": [
+			{
+				"groupFirstTitle": "全选",
+				"groupFirstValue": "全选",
+				"groupChilds": [
+					{
+						"childTitle": "A",
+						"childValue": "重新置管"
+					},
+					{
+						"childTitle": "B",
+						"childValue": "转科"
+					},
+					{
+						"childTitle": "C",
+						"childValue": "死亡"
+					}
+				]
+			}
+		]
+	}
+}

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title>系统设置</title>
+		<!-- 		<link rel="stylesheet" type="text/css" href="../../css/bootstrap.css" />
+		<link rel="stylesheet" type="text/css" href="../../css/iconfont.css" />
+		<link rel="stylesheet" type="text/css" href="../../css/main.css" />
+		<link rel="stylesheet" type="text/css" href="../../css/bootstrap-table.min.css" /> -->
+		<link rel="stylesheet" type="text/css" href="../../css/SensitivityList.css" />
+		<!-- 		<link href="https://cdn.bootcss.com/bootstrap-table/1.14.2/bootstrap-table.min.css" rel="stylesheet" />
+		<link rel="stylesheet" type="text/css" href="../../css/bootstrap-datetimepicker.min.css" />
+		<script type="text/javascript" src="../../js/lib/drop.js"></script>
+		<link rel="stylesheet" type="text/css" href="../../css/bootstrap-select.min.css"> -->
+	</head>
+	<body>
+		<div class="con">
+			<div class="con-header">
+				<form class="form-inline">
+					<div class="form-group">
+						<label for="startDate">模板名称</label>
+						<input type="text" placeholder="请输入模板名称" id="name" class="form-control" aria-describedby="basic-addon1" />
+					</div>
+					<div class="form-group">
+						<label for="attr">分类</label>
+						<select id="type" class="selectks" title="请选择分类">
+						</select>
+					</div>
+					<div class="form-group">
+						<label for="attr">渠道</label>
+						<select id="channel" class="selectks" title="请选择渠道">
+							<option value="0">PC</option>
+							<option value="1">PDA</option>
+						</select>
+					</div>
+					<button type="button" class="btn btn-primary" onclick="search()">
+						查询
+					</button>
+					<a class="btn btn-primary" href="/view/SystemSetup/SystemSetup.html?id=0">
+						新增
+					</a>
+				</form>
+			</div>
+			<div class="con-body">
+				<table class="table" id="tableDoctorOrder"></table>
+				<div id="bluePagination" style="float: right;"></div>
+			</div>
+		</div>
+	</body>
+</html>
+<!-- <script type="text/javascript" src="../../js/jquery.1.10.2.js"></script>
+<script type="text/javascript" src="../../js/bootstrap.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-table.min.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-editable.min.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-table-editable.min.js"></script>
+<script type="text/javascript" src="../../js/lib/calendar.js"></script>
+<script type="text/javascript" src="../../js/lib/dateAlert.js"></script>
+<script type="text/javascript" src="../../js/lib/modal.js"></script>
+<script type="text/javascript" src="../../js/lib/alert.js"></script>
+<script type="text/javascript" src="../../js/lib/main.js"></script>
+<script type="text/javascript" src="../../js/lib/host.js"></script>
+<script type="text/javascript" src="../../js/lib/loading.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-select.min.js"></script>
+<script type="text/javascript" src="../../js/lib/pagination.js"></script> -->
+<script type="text/javascript" src="../../js/lib/time.js"></script>
+<script>
+	//表格
+	function table(data) {
+		var height = $(document).height();
+		//绑定事件
+		var operateEvents = {
+			"click .RoleOfdelete": function(e, value, row, index) {
+				tableItemEvents("del", e, value, row, index);
+			}
+		};
+		$("#tableDoctorOrder").bootstrapTable({
+			columns: [{
+					field: "ck",
+					checkbox: true
+				},
+				{
+					field: "TemplateCode",
+					title: "编号",
+					width: "10%",
+					align: "left"
+				},
+				{
+					field: "TemplateName",
+					title: "名称",
+					width: "15%",
+					align: "left"
+				},
+				{
+					field: "TemplateDes",
+					title: "描述",
+					width: "15%",
+					align: "left"
+				},
+				{
+					field: "Version",
+					title: "模板版本号",
+					width: "10%10%",
+					align: "left"
+				},
+				{
+					field: "Status",
+					title: "模板状态",
+					width: "10%",
+					align: "left",
+					formatter: templateStatus
+				},
+				{
+					field: "InUser",
+					title: "创建人",
+					width: "10%",
+					align: "left"
+				},
+				{
+					field: "InDate",
+					title: "创建时间",
+					width: "10%",
+					align: "left",
+					formatter: InDate
+				},
+				// {
+				// 	field: "EditUser",
+				// 	title: "编辑人",
+				// 	width: "10%",
+				// 	align: "left"
+				// },
+				{
+					field: "EditDate",
+					title: "编辑时间",
+					width: "10%",
+					align: "left",
+					formatter: EditDate
+				},
+				{
+					field: "MedicineSpec",
+					title: "操作",
+					width: "10%",
+					align: "left",
+					events: operateEvents,
+					formatter: operation
+				}
+			],
+			data: data,
+			striped: true, //是否显示行间隔色
+			cache: false, //是否使用缓存，默认为true，所以一般情况下需要设置一下这个属性（*）
+			pagination: false, //是否显示分页（*）
+			sortable: false, //是否启用排序
+			sortOrder: "asc", //排序方式
+			sidePagination: "client", //分页方式：client客户端分页，server服务端分页（*）
+			pageNumber: 1, //初始化加载第一页，默认第一页
+			pageSize: 10, //每页的记录行数（*）
+			pageList: [10, 25, 50, 100], //可供选择的每页的行数（*）
+			search: false, //是否显示表格搜索，此搜索是客户端搜索，不会进服务端，所以，个人感觉意义不大
+			strictSearch: true,
+			showColumns: false, //是否显示所有的列
+			showRefresh: false, //是否显示刷新按钮
+			minimumCountColumns: 2, //最少允许的列数
+			clickToSelect: true, //是否启用点击选中行
+			// height: height - 135, //行高，如果没有设置height属性，表格自动根据记录条数觉得表格高度
+			uniqueId: "ID", //每一行的唯一标识，一般为主键列
+			showToggle: false, //是否显示详细视图和列表视图的切换按钮
+			cardView: false, //是否显示详细视图
+			detailView: false, //是否显示父子表
+			// 点击一行事件
+			onClickRow: function(row, element, field) {
+				console.log(row);
+			},
+		});
+	}
+
+	// 格式化按钮
+	function InDate(value, row, index) {
+		var editHtml = '<span role="button" class="RoleOfedit" style="margin-right:15px;">' + $.myTime.UnixToDate(row.InDate /
+			1000) + '</span>';
+		var wrapper = editHtml;
+		return wrapper;
+	}
+
+	// 格式化按钮
+	function EditDate(value, row, index) {
+		var editHtml = '<span role="button" class="RoleOfedit" style="margin-right:15px;">' + $.myTime.UnixToDate(row.EditDate /
+			1000) + '</span>';
+		var wrapper = editHtml;
+		return wrapper;
+	}
+
+	function operation(value, row, index) {
+		var editHtml =
+			'<a role="button" href="/view/SystemSetup/SystemSetup.html?id=' + row.Id +
+			'" style="color:#3B87FF">编辑</a> | <a role="button" style="color:#3B87FF" class="RoleOfdelete" ">删除</a>';
+		var wrapper = editHtml;
+		return wrapper;
+
+		var wrapper = editHtml;
+		return wrapper;
+	}
+
+	function tableItemEvents(type, e, value, row, index) {
+		switch (type) {
+			case "del":
+				var modalOpt = {
+					type: "normal",
+					session: "text",
+					title: "提示",
+					content: "一旦删除无法恢复，确定删除该表单吗？"
+				};
+				$modal.init(modalOpt, function(obj) {
+					if (obj.type === "comfirm") {
+						$ajax.request({
+							host: $ajax.DOC_HOST,
+							type: 'post',
+							url: '/api/FormTemplate/DeleteTable?Id=' + row.Id,
+							callback: function(ret) {
+								if (ret.Status == 1) {
+									closeModel()
+									setTimeout(function() {
+										window.location.reload()
+									}, 1000)
+								}
+							}
+						});
+					}
+				});
+			break;
+		}
+	}
+	
+	function closeModel() {
+		$alert.show({
+			type: 'success',
+			text: "删除成功",
+			positions: "center",
+			duration: 1000
+		});
+	}
+
+	function closeModel() {
+		$alert.show({
+			type: 'success',
+			text: "删除成功",
+			positions: "center",
+			duration: 1000
+		});
+	}
+
+	function search() {
+		var data = {
+			"TemplateName": $("#name").val(),
+			"Type": $("#type").val(),
+			"Channel": $("#channel").val(),
+			"PageIndex": 1,
+			"PageSize": 50,
+		}
+		dataAll(data)
+	}
+
+	//模板状态
+	function templateStatus(value, row, index) {
+		var editHtml = ""
+		switch (row.Status) {
+			case 0:
+				editHtml = '<span role="button" >初始化</span>';
+				break;
+			case 1:
+				editHtml = '<span role="button" >待审核</span>';
+				break;
+			case 2:
+				editHtml = '<span role="button" >审核</span>';
+				break;
+			default:
+				break;
+		}
+
+		var wrapper = editHtml;
+		return wrapper;
+	}
+
+	//列表数据
+	function dataAll(data) {
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'post',
+			url: '/api/FormTemplate/GetDataByPage',
+			data: data,
+			callback: function(ret) {
+				if (ret.Status == 1) {
+					total = ret.Data.total
+					table(ret.Data.rows)
+					pagination(total)
+					$("#tableDoctorOrder").bootstrapTable('load', ret.Data.rows);
+				}
+			}
+		});
+	}
+
+	//分类
+	function optionAll() {
+		$ajax.request({
+			host: $ajax.LOGIN_HOST,
+			type: 'get',
+			url: '/api/systemCodeController/getCodeListByType?type=TemplateType',
+			callback: function(ret) {
+				ret = ret.Data
+				var html = ""
+				$.each(ret, function(i, item) {
+					html += "<option value=" + item.Sort + ">" + item.Name + "</option>"
+				})
+				$("#type").html(html)
+				$('#type').selectpicker('refresh'); //动态刷新
+			}
+		});
+	}
+
+	//分页
+	function pagination(pageNum) {
+		if ($('#bluePagination').html() === '') {
+			$pagination.init({
+				el: 'bluePagination',
+				count: pageNum
+			}, function(index) {
+				console.log('当前请求页面' + index);
+				var data = {
+					PageIndex: index,
+					PageSize: 10
+				}
+				dataAll(data)
+			});
+		} else {
+			$pagination.buildPageArr(pageNum);
+		}
+	}
+
+	$(function() {
+		var total;
+
+		dataAll({
+			PageIndex: 1,
+			PageSize: 10
+		})
+		optionAll()
+
+		setTimeout(function() {
+			//刷新select组件
+			$('#channel').selectpicker('refresh');
+		}, 200);
+
+		setTimeout(function() {
+			//刷新select组件
+			$('#type').selectpicker('refresh');
+		}, 200);
+	});
+</script>

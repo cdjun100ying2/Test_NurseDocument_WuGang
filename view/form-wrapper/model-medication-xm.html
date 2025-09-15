@@ -1,0 +1,124 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta http-equiv="X-UA-Compatible" content="ie=edge">
+		<title>添加数据</title>
+	</head>
+	<div class="blue-margin-t-15">
+		<table id="medication-xm" class="medication-xm" style="word-break:break-all; word-wrap:break-all;"></table>
+	</div>
+</html>
+<style>
+	/* .medication-xm tbody {
+        display: block;
+        height: 200px;
+        overflow-y: scroll;
+      }
+      .medication-xm thead {
+        display: table;
+        width: 100%;
+        table-layout: fixed;
+      }
+	  .medication-xm tbody tr td:first-child {
+	    width: 37px;
+	  }
+      .medication-xm thead { 
+        width: calc( 100% - 0em)
+      } */
+</style>
+<script type="text/javascript" src="../../js/lib/loading.js"></script>
+<script type="text/javascript" src="../../js/lib/alert.js"></script>
+<script type="text/javascript" src="../../js/lib/time.js"></script>
+<script type="text/javascript" src="../../js/lib/pagination.js"></script>
+<script type="text/javascript">
+	$(function() {
+		var $table = $('#medication-xm');
+		var isOne = true;
+		var PageSize = 100; //每页最大数
+		var cc = 0;
+		console.log(queryDate)
+		var parameter = {
+			QueryDate: new Date(queryDate).format('yyyy-MM-dd'),
+			PatientCode: sessionStorage.getItem("PatientCode"),
+			AppKey: '1111',
+			Sign: '1111',
+			TimeStamp: '20190531',
+			OrgCode: $main.OrgIdOrgId().OrgCode,
+		}
+		
+		bqgc(parameter)
+
+		/*
+		 *获取用药分组
+		 */
+		function bqgc(parameter) {
+			$ajax.request({
+				host: $ajax.DATA_HOST,
+				type: 'Post',
+				//  url: '/PatientInfo/GetPatientCurrentOrder',		//老的医嘱执行方案所调用的接口
+				url: '/AdviceSchemeNew/GetPatientIntradayAdvice',	//新的医嘱执行方案所调用的接口（伍刚）
+				data: parameter,
+				callback: function(ret) {
+					var len = ret.Data
+					var dd = [];
+					if (len.length > 0) {
+						for (var i = 0; i < len.length; i++) {
+							dd.push({
+								OrderName: len[i].OrderName,
+								Dose: len[i].Dose,
+							})
+						}
+						table(dd)
+						sessionStorage.setItem("isOne", false)
+					} else {
+						table(dd)
+					}
+				}
+			});
+		}
+
+		function table(data) {
+			$table.bootstrapTable("destroy");
+			$table.bootstrapTable({
+				data: data,
+				dataType: 'json',
+				//theadClasses: '',
+				classes: 'table table-bordered',
+				//striped: true, //是否显示行间隔色
+                //idField: '',
+                singleSelect: false, //单选还是多选
+				columns: [{
+						field: '',
+						checkbox: true,
+						title: '',
+						align: 'center'
+					},
+					{
+						field: 'OrderName',
+						title: '临床用药名称',
+						width: '85%'
+					},
+					{
+						field: 'Dose',
+						title: '用量',
+						width: '12%',
+						
+					}
+				],
+				formatNoMatches: function() { // 没有匹配的结果
+					return '没有匹配到任何记录！';
+				}
+			});
+		}
+
+		function getIndex(value, row, index) {
+			return index;
+		}
+
+		function textOverflow(value, row, index) {
+			return '<span class="templateIntro">' + value + '</span>';
+		}
+	})
+</script>

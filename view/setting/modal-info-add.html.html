@@ -1,0 +1,25 @@
+<section class="frame-wrapper">
+    <div class="form-item">
+        <div class="form-name" style="width:100px;">关键字</div>
+        <div class="form-value">
+                <input type="text" id="aKeyWord" class="form-control" placeholder="请填写关键字">
+        </div>
+    </div>
+    <div class="form-item">
+        <div class="form-name" style="width:100px;">类别</div>
+        <div class="form-value">
+                <input type="text" class="form-control" id="aType" placeholder="请填写类别">
+        </div>
+    </div>
+    <div class="form-item">
+        <div class="form-name" style="width:100px;">模板简介</div>
+        <div class="form-value">
+            <textarea name="" id="aContent" class="form-control" placeholder="请填写模板简介" id="" cols="30" rows="10"></textarea>
+        </div>
+    </div>
+</section>
+<script type="text/javascript">
+    $(function(){
+        $('#cate').selectpicker('refresh');
+    });
+</script>

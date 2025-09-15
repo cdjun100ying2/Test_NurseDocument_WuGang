@@ -1,0 +1,689 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="utf-8" />
+	<title>长期医嘱执行单</title>
+	<meta HTTP-EQUIV="pragma" content="no-cache">
+	<link rel="stylesheet" type="text/css" href="../../css/bootstrap.css" />
+	<link rel="stylesheet" type="text/css" href="../../css/iconfont.css" />
+	<link rel="stylesheet" type="text/css" href="../../css/main.css" />
+	<link href="../../css/bootstrap-select.min.css" rel="stylesheet" />
+	<script type="text/javascript" src="../../js/bootstrap-select.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="../../css/bootstrap-table.min.css" />
+	<link rel="stylesheet" type="text/css" href="../../css/bootstrap-editable.css" />
+	<link rel="stylesheet" type="text/css" href="../../css/doctorOrderFrom.css" />
+	<link href="https://cdn.bootcss.com/bootstrap-table/1.14.2/bootstrap-table.min.css" rel="stylesheet" />
+	<link rel="stylesheet" type="text/css" href="../../css/bootstrap-datetimepicker.min.css" />
+	<script type="text/javascript" src="../../js/lib/drop.js"></script>
+	<style>
+		.wg_table {
+			text-align: center;
+		}
+
+		.wg_table td {
+			vertical-align: middle !important;
+		}
+
+		.end_back {
+			background-color: aqua !important;
+		}
+
+		.thead_white {
+			background-color: white !important;
+		}
+
+
+
+
+
+
+		.advice-title {
+			text-align: center;
+			font-size: 20px;
+			font-weight: 700;
+			margin: 8px 0;
+		}
+
+		.patient-head {
+			width: 100%;
+			border-collapse: collapse;
+			margin-bottom: 6px;
+			font-size: 14px;
+		}
+
+		.patient-head td {
+			padding: 4px 6px;
+			vertical-align: top;
+		}
+
+		.advice-card {
+			border: 1px solid #000;
+			margin-bottom: 12px;
+			page-break-inside: avoid;
+		}
+
+		.advice-top-table {
+			width: 100%;
+			border-collapse: collapse;
+			table-layout: fixed;
+		}
+
+		.advice-top-table th,
+		.advice-top-table td {
+			border: 1px solid #000;
+			padding: 6px;
+			vertical-align: middle;
+			font-size: 13px;
+			word-break: break-word;
+			text-align: center;
+		}
+
+		.advice-top-table th {
+			background: #77e6c5;
+			font-weight: 700;
+			text-align: center;
+		}
+
+		.order-content {
+			white-space: pre-wrap;
+			line-height: 1.35;
+		}
+
+		.exec-five {
+			display: flex;
+			gap: 4px;
+			margin-top: 6px;
+		}
+
+		.exec-sub-table {
+			border-collapse: collapse;
+			width: 20%;
+			table-layout: fixed;
+		}
+
+		.exec-sub-table th,
+		.exec-sub-table td {
+			border: 1px solid #000;
+			font-size: 12px;
+			text-align: center;
+			padding: 4px;
+			height: 24px;
+		}
+
+		.exec-sub-table th {
+			background: #c5e0e1;
+			font-weight: 700;
+		}
+
+		.advice-top-table-tr-backage {
+			background-color: #decaca;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="con">
+		<div class="con-header" style="border: 1px solid #E0E3F3;background-color: aliceblue;height: auto;">
+			<form class="form-inline" style="line-height: 36px;">
+				<div class="form-group" style="float: right;">
+					<button type="button" class="btn btn-primary" onclick="func.PrintLongAdviceExecution()">
+						打印长期医嘱执行单
+					</button>
+				</div>
+			</form>
+		</div>
+		<div class="con-body" id="AdviceTableDiv"></div>
+		<div style="display: none;" id="LongMedicalOrderExecutionData">
+
+		</div>
+	</div>
+</body>
+
+</html>
+<style>
+	#lastDateTime {
+		width: 240px;
+	}
+</style>
+<!-- mxg修改有时候点击弹不出日期控件 -->
+<script type="text/javascript" src="../../js/lib/calendar.js"></script>
+<script type="text/javascript" src="../../js/lib/dateAlert.js"></script>
+<script type="text/javascript" src="../../js/form/LodopFuncs.js"></script>
+<script type="text/javascript" src="../../js/pqprint/js/CreateControl.js"></script>
+<script type="text/javascript" src="../../js/pqprint/js/GRInstall.js"></script>
+<script type="text/javascript" src="../../js/pqprint/js/ReportGeneral.js"></script>
+<script>
+	var allAdviceInfo;
+	var adviceGroupList = [];
+	var func = {
+		BindData: function () {
+			// 获取医嘱列表
+			func.GetPatientAdvices();
+		},
+		/*
+			获取病人医嘱信息
+		*/
+		GetPatientAdvices: function () {
+			$("#LongMedicalOrderExecutionData").empty();
+			setTimeout(() => {
+				if (!onePatient || !onePatient.PatientCode) {
+					$alert.show({
+						type: "error",
+						text: "请选择患者！",
+						positions: "center",
+						duration: 300
+					});
+					return;
+				}
+
+				//var orderType = $('#OrderType').val();
+				var orderType = 1;	//0全部 1长期 2临时
+				var stopType = 0;	//0全部 4未停止 5已停止
+				var executeType = 0;	//0全部 1未完成 2完成
+				var approach = "yz1,yz4,yz6";	//默认选择输液类、注射类、口服类
+
+				var searchParam = {
+					OrgCode: $main.OrgIdOrgId().OrgCode,
+					PatientCode: onePatient.PatientCode,
+					QueryDate: new Date().format('yyyy-MM-dd'),
+					OrderType: orderType,
+					Approach: approach,
+					Status: stopType,
+					ExecuteStatus: executeType,
+					ApproachType: -1
+				}
+				console.log(JSON.stringify(searchParam));
+
+
+				// var ret = {
+				// 	"Data": {
+				// 		"PatientDetailInfos": [
+				// 			{
+				// 				"OrgCode": "U2",
+				// 				"OrgName": "手外科(显微外科)二病区-高新   ",
+				// 				"PatientCode": "50093563",
+				// 				"PatientName": "廖永成",
+				// 				"Age": "30                                                ",
+				// 				"BirthDate": "1994-11-13 00:00:00",
+				// 				"Sex": 1,
+				// 				"Diagenose": "手指损伤",
+				// 				"BedNo": "手外二32床          ",
+				// 				"InHospatilDate": "2025-09-09 13:20:12",
+				// 				"InHospatilDay": 2,
+				// 				"CardNo": "6000213394",
+				// 				"IdentityNo": "500382199411137272  ",
+				// 				"InpatientNo": "50093563",
+				// 				"MobilePhone": "",
+				// 				"HouseMobilePhone": "18781991560",
+				// 				"PatientStatus": 0,
+				// 				"DiagnosisOfTCM": null,
+				// 				"OutHospatilDate": null,
+				// 				"DiagenoseCode": "S69.900x004",
+				// 				"NurseLevel": 2,
+				// 				"NurseLevelValue": "Ⅱ级护理",
+				// 				"Address": "四川省成都市火车南站                    ",
+				// 				"AreaCode": "",
+				// 				"Pathosis": 0,
+				// 				"DutyDoctorName": "向飞龙",
+				// 				"DutyNurseName": null
+				// 			}
+				// 		],
+				// 		"MedicalOrderExecutionForms": [
+				// 			{
+				// 				"GroupOrderCode": "50093563_28",
+				// 				"LabelCode": "50093563_28",
+				// 				"EnterTime": "2025-09-09\n13:26",
+				// 				"EnterDoctor": "向飞龙",
+				// 				"EnterCheckNurse": null,
+				// 				"MedicalOrderContent": "复方氯化钠注射液【基】 500ml(可立袋） 500.000 ml",
+				// 				"Frequency": "          ",
+				// 				"Instructions": null,
+				// 				"Remark": "术前",
+				// 				"StopTime": "",
+				// 				"StopDoctor": "",
+				// 				"StopCheckNurse": "",
+				// 				"ExecutionNurse": "毛代春",
+				// 				"ExecutionTime": "2025-09-09 17:39:00",
+				// 				"IsInvalid": false
+				// 			},
+				// 			{
+				// 				"GroupOrderCode": "50093563_1",
+				// 				"LabelCode": "50093563__1",
+				// 				"EnterTime": "2025-09-09\n13:25",
+				// 				"EnterDoctor": "张超",
+				// 				"EnterCheckNurse": null,
+				// 				"MedicalOrderContent": "注射用克林霉素磷酸酯 0.6g 0.600 g\n0.9%氯化钠注射液【基】250ml：2.25g/袋 250.000 ml",
+				// 				"Frequency": "          ",
+				// 				"Instructions": null,
+				// 				"Remark": "",
+				// 				"StopTime": "",
+				// 				"StopDoctor": "",
+				// 				"StopCheckNurse": "",
+				// 				"ExecutionNurse": "张三",
+				// 				"ExecutionTime": "2025-09-09 13:21",
+				// 				"IsInvalid": false
+				// 			}, {
+				// 				"GroupOrderCode": "50093563_1",
+				// 				"LabelCode": "50093563__1",
+				// 				"EnterTime": "2025-09-09\n13:25",
+				// 				"EnterDoctor": "张超",
+				// 				"EnterCheckNurse": null,
+				// 				"MedicalOrderContent": "注射用克林霉素磷酸酯 0.6g 0.600 g\n0.9%氯化钠注射液【基】250ml：2.25g/袋 250.000 ml",
+				// 				"Frequency": "          ",
+				// 				"Instructions": null,
+				// 				"Remark": "",
+				// 				"StopTime": "",
+				// 				"StopDoctor": "",
+				// 				"StopCheckNurse": "",
+				// 				"ExecutionNurse": "张三",
+				// 				"ExecutionTime": "2025-09-09 13:21",
+				// 				"IsInvalid": false
+				// 			}, {
+				// 				"GroupOrderCode": "50093563_1",
+				// 				"LabelCode": "50093563__1",
+				// 				"EnterTime": "2025-09-09\n13:25",
+				// 				"EnterDoctor": "张超",
+				// 				"EnterCheckNurse": null,
+				// 				"MedicalOrderContent": "注射用克林霉素磷酸酯 0.6g 0.600 g\n0.9%氯化钠注射液【基】250ml：2.25g/袋 250.000 ml",
+				// 				"Frequency": "          ",
+				// 				"Instructions": null,
+				// 				"Remark": "",
+				// 				"StopTime": "",
+				// 				"StopDoctor": "",
+				// 				"StopCheckNurse": "",
+				// 				"ExecutionNurse": "张三",
+				// 				"ExecutionTime": "2025-09-09 13:21",
+				// 				"IsInvalid": false
+				// 			}, {
+				// 				"GroupOrderCode": "50093563_1",
+				// 				"LabelCode": "50093563__1",
+				// 				"EnterTime": "2025-09-09\n13:25",
+				// 				"EnterDoctor": "张超",
+				// 				"EnterCheckNurse": null,
+				// 				"MedicalOrderContent": "注射用克林霉素磷酸酯 0.6g 0.600 g\n0.9%氯化钠注射液【基】250ml：2.25g/袋 250.000 ml",
+				// 				"Frequency": "          ",
+				// 				"Instructions": null,
+				// 				"Remark": "",
+				// 				"StopTime": "",
+				// 				"StopDoctor": "",
+				// 				"StopCheckNurse": "",
+				// 				"ExecutionNurse": "张三",
+				// 				"ExecutionTime": "2025-09-09 13:21",
+				// 				"IsInvalid": false
+				// 			}, {
+				// 				"GroupOrderCode": "50093563_1",
+				// 				"LabelCode": "50093563__1",
+				// 				"EnterTime": "2025-09-09\n13:25",
+				// 				"EnterDoctor": "张超",
+				// 				"EnterCheckNurse": null,
+				// 				"MedicalOrderContent": "注射用克林霉素磷酸酯 0.6g 0.600 g\n0.9%氯化钠注射液【基】250ml：2.25g/袋 250.000 ml",
+				// 				"Frequency": "          ",
+				// 				"Instructions": null,
+				// 				"Remark": "",
+				// 				"StopTime": "",
+				// 				"StopDoctor": "",
+				// 				"StopCheckNurse": "",
+				// 				"ExecutionNurse": "张三",
+				// 				"ExecutionTime": "2025-09-09 13:21",
+				// 				"IsInvalid": false
+				// 			}, {
+				// 				"GroupOrderCode": "50093563_1",
+				// 				"LabelCode": "50093563__1",
+				// 				"EnterTime": "2025-09-09\n13:25",
+				// 				"EnterDoctor": "张超",
+				// 				"EnterCheckNurse": null,
+				// 				"MedicalOrderContent": "注射用克林霉素磷酸酯 0.6g 0.600 g\n0.9%氯化钠注射液【基】250ml：2.25g/袋 250.000 ml",
+				// 				"Frequency": "          ",
+				// 				"Instructions": null,
+				// 				"Remark": "",
+				// 				"StopTime": "",
+				// 				"StopDoctor": "",
+				// 				"StopCheckNurse": "",
+				// 				"ExecutionNurse": "张三",
+				// 				"ExecutionTime": "2025-09-09 13:21",
+				// 				"IsInvalid": false
+				// 			}, {
+				// 				"GroupOrderCode": "50093563_1",
+				// 				"LabelCode": "50093563__1",
+				// 				"EnterTime": "2025-09-09\n13:25",
+				// 				"EnterDoctor": "张超",
+				// 				"EnterCheckNurse": null,
+				// 				"MedicalOrderContent": "注射用克林霉素磷酸酯 0.6g 0.600 g\n0.9%氯化钠注射液【基】250ml：2.25g/袋 250.000 ml",
+				// 				"Frequency": "          ",
+				// 				"Instructions": null,
+				// 				"Remark": "",
+				// 				"StopTime": "",
+				// 				"StopDoctor": "",
+				// 				"StopCheckNurse": "",
+				// 				"ExecutionNurse": "张三",
+				// 				"ExecutionTime": "2025-09-09 13:21",
+				// 				"IsInvalid": false
+				// 			},
+				// 			{
+				// 				"GroupOrderCode": "50093563_40",
+				// 				"LabelCode": "50093563_40",
+				// 				"EnterTime": "2025-09-09\n16:37",
+				// 				"EnterDoctor": "向飞龙",
+				// 				"EnterCheckNurse": null,
+				// 				"MedicalOrderContent": "【基】破伤风抗毒素注射液（集）1500iu：0.75ml 1500.000 iu",
+				// 				"Frequency": "          ",
+				// 				"Instructions": null,
+				// 				"Remark": "",
+				// 				"StopTime": "",
+				// 				"StopDoctor": "",
+				// 				"StopCheckNurse": "",
+				// 				"ExecutionNurse": "于梅",
+				// 				"ExecutionTime": "2025-09-09 17:27:00",
+				// 				"IsInvalid": false
+				// 			},
+				// 			{
+				// 				"GroupOrderCode": "50093563_2",
+				// 				"LabelCode": "50093563__2",
+				// 				"EnterTime": "2025-09-09\n16:37",
+				// 				"EnterDoctor": "向飞龙",
+				// 				"EnterCheckNurse": null,
+				// 				"MedicalOrderContent": "注射用头孢唑林钠【基】0.5g 1.000 g\n0.9%氯化钠注射液【基】100ml：0.9g 100.000 ml",
+				// 				"Frequency": "q8h       ",
+				// 				"Instructions": null,
+				// 				"Remark": "",
+				// 				"StopTime": "",
+				// 				"StopDoctor": "",
+				// 				"StopCheckNurse": "",
+				// 				"ExecutionNurse": "",
+				// 				"ExecutionTime": "",
+				// 				"IsInvalid": false
+				// 			},
+				// 			{
+				// 				"GroupOrderCode": "50093563_6",
+				// 				"LabelCode": "50093563__6",
+				// 				"EnterTime": "2025-09-09\n16:38",
+				// 				"EnterDoctor": "向飞龙",
+				// 				"EnterCheckNurse": null,
+				// 				"MedicalOrderContent": "注射用氯诺昔康8mg 8.000 mg\n0.9%氯化钠注射液【基】100ml：0.9g 100.000 ml",
+				// 				"Frequency": "Bid       ",
+				// 				"Instructions": null,
+				// 				"Remark": "",
+				// 				"StopTime": "",
+				// 				"StopDoctor": "",
+				// 				"StopCheckNurse": "",
+				// 				"ExecutionNurse": "",
+				// 				"ExecutionTime": "",
+				// 				"IsInvalid": false
+				// 			},
+				// 			{
+				// 				"GroupOrderCode": "50093563_54",
+				// 				"LabelCode": "50093563_54",
+				// 				"EnterTime": "2025-09-09\n16:38",
+				// 				"EnterDoctor": "向飞龙",
+				// 				"EnterCheckNurse": null,
+				// 				"MedicalOrderContent": "盘龙七片 0.3g*48片/盒 0.900 g",
+				// 				"Frequency": "Tid       ",
+				// 				"Instructions": null,
+				// 				"Remark": "",
+				// 				"StopTime": "",
+				// 				"StopDoctor": "",
+				// 				"StopCheckNurse": "",
+				// 				"ExecutionNurse": "",
+				// 				"ExecutionTime": "",
+				// 				"IsInvalid": false
+				// 			},
+				// 			{
+				// 				"GroupOrderCode": "50093563_55",
+				// 				"LabelCode": "50093563_55",
+				// 				"EnterTime": "2025-09-09\n16:38",
+				// 				"EnterDoctor": "向飞龙",
+				// 				"EnterCheckNurse": null,
+				// 				"MedicalOrderContent": "甲钴胺片 0.5mg*20片/盒 0.500 mg",
+				// 				"Frequency": "Tid       ",
+				// 				"Instructions": null,
+				// 				"Remark": "",
+				// 				"StopTime": "",
+				// 				"StopDoctor": "",
+				// 				"StopCheckNurse": "",
+				// 				"ExecutionNurse": "",
+				// 				"ExecutionTime": "",
+				// 				"IsInvalid": false
+				// 			},
+				// 			{
+				// 				"GroupOrderCode": "50093563_58",
+				// 				"LabelCode": "50093563_58",
+				// 				"EnterTime": "2025-09-09\n16:38",
+				// 				"EnterDoctor": "向飞龙",
+				// 				"EnterCheckNurse": null,
+				// 				"MedicalOrderContent": "迈之灵片260mg(马栗150mg)*20片/盒 1.000 片",
+				// 				"Frequency": "Bid       ",
+				// 				"Instructions": null,
+				// 				"Remark": "",
+				// 				"StopTime": "",
+				// 				"StopDoctor": "",
+				// 				"StopCheckNurse": "",
+				// 				"ExecutionNurse": "",
+				// 				"ExecutionTime": "",
+				// 				"IsInvalid": false
+				// 			},
+				// 			{
+				// 				"GroupOrderCode": "50093563_69",
+				// 				"LabelCode": "50093563_69",
+				// 				"EnterTime": "2025-09-09\n19:35",
+				// 				"EnterDoctor": "张超",
+				// 				"EnterCheckNurse": null,
+				// 				"MedicalOrderContent": "盐酸曲马多片50mg*10片/盒 100.000 mg",
+				// 				"Frequency": "          ",
+				// 				"Instructions": null,
+				// 				"Remark": "",
+				// 				"StopTime": "",
+				// 				"StopDoctor": "",
+				// 				"StopCheckNurse": "",
+				// 				"ExecutionNurse": "",
+				// 				"ExecutionTime": "",
+				// 				"IsInvalid": false
+				// 			}
+				// 		]
+				// 	},
+				// 	"Errors": null,
+				// 	"PageIndex": 0,
+				// 	"PageSize": 0,
+				// 	"Total": 0,
+				// 	"Status": 1,
+				// 	"Message": "操作成功！"
+				// }
+				// $("#LongMedicalOrderExecutionData").text(JSON.stringify(ret.Data));
+				// debugger;
+				// renderAdviceExecution(ret);
+				// return;
+
+
+				$ajax.request({
+					type: "post",
+					url: "/AdviceSchemeNew/GainMedicalOrderExecution",
+					data: searchParam,
+					async: false,
+					callback: function (ret) {
+						$("#LongMedicalOrderExecutionData").text(JSON.stringify(ret.Data));
+						renderAdviceExecution(ret);
+					}
+				});
+			}, 1000);
+		},
+		/*
+			打印长期医嘱执行单
+		*/
+		PrintLongAdviceExecution: function () {
+			var longAdviceData = $("#LongMedicalOrderExecutionData").text();
+			if (longAdviceData) {
+				CreateReport("Report");
+				//载入报表模板`
+				SyncReportLoad(Report, urlAddRandomNo("../../../../js/pqprint/grf/LongMedicalOrderExecutionSheet.grf"));
+				//打印开始时调用。grpgsAll 3 生成报表所有数据。
+				Report.BeginLoopPrint(3, true);
+
+				// var printJsonString = JSON.stringify(printLabelList[i]);
+				Report.LoadDataFromXML(longAdviceData);    //载入报表数据
+
+				Report.LoopPrint(true); //执行一次循环打印
+				Report.EndLoopPrint(); //循环打印结束时调用
+
+				location.href = "doctor-nav.html?doctorOrderFormNew"   //定位到当前长期医嘱打印页面
+			}
+			else
+				alert("暂无可打印的长期医嘱执行单！");
+
+			/*从页面列表获取数据直接打印----结束*/
+		},
+	};
+
+	$(function () {
+		$patientBar.init({
+			ele: '.patient-wrapper',
+			afterMounted: function () {
+				//获取全部患者数据
+				allPatient = $patientBar.allPatient;
+
+				//获取存在缓存中的历史记录患者信息
+				var historyIndex = localStorage.getItem('userIndex');
+				//判断是否有历史记录患者信息,没有就默认加载第一条
+				if (Number(historyIndex) > -1) {
+					//全局患者对象赋值
+					onePatient = allPatient[Number(historyIndex)];
+					//列表定位到该患者
+					$patientBar.chooseOne(Number(historyIndex));
+				} else {
+					onePatient = $patientBar.oneItem();
+				}
+			},
+			onclickItem: function (item, ele) {
+				onePatient = item;
+				var thisIndex = GetAuthority.thisIndex;
+				var thisType = GetAuthority.thisType;
+				GetAuthority.tabMenu.active(thisIndex);
+				GetAuthority.componentsShow(thisType);
+				pageStatus = false;
+
+				localStorage.setItem("onePatientCode", JSON.stringify(item));
+				var thisIndexUser = $(ele).attr('data-index');
+				localStorage.setItem("userIndex", thisIndexUser);
+			}
+		});
+		func.BindData();
+	});
+
+
+
+
+	/* 安全输出 */
+	/* 安全输出 */
+	function esc(str) {
+		if (str === null || str === undefined) return '';
+		return String(str)
+			.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+			.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+	}
+	function nl2br(str) {
+		if (!str) return '';
+		return esc(str).replace(/\r\n|\n|\r/g, '<br/>');
+	}
+
+	function renderAdviceExecution(ret) {
+		var data = ret && ret.Data ? ret.Data : null;
+		if (!data) {
+			$("#AdviceTableDiv").html('<div style="color:#999;padding:12px">无数据</div>');
+			return;
+		}
+
+		var patient = (data.PatientDetailInfos && data.PatientDetailInfos[0]) || {};
+		var forms = data.MedicalOrderExecutionForms || [];
+
+		// 按 LabelCode 分组
+		var groups = {};
+		forms.forEach(function (f) {
+			var key = (f.LabelCode && f.LabelCode.trim()) || (f.GroupOrderCode && f.GroupOrderCode.trim()) || ('g_' + Math.random());
+			if (!groups[key]) groups[key] = [];
+			groups[key].push(f);
+		});
+
+		var html = '';
+
+		// 标题 + 病人信息
+		html += '<div class="advice-title">长期医嘱执行单</div>';
+		html += '<table class="patient-head"><tr>';
+		html += '<td style="width:45%"><b>科室：</b>' + esc(patient.OrgName || '') + '</td>';
+		html += '<td style="width:20%"><b>住院号：</b>' + esc(patient.InpatientNo || patient.PatientCode || '') + '</td>';
+		html += '<td style="width:35%"><b>床号：</b>' + esc(patient.BedNo || '') + '</td>';
+		html += '</tr><tr>';
+		html += '<td><b>病人姓名：</b>' + esc(patient.PatientName || '') + ' <b>年龄：</b>' + esc(patient.Age || '') + ' <b>性别：</b>' + (patient.Sex == 1 ? '男' : (patient.Sex == 2 ? '女' : '')) + '</td>';
+		html += '<td><b>入院时间：</b>' + esc(patient.InHospatilDate || '') + '</td>';
+		html += '<td><b>诊断：</b>' + esc(patient.Diagenose || '') + '</td>';
+		html += '</tr></table>';
+
+		// 公用表格（表头一次）
+		html += '<table class="advice-top-table">';
+		html += '<tr><th style="width:110px">开嘱时间</th><th style="width:100px">开嘱医生</th><th>医嘱内容</th><th style="width:100px">停嘱时间</th><th style="width:100px">停嘱医生</th><th style="width:100px">核对护士</th><th style="width:120px">备注</th></tr>';
+
+		// 遍历每个医嘱组
+		Object.keys(groups).forEach(function (key) {
+			var groupForms = groups[key];
+			if (!groupForms || groupForms.length == 0) return;
+			var rep = groupForms[0];
+
+			// 拼接医嘱内容多条
+			var contentLines = [];
+			groupForms.forEach(function (g) {
+				if (!g.MedicalOrderContent) return;
+				var parts = String(g.MedicalOrderContent).split(/\r\n|\n|\r/);
+				parts.forEach(function (p) {
+					var t = p.trim();
+					if (t && contentLines.indexOf(t) === -1) contentLines.push(t);
+				});
+			});
+			var groupContent = contentLines.join('\n');
+
+			// 执行记录（如果没有，造一个空的）
+			var executed = groupForms.filter(g => g.ExecutionTime && g.ExecutionTime.trim() !== '');
+			if (executed.length == 0) executed = [{ ExecutionTime: '', ExecutionNurse: '' }];
+
+			// ====== 医嘱一行 ======
+			html += '<tr class="advice-top-table-tr-backage">';
+			html += '<td>' + esc(rep.EnterTime || '') + '</td>';
+			html += '<td>' + esc(rep.EnterDoctor || '') + '</td>';
+			html += '<td class="order-content" style="text-align:left">' + nl2br(groupContent || (rep.MedicalOrderContent || '')) + '</td>';
+			html += '<td>' + esc(rep.StopTime || '') + '</td>';
+			html += '<td>' + esc(rep.StopDoctor || '') + '</td>';
+			html += '<td>' + esc(rep.EnterCheckNurse || rep.BeginExecuteName || '') + '</td>';
+			html += '<td>' + esc(rep.Remark || '') + '</td>';
+			html += '</tr>';
+
+			// ====== 执行记录区（嵌套一行，7列合并） ======
+			var bucketCount = 5;
+			var buckets = Array.from({ length: bucketCount }, () => []);
+			executed.forEach(function (ev, idx) {
+				buckets[idx % bucketCount].push(ev);
+			});
+			var maxRows = Math.max.apply(null, buckets.map(b => b.length));
+
+			var execHtml = '<div class="exec-five">';
+			for (var b = 0; b < bucketCount; b++) {
+				var rows = buckets[b];
+				execHtml += '<table class="exec-sub-table">';
+				execHtml += '<tr><th>执行时间</th><th>执行人</th></tr>';
+				for (var r = 0; r < maxRows; r++) {
+					var ev = rows[r];
+					if (ev) {
+						execHtml += '<tr><td>' + esc(ev.ExecutionTime || '') + '</td><td>' + esc(ev.ExecutionNurse || '') + '</td></tr>';
+					} else {
+						execHtml += '<tr><td>&nbsp;</td><td>&nbsp;</td></tr>';
+					}
+				}
+				execHtml += '</table>';
+			}
+			execHtml += '</div>';
+
+			html += '<tr><td colspan="7">' + execHtml + '</td></tr>';
+		});
+
+		html += '</table>'; // 结束大表
+
+		$("#AdviceTableDiv").html(html);
+	}
+
+</script>

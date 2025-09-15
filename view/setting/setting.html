@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="../../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../css/bootstrap-table.min.css">
+    <link rel="stylesheet" href="../../css/bootstrap-select.min.css">
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/iconfont.css">
+    <link rel="stylesheet" href="../../css/setting.css">
+    <link rel="stylesheet" type="text/css" href="../../css/doctorOrderFrom.css">
+    <link rel="stylesheet" type="text/css" href="../../css/WardManagementNav.css">
+
+    <title>系统设置</title>
+</head>
+
+<body>
+    <div id="nav"></div>
+    <div class="wrapper container-fluid">
+        <!--左侧导航栏-->
+        <div class="wrapper-left">
+            <!--头部 搜索, tab, radio-->
+            <div class="header-top">
+
+            </div>
+            <!--患者信息列表-->
+            <div class="header-content">
+
+            </div>
+        </div>
+        <!--右侧内容区域-->
+        <div class="wrapper-right">
+            <!--右侧头部标题-->
+            <div class="header-top">
+
+                <div class="panel panel-default">
+                    <div class="panel-body">
+                        <div class="tab-select" id="menuTab"></div>
+                    </div>
+                </div>
+
+            </div>
+            <!--右侧内容区域-->
+            <div class="header-content" style="margin-top:15px;" id="componentWrapper">
+            </div>
+        </div>
+    </div>
+</body>
+<script type="text/javascript" src="../../js/jquery.1.10.2.js"></script>
+<script type="text/javascript" src="../../js/bootstrap.min.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-table.min.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-select.min.js"></script>
+<script type="text/javascript" src="../../js/lib/drop.js"></script>
+<script type="text/javascript" src="../../js/lib/modal.js"></script>
+<script type="text/javascript" src="../../js/lib/alert.js"></script>
+<script type="text/javascript" src="../../js/lib/main.js"></script>
+<script type="text/javascript" src="../../js/lib/host.js"></script>
+<script type="text/javascript" src="../../js/lib/loading.js"></script>
+<script type="text/javascript" src="../../js//lib/pagination.js"></script>
+<script type="text/javascript" src="../../js/lib/required.js"></script>
+<script type="text/javascript">
+    var GetAuthority;
+
+    $(function() {
+        $main.nav({
+            nav: '系统设置',
+            notice: {
+                link: '#'
+            },
+            branch: '../../images/logo.png',
+            el: '#nav'
+        }, function(menus) {
+            GetAuthority = new GetAuthority('系统设置', menus);
+        });
+    });
+</script>
+
+</html>

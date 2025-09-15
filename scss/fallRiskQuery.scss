@@ -1,0 +1,74 @@
+@import './base-mixin.scss';
+
+.con{
+	background-color: #fff;
+	.con-header{
+		height: 50px;
+		line-height: 50px;
+		font-size: 13px;
+		border-bottom: 1px solid #E0E3F3;
+		padding: 0 15px;
+		label{
+			font-weight: normal;
+		}
+		.form-group{
+			margin-right: 10px
+		}
+	}
+	.con-body{
+		overflow: auto;
+		margin-top: 10px;
+		padding: 0 10px;
+		.table{
+			table-layout: fixed;
+			thead{
+				background-color: #EFF3FC !important;
+				tr{
+					th{
+						border-bottom: 0 ;
+						font-weight: normal;
+						font-size: 14px;
+						text-align: center
+					}
+				}
+			}
+			tbody{
+				.look{
+					color: #444444;
+					cursor: pointer
+				}
+				tr{
+					border-bottom: 1px solid #EFF3FC;
+					border-top: 1px solid #EFF3FC;
+					td{
+						text-align: center
+					}
+				}
+				th,td{
+					font-size: 14px;
+					height: 20px;
+					line-height: 20px;
+					font-weight: normal
+				}
+				.row-con{
+					overflow:hidden;
+					text-overflow:ellipsis;
+					white-space:nowrap;
+					max-width: 700px
+				}
+			}
+			a{
+				text-decoration: none
+			}
+		}
+	}
+	.con-footer{
+		padding: 0 10px
+	}
+}
+input[type=checkbox]{
+	vertical-align: middle
+}
+label{
+	margin: 0
+}

@@ -1,0 +1,92 @@
+<section class="frame-wrapper">
+	<div class="form-item">
+		<div class="form-name" style="width:100px;">代码</div>
+		<div class="form-value">
+			<input type="text" id="eCode" readonly="readonly" class="form-control" placeholder="请填写代码">
+		</div>
+	</div>
+	<div class="form-item">
+		<div class="form-name" style="width:100px;">护理项名称</div>
+		<div class="form-value">
+			<input type="text" id="eName" class="form-control" placeholder="请填写护理项名称">
+		</div>
+	</div>
+	<div class="form-item">
+		<div class="form-name" style="width:100px;">类别</div>
+		<div class="form-value">
+			<input type="text" data-value="" readonly="readonly" class="form-control" id="eShowType" placeholder="请填写类别">
+		</div>
+	</div>
+	<div class="form-item">
+		<div class="form-name" style="width:100px;">组名</div>
+		<div class="form-value">
+			<input type="text" class="form-control" id="eNotes" placeholder="请填写组名">
+		</div>
+	</div>
+	<div class="form-item">
+		<div class="form-name" style="width:100px;">护理项类型</div>
+		<div class="form-value">
+			<select class="form-control" id="eType" title="护理项类型" onchange="selectOnchang(this)">
+				<option value="0">生命体征</option>
+				<option value="1">出入量</option>
+				<option value="10">其它</option>
+			</select>
+		</div>
+	</div>
+	<div class="form-item " id="groupCodeInfo">
+		<div class="form-name" style="width:100px;">分组编号</div>
+		<div class="form-value">
+			<input id="GroupCode" name="GroupCode" class="form-control" placeholder="分组编号" />
+		</div>
+	</div>
+	<div class="form-item " id='groupNameInfo'>
+		<div class="form-name" style="width:100px;">分组名称</div>
+		<div class="form-value">
+			<input name="GroupName" id="GroupName" class="form-control" placeholder="分组名称" />
+		</div>
+	</div>
+	<div class="form-item">
+		<div class="form-name" style="width:100px;">排序编号</div>
+		<div class="form-value">
+			<input type="text" class="form-control" id="eSort" placeholder="请填写排序编号">
+		</div>
+	</div>
+</section>
+<script type="text/javascript">
+	function selectOnchang(obj) {
+		var type = obj.options[obj.selectedIndex].value;
+		if (type != 1) {
+			$('#groupNameInfo').hide()
+			$('#groupCodeInfo').hide()
+		} else {
+			$('#groupNameInfo').show()
+			$('#groupCodeInfo').show()
+		}
+	}
+
+	function EditqyRow(e, value, row, index) {
+		//console.log(row);
+		//给编辑页面赋值	
+		$('#eCode').val(row.Code);
+		$('#eName').val(row.Name);
+		if (row.ShowType === 0) {
+			$('#eShowType').attr('data-value', 0);
+			$('#eShowType').val('文本框');
+		} else {
+			$('#eShowType').attr('data-value', 1);
+			$('#eShowType').val('下拉框');
+		}
+		$('#eNotes').val(row.Notes);
+		$('#eSort').val(row.Sort);
+		$('#GroupCode').val(row.GroupCode)
+		$('#GroupName').val(row.GroupName)
+		if (row.Type != 1) {
+			$('#groupNameInfo').hide()
+			$('#groupCodeInfo').hide()
+		} else {
+			$('#groupNameInfo').show()
+			$('#groupCodeInfo').show()
+		}
+		$("select option[value='" + row.Type + "']").attr("selected", "selected"); //如果值一样 就选中对应的option,
+	}
+</script>

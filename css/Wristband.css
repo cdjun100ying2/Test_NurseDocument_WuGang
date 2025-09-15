@@ -1,0 +1,92 @@
+::-webkit-scrollbar {
+  width: 2px;
+  height: 12px;
+  background-color: transparent; }
+
+::-webkit-scrollbar-thumb {
+  border-radius: 2px;
+  background-color: #2273F2;
+  background: rgba(0, 0, 0, 0.3); }
+
+input[type=checkbox]:checked {
+  -webkit-appearance: none;
+  background: url("../../images/checked.png");
+  width: 20px;
+  height: 20px;
+  outline: none; }
+
+input[type=checkbox] {
+  -webkit-appearance: none;
+  background: url("../../images/nochecked.png");
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  outline: none; }
+
+.calendar-wrapper {
+  z-index: 1000000; }
+
+.modal-backdrop.in {
+  opacity: .3 !important; }
+
+.btn-primary {
+  background-color: #3B87FF; }
+
+.alert {
+  z-index: 10000 !important; }
+
+.navbar-right .bs3 {
+  width: 150px !important; }
+
+.Wristband-con {
+  display: flex;
+  display: -webkit-flex;
+  display: -moz-flex;
+  display: -mz-flexbox;
+  flex-direction: column;
+  -webkit-flex-direction: column;
+  -moz-box-orient: vertical;
+  justify-content: flex-start;
+  -webkit-justify-content: flex-start;
+  -moz-justify-content: flex-start;
+  align-items: flex-start;
+  -webkit-align-items: flex-start;
+  -moz-align-items: flex-start; }
+  .Wristband-con .con-header {
+    width: 100%;
+    font-size: 13px;
+    border-bottom: 1px solid #E0E3F3;
+    background-color: #fff;
+    line-height: 34px; }
+    .Wristband-con .con-header .active {
+      color: #2273F2; }
+    .Wristband-con .con-header span {
+      margin: 0 15px;
+      cursor: pointer; }
+    .Wristband-con .con-header .form-group {
+      margin-right: 10px; }
+  .Wristband-con .con-body {
+    width: 100%;
+    flex: 1;
+    overflow: auto; }
+    .Wristband-con .con-body .row-con {
+      position: relative;
+      border: 1px solid #D4D7E1;
+      border-radius: 5px;
+      margin-top: 10px; }
+      .Wristband-con .con-body .row-con:hover {
+        transform: scale(1.03, 1.03);
+        box-shadow: 0 3px 12px rgba(125, 125, 126, 0.3);
+        transition: all 0.3s linear; }
+      .Wristband-con .con-body .row-con .con-body {
+        border-bottom: 1px solid #D4D7E1; }
+        .Wristband-con .con-body .row-con .con-body p {
+          margin: 10px 0 !important;
+          font-size: 12px; }
+      .Wristband-con .con-body .row-con .con-footer p {
+        margin: 10px 0 !important;
+        font-size: 12px; }
+      .Wristband-con .con-body .row-con input {
+        position: absolute;
+        top: 10px;
+        right: 10px; }

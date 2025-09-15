@@ -1,0 +1,332 @@
+<div class="doctor-wrapper">
+	<div class="wrapper-left">
+		<div class="panel panel-default header-top">
+			<div class="panel-body">
+				<div class="row">
+					<div class="col-lg-8 col-md-8 col-sm-8 col-xs-8 text-blue nearse-title">
+						<span class="blue-padded-l-10">护士名称</span>
+					</div>
+					<!-- <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4 text-blue text-right blue-margin-r-0">
+						<div class="add-btn">+</div>
+					</div> -->
+				</div>
+			</div>
+		</div>
+		<div class="panel panel-default header-content" style="border-top:none;">
+			<div class="panel-body blue-padded-0">
+				<ul class="group-content" id='userInfo'>
+					<!-- <li>
+						泌尿外科护理组
+						<div class="hover-badge">
+							<span class="glyphicon glyphicon-edit blue-margin-r-15"></span>
+							<span class="glyphicon glyphicon-trash"></span>
+						</div>
+					</li> -->
+				</ul>
+			</div>
+		</div>
+	</div>
+	<div class="wrapper-right">
+		<div class="panel panel-default header-top">
+			<div class="panel-body">
+				<div class="row">
+					<div class="col-lg-8 col-md-8 col-xs-8 col-sm-8">床位列表</div>
+					<div class="col-lg-4 col-md-4 col-xs-4 col-sm-4 text-right">
+						<div id="edit" class=""><button class="btn btn-normal" onclick="edit();">编辑</button></div>
+						<div id="save" class="hide">
+							<div class="form-inline">
+								<strong class="blue-margin-r-15 btn btn-normal" onclick="checkAll(this);">全选</strong>
+								<button class="btn btn-normal" onclick="save();">保存</button>
+								<button class="btn btn-default" onclick="cancel();">取消</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="panel panel-default header-content">
+			<div class="panel-body" id='benInfo'>
+			</div>
+		</div>
+	</div>
+</div>
+<script type="text/javascript">
+	var data = {
+		PageIndex: '1',
+		PageSize: 1000,
+		WorkerStatus: 0,
+		Sign: "111",
+		AppKey: "111",
+		TimeStamp: "111",
+		OrgCode: $main.OrgIdOrgId().OrgCode
+	}
+	//全部的床位数据
+	var allBed = [];
+	//编辑前原始选中数据
+	var beforeEditData = [];
+	//编辑后选中的床位数据
+	var checkedBed = [];
+	//选择的人
+	var userId = '';
+
+	//获取所有的操作员
+	$ajax.request({
+		host: $ajax.DATA_HOST,
+		type: 'post',
+		url: '/Organization/GetUserInfoByPage',
+		data: data,
+		callback: function(ret) {
+			var len = ret.Data.Items;
+			if (len.length > 0) {
+				for (var i = 0; i < len.length; i++) {
+					var dd = '<li data-value=' + len[i].LoginName + ' onclick="chooseItem(this)">' + len[i].UserName +
+						'<div class="hover-badge"></div></li>'
+					$('#userInfo').append(dd)
+				}
+			}
+		}
+	});
+
+	//获取所有的床位
+	$ajax.request({
+		host: $ajax.DATA_CEBTER,
+		type: 'get',
+		url: '/BedInfo/GetAllBed?orgCode=' + $main.OrgIdOrgId().OrgCode + '&Sign=111&AppKey=111&TimeStamp=20190505',
+		callback: function(ret) {
+			//ar dd = '';
+			if (ret.Data.length > 0) {
+				allBed = ret.Data;
+				for (var i = 0; i < ret.Data.length; i++) {
+					if (ret.Data[i].BedNo == null) {
+						continue;
+					}
+					$('#benInfo').append('<div class="bed-item" data-index="' + i + '" data-value=' + ret.Data[i].BedCode + '>' +
+						ret.Data[i].BedNo +
+						'</div>')
+				}
+				//$('#benInfo').html(dd)
+			}
+		}
+	});
+
+	/**
+	 * 床位选择事件
+	 */
+	function bedItemClick() {
+		var listGroup = $('.header-content').find('.bed-item');
+		listGroup.each(function(i, e) {
+			$(e).click(function() {
+				var hasCls = $(this).hasClass('active');
+				var thisIndex = $(this).attr('data-index');
+				//在所有床位数据中取到该床位数据
+				var thisData = allBed[thisIndex];
+				if (hasCls) {
+					$(this).removeClass('active');
+					//该床位数据在已选择的数据里的索引值
+					var checkedIndex = checkedBed.indexOf(thisData);
+					checkedBed.splice(checkedIndex, 1);
+				} else {
+					$(this).addClass('active');
+					checkedBed.push(thisData);
+				}
+			});
+		});
+	}
+
+	/**
+	 * 移除床位选择事件
+	 */
+	function bedItemClickUnbind() {
+		var listGroup = $('.header-content').find('.bed-item');
+		listGroup.each(function(i, e) {
+			$(e).unbind('click');
+		});
+	}
+
+	/**
+	 * 操作员选择
+	 */
+	function chooseItem(obj) {
+		activeCls(obj);
+	}
+
+	/**
+	 * 操作员列表选中CSS样式 
+	 */
+	function activeCls(obj) {
+		var listGruop = $('#userInfo').find('li');
+		listGruop.each(function(i, e) {
+			$(e).removeClass('active');
+		});
+		$(obj).addClass('active');
+		userId = obj.getAttribute('data-value');
+
+		//根据操作员获取所有的床位
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'get',
+			url: '/api/UnionUserBed/GetUserBedList?InterUserId=' + userId,
+			data: data,
+			callback: function(ret) {
+				//console.log(ret.Data)
+				activeClsClick(ret.Data)
+			}
+		});
+	}
+
+	/**
+	 * 点击操作员 床位选择 事件
+	 */
+	function activeClsClick(data) {
+		checkedBed = [];
+		var listGroup = $('.header-content').find('.bed-item');
+		listGroup.removeClass('active');
+		if (data.length > 0) {
+			for (var j = 0; j < data.length; j++) {
+				listGroup.each(function(i, e) {
+					var dd = $(e).context.dataset.value
+					var thisIndex = $(this).attr('data-index');
+					//在所有床位数据中取到该床位数据
+					var thisData = allBed[thisIndex];
+					if (data[j].InterBedId == dd) {
+						$(this).addClass('active');
+						checkedBed.push(thisData);
+					}
+				});
+			}
+		}
+	}
+
+	/**
+	 *  编辑
+	 */
+	function edit() {
+		bedItemClick();
+		beforeEdit();
+		$('#edit').toggleClass('hide');
+		$('#save').toggleClass('hide');
+	}
+
+	/**
+	 * 获取编辑前数据
+	 */
+	function beforeEdit() {
+		//初始化 全局变量 编辑前数据,和选中的数据
+		beforeEditData = [];
+		checkedBed = [];
+		$('#benInfo').find('.active').each(function(i, e) {
+			var thisIndex = $(e).attr('data-index');
+			beforeEditData.push(allBed[thisIndex]);
+		});
+		checkedBed = beforeEditData.slice(0);
+	}
+
+	/**
+	 *  保存
+	 */
+	function save() {
+		if (userId == '') {
+			$alert.show({
+				type: "error",
+				text: "请选择需要操作管床的人员！",
+				positions: "center",
+				duration: 300
+			});
+			return;
+		}
+		var data = [];
+		if (checkedBed.length > 0) {
+			for (var i = 0; i < checkedBed.length; i++) {
+				data.push({
+					InterUserId: userId,
+					InterBedId: checkedBed[i].BedCode
+				})
+			}
+		} else {
+			data.push({
+				InterUserId: userId,
+				InterBedId: ''
+			})
+		}
+		//床位管理(增加)
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'post',
+			url: '/api/UnionUserBed/AddUserBedUnion',
+			data: data,
+			callback: function(ret) {
+				//console.log(ret.Message)
+				$alert.show({
+					type: "success",
+					text: ret.Message,
+					positions: "center",
+					duration: 300
+				});
+			}
+		});
+		bedItemClickUnbind();
+		$('#edit').toggleClass('hide');
+		$('#save').toggleClass('hide');
+
+		console.log(checkedBed);
+		console.log(checkedBed.length);
+	}
+
+	/**
+	 * 取消 
+	 */
+	function cancel() {
+		bedItemClickUnbind();
+		$('#edit').toggleClass('hide');
+		$('#save').toggleClass('hide');
+		recoveryCheckedData();
+	}
+
+	/**
+	 * 点击取消按钮,恢复数据到编辑前的状态
+	 */
+	function recoveryCheckedData() {
+		var listGroup = $('#benInfo .bed-item');
+		listGroup.removeClass('active');
+		beforeEditData.forEach(function(item) {
+			var thisIndex = allBed.indexOf(item);
+			$(listGroup[thisIndex]).addClass('active');
+		});
+		checkedBed = beforeEditData.slice(0);
+	}
+
+	/**
+	 *  全选
+	 */
+	function checkAll(e) {
+		var text = $(e).html();
+		var listGroup = $('#benInfo').find('.bed-item');
+		if (text === '全选') {
+			//全选
+			$(e).html('取消全选');
+			selectAllBed(listGroup, 'select');
+			checkedBed = [];
+			checkedBed = allBed.slice(0);
+		} else {
+			//取消全选
+			$(e).html('全选');
+			selectAllBed(listGroup, 'remove');
+			checkedBed = [];
+		}
+	}
+
+	/**
+	 * 选中所有床位 
+	 */
+	function selectAllBed(obj, type) {
+		if (type === 'select') {
+			obj.each(function(i, e) {
+				$(e).addClass('active');
+			});
+		} else if (type === 'remove') {
+			obj.each(function(i, e) {
+				$(e).removeClass('active');
+			});
+		}
+	}
+</script>

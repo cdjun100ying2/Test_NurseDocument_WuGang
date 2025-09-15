@@ -1,0 +1,498 @@
+<!--右侧头部标题-->
+<div class="panel panel-default header-top">
+	<div class="panel-body text-center blue-padded-t-15 blue-padded-b-15">
+		<div class="row">
+			<div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 text-left">
+				<div class="form-inline">
+					<div class="form-group">
+						<label for="exampleInputEmail1">日期</label>
+						<input type="text" id='temperatureDate' inputType="date" class="form-control"
+							aria-describedby="basic-addon1" placeholder="请选择日期" value="">
+						<label for="exampleInputTimeFrame">时段</label>
+						<select id='temperatureTimeFrame' class="form-control" title="时段">
+							<!-- 							<option value="02:00">02:00</option>
+							<option value="06:00">06:00</option>
+							<option value="10:00">10:00</option>
+							<option value="14:00">14:00</option>
+							<option value="18:00">18:00</option>
+							<option value="22:00">22:00</option> -->
+						</select>
+					</div>&nbsp;&nbsp;
+					<!-- <button class="btn btn-primary" onclick="searchPatroInfo();">查询</button> -->
+					<!-- <button class="btn btn-default" onclick="addproModal();">新增项目</button> -->
+				</div>
+			</div>
+			<div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 text-right">
+				<button class="btn btn-default" onclick="javascript:temperatureComponent()">返回</button>
+				<button class="btn btn-normal" onclick="InputSave();">保存</button>
+				<button class="btn btn-normal" onclick="InputDelete();">删除</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!--右侧内容区域-->
+<div class="header-content blue-margin-0" style="overflow: hidden;">
+	<div class="panel panel-default" style="width:100%; height: 100%;">
+		<div class="panel-body" id="inputWrapper" style="height:100%">
+
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript" src="../../js/lib/calendar.js"></script>
+<script type="text/javascript" src="../../js/lib/dateAlert.js"></script>
+<script type="text/javascript">
+	window.localStorage.setItem('dataList', null);
+	var dateTime = getDateTime(new Date());
+	$('#temperatureDate').val(dateTime);
+	searchPatroInfo()
+
+	//日期选择回调
+	function calendarCallback(param) {
+		//console.log(param)
+		//console.log(timeSelect)
+		if (timeSelect == 2) {
+			searchPatroInfo();
+		}
+	}
+
+	$("#temperatureTimeFrame").change(function () {
+		searchPatroInfo();
+	})
+
+	/*
+	 *保存体温单
+	 */
+	function InputSave() {
+		setTimeout(function () {
+			var data = $('#temperatureTabel').bootstrapTable('getData');
+			if (data.length < 1) {
+				$alert.show({
+					type: "error",
+					text: "请选择需要保存的数据！",
+					positions: "center",
+					duration: 2000
+				});
+				return;
+			}
+			var temperatureDate = $('#temperatureDate').val();
+			if (temperatureDate == '') {
+				$alert.show({
+					type: "error",
+					text: "时间不能为空！",
+					positions: "center",
+					duration: 2000
+				});
+				return;
+			}
+
+			var timeFrame = $('#temperatureTimeFrame').val();
+			if (timeFrame == '') {
+				$alert.show({
+					type: "error",
+					text: "时段不能为空！",
+					positions: "center",
+					duration: 300
+				});
+				return;
+			}
+
+			var screenData = [];
+			var breathConfirmVal = "";
+			var backPropagationConfirmVal = "";
+			
+			var allTipMsg = "";
+
+			if (data.length > 0) {
+				for (var i = 0; i < data.length; i++) {
+
+					var item = data[i];
+
+					var tipMsg = "";
+					var wg_cur_bed_no = item.BedNo;
+
+					var Pulse = Number(item.Pulse);
+					var HeartRate = Number(item.HeartRate);
+
+					// if (item.HeartRate != null && item.HeartRate != "" && Pulse > HeartRate) {
+					// 	alert(item.BedNo + "床：【" + item.PatientName + "】的脉搏数据大于心率！");
+					// 	return;
+					// }
+
+					item[0] = '';
+					item['RecordTime'] = '';
+					item['TemperatureDate'] = '';
+					item['TimeFrame'] = '';
+					// item['PatientName'] = '';
+					// item['PatientCode'] = '';
+					// item['BedNo'] = '';
+
+					var tempObj = {};
+					for (var k in item) {
+						if (k === 'Id') {
+							continue;
+						}
+						// if (k === "Temperature" && data[i].Temperature != '' && data[i].Temperature != null && isNaN(data[i].Temperature)) {
+						// 	$alert.show({
+						// 		type: "error",
+						// 		text: "请输入正确的体温数字！",
+						// 		positions: "center",
+						// 		duration: 3000
+						// 	});
+						// 	return;
+						// }
+						//校验表格值的有效性
+						// if (m.checkCellVal(k, item[k])) {
+						// 	return;
+						// }
+
+						if (item[k] != '' && item[k] != null && item[k] != undefined && item[k] !== false) {
+
+							if (k == "Temperature" && (Number(item[k]) <= 35.9 || Number(item[k]) >= 39))
+								tipMsg += "请注意核对体温值为：" + item[k] + "，正常范围为36-37\n";
+							else if (k == "Pulse" && (Number(item[k]) <= 59 || Number(item[k]) >= 101))
+								tipMsg += "请注意核对脉搏值为：" + item[k] + "，正常范围为60-100\n";
+							else if (k == "Breath" && (Number(item[k]) <= 15 || Number(item[k]) >= 21))
+								tipMsg += "请注意核对呼吸值为：" + item[k] + "，正常范围为16-20\n";
+							else if (k == "BackPropagation") {
+								if (Number(item[k].split('/').length) == 2) {
+									var bpValArray = item[k].split('/');
+									// if (!isNaN(bpValArray[0]) && !isNaN(bpValArray[1]) && parseFloat(bpValArray[0]) <= parseFloat(bpValArray[1])) {
+									// 	alert("收缩压小于舒张压，不是有效的血压值，请重新填写！");
+									// 	return;
+									// }
+									if (isNaN(bpValArray[0]) || bpValArray[0] <= 90 || bpValArray[0] >= 140 || isNaN(bpValArray[1]) || bpValArray[1] <= 59 || bpValArray[1] >= 90) {
+										tipMsg += "请注意核对血压值为：" + item[k] + "，正常范围为91-139/60-89\n";
+									}
+								} else {
+									alert("血压值输入不正确，请检查！");
+									return;
+								}
+							}
+							else if (k == "Spo2" && Number(item[k]) <= 94)
+								tipMsg += "请注意核对血氧值为：" + item[k] + "，正常范围为大于94\n";
+						}
+
+						if (item[k] != undefined && item[k] != null && item[k] != '' && item[k] !== false) {
+							if (k !== 'PatientName' && k !== 'PatientCode' && k !== 'BedNo') {
+								delete item.BedNo;
+								delete item.PatientName;
+								delete item.RecordTime
+								item.TimeFrame = timeFrame;
+								item.TemperatureDate = temperatureDate;
+								item.RecordTime = new Date(temperatureDate + " " + item.TimeFrame);
+								item['0'] = true;
+								tempObj[k] = item[k];
+								item["CreateUserId"] = $main.getLocalData().UserCode;
+								item["EditUserId"] = $main.getLocalData().UserName;
+							}
+						}
+					}
+
+					if (tipMsg != "")
+						allTipMsg += wg_cur_bed_no + "床：" + tipMsg + "\n";
+
+					if (!$.isEmptyObject(tempObj)) {
+						screenData.push(item);
+					}
+				}
+			}
+			if (screenData.length < 1) {
+				$alert.show({
+					type: "error",
+					text: "当天时间无保存数据！",
+					positions: "center",
+					duration: 5000
+				});
+				return
+			}
+			// console.log(screenData);return;
+			var Model = {
+				TemperatureDate: temperatureDate,
+				PatrolInfoPass: screenData,
+				HisOrgId: orgCode
+			}
+
+			// if (breathConfirmVal != '' || backPropagationConfirmVal != '') {
+
+			// 	//var confirmOperation = confirm("提交的数据中存在 " + breathConfirmVal + '$' + backPropagationConfirmVal + "的数据，是否继续保存数据？");
+			// 	if (!confirm("提交的数据中存在 " + breathConfirmVal + ' $ ' + backPropagationConfirmVal + "的数据，是否继续保存数据？"))
+			// 		return;
+			// }
+
+			if (allTipMsg != "") {
+				if (!confirm(allTipMsg + "是否继续保存数据？"))
+					return;
+			}
+
+			// console.log(JSON.stringify(Model));
+
+			// return;
+
+			$ajax.request({
+				host: $ajax.DOC_HOST,
+				type: 'post',
+				url: '/api/PatrolInfo/BatchAllEntryChart',
+				data: Model,
+				callback: function (ret) {
+					$alert.show({
+						type: "success",
+						text: "：" + ret.Message,
+						positions: "center",
+						duration: 300
+					});
+					if (ret.Message == '操作成功！') {
+						temperatureComponent()
+					}
+				}
+			});
+		}, 300);
+	}
+	/*
+	 *删除体温单
+	 */
+	function InputDelete() {
+		setTimeout(function () {
+			var patroId = []
+			var data = $('#temperatureTabel').bootstrapTable('getSelections');
+			if (data.length < 1) {
+				$alert.show({
+					type: "error",
+					text: "请选择需要删除的数据！",
+					positions: "center",
+					duration: 2000
+				});
+				return;
+			}
+			for (var i = 0; i < data.length; i++) {
+				if (data[i].Id == '00000000-0000-0000-0000-000000000000') {
+					continue;
+				}
+				patroId.push(data[i].Id)
+			}
+			if (patroId.length < 1) {
+				$alert.show({
+					type: "error",
+					text: "当前删除的数据为空！",
+					positions: "center",
+					duration: 2000
+				});
+				return;
+			}
+			$ajax.request({
+				host: $ajax.DOC_HOST,
+				type: 'post',
+				url: '/api/PatrolInfo/BatchDeleteDataById',
+				data: patroId,
+				callback: function (ret) {
+					$alert.show({
+						type: "success",
+						text: "：" + ret.Message,
+						positions: "center",
+						duration: 300
+					});
+					if (ret.Message == '操作成功！') {
+						temperatureComponent()
+					}
+				}
+			});
+		}, 300);
+	}
+	/*
+	 *查询体温单
+	 */
+	function searchPatroInfo() {
+		var dd = '';
+		if (allPatient.length > 0) {
+			for (var i = 0; i < allPatient.length; i++) {
+				dd += "'" + allPatient[i].PatientCode + "',"
+			}
+		}
+		var temperatureDate = $('#temperatureDate').val();
+		if (temperatureDate == '') {
+			$alert.show({
+				type: "error",
+				text: "：时间不能为空！",
+				positions: "center",
+				duration: 300
+			});
+			return;
+		}
+
+		var timeFrame = $('#temperatureTimeFrame').val();
+		if (timeFrame == '') {
+			$alert.show({
+				type: "error",
+				text: "：时段不能为空！",
+				positions: "center",
+				duration: 300
+			});
+			return;
+		}
+
+		var parameter = {
+			PatientList: dd,
+			TemperatureDate: temperatureDate,
+			TimeFrame: timeFrame,
+			OrgCode: $main.OrgIdOrgId().OrgCode
+		}
+		/*
+		 *获取患者树
+		 */
+		$ajax.request({
+			host: $ajax.DOC_HOST,
+			type: 'Post',
+			url: '/api/PatrolInfo/GetDataByPationtId',
+			data: parameter,
+			callback: function (ret) {
+				var dataList = [];
+				var len = ret.Data.PatrolInfo;
+				var timeConfig = ret.Data.TimeConfig;
+				if (timeConfig.length > 0) {
+					$('#temperatureTimeFrame').empty()
+					for (var j = 0; j < timeConfig.length; j++) {
+						var select = "";
+						if (timeFrame == timeConfig[j]) {
+							select = 'selected'
+						}
+						$('#temperatureTimeFrame').append('<option value="' + timeConfig[j] + '" ' + select + '>' + timeConfig[j] +
+							'</option>')
+					}
+				}
+				var patient = ''
+				if (allPatient.length > 0) {
+					for (var j = 0; j < allPatient.length; j++) {
+						var dataInfo = [];
+						var pationtinfo = [];
+						if (len.length > 0) {
+							for (var i = 0; i < len.length; i++) {
+								if (allPatient[j].PatientCode == len[i].PatientCode) {
+									pationtinfo.push(allPatient[j]);
+									dataInfo.push(len[i])
+									break;
+								}
+							}
+						}
+						if (pationtinfo.length > 0) {
+							dataList.push({
+								Id: dataInfo[0].Id,
+								BedNo: pationtinfo[0].BedNo,
+								PatientCode: pationtinfo[0].PatientCode,
+								PatientName: pationtinfo[0].PatientName,
+								TimeFrame: dataInfo[0].TimeFrame,
+								Temperature: dataInfo[0].Temperature,
+								Pulse: dataInfo[0].Pulse,
+								Breath: dataInfo[0].Breath,
+								HeartRate: dataInfo[0].HeartRate,
+								BackPropagation: dataInfo[0].BackPropagation,
+								Spo2: dataInfo[0].Spo2,
+								Glucose: dataInfo[0].Glucose,
+								Pain: dataInfo[0].Pain,
+								PainEvaluate: dataInfo[0].PainEvaluate,
+								CoolType: dataInfo[0].CoolType,
+								MeasureWay: dataInfo[0].MeasureWay,
+								Shit: dataInfo[0].Shit,
+								UnmeasuredCause: dataInfo[0].UnmeasuredCause,
+								Height: dataInfo[0].Height,
+								Weight: dataInfo[0].Weight,
+								IsUseRespirator: dataInfo[0].IsUseRespirator,
+								IsUsePacemaker: dataInfo[0].IsUsePacemaker,
+								IsSuddenFever: dataInfo[0].IsSuddenFever,
+								TimeFrame: dataInfo[0].TimeFrame
+							})
+						} else {
+							dataList.push({
+								Id: '00000000-0000-0000-0000-000000000000',
+								BedNo: allPatient[j].BedNo,
+								PatientCode: allPatient[j].PatientCode,
+								PatientName: allPatient[j].PatientName,
+								TimeFrame: '',
+								Temperature: "",
+								Pulse: "",
+								Breath: "",
+								HeartRate: "",
+								Spo2: "",
+								Glucose: "",
+								BackPropagation: "",
+								Pain: "",
+								PainEvaluate: "",
+								CoolType: "",
+								MeasureWay: "",
+								Shit: "",
+								UnmeasuredCause: '',
+								Height: "",
+								Weight: "",
+								IsUseRespirator: false,
+								IsUsePacemaker: false,
+								IsSuddenFever: false
+							})
+						}
+					}
+				}
+				//$bsTable.tableInit('#temperatureTabel', dataList, 'editable');
+				console.log(JSON.stringify(dataList));
+				window.localStorage.setItem('dataList', JSON.stringify(dataList));
+				temperatureTable();
+			}
+		});
+	}
+
+	$(function () {
+		temperatureTable();
+	});
+	//体温单录入
+	function temperatureTable() {
+		$.get('./form-temperature-batchtable.html', {}, function (ret) {
+			// console.log(ret);
+			$('#inputWrapper').html(ret);
+		});
+	}
+
+	//新增项目
+	function addproModal() {
+		var html = '<div class="form-group blue-margin-l-10">' +
+			'<label for="exampleInputEmail1">项目</label>' +
+			'<select class="selectpicker blue-margin-l-15" title="请选择体征">' +
+			'<option value="新增项目01">新增项目01</option>' +
+			'<option value="新增项目02">新增项目02</option>' +
+			'<option value="新增项目03">新增项目03</option>' +
+			'<option value="新增项目04">新增项目04</option>' +
+			'<option value="新增项目05">新增项目05</option>' +
+			'</select>' +
+			'</div>';
+		$modal.init({
+			type: 'normal',
+			session: 'text',
+			title: '新增项目',
+			content: html,
+			hideBtn: false,
+		}, function (ret) {
+			if (ret.type === 'comfirm') {
+				// do something
+				var data = $('.selectpicker').val();
+				addpro(data);
+			}
+		});
+		setTimeout(function () {
+			//刷新select组件
+			$('.selectpicker').selectpicker('refresh');
+		}, 200);
+	}
+
+	function addpro(data) {
+		$bsTable.addPro(data, 'test');
+	}
+	/*
+	 *体温单录入新增行
+	 * */
+	function addRow() {
+		var date = new Date();
+		var d = date.getHours() + ":" + date.getMinutes();
+		$('#temperatureTabel').bootstrapTable('insertRow', {
+			index: $bsTable.options.data.length,
+			row: {
+				TimeFrame: d
+			}
+		})
+	}
+</script>

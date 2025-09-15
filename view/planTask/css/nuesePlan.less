@@ -1,0 +1,330 @@
+.title {
+  width: 100%;
+  min-height: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #ffffff;
+  font-size: 16px;
+  margin: 8px 0;
+}
+.wrapper {
+  width: 100%;
+  height: 100vh;
+  padding-top: 66px;
+  overflow: hidden;
+  display: block;
+  .form-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .input-group {
+    > a {
+      margin-left: 5px;
+    }
+  }
+  .wrapper-left {
+    width: auto;
+    margin-right: 0;
+  }
+  .content {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    padding: 0 12px;
+    padding-bottom: 135px;
+    overflow: hidden;
+    background: #ffffff;
+    box-sizing: border-box;
+    overflow-x: auto;
+    .left {
+      margin-top: 8px;
+      padding: 4px 2px;
+      height: 100%;
+      border: 1px solid #eaeaea;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      .panel-body {
+        padding: 9px;
+      }
+      #btnSearch {
+        margin: 2px 0;
+        display: inline-block;
+      }
+    }
+    .right {
+      flex: 1;
+      margin-left: 8px;
+      overflow-y: hidden;
+      .funcs {
+        width: 100%;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        > button {
+          border: 1px solid #eaeaea;
+          background: transparent;
+          width: 60px;
+          border-radius: 6px;
+          margin: 0 4px;
+        }
+      }
+      .patient-info{
+        height: 40px;
+        line-height: 40px;
+        >span{
+          padding: 0 6px;
+          &:nth-of-type(1){
+            padding-left: 0;
+          }
+        }
+      }
+      table tbody {
+        display: block;
+        max-height: 680px;
+        overflow: auto;
+      }
+      @media screen and (max-width: 1360px) {
+        table tbody {
+          max-height: 390px;
+        }
+      }
+      @media screen and (max-width: 1366px) {
+        table tbody {
+          max-height: 360px;
+        }
+      }
+
+      table tbody::-webkit-scrollbar {
+        display: none; // 隐藏滚动条
+      }
+
+      table thead,
+      tbody tr {
+        display: table;
+        width: 100%;
+        table-layout: fixed;
+      }
+
+      table thead {
+        // width: calc( 100% - 1em )
+      }
+      table {
+        thead {
+          > .t-head {
+            height: 40px;
+            > th {
+              text-align: center;
+            }
+          }
+        }
+        .start {
+          width: 120px;
+          box-sizing: border-box;
+        }
+        .quiz {
+          width: 210px;
+          box-sizing: border-box;
+        }
+        .targe {
+          width: 120px;
+          box-sizing: border-box;
+        }
+        .deal {
+          width: 240px;
+          box-sizing: border-box;
+        }
+        .nurse-plan {
+          width: 100px;
+          box-sizing: border-box;
+        }
+        .end-time {
+          width: 100px;
+          box-sizing: border-box;
+        }
+        .stop-nurse {
+          width: 100px;
+          box-sizing: border-box;
+        }
+        .rate {
+          width: 210px;
+          box-sizing: border-box;
+          text-align: center;
+          >div{
+            width: 100%;
+            min-height: 30px;
+            height: 100%;
+            outline: none;
+            border: none;
+            background: transparent;
+            overflow-x: hidden;
+            max-height: 200px;
+          }
+        }
+        .control-rate{
+          vertical-align: middle;
+        }
+        .rate-nurse {
+          width: 100px;
+          box-sizing: border-box;
+        }
+        .rate-time {
+          width: 120px;
+          box-sizing: border-box;
+        }
+      }
+    }
+  }
+  #myModal {
+    #record,
+    #plan {
+      width: 150px;
+    }
+    .modal-dialog {
+      width: 80%;
+      .modal-content {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        .modal-header {
+          height: 60px;
+        }
+        .modal-body {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          .no-data {
+            text-align: center;
+          }
+          .body-top {
+            flex: 1;
+            display: flex;
+            .left {
+              display: flex;
+              flex-direction: column;
+              .illness-class {
+                border: 1px solid #eaeaea;
+                box-sizing: border-box;
+                flex: 1;
+                > .titles {
+                  border-radius: 2px;
+                  height: 40px;
+                  text-align: center;
+                  line-height: 40px;
+                  background: rgb(86, 185, 252);
+                  color: #ffffff;
+                  font-size: 14px;
+                }
+                > .illness-list {
+                  margin-top: 4px;
+                  display: flex;
+                  flex-direction: column;
+                  height: 440px;
+                  overflow: auto;
+                  > div {
+                    height: 45px;
+                    line-height: 45px;
+                    padding-left: 6px;
+                    border-bottom: 1px solid #eaeaea;
+                    cursor: pointer;
+                  }
+                  .selected {
+                    background: #5f5fff;
+                    color: #ffffff;
+                  }
+                }
+              }
+            }
+            .mid {
+              margin-left: 10px;
+              margin-right: 10px;
+              border: 1px solid #eaeaea;
+              min-width: 500px;
+              height: 520px;
+              overflow: auto;
+            }
+            .right {
+              flex: 1;
+              > .top {
+                margin-bottom: 20px;
+              }
+              > .top,
+              .bottom {
+                height: 250px;
+                overflow: auto;
+                border: 1px solid #eaeaea;
+                > table {
+                  > thead {
+                    > tr {
+                      th {
+                        &:nth-of-type(1) {
+                          width: 40px;
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+          .body-bottom {
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            > .content-1 {
+              height: 80px;
+              margin-top: 10px;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              > div {
+                display: flex;
+                align-items: center;
+                > button {
+                  height: 34px;
+                  background: transparent;
+                  border-radius: 6px;
+                  outline: none;
+                  border: 1px solid #dddddd;
+                }
+                > label {
+                  display: flex;
+                  align-items: center;
+                  margin: 0;
+                  > input {
+                    margin: 0 4px;
+                  }
+                }
+              }
+            }
+            > .content-2 {
+              flex: 1;
+              label {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                display: flex;
+                > span {
+                  min-width: 106px;
+                }
+                > div {
+                  width: 100%;
+                  height: 200px;
+                  overflow-x: hidden;
+                  border: 1px solid #eaeaea;
+                  border-radius: 6px;
+                }
+              }
+            }
+          }
+        }
+        .modal-fotter {
+          height: 60px;
+        }
+      }
+    }
+  }
+}

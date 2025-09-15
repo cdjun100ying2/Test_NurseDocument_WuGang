@@ -1,0 +1,48 @@
+<section class="blue-margin-b-15" id="dialogTextHtml" style="max-height:300px; overflow:scroll;max-width: 400px;"></section>
+<style>
+	
+</style>
+<script type="text/javascript">
+    $(function(){
+		var paramValue = localStorage.getItem('preViewValue');
+        if (paramValue != '' && paramValue != undefined && paramValue != null && paramValue.length > 0) {
+            paramValue = paramValue.split(';')
+        }
+        else {
+            paramValue = []
+        }
+        getData(paramValue);
+    });
+
+    function getData(param){
+        $ajax.request({
+            host: $ajax.Dic_HOST,
+            url: '/api/systemCodeController/getCodeListByType?type=' + otherDbField,
+            type: 'get',
+            callback: function(ret){
+                if(ret.Status === 1){
+                    var data = ret.Data;
+                    var html = '';
+                    var $tag = $('#dialogTextHtml');
+                    data.forEach(function(item){
+                       var vv = '';
+                        if (param.length > 0) {
+                            param.forEach(function (ii) {
+                                var v = ii.split(' ')
+                                if (item.Name == v[0]) {
+                                    vv = v[1];
+                                    return;
+                                }
+                            })
+                        }
+                        html += '<div class="form-inline blue-margin-b-15">'
+                            + '<span class="blue-padded-r-10 selectpicker-titile">' + item.Name + '</span>'
+                            + `<input type="text" class="form-control drainage-item" style="width:60%" data-code="${item.Code}"  data-name="${item.Name}" value="${vv}" >`
+                            + '</div>';
+                    });
+                    $tag.append(html);
+                }
+            }
+        });
+    }
+</script>

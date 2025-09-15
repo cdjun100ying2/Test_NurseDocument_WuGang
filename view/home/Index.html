@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, minimum-scale=1, user-scalable=no">
+		<meta http-equiv="X-UA-Compatible" content="ie=edge">
+		<meta name="renderer" content="webkit">
+		<link rel="stylesheet" type="text/css" href="../../css/bootstrap.css">
+		<link rel="stylesheet" type="text/css" href="../../css/iconfont.css">
+		<link rel="stylesheet" type="text/css" href="../../css/main.css">
+		<title>登录</title>
+		<style type="text/css">
+			#inputSvg { 
+				position: relative;
+			}
+
+			#inputSvg svg {
+				position: absolute;
+				left: 0;
+				top: 10px;
+				z-index: 1;
+			}
+
+			.input-dash {
+				stroke-dasharray: 340px 1000px;
+				stroke-dashoffset: 0px;
+			}
+
+			.input-group .form-control {
+				width: 295px;
+			}
+
+			.input-group {
+				width: 339px;
+				border-bottom: 1px solid #D4D7E1;
+			}
+
+			input:-webkit-autofill {
+				-webkit-box-shadow: 0 0 0 1000px white inset !important;
+			}
+
+			.his-login-wrapper {
+				width: 800px;
+				height: 60px;
+				left: 50%;
+				top: 50%;
+				margin-left: -400px;
+				margin-top: -300px;
+				border-radius: 14px;
+				background-color: #fff;
+				box-shadow: 9px 9px 37px rgba(0, 5, 153, 0.34);
+				position: absolute;
+				z-index: 50;
+				display: flex;
+				display: -webkit-flex;
+				display: -moz-flex;
+				display: -mz-flexbox;
+				flex-direction: row;
+				-webkit-flex-direction: row;
+				-moz-box-orient: horizontal;
+				justify-content: flex-start;
+				-webkit-justify-content: flex-start;
+				-moz-justify-content: flex-start;
+				align-items: center;
+				-webkit-align-items: center;
+				-moz-align-items: center;
+				text-align: center;
+				justify-content: center;
+			}
+		</style>
+	</head>
+
+	<body class="login-bg">
+		<!-- <div class="loginButtom"></div> -->
+		<div class="his-login-wrapper">
+			<span style="font-size: 2em;">欢迎使用 - 护理文书系统</span>
+		</div>
+	</body>
+	<script type="text/javascript" src="../../js/jquery.1.10.2.js"></script>
+	<script type="text/javascript" src="../../js/bootstrap.js"></script>
+	<script type="text/javascript" src="../../js/lib/main.js"></script>
+	<script type="text/javascript" src="../../js/lib/host.js"></script>
+	<script type="text/javascript" src="../../js/lib/drop.js"></script>
+	<script type="text/javascript" src="../../js/lib/anime.js"></script>
+	<script type="text/javascript" src="../../js/lib/alert.js"></script>
+	<script type="text/javascript" src="../../js/lib/loading.js"></script>
+	<script type="text/javascript" src="../../js/lib/authorize.js"></script>
+	<!-- <script type="text/javascript" src="./js/lib/update-browser.js"></script> -->
+	<script type="text/javascript" src="../../login.js"></script>
+	<script type="text/javascript">
+		var userCode = '';
+		var patientCode = '';
+		$(function() {
+			//获取url中的参数
+			function getUrlParam(name) {
+				var re = /([^&=]+)=?([^&]*)/g,
+					decodeRE = /\+/g,
+					decode = function(str) {
+						return decodeURIComponent(str.replace(decodeRE, " "));
+					};
+				let params = {},
+					e;
+				while (e = re.exec(name)) params[decode(e[1])] = decode(e[2]);
+				return params;
+			}
+			$('#inputAdmin').focus();
+			$loginAnimateBg.init();
+			var locationData = location.href.split("?")[1];
+			if (locationData != undefined) {
+				var data = getUrlParam(location.href.split('?')[1] || '');
+				var ucode = data.UserCode;
+				var pcode = data.PatientCode;
+				var orgCode=data.OrgCode;
+				if (ucode == undefined || pcode == undefined) {
+					location.href = '../../login.html'
+				}
+				userCode = ucode;
+				patientCode = pcode
+				localStorage.setItem('HispatientCode', patientCode);
+				localStorage.setItem('HisOrgCode', orgCode);
+				login();
+			}
+			document.onkeydown = returnKey;
+		});
+
+		function returnKey(e) {
+			var $userFrom = $('#inputAdmin');
+			var $pswFrom = $('#inputPsw');
+			var currKey = 0,
+				e = e || event;
+			currKey = e.keyCode || e.which || e.charCode; //支持IE、FF 
+			if (currKey === 13) {
+				if ($userFrom.val() !== '' && $pswFrom.val() === '') {
+					$pswFrom.focus();
+					$userFrom.blur();
+				} else if ($userFrom.val() !== '' && $pswFrom.val() !== '') {
+					login();
+				}
+			}
+		}
+
+		function login() {
+			var username = userCode;
+			if (!username) {
+				$alert.show({
+					type: "error",
+					text: "用户名不能为空",
+					positions: "center",
+					duration: 2000
+				});
+				return;
+			}
+			$ajax.request({
+				host: $ajax.LOGIN_HOST,
+				type: 'get',
+				url: '/api/user/getUserInfoByUserCode/' + username + '/JMDNRddw245197Bdzu6683DEbd12EEsb',
+				callback: function(ret) {
+					if (ret.Data != null && ret.Data.SystemInfos.length > 0) {
+						var customerForm = ret.Data.SystemInfos[0].Menus.filter(item => item.ParentId !=
+							"00000000-0000-0000-0000-000000000000")
+						//$main.Setcookie('CustomerFormInfo', JSON.stringify(customerForm));
+						localStorage.setItem('CustomerFormInfo', JSON.stringify(customerForm))
+					}
+					//console.log(sysMenu)
+					//配置系统权限
+					$auth.init(ret, function() {
+						setTimeout(function() {
+							//跳转到首页
+							window.location.href = '../../view/home/home.html';
+						}, 100);
+					});
+				}
+			});
+		}
+
+		function animation(type) {
+			var strokeDashOffset = null;
+			switch (type) {
+				case 'act':
+					strokeDashOffset = 0;
+					break;
+				case 'psw':
+					strokeDashOffset = -442;
+					break;
+			}
+			var animation = anime({
+				targets: 'path',
+				strokeDashoffset: {
+					value: strokeDashOffset,
+					duration: 700,
+					easing: 'easeOutQuart'
+				},
+				autoplay: true,
+				loop: false
+			});
+		}
+	</script>
+
+</html>

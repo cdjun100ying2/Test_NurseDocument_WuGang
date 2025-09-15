@@ -1,0 +1,295 @@
+<style>
+	.form-inline .form-group .form-control {
+	   width: 120px;
+	}
+</style>
+<section class="component-wrapper">
+	<div class="panel-default panel" style="width:100%;">
+		<div class="panel-body">
+			<div class="form-inline">
+				<div class="form-group">
+					<div class="form-group">
+						<label for="selectWrapper">开始</label>
+						<input type="text" id="StrartReceiveViewDate" inputType="date" class="form-control" aria-describedby="basic-addon1"
+						 placeholder="请选择日期" input-date="">
+					</div>
+					<div class="form-group">
+						<label for="selectWrapper">结束</label>
+						<input type="text" id="ReceiveViewDate" inputType="date" class="form-control" aria-describedby="basic-addon1"
+						 placeholder="请选择日期">
+					</div>
+				</div>
+				<button id="btnViewSearch" class="btn btn-normal">查询</button>
+			</div>
+		</div>
+	</div>
+	<div class="panel-default panel table-wrapper" style="width:100%; border-top: none;">
+		<div class="panel-body">
+			<table class="bootstrap-table" id="testTable"></table>
+		</div>
+	</div>
+</section>
+<script type="text/javascript">
+	var bs;
+	var TableData = [];
+	var CheckoutItem = []; //存储检查明细
+	var StrartReceiveViewDate = $('#StrartReceiveViewDate').val($main.returnDate($.myTime.CurTime() * 1000 - 7 * (1000 *
+		60 * 60 * 24), 'yyyy-MM-dd')); //开始日期
+	var ReceiveDate = $('#ReceiveViewDate').val($main.returnDate($.myTime.CurTime() * 1000, 'yyyy-MM-dd')); //结束日期，送验时间$main.returnDate($.myTime.CurTime()*1000,'yyyy-MM-dd')
+	var Orgcode = $main.OrgIdOrgId().OrgCode; //组织部门编号
+	var PatientCode = localStorage.getItem('CurClickPatientCode'); //患者编号
+
+
+	$(function() {
+		StrartReceiveViewDate = $('#StrartReceiveViewDate').val();
+		$('#StrartReceiveViewDate').attr("input-date", $main.returnDate($.myTime.CurTime() * 1000 - 7 * (1000 * 60 * 60 *
+			24), 'yyyy-MM-dd'))
+		ReceiveDate = $('#ReceiverTestDate').val();
+		//初始化表格 
+		RenderDataTbale(StrartReceiveViewDate, ReceiveDate)
+
+	});
+
+	//根据日期查询数据
+	$('#btnViewSearch').click(function() {
+		StrartReceiveViewDate = $('#StrartReceiveViewDate').val();
+		ReceiveDate = $('#ReceiveViewDate').val();
+		RenderDataTbale(StrartReceiveViewDate, ReceiveDate);
+		// console.log(JSON.stringify(TableData));
+	});
+
+	function tabInit(TableData) {
+		bs = $('#testTable');
+		var checkout = {
+			'click .checkout': function(e, value, row, index) {
+				//将点击的当前行的CheckoutCodeID存储起来
+				localStorage.setItem('CheckoutCode', row.CheckoutCode);
+				if (row.CheckDate === null || row.CheckDate.indexOf('1970') > -1) {
+					localStorage.setItem('CurrentCheckDate', '');
+				} else {
+					localStorage.setItem('CurrentCheckDate', row.CheckDate);
+				}
+
+				modalHtml(row);
+			}
+		};
+		bs.bootstrapTable('destroy'); //在重新加载表格之前，要将table销毁。
+		bs.bootstrapTable({
+			data: TableData,
+			dataType: 'json',
+			theadClasses: '',
+			classes: 'table table-bordered',
+			//这里是标志id  和 parentIdField有关系
+			// idField: '',
+			//在哪一列展开树形
+			// treeShowField: '',
+			//指定父id列
+			// parentIdField: '',
+			columns: [{
+					field: 'OrgCode',
+					align: 'left',
+					title: '组织部门编码',
+					visible: false,
+				},
+				{
+					field: 'PatientCode',
+					align: 'left',
+					title: '病人编码',
+					visible: false,
+				},
+				{
+					field: 'CheckoutCode',
+					align: 'left',
+					title: '病人编码',
+					visible: false,
+				},
+				{
+					field: 'SampleNo',
+					align: 'left',
+					title: '样本号码',
+					visible: false,
+                },
+                {
+					field: 'SampleName',
+					align: 'left',
+					title: '样本名称'
+				},
+				{
+					field: 'Diagnose',
+					align: 'left',
+					title: '临床诊断'
+				},
+				{
+					field: 'ReceiveDate',
+					align: 'left',
+					title: '送检时间',
+					formatter: ReceiveDateFormatter
+				},
+				{
+					field: 'CollectDate',
+					align: 'left',
+					title: '采集时间',
+					formatter: CollectDateFormatter
+				},
+				{
+					field: 'CheckDate',
+					align: 'left',
+					title: '检验时间',
+					formatter: CheckDateFormatter
+				},
+				{
+					field: 'ReportDate',
+					align: 'left',
+					title: '报告时间',
+					formatter: ReportDateFormatter
+				},
+				{
+					field: 'OrgName',
+					align: 'left',
+					title: '科室名称'
+				},
+				{
+					field: 'SendDoctor',
+					align: 'left',
+					title: '送检医生'
+				},
+				{
+					field: 'CheckDoctor',
+					align: 'left',
+					title: '审核医生'
+				},
+				{
+					field: 'OperateDoctor',
+					align: 'left',
+					title: '检验医生'
+				},
+				{
+					field: '',
+					align: 'left',
+					title: '操作',
+					formatter: 'tableBtn',
+					events: checkout
+				}
+			]
+		});
+	}
+
+	//检验送检时间
+	function ReceiveDateFormatter(value, row, index) {
+		//判断日期是否为空
+		if (row.ReceiveDate === null || row.ReceiveDate.indexOf('1970') > -1) {
+			value = ''
+		}
+		return value;
+	}
+	//检验采集时间
+	function CollectDateFormatter(value, row, index) {
+		//判断日期是否为空
+		if (row.CollectDate === null || row.CollectDate.indexOf('1970') > -1) {
+			value = ''
+		}
+		return value;
+	}
+	//检验检验时间
+	function CheckDateFormatter(value, row, index) {
+		//判断日期是否为空
+		if (row.CheckDate === null || row.CheckDate.indexOf('1970') > -1) {
+			value = ''
+		}
+		return value;
+	}
+	//检验报告时间
+	function ReportDateFormatter(value, row, index) {
+		//判断日期是否为空
+		if (row.ReportDate === null || row.ReportDate.indexOf('1970') > -1) {
+			value = ''
+		}
+		return value;
+	}
+
+	function tableBtn(value, row, index) {
+		return '<a class="checkout">查看</a>';
+	}
+
+	function modalHtml(row) {
+		$.get('./modal-pee-inspection.html', {
+			row: row
+		}, function(ret) {
+			var modalOpt = {
+				type: 'large', //设定模态框的大小
+				session: 'text',
+				title: row.Diagnose + '检验报告', //根据诊断名称动态显示标题
+				content: ret,
+				toggleModal: false,
+				hideBtn: true,
+			};
+			$modal.init(modalOpt, function(obj) {
+				if (obj.type === 'comfirm') {
+
+				}
+			});
+			localStorage.removeItem('CurrentCheckDate')
+		});
+	}
+
+	//初始化datatable
+	function RenderDataTbale(SDate, RDate) {
+		SDate = $('#StrartReceiveViewDate').val(); //开始日期
+		RDate = $('#ReceiveViewDate').val(); //结束日期
+		TableData = [];
+		var urls = '';
+		if (Orgcode !== '' && PatientCode !== '') {
+			if ((SDate === undefined || SDate === null || SDate === '') || (RDate === undefined || RDate === null || RDate ===
+					'')) {
+				urls = '/Api/PatientCheckout/GetPatientCheckoutByCondition?orgcode=' + Orgcode + '&patientCode=' + PatientCode;
+			} else {
+				urls = '/Api/PatientCheckout/GetPatientCheckoutByCondition?orgcode=' + Orgcode + '&patientCode=' + PatientCode +
+					'&ReceiveDate=' + SDate + '&endDate=' + RDate;
+			}
+			$ajax.request({ //requestNurseDocment:http://211.149.209.195:8090
+				type: 'get',
+				url: urls,
+				host: $ajax.DATA_HOST,
+				callback: function(ret) {
+					//如果有数据
+					var Datas = ret.Data;
+					//如果操作成功，并且有数据时
+					if (ret.Status === 1) {
+						if (Datas.length > 0) {
+							// console.log(Datas);
+							for (var i = 0; i < Datas.length; i++) {
+								TableData.push({
+									"OrgCode": Datas[i].OrgCode,
+									"PatientCode": Datas[i].PatientCode,
+									"CheckoutCode": Datas[i].CheckoutCode,
+                                    "SampleNo": Datas[i].SampleNo,
+                                    "SampleName": Datas[i].SampleName == null ? "无" : Datas[i].SampleName,
+									"Diagnose": Datas[i].Diagnose,
+									"ReceiveDate": $main.returnDate(Datas[i].ReceiveDate, "yyyy-MM-dd HH:mm:ss"),
+									"CollectDate": $main.returnDate(Datas[i].CollectDate, "yyyy-MM-dd HH:mm:ss"),
+									"CheckDate": $main.returnDate(Datas[i].CheckDate),
+									"ReportDate": $main.returnDate(Datas[i].ReportDate, "yyyy-MM-dd HH:mm:ss"),
+									"OrgName": Datas[i].OrgName,
+									"SendDoctor": Datas[i].SendDoctor,
+									"CheckDoctor": Datas[i].CheckDoctor,
+									"OperateDoctor": Datas[i].OperateDoctor,
+									"Sort": Datas[i].Sort,
+									"IsDel": Datas[i].IsDel,
+									"CreateDate": $main.returnDate(Datas[i].CreateDate, "yyyy-MM-dd HH:mm:ss"),
+									"EditDate": $main.returnDate(Datas[i].EditDate, "yyyy-MM-dd HH:mm:ss")
+								});
+							}
+						} else {
+							TableData = [];
+						}
+					} else {
+						TableData = [];
+						tabInit(TableData);
+					}
+					//渲染表格
+					tabInit(TableData);
+				}
+			});
+		}
+	}
+</script>

@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="utf-8">
+		<title>敏试任务</title>
+		<meta HTTP-EQUIV="pragma" content="no-cache">
+		<link rel="stylesheet" type="text/css" href="../../css/bootstrap.css">
+		<link rel="stylesheet" type="text/css" href="../../css/iconfont.css">
+		<link rel="stylesheet" type="text/css" href="../../css/main.css">
+		<link rel="stylesheet" type="text/css" href="../../css/Sensitivity.css">
+		<link rel="stylesheet" type="text/css" href="../../css/bootstrap-table.min.css">
+		<link rel="stylesheet" type="text/css" href="../../css/bootstrap-select.min.css">
+		<link href="../../css/bootstrap-table.min.css" rel="stylesheet">
+	</head>
+
+	<body>
+		<div id="nav"></div>
+		<div class="con" style="padding-top:54px;">
+			<div class="panel panel-default header-top">
+				<div class="panel-body text-center blue-padded-t-15 blue-padded-b-15">
+					<strong class="FormTitle">敏试任务</strong>
+
+				</div>
+			</div>
+			<div class="con-header">
+				<form class="form-inline">
+					<div class="form-group col-xs-4">
+						<label for="selectWrapper">日期</label>
+						<input type="text" inputType="date" class="form-control" id="SearchDate" aria-describedby="basic-addon1"
+						 placeholder="请选择日期">
+					</div>
+					<div class="form-group col-xs-3">
+						<div class="btn-group" role="group" id="msType">
+							<button type="button" class="btn btn-primary">全部</button>
+							<button type="button" class="btn btn-default">未执行</button>
+							<button type="button" class="btn btn-default">已执行</button>
+						</div>
+					</div>
+					<div class="form-group col-xs-5" style="text-align: right;" id="printSensitiveNurse">
+						<button type="button" id="SaveCheckedRowToDB" class="btn btn-primary">保存</button>
+						<a class="btn btn-default" class='' data-value='0'>打印</a>
+						<a class="btn btn-default" class='' data-value='1'>打印预览</a>
+					</div>
+				</form>
+			</div>
+			<div class="con-body">
+				<table class="table" id="sensitivityTable">
+
+				</table>
+			</div>
+		</div>
+		<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+			<div class="modal-dialog" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<button type="button" class="close" data-dismiss="modal" aria-label="Close" class="qx"><span aria-hidden="true">&times;</span></button>
+						<h4 class="modal-title" id="myModalLabel">Modal title</h4>
+					</div>
+					<div class="modal-body">
+						<form class="form-horizontal ">
+							<div class="form-group">
+								<label for="inputEmail3" class="col-sm-2 control-label">账号</label>
+								<div class="col-sm-10">
+									<input type="text" class="form-control" id="inputEmail3">
+								</div>
+							</div>
+							<div class="form-group">
+								<label for="inputPassword3" class="col-sm-2 control-label">密码</label>
+								<div class="col-sm-10">
+									<input type="password" class="form-control" id="inputPassword3">
+								</div>
+							</div>
+						</form>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-default qx" id="ExecuteUserorCancel" data-dismiss="modal">取消</button>
+						<button type="button" id="ExecuteUserorReviewer" class="btn btn-primary">确定</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- 提示 -->
+		<div class="modal fade" id="tips" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+			<div class="modal-dialog" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<button type="button" class="close qx" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+						<h4 class="modal-title" id="myModalLabel">提示</h4>
+					</div>
+					<div class="modal-body">
+						<p>请先填入执行人、复核人，再填入结果！</p>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-default qx" data-dismiss="modal">取消</button>
+						<button type="button" class="btn btn-primary qx">确定</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="popJG" hidden="hidden">
+			<img src="../../images/top.png">
+			<ul>
+				<li>+</li>
+				<li>-</li>
+			</ul>
+		</div>
+	</body>
+
+</html>
+<script type="text/javascript" src="../../js/jquery.1.10.2.js"></script>
+<script type="text/javascript" src="../../js/bootstrap.js"></script>
+<script type="text/javascript" src="../../js/lib/alert.js"></script>
+<script type="text/javascript" src="../../js/lib/calendar.js"></script>
+<script type="text/javascript" src="../../js/lib/dateAlert.js"></script>
+<script type="text/javascript" src="../../js/lib/drop.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-table.min.js"></script>
+<script type="text/javascript" src="../../js/lib/loading.js"></script>
+<script type="text/javascript" src="../../js/lib/time.js"></script>
+<script type="text/javascript" src="../../js/lib/host.js"></script>
+<script type="text/javascript" src="../../js/lib/modal.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-select.min.js"></script>
+<script type="text/javascript" src="../../js/lib/main.js"></script>
+<script type="text/javascript" src="../../js/form/LodopFuncs.js"></script>
+
+<script type="text/javascript">
+	$(function() {
+		var CurrThis; //存储当前点击的结果元素
+		var height = $(document).height();
+		//定义一个存储数据的数组
+		var TableData = [];
+		var OrgCode = $main.OrgIdOrgId().OrgCode; //不组织部门编码
+		var RenderDate = $('#SearchDate').val($main.returnDate($.myTime.CurTime() * 1000, 'yyyy-MM-dd')); //查询时间(可不传，默认查询当天)
+		var status = 0; //状态（0，全部，1已执行，2未执行）
+		var select_rows = new Array(); //定义全局数组接受的选中的行信息
+		var title = ''; //这是用来区别执行人还是复核人
+		//用来存储点击的当前行
+		var CurrnentRow;
+		var currentindex;
+		var BtnFlag = false; //用于什么时候取消.nameCode类名
+
+		RenderDate = $("#SearchDate").val();
+		//首先初始化渲染表格（根据时间和状态）
+		RenderDataTable(OrgCode, status, RenderDate)
+
+		/**
+		 * @param {Object} number打印、打印预览
+		 * number :0 打印  1 预览
+		 */
+		$('#printSensitiveNurse').on('click', "a", function() {
+			var number = $(this).attr("data-value");
+			var LODOP; //声明为全局变量
+			var prnhtml = ''; //需要打印的html
+
+			$("#sensitivityTable thead tr th").eq(0).hide()
+			$("#sensitivityTable tbody tr").each(function() {
+				$(this).children().eq(0).hide()
+			})
+			$("#sensitivityTable").attr("border", "1px solid #ddd")
+			$("#sensitivityTable").attr("cellspacing", "0")
+			$("#sensitivityTable").attr("cellpadding", "0")
+			$("#sensitivityTable thead tr th").css({
+				"border": "1px solid #ddd",
+				"margin": "0",
+				"padding": "0"
+			})
+			$("#sensitivityTable tbody tr td").css({
+				"border": "1px solid #ddd",
+				"margin": "0",
+				"padding": "0"
+			})
+			$("#sensitivityTable").css({
+				"width": "100%"
+			})
+			$("#sensitivityTable").wrap("<div class='tableDY'></div>")
+			$("#sensitivityTable").before("<p style='text-align:center'>敏试任务</p>")
+			// return
+			prnhtml = $(".tableDY").prop("outerHTML")
+
+			if (number == 0) {
+				LODOP = getLodop();
+				LODOP.PRINT_INIT("");
+				LODOP.SET_PRINT_PAGESIZE(2, 0, 0, "A4");
+				LODOP.ADD_PRINT_HTM(10, 5, "RightMargin:0.9cm", '95%', prnhtml);
+
+				LODOP.SET_PRINT_MODE("PRINT_PAGE_PERCENT", "Full-Width")
+
+				LODOP.PRINT(); //直接打印
+				TableData = [];
+
+				RenderDate = $("#SearchDate").val();
+
+				RenderDataTable(OrgCode, status, RenderDate)
+			} else {
+				LODOP = getLodop();
+				LODOP.PRINT_INIT("");
+				LODOP.SET_PRINT_PAGESIZE(2, 0, 0, "A4");
+				LODOP.ADD_PRINT_HTM(10, 5, "RightMargin:0.9cm", '95%', prnhtml);
+
+				LODOP.SET_PRINT_MODE("PRINT_PAGE_PERCENT", "Full-Width")
+				LODOP.PREVIEW(); //打印预览
+				//LODOP.PRINT(); //直接打印
+
+				TableData = [];
+
+				RenderDate = $("#SearchDate").val();
+
+				RenderDataTable(OrgCode, status, RenderDate)
+
+			}
+		})
+		//改变当前点击的按钮的状态
+		$("#msType button").click(function() {
+			TableData = [];
+			$(this).removeClass("btn-default").addClass("btn-primary").siblings().removeClass("btn-primary").addClass(
+				"btn-default")
+			var StatusFlag = $(this).html()
+			if (StatusFlag === '全部') {
+				status = 0;
+			}
+			if (StatusFlag === '未执行') {
+				status = 2;
+			}
+			if (StatusFlag === '已执行') {
+				status = 1;
+			}
+			// console.log(status);
+			RenderDataTable(OrgCode, status, RenderDate)
+		});
+
+		//选择日期后重新根据条件渲染列表
+		$("#printNurse").on('click', function() {
+			var LODOP; //声明为全局变量
+			var prnhtml = ''; //需要打印的html
+			var number = 1;
+			$("#sensitivityTable thead tr th").eq(0).hide()
+			$("#sensitivityTable tbody tr").each(function() {
+				$(this).children().eq(0).hide()
+			})
+			$("#sensitivityTable").attr("border", "1px solid #ddd")
+			$("#sensitivityTable").attr("cellspacing", "0")
+			$("#sensitivityTable").attr("cellpadding", "0")
+			$("#sensitivityTable thead tr th").css({
+				"border": "1px solid #ddd",
+				"margin": "0",
+				"padding": "0"
+			})
+			$("#sensitivityTable tbody tr td").css({
+				"border": "1px solid #ddd",
+				"margin": "0",
+				"padding": "0"
+			})
+			$("#sensitivityTable").css({
+				"width": "100%"
+			})
+			$("#sensitivityTable").wrap("<div class='tableDY'></div>")
+			$("#sensitivityTable").before("<p style='text-align:center'>敏试任务</p>")
+			// return
+			prnhtml = $(".tableDY").prop("outerHTML")
+			if (number == 0) {
+				LODOP = getLodop();
+				LODOP.PRINT_INIT("");
+				LODOP.SET_PRINT_PAGESIZE(2, 0, 0, "A4");
+				LODOP.ADD_PRINT_HTM(10, 5, "RightMargin:0.9cm", '95%', prnhtml);
+
+				LODOP.SET_PRINT_MODE("PRINT_PAGE_PERCENT", "Full-Width")
+				//LODOP.PREVIEW();
+				LODOP.PRINT(); //直接打印
+				window.location.reload();
+			} else {
+				LODOP = getLodop();
+				LODOP.PRINT_INIT("");
+				LODOP.SET_PRINT_PAGESIZE(2, 0, 0, "A4");
+				LODOP.ADD_PRINT_HTM(10, 5, "RightMargin:0.9cm", '95%', prnhtml);
+
+				LODOP.SET_PRINT_MODE("PRINT_PAGE_PERCENT", "Full-Width")
+				LODOP.PREVIEW(); //打印预览
+				//LODOP.PRINT(); //直接打印
+				//选择日期后重新根据条件渲染列表
+
+				TableData = [];
+				// console.log($("#SearchDate").val());
+				RenderDate = $("#SearchDate").val();
+				// console.log(Date+'---'+status+'----'+OrgCode);
+				RenderDataTable(OrgCode, status, RenderDate)
+			}
+		})
+
+		//选择日期后重新根据条件渲染列表
+		$(document).on('click', '.date-item', function() {
+
+			TableData = [];
+			// console.log($("#SearchDate").val());
+			RenderDate = $("#SearchDate").val();
+			// console.log(Date+'---'+status+'----'+OrgCode);
+			RenderDataTable(OrgCode, status, RenderDate)
+		})
+
+		$main.fullHeight();
+		$main.nav({
+			nav: '敏试任务',
+			notice: {
+				link: '#'
+			},
+			branch: '../../images/logo.png',
+			el: '#nav'
+		});
+
+		// $(document).on('click','input[name="btSelectAll"]',function(){
+		// 	alert(1)
+		// });
+
+		//渲染bootstraptable
+		function LoadBootstrapTabe(data) {
+			$("#sensitivityTable").bootstrapTable('destroy'); //在重新加载表格之前，要将table销毁。
+			$("#sensitivityTable").bootstrapTable({
+				columns: [{
+					field: "ck",
+					checkbox: true,
+					/*formatter:stateFormatter*/
+				}, {
+					field: "OrgCode",
+					title: "组织部门编号",
+					width: "40px",
+					align: "center",
+					visible: false,
+				}, {
+					field: "OrderCode",
+					title: "医嘱编码",
+					width: "40px",
+					align: "center",
+					visible: false,
+				}, {
+					field: "GroupOrderCode",
+					title: "分组编号",
+					width: "40px",
+					align: "center",
+					visible: false,
+				}, {
+					field: "OrderType",
+					title: "医嘱类型",
+					width: "40px",
+					align: "center",
+					visible: false,
+				}, {
+					field: "LabelCode",
+					title: "瓶签",
+					width: "40px",
+					align: "center",
+					visible: false,
+				}, {
+					field: "ExecuteCode",
+					title: "执行清单编号",
+					width: "40px",
+					align: "center",
+					visible: false,
+				}, {
+					field: "BedNo",
+					title: "床号",
+					width: "70px",
+					align: "center",
+				}, {
+					field: "PatientCode",
+					title: "患者编号",
+					width: "40px",
+					align: "center",
+					visible: false,
+				}, {
+					field: "PatientName",
+					title: "姓名",
+					width: "120px",
+					align: "center",
+				}, {
+					field: "Context",
+					title: "名称",
+					width: "300px",
+					align: "center",
+				}, {
+					field: "EnterDate",
+					title: "开单时间",
+					width: "160px",
+					align: "center",
+					formatter: EnterDateFormatter
+				}, {
+					field: "StopDate",
+					title: "停止时间",
+					width: "160px",
+					align: "center",
+					formatter: StopDateFormatter
+				}, {
+					field: "ExecuteNurseCode",
+					title: "执行人编号",
+					width: "100px",
+					align: "center",
+					visible: false,
+					formatter: ExecuteNurseCodeFormatter
+				}, {
+					field: "ExecuteNurseName",
+					title: "执行人",
+					width: "100px",
+					align: "center",
+					formatter: implementFormatter
+				}, {
+					field: "ReNurseCode",
+					title: "复核人编号",
+					width: "100px",
+					align: "center",
+					visible: false,
+					formatter: ReNurseCodeFormatter
+				}, {
+					field: "ReNurseName",
+					title: "复核人",
+					width: "100px",
+					align: "center",
+					formatter: reviewFormatter
+				}, {
+					field: "SkinTestResult",
+					title: "结果",
+					width: "130px",
+					align: "center",
+					formatter: ResultFormatter,
+				}, {
+					field: "ExecuteDate",
+					title: "执行时间",
+					width: "160px",
+					align: "center",
+					formatter: ExecuteDateFormatter,
+					visible: false
+				}, {
+					field: "ExecuteDateTime",
+					title: "执行时间",
+					width: "160px",
+					align: "center",
+					formatter: ExecuteDateTimeFormatter
+				}, {
+					field: "Approach",
+					title: "用药途径",
+					width: "40px",
+					align: "center",
+					visible: false,
+				}, {
+					field: "ExecuteSerial",
+					title: "第几次执行",
+					width: "40px",
+					align: "center",
+					visible: false,
+				}],
+				data: data,
+				striped: true, //是否显示行间隔色
+				cache: false, //是否使用缓存，默认为true，所以一般情况下需要设置一下这个属性（*）
+				pagination: false, //是否显示分页（*）
+				sortable: false, //是否启用排序
+				sortOrder: "asc", //排序方式
+				sidePagination: "server", //分页方式：client客户端分页，server服务端分页（*）
+				pageNumber: 1, //初始化加载第一页，默认第一页
+				pageSize: 10, //每页的记录行数（*）
+				pageList: [10, 25, 50, 100], //可供选择的每页的行数（*）
+				search: false, //是否显示表格搜索，此搜索是客户端搜索，不会进服务端，所以，个人感觉意义不大
+				strictSearch: true,
+				showColumns: false, //是否显示所有的列
+				showRefresh: false, //是否显示刷新按钮
+				minimumCountColumns: 2, //最少允许的列数
+				clickToSelect: true, //是否启用点击选中行
+				// height: height - 75, //行高，如果没有设置height属性，表格自动根据记录条数觉得表格高度
+				uniqueId: "ID", //每一行的唯一标识，一般为主键列
+				showToggle: false, //是否显示详细视图和列表视图的切换按钮
+				cardView: false, //是否显示详细视图
+				detailView: false, //是否显示父子表
+				formatLoadingMessage: function() {
+					return "请稍等，正在加载中...";
+				},
+				formatNoMatches: function() { // 没有匹配的结果
+					return '没有匹配到任何记录';
+				}
+			})
+		}
+
+		//点击遮罩层将NameCode类名去掉
+		$('.modal').click(function(e) {
+			// console.log($('#ExecuteUserorReviewer')[0])
+			// console.log(e.target)	$(".NameCode").removeClass("NameCode");
+			if (e.target === $('#ExecuteUserorReviewer')[0]) { //如果点击了确定按钮
+
+			} else if (e.target === $('#ExecuteUserorCancel')[0]) {
+				//清空输入的账号密码
+				$("#inputPassword3").val('');
+				$("#inputEmail3").val('')
+			} else {
+				//清空输入的账号密码
+				// $("#inputPassword3").val('');
+				// $("#inputEmail3").val('')
+			}
+		})
+
+		$("#sensitivityTable").on("check-all.bs.table", (event, rows) => {
+			if (rows || rows.length !== 0) {
+				select_rows = new Array();
+				for (var i = 0; i < rows.length; i++) {
+					if (rows[i].SkinTestResult !== null && rows[i].ReNurseName !== null && rows[i].ExecuteNurseName !== null) {
+						// $('#sensitivityTable').find('input[name="btSelectItem"]').eq(i).prop('checked',false);
+						$('#sensitivityTable').find('input[name="btSelectItem"]').eq(i).prop('checked', true);
+						delete rows[i].ck; //将选择的标识去掉
+						select_rows.push(rows[i]);
+					} else {
+						$('#sensitivityTable').find('input[name="btSelectItem"]').eq(i).prop('checked', false);
+					}
+				}
+			}
+			event.stopPropagation(); //阻止冒泡
+			console.log('收费的所发生的：' + JSON.stringify(select_rows));
+		}).on("uncheck-all.bs.table", (event, rows) => {
+			// alert(1);
+			if (select_rows.length > 0) {
+				select_rows = new Array();
+			}
+			event.stopPropagation(); //阻止冒泡
+			console.log('士大夫撒发斯蒂芬' + JSON.stringify(select_rows))
+		}).on("check.bs.table", (event, rows) => {
+			if (rows['SkinTestResult'] !== null && rows['ReNurseName'] !== null && rows['ExecuteNurseName'] !== null) {
+				delete rows['ck']; //将选择的标识去掉
+				select_rows.push(rows);
+			} else {
+				// console.log($(this).closest('tr'))	
+				// $(this).closest('tr').closest('td').children().children().attr('checked',false);
+				// row['ck'].prop("checked",false);
+				$('input[name="btSelectItem"]').prop('checked', false);
+				$alert.show({
+					type: 'error',
+					text: "请填写敏试结果！",
+					positions: "center",
+					duration: 1000
+				});
+				return false;
+			}
+			event.stopPropagation(); //阻止冒泡		
+			console.log('checkbox选中的行：' + JSON.stringify(select_rows));
+		}).on("uncheck.bs.table", (event, row) => {
+			if (row != undefined) {
+				if (select_rows.length > 0) {
+					for (var n = 0; n < select_rows.length; n++) {
+						if (select_rows[n] != undefined && row.BedNo == select_rows[n].BedNo) {
+							delete select_rows[n]; // 删除元素并已undefined代替（方法固有）
+						}
+					}
+				}
+			}
+			// 过滤掉因为delete 删除产生的undefined元素
+			select_rows = select_rows.filter(function(item) {
+				return item != undefined;
+			});
+			event.stopPropagation(); //阻止冒泡
+			console.log('取消后选中的：' + JSON.stringify(select_rows));
+		})
+
+		//检验开单时间
+		function EnterDateFormatter(value, row, index) {
+			//判断日期是否为空
+			if (row.EnterDate === null || row.EnterDate.indexOf('1970') > -1) {
+				value = ''
+			}
+			return value;
+		}
+
+		//检验开单时间
+		function StopDateFormatter(value, row, index) {
+			//判断日期是否为空
+			if (row.StopDate === null || row.StopDate.indexOf('1970') > -1) {
+				value = ''
+			}
+			return value;
+		}
+
+		//动态切换弹出的模态框标题
+		$(document).on('click', '.pop', function(obj) {
+			var cName = $(this).attr("class").indexOf("Result") //获取某一个元素是否有Result类名
+			if (cName != 0) {
+				$(this).addClass("NameCode") //给当前的点击的单元格添加一个NameCode类名，用于后面填充值
+			}
+			title = $(this).attr("data-title")
+			currentindex = $(".NameCode").closest('tr').attr('data-index');
+			//获取当前点击的row
+			CurrnentRow = $("#sensitivityTable").bootstrapTable('getData')[currentindex];
+			if (title === '执行人签名') {
+				var nurseName = CurrnentRow['ExecuteNurseCode'];
+				if (nurseName !== '' && nurseName !== null && nurseName !== undefined) {
+					$("#myModalLabel").html('执行人签名修改');
+					$("#myModal").modal();
+				} else {
+					CurrnentRow['ExecuteNurseCode'] = $main.getLocalData().UserCode;
+					CurrnentRow['ExecuteNurseName'] = $main.getLocalData().UserName;
+					$(".NameCode").eq(0).html($main.getLocalData().UserName);
+					$(".NameCode").removeClass("NameCode");
+				}
+			} else {
+				$("#myModalLabel").html(title)
+			}
+		});
+
+		//点击（只能添加到指定的子元素上的事件处理程序）
+		$(document).on('click', '.Result', function() {
+			$(".popJG").show()
+			var implement = $(this).closest("tr").children().find(".implement").html()
+			var review = $(this).closest("tr").children().find(".review").html()
+
+			if (review == "" || implement == "") {
+				$(".popJG").hide();
+				$alert.show({
+					type: 'error',
+					text: "请先填入执行人、复核人，再填入结果！",
+					positions: "center",
+					duration: 1000
+				});
+				return;
+			}
+
+			var html = $(this).html()
+			//将当前点击结果单元格html赋值
+			CurrThis = $(this);
+			var left = $(this).offset().left - 5
+			var width = $(this).width() + 16
+			var top = $(this).offset().top + $(this).height() + 8
+			$(this).addClass("sel")
+			$(".popJG").css({
+				"position": "absolute",
+				"left": left + "px",
+				"width": width + "px",
+				"top": top + "px"
+			})
+		})
+
+		$("body").click(function() {
+			$(".popJG").hide()
+		})
+
+
+		$(".popJG ul li").click(function() {
+
+			//将当前行索引获取到
+			var currentindex = CurrThis.closest('tr').attr('data-index');
+			//获取当前点击的row
+			var CurrnentRow = $("#sensitivityTable").bootstrapTable('getData')[currentindex]
+			//非执行人不能更改敏试任务
+			if (CurrnentRow['ExecuteNurseName'] !== undefined || CurrnentRow['ExecuteNurseName'] !== null) {
+				if (CurrnentRow['ExecuteNurseName'] !== $main.getLocalData().UserName) {
+					$alert.show({
+						type: 'error',
+						text: "非执行人不能更改敏试结果！",
+						positions: "center",
+						duration: 1000
+					});
+					return;
+				} else {
+					var html = $(this).html()
+					$(".sel").html(html)
+					$(".sel").removeClass("sel")
+					CurrnentRow['SkinTestResult'] = html;
+				}
+			}
+			//将当前选择的结果复制个boostraptable
+			// var rows={
+			// 	index:currentindex,//更新列所在行的索引
+			// 	row:CurrnentRow
+			// }
+			// console.log('当前行：'+JSON.stringify(CurrnentRow) )
+			// // 更新指定的列数据
+			// // $("#sensitivityTable").bootstrapTable('updateRow', {index: currentindex, row: CurrnentRow});//index---->更新行的索引。row---->要更新的数据
+		})
+
+
+		//添加时间选择框
+		function ExecuteDateFormatter(value, row, index) {
+			console.log(value);
+
+			var CurrExecuteDate;
+			// console.log(row.ExecuteDate.indexOf('1970'))
+			if (row.ExecuteDate === null || row.ExecuteDate.indexOf('1970') > -1) {
+				CurrExecuteDate = '';
+			} else {
+				CurrExecuteDate = row.ExecuteDate;
+			}
+			// row['ExecuteDate']=CurrExecuteDate;
+			var editHtml =
+				'<input type="text" data-index="' + index +
+				'" ondblclick="focusExecuteDate(this)" style="border:none;text-align:center" onBlur="blurExecuteDate(this)" class="form-control ExecuteDate" value="' +
+				CurrExecuteDate + '" >';
+			var wrapper = editHtml;
+			return wrapper;
+		}
+
+		//添加 执行时间 时间选择框
+		function ExecuteDateTimeFormatter(value, row, index) {
+			console.log(value);
+
+			var CurrExecuteDate;
+			// console.log(row.ExecuteDate.indexOf('1970'))
+			if (row.ExecuteDateTime === null || row.ExecuteDateTime.indexOf('1970') > -1) {
+				//CurrExecuteDate = '';
+				CurrExecuteDate = new Date().format("yyyy-MM-dd hh:mm");
+			} else {
+				CurrExecuteDate = row.ExecuteDateTime;
+			}
+			// row['ExecuteDate']=CurrExecuteDate;
+			var editHtml =
+				'<input type="text" data-index="' + index +
+				'" ondblclick="focusExecuteDate(this)" style="border:none;text-align:center" onBlur="blurExecuteDate(this)" class="form-control ExecuteDate" value="' +
+				CurrExecuteDate + '" >';
+			var wrapper = editHtml;
+			return wrapper;
+		}
+
+
+		//复核人编号
+		function ReNurseCodeFormatter(value, row, index) {
+			var editHtml =
+				'<a role="button" class="ReNurseCode">' + row.ReNurseCode + '</a>';
+			var wrapper = editHtml;
+			return wrapper;
+		}
+
+		//执行人编号
+		function ExecuteNurseCodeFormatter(value, row, index) {
+			var editHtml =
+				'<a role="button" class="ExecuteNurseCode">' + row.ExecuteNurseCode + '</a>';
+			var wrapper = editHtml;
+			return wrapper;
+		}
+
+		// 执行人格式化按钮
+		function implementFormatter(value, row, index) {
+			var ZXUsr = row.ExecuteNurseName;
+			if (row.ExecuteNurseName === null || row.ExecuteNurseName === '') {
+				ZXUsr = '';
+			}
+			var editHtml =
+				'<a role="button" class="implement pop" data-title="执行人签名">' + ZXUsr +
+				'</a>';
+			var wrapper = editHtml;
+			return wrapper;
+		}
+
+		//复核人
+		function reviewFormatter(value, row, index) {
+			var FHUsr = row.ReNurseName;
+			if (row.ReNurseName === null || row.ReNurseName === '') {
+				FHUsr = '';
+			}
+			// console.log(FHUsr);
+			var editHtml =
+				'<a role="button" class="review pop" data-toggle="modal" data-target="#myModal" data-title="复核人签名">' + FHUsr +
+				'</a>';
+			var wrapper = editHtml;
+			return wrapper;
+		}
+
+		//结果
+		function ResultFormatter(value, row, index) {
+
+			var RUsr = row.SkinTestResult;
+			if (row.SkinTestResult === null || row.SkinTestResult === '') {
+				RUsr = '';
+			}
+			var editHtml =
+				'<a role="button" class="Result pop">' + RUsr + '</a>';
+			var wrapper = editHtml;
+			return wrapper;
+		}
+
+		//初始化表格时，如果执行人或者符合复核人，结果为空时禁用checkbox
+		function stateFormatter(value, row, index) {
+			if ((row.ExecuteNurseName === '' || row.ExecuteNurseName === null) || (row.ReNurseName === '' || row.ReNurseName ===
+					null) || (row.SkinTestResult === '' || row.SkinTestResult === null)) {
+				return {
+					disabled: true, //设置是否可用
+					checkbox: true, //设置选中
+				};
+			} else {
+				return {
+					disabled: false, //设置是否可用
+					checkbox: false, //设置选中
+				};
+			}
+			return value;
+		}
+
+		//初始化datatable
+		function RenderDataTable(orgcode, status, date) {
+			TableData = []; //必须先清空数据源
+			var urls;
+			if (date === null || date === '') {
+				urls = '/PatientInfo/GetPatientAllergy?OrgCode=' + orgcode + '&Status=' + status
+			} else {
+				urls = '/PatientInfo/GetPatientAllergy?OrgCode=' + orgcode + '&Status=' + status + '&QueryDate=' + date
+			}
+			$ajax.request({ //requestNurseDocment:http://211.149.209.195:8090
+				type: 'get',
+				url: urls,
+				host: $ajax.DATA_HOST,
+				callback: function(ret) {
+					//如果有数据
+					var Datas = ret.Data;
+					//如果操作成功，并且有数据时
+					if (ret.Status === 1) {
+						if (Datas.length > 0) {
+							console.log(Datas);
+							for (var i = 0; i < Datas.length; i++) {
+								TableData.push({
+									"OrgCode": Datas[i].OrgCode,
+									"OrderCode": Datas[i].OrderCode,
+									"GroupOrderCode": Datas[i].GroupOrderCode,
+									"OrderType": Datas[i].OrderType,
+									"LabelCode": Datas[i].LabelCode,
+									"ExecuteNurseCode": Datas[i].ExecuteNurseCode,
+									"ReNurseCode": Datas[i].ReNurseCode,
+									"PatientCode": Datas[i].PatientCode,
+									"ExecuteCode": Datas[i].ExecuteCode,
+									"BedNo": Datas[i].BedNo,
+									"PatientName": Datas[i].PatientName,
+									"Context": Datas[i].Context,
+									"EnterDate": $main.returnDate(Datas[i].EnterDate),
+									"StopDate": $main.returnDate(Datas[i].StopDate),
+									"ExecuteNurseName": Datas[i].ExecuteNurseName,
+									"ReNurseName": Datas[i].ReNurseName,
+									"SkinTestResult": Datas[i].SkinTestResult,
+									"ExecuteDate": $main.returnDate(Datas[i].ExecuteDate),
+									"ExecuteDateTime": $main.returnDate(Datas[i].ExecuteDateTime),
+									"Approach": Datas[i].Approach,
+									"ExecuteSerial": Datas[i].ExecuteSerial
+								});
+							}
+						} else {
+							TableData = [];
+						}
+					} else {
+						TableData = [];
+					}
+					//渲染表格
+					LoadBootstrapTabe(TableData);
+				}
+			});
+		}
+
+
+		//检查复核人以及执行人
+		$('#ExecuteUserorReviewer').click(function(obj) {
+			// console.log(title);
+			var inputEmail3 = $('#inputEmail3').val(); //账号
+			var inputPassword3 = $('#inputPassword3').val(); //密码
+			// //获取当前点击的row
+			// var CurrnentRow = $("#sensitivityTable").bootstrapTable('getData')[currentindex];
+			//判断标题是否为空
+			if (title !== '') {
+				if (inputEmail3 != '' || inputEmail3 !== null || inputEmail3 != undefined) {
+					$ajax.request({ //这是访问的http://211.149.209.195:8090
+						type: 'post',
+						host: $ajax.LOGIN_HOST, //访问118
+						url: '/api/user/userInfoVerify',
+						data: {
+							"UserName": inputEmail3,
+							"Password": inputPassword3
+						},
+						callback: function(ret) {
+							//如果请求数据成功
+							var currentExecuteUer = ret.Data;
+							if (title === '执行人签名') {
+								if (ret.Status === 1) {
+									CurrnentRow['ExecuteNurseCode'] = inputEmail3;
+									CurrnentRow['ExecuteNurseName'] = currentExecuteUer.UserName;
+									var rows = {
+										index: currentindex, //更新列所在行的索引
+										row: CurrnentRow
+									}
+									// console.log('执行人签名' + JSON.stringify(CurrnentRow))
+									// $("#sensitivityTable").bootstrapTable('updateRow', {index: currentindex, row: CurrnentRow});//index---->更新行的索引。row---->要更新的数据
+									$(".NameCode").html(currentExecuteUer.UserName);
+									$(".NameCode").removeClass("NameCode")
+									$('#myModal').modal('hide') //关闭弹框
+								}
+							} else {
+								if (ret.Status === 1) {
+									//if (currentExecuteUer.UserName === $main.getLocalData().UserName) {
+									//$alert.show({
+									//type: 'error',
+									//text: "执行人和复核人不能相同",
+									//positions: "center",
+									//duration: 1000
+									//});
+									//$('#myModal').modal('hide') //关闭弹框
+									//$(".NameCode").removeClass("NameCode");
+									//} else {
+									//// console.log('当前行:'+JSON.stringify(CurrnentRow) +'------当前行index：'+currentindex);
+									//// console.log('当前执行人：'+JSON.stringify(currentExecuteUer) );
+									//CurrnentRow['ReNurseCode'] = inputEmail3;
+									//CurrnentRow['ReNurseName'] = currentExecuteUer.UserName;
+									// console.log('修改过后的当前行:'+JSON.stringify(CurrnentRow) +'------当前行index：'+currentindex);
+									// var rows={
+									// 	index:currentindex,//更新列所在行的索引
+									// 	row:CurrnentRow
+									// }
+									// console.log('复核人签名:'+JSON.stringify(CurrnentRow))	
+									// $("#sensitivityTable").bootstrapTable('updateRow', {index: currentindex, row: CurrnentRow});//index---->更新行的索引。row---->要更新的数据
+									//$(".NameCode").html(currentExecuteUer.UserName);
+									//$(".NameCode").removeClass("NameCode");
+									//$('#myModal').modal('hide') //关闭弹框
+
+									//}
+									// console.log('当前行:'+JSON.stringify(CurrnentRow) +'------当前行index：'+currentindex);
+									// console.log('当前执行人：'+JSON.stringify(currentExecuteUer) );
+									CurrnentRow['ReNurseCode'] = inputEmail3;
+									CurrnentRow['ReNurseName'] = currentExecuteUer.UserName;
+									// console.log('修改过后的当前行:'+JSON.stringify(CurrnentRow) +'------当前行index：'+currentindex);
+									// var rows={
+									// 	index:currentindex,//更新列所在行的索引
+									// 	row:CurrnentRow
+									// }
+									// console.log('复核人签名:'+JSON.stringify(CurrnentRow))	
+									// $("#sensitivityTable").bootstrapTable('updateRow', {index: currentindex, row: CurrnentRow});//index---->更新行的索引。row---->要更新的数据
+									$(".NameCode").html(currentExecuteUer.UserName);
+									$(".NameCode").removeClass("NameCode");
+									$('#myModal').modal('hide') //关闭弹框
+								}
+							}
+							//清空输入的账号密码
+							$("#inputPassword3").val('');
+							$("#inputEmail3").val('')
+						}
+					});
+				}
+			}
+		});
+
+		//保存敏试结果
+		$('#SaveCheckedRowToDB').click(function() {
+			//批量修改敏试结果
+			if (select_rows !== null && select_rows.length > 0) {
+				console.log('保存敏试结果:' + JSON.stringify(select_rows));
+				$ajax.request({ //requestconfigNDocmentMs：这是访问的http://192.168.0.115:55435
+					type: 'post',
+					url: '/PatientInfo/RecordExcuteLog',
+					host: $ajax.XG_HOST,
+					data: select_rows,
+					callback: function(ret) {
+						if (ret.Status === 1) {
+							//重新渲染表格
+							$alert.show({
+								type: 'success',
+								text: "保存敏试结果成功",
+								positions: "center",
+								duration: 1000
+							});
+							select_rows = []
+							RenderDataTable(OrgCode, status, RenderDate)
+						} else {
+							$alert.show({
+								type: 'error',
+								text: '保存失败',
+								positions: "center",
+								duration: 1000
+							});
+						}
+					},
+					error: function(ret) {
+						$alert.show({
+							type: 'error',
+							text: ret.Message,
+							positions: "center",
+							duration: 1000
+						});
+					}
+				});
+			} else {
+				$alert.show({
+					type: 'error',
+					text: "请选择需要保存的敏试",
+					positions: "center",
+					duration: 1000
+				});
+			}
+			//判断通过后。就批量保存到数据库中
+		});
+
+	});
+	//获取焦点的时候,取消行选择
+	function focusExecuteDate(e) {
+		event.stopPropagation()
+
+		$(e).val(new Date().Format("yyyy-MM-dd HH:mm"));
+	}
+
+	//失去焦点的时候
+	function blurExecuteDate(e) {
+		var value = $(e).val();
+		var index = $(e).attr('data-index');
+		var CurrnentRow = $("#sensitivityTable").bootstrapTable('getData')[index]
+		CurrnentRow['ExecuteDateTime'] = value;
+	}
+
+	Date.prototype.Format = function(fmt) { //author: meizz
+		var o = {
+			"M+": this.getMonth() + 1, //月份
+			"d+": this.getDate(), //日
+			"H+": this.getHours(), //小时
+			"m+": this.getMinutes(), //分
+			"s+": this.getSeconds(), //秒
+			"q+": Math.floor((this.getMonth() + 3) / 3), //季度
+			"S": this.getMilliseconds() //毫秒
+		};
+		if (/(y+)/.test(fmt)) fmt = fmt.replace(RegExp.$1, (this.getFullYear() + "").substr(4 - RegExp.$1.length));
+		for (var k in o)
+			if (new RegExp("(" + k + ")").test(fmt)) fmt = fmt.replace(RegExp.$1, (RegExp.$1.length == 1) ? (o[k]) : (("00" + o[
+				k]).substr(("" + o[k]).length)));
+		return fmt;
+	}
+</script>

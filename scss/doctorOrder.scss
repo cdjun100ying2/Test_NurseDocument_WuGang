@@ -1,0 +1,118 @@
+@import './base-mixin.scss';
+
+body,html{
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	height: 100%
+}
+.con{
+	background-color: #fff;
+	.con-header{
+		height: 50px;
+		line-height: 50px;
+		font-size: 13px;
+		border-bottom: 1px solid #E0E3F3;
+		padding: 0 15px;
+		label{
+			font-weight: normal;
+		}
+		.active{
+			color: #2273F2
+		}
+		.form-group{
+			margin-right: 10px
+		}
+	}
+	.con-body{
+		overflow: auto;
+		margin-top: 10px;
+		.fixed-table-body {
+			height: calc(100vh - 250px) !important;
+		}
+		.table{
+			width: auto !important;
+			table-layout: fixed;
+			thead{
+				background-color: #EFF3FC;
+				tr{
+					th{
+						border-bottom: 0 ;
+						font-weight: normal;
+						font-size: 14px;
+						text-align: center;
+					}
+				}
+			}
+			tbody{
+				.look{
+					color: #444444;
+					cursor: pointer
+				}
+				tr{
+					border-bottom: 1px solid #EFF3FC;
+					border-top: 1px solid #EFF3FC;
+					td{
+						text-align: center
+					}
+				}
+				th,td{
+					// font-size: 14px;
+					// height: 45px;
+					// line-height: 45px;
+					// font-weight: normal
+					font-size: 14px;
+					height: auto;
+					line-height: 18px;
+					overflow-x: auto;
+					font-weight: normal
+				}
+				.row-con{
+					overflow:hidden;
+					text-overflow:ellipsis;
+					white-space:nowrap;
+					max-width: 700px
+				}
+			}
+			a{
+				text-decoration: none
+			}
+		}
+	}
+}
+input[type=checkbox]{
+	vertical-align: middle
+}
+label{
+	margin: 0
+}
+
+//tab切换菜单
+#menuTab{
+	width: 100%;
+	min-width: 1280px;
+    height: auto;
+    @include blue-box-content(center,middle,row);
+    div{
+		cursor: pointer;
+        box-sizing: border-box;
+        margin: 0 30px;
+        font-size: 14px;
+        color: #555;
+        font-weight: 600;
+        &.active{
+            position: relative;
+            color: $main-color;
+            &::after{
+                position: absolute;
+                width: 50px;
+                height: 3px;
+                left: 50%;
+                bottom: 2px;
+                margin-left: -25px;
+                border-bottom: 3px solid $main-color;
+                content: "";
+            }
+        }
+    }
+}

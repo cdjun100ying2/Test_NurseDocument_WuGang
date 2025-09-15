@@ -1,0 +1,673 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta HTTP-EQUIV="pragma" content="no-cache">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap.css">
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap-select.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap-table.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/iconfont.css">
+    <link rel="stylesheet" type="text/css" href="../../css/form-wrapper.css">
+    <link rel="stylesheet" type="text/css" href="../../css/main.css">
+    <link rel="stylesheet" type="text/css" href="../../js/layui/css/layui.css" media="all">
+    <title>护理文书</title>
+
+    <style>
+        .input-group {
+            margin-top: 5px;
+        }
+
+        .input-group {
+            margin-top: 2px;
+        }
+
+        .panel-body {
+            padding: 5px;
+        }
+
+        .wrapper .wrapper-left .tab-select .active::after {
+            position: absolute;
+            width: auto;
+            height: 2px;
+            background-color: #2273F2;
+            bottom: -10px;
+            left: 5px;
+            right: 5px;
+            content: "";
+        }
+
+        .input-group-order {
+            cursor: pointer;
+            border: none;
+            margin-left: 5px;
+        }
+
+        .order-span {
+            width: 50px;
+        }
+
+        .order-title {}
+
+
+        .blue_patient_info {
+            margin-bottom: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            border-bottom: solid 2px #49A761;
+            padding: 10px;
+        }
+
+        .blue_patient_info span {
+            margin-right: 8px;
+        }
+
+        .bestlay_healthEdu_skin .layui-layer-btn0 {
+            border-color: #E6E3E6;
+            background-color: #FFF;
+            color: black;
+        }
+
+        .bestlay_healthEdu_skin .layui-layer-btn1 {
+            border-color: #2e6da4;
+            background-color: #3B87FF;
+            color: #fff;
+        }
+
+        .bestlay_object_tree {
+            border: 2px solid #e8e8e8;
+            margin-right: 10px;
+            margin-left: 10px;
+            width: 288px;
+            float: left;
+            height: 645px;
+            overflow: auto;
+        }
+
+        .bestlay_grid_context {
+            border: 2px solid #e8e8e8;
+            width: 680px;
+            float: right;
+            margin-right: 10px;
+            height: 645px;
+        }
+
+        .bestlay_table {
+            display: table;
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .bestlay_table_row {
+            display: table-row;
+        }
+
+        .bestlay_table_header_cell,
+        .bestlay_table_cell {
+            display: table-cell;
+            padding: 8px;
+            border: 1px solid #ddd;
+        }
+
+        .bestlay_table_header_cell {
+            font-weight: bold;
+            background-color: #f2f2f2;
+            width: 20%;
+            text-align: right;
+            padding-right: 6px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 模态框（健康宣教） -->
+    <div id="show_div" style="display: none;">
+        <div class="blue_patient_info">
+            <span id="wg_pname">姓名：李明礼</span>
+            <span id="wg_sex">性别：男</span>
+            <span id="wg_age">年龄：38岁</span>
+            <span id="wg_bedno">床号：23</span>
+            <span id="wg_adnum">住院号：00359547</span>
+            <span id="wg_indate">入院日期：2023-09-11 14:22</span>
+            <span id="wg_diagnose">入院诊断：啊手动阀沙发沙发沙发沙发沙发沙发上</span>
+        </div>
+        <div class="blue_context">
+            <div id="bestlay_treeContent_object" class="bestlay_object_tree">
+
+            </div>
+            <div class="bestlay_grid_context">
+                <div class="bestlay_table">
+                    <div class="bestlay_table_row">
+                        <div class="bestlay_table_header_cell">宣教时间</div>
+                        <div class="bestlay_table_cell">
+                            <input type="text" class="layui-input" id="xjShiJian">
+                        </div>
+                    </div>
+                    <div class="bestlay_table_row">
+                        <div class="bestlay_table_header_cell">宣教对象</div>
+                        <div class="bestlay_table_cell">
+                            <div class="layui-form">
+                                <input type="checkbox" name="xjdx" value="本人" title="本人" lay-skin="primary">
+                                <input type="checkbox" name="xjdx" value="配偶" title="配偶" lay-skin="primary">
+                                <input type="checkbox" name="xjdx" value="父母" title="父母" lay-skin="primary">
+                                <input type="checkbox" name="xjdx" value="兄弟姐妹" title="兄弟姐妹" lay-skin="primary">
+                                <input type="checkbox" name="xjdx" value="子女" title="子女" lay-skin="primary">
+                                <input type="checkbox" name="xjdx" value="外佣/看护" title="外佣/看护" lay-skin="primary">
+                                <input type="checkbox" name="xjdx" value="母亲" title="母亲" lay-skin="primary">
+                                <input type="checkbox" name="xjdx" value="父亲" title="父亲" lay-skin="primary">
+                                <input type="checkbox" name="xjdx" value="其他" title="其他" lay-skin="primary">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bestlay_table_row">
+                        <div class="bestlay_table_header_cell">语言</div>
+                        <div class="bestlay_table_cell">
+                            <div class="layui-form">
+                                <input type="checkbox" name="xjfy" value="普通话" title="普通话" lay-skin="primary">
+                                <input type="checkbox" name="xjfy" value="方言" title="方言" lay-skin="primary">
+                                <input type="checkbox" name="xjfy" value="英语" title="英语" lay-skin="primary">
+                                <input type="checkbox" name="xjfy" value="盲文" title="盲文" lay-skin="primary">
+                                <input type="checkbox" name="xjfy" value="身体语" title="身体语" lay-skin="primary">
+                                <input type="checkbox" name="xjfy" value="哑语" title="哑语" lay-skin="primary">
+                                <input type="checkbox" name="xjfy" value="其他" title="其他" lay-skin="primary">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bestlay_table_row">
+                        <div class="bestlay_table_header_cell">教育程度</div>
+                        <div class="bestlay_table_cell">
+                            <div class="layui-form">
+                                <input type="checkbox" name="jxcd" value="不识字" title="不识字" lay-skin="primary">
+                                <input type="checkbox" name="jxcd" value="小学" title="小学" lay-skin="primary">
+                                <input type="checkbox" name="jxcd" value="初中" title="初中" lay-skin="primary">
+                                <input type="checkbox" name="jxcd" value="高中" title="高中" lay-skin="primary">
+                                <input type="checkbox" name="jxcd" value="中专" title="中专" lay-skin="primary">
+                                <input type="checkbox" name="jxcd" value="大专" title="大专" lay-skin="primary">
+                                <input type="checkbox" name="jxcd" value="大学及以上" title="大学及以上" lay-skin="primary">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bestlay_table_row">
+                        <div class="bestlay_table_header_cell">教育需求</div>
+                        <div class="bestlay_table_cell">
+                            <div class="layui-form">
+                                <input type="checkbox" name="jxxq" value="十分了解" title="十分了解" lay-skin="primary">
+                                <input type="checkbox" name="jxxq" value="需要复习" title="需要复习" lay-skin="primary">
+                                <input type="checkbox" name="jxxq" value="需要新知识" title="需要新知识" lay-skin="primary">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bestlay_table_row">
+                        <div class="bestlay_table_header_cell">教育时机</div>
+                        <div class="bestlay_table_cell">
+                            <div class="layui-form">
+                                <input type="checkbox" name="jxsj" value="首次宣教" title="首次宣教" lay-skin="primary">
+                                <input type="checkbox" name="jxsj" value="再次宣教" title="再次宣教" lay-skin="primary">
+                                <input type="checkbox" name="jxsj" value="否认需要" title="否认需要" lay-skin="primary">
+                                <input type="checkbox" name="jxsj" value="感兴趣" title="感兴趣" lay-skin="primary">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bestlay_table_row">
+                        <div class="bestlay_table_header_cell">宣教方法</div>
+                        <div class="bestlay_table_cell">
+                            <div class="layui-form">
+                                <input type="checkbox" name="xjff" value="书写/印刷" title="书写/印刷" lay-skin="primary">
+                                <input type="checkbox" name="xjff" value="口述讨论" title="口述讨论" lay-skin="primary">
+                                <input type="checkbox" name="xjff" value="示范" title="示范" lay-skin="primary">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bestlay_table_row">
+                        <div class="bestlay_table_header_cell">学习动机</div>
+                        <div class="bestlay_table_cell">
+                            <div class="layui-form">
+                                <input type="checkbox" name="xxdj" value="积极" title="积极" lay-skin="primary">
+                                <input type="checkbox" name="xxdj" value="普通" title="普通" lay-skin="primary">
+                                <input type="checkbox" name="xxdj" value="低" title="低" lay-skin="primary">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bestlay_table_row">
+                        <div class="bestlay_table_header_cell">学习障碍</div>
+                        <div class="bestlay_table_cell">
+                            <div class="layui-form">
+                                <input type="checkbox" name="xxza" value="无" title="无" lay-skin="primary">
+                                <input type="checkbox" name="xxza" value="语言不通" title="语言不通" lay-skin="primary">
+                                <input type="checkbox" name="xxza" value="听力不良" title="听力不良" lay-skin="primary">
+                                <input type="checkbox" name="xxza" value="视力不良" title="视力不良" lay-skin="primary">
+                                <input type="checkbox" name="xxza" value="疼痛" title="疼痛" lay-skin="primary">
+                                <input type="checkbox" name="xxza" value="精神状态干扰" title="精神状态干扰" lay-skin="primary">
+                                <input type="checkbox" name="xxza" value="文化差异" title="文化差异" lay-skin="primary">
+                                <input type="checkbox" name="xxza" value="经济困难" title="经济困难" lay-skin="primary">
+                                <input type="checkbox" name="xxza" value="宗教影响" title="宗教影响" lay-skin="primary">
+                                <input type="checkbox" name="xxza" value="其他" title="其他" lay-skin="primary">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bestlay_table_row">
+                        <div class="bestlay_table_header_cell">宣教后评价</div>
+                        <div class="bestlay_table_cell">
+                            <div class="layui-form">
+                                <input type="checkbox" name="xjhpj" value="复述宣教内容或向宣教者演示" title="复述宣教内容并/或向宣教者演示"
+                                    lay-skin="primary">
+                                <input type="checkbox" name="xjhpj" value="部分了解宣教内容或部分能向宣教者演示"
+                                    title="部分了解宣教内容或部分能向宣教者演示" lay-skin="primary">
+                                <input type="checkbox" name="xjhpj" value="未能记得宣教内容或未能向宣教者演示" title="未能记得宣教内容或未能向宣教者演示"
+                                    lay-skin="primary">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bestlay_table_row">
+                        <div class="bestlay_table_header_cell">宣教内容</div>
+                        <div class="bestlay_table_cell">
+                            <div class="layui-form">
+                                <textarea name="" id="inXuanJiaoContent" required lay-verify="required"
+                                    placeholder="请输入宣教内容" class="layui-textarea" style="min-height:156px;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 添加更多行... -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="nav"></div>
+    <div class="wrapper container-fluid">
+
+        <div id="patientList" class="wrapper-left patient-wrapper"></div>
+
+        <!--右侧内容区域-->
+        <div class="wrapper-right">
+            <!--右侧头部标题-->
+            <div class="panel panel-default header-top">
+                <div class="panel-body text-center blue-padded-t-15 blue-padded-b-15"
+                    style="padding-top: 6px !important; padding-bottom: 6px !important;">
+                    <strong class="FormTitle">入院评估单</strong>
+                    <!-- <strong class="" onclick="rypgComponent()">入院评估单</strong> -->
+                    <!-- <strong class="" onclick="ycfxpgComponent()">压疮风险评估单</strong>
+                        <strong class="" onclick="crltjComponent()">出入量统计评估单</strong> -->
+                </div>
+            </div>
+            <!--右侧内容区域-->
+            <div class="header-content" style="padding-left:10px ;background-color: #fff;">
+
+            </div>
+        </div>
+    </div>
+</body>
+<script type="text/javascript" src="../../js/jquery.1.10.2.js"></script>
+<script type="text/javascript" src="../../js/bootstrap.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-select.min.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-table.min.js"></script>
+<!-- <script type="text/javascript" src="../../js/lib/jquery.resizableColumns.min.js"></script> -->
+<!-- <script type="text/javascript" src="../../js/lib/bootstrap-table-resizeble.js"></script> -->
+<script type="text/javascript" src="../../js/lib/colResizable-1.6.min.js"></script>
+<script type="text/javascript" src="../../js/lib/drop.js"></script>
+<script type="text/javascript" src="../../js/lib/modal.js"></script>
+<script type="text/javascript" src="../../js/lib/alert.js"></script>
+<script type="text/javascript" src="../../js/lib/pagination.js"></script>
+<script type="text/javascript" src="../../js/lib/main.js"></script>
+<script type="text/javascript" src="../../js/lib/loading.js"></script>
+<script type="text/javascript" src="../../js/lib/host.js"></script>
+<script type="text/javascript" src="../../js/lib/calendar.js"></script>
+<script type="text/javascript" src="../../js/lib/dateAlert.js"></script>
+<script type="text/javascript" src="../../js/lib/patient-list.js"></script>
+<script src="../../js/layui/layui.js" charset="utf-8"></script>
+<script type="text/javascript">
+    var infoData;
+    var hljldbeindate;
+    var hljldenddate
+    var userIndex;
+    var Frequency = 0;
+    localStorage.setItem("RuyuanTanChuNum", "0");
+    $main.nav({
+        nav: '护理文书',
+        notice: {
+            link: '#'
+        },
+        branch: '../../images/logo.png',
+        el: '#nav'
+    });
+    //全部的患者
+    var allPatient = [];
+    //一个患者
+    var onePatient;
+    var dd = -1;
+
+    $(function () {
+        $patientBar.init({
+            ele: '.patient-wrapper',
+            afterMounted: function () {
+                //获取全部患者数据
+                allPatient = $patientBar.allPatient;
+
+                //获取存在缓存中的历史记录患者信息
+                var historyIndex = localStorage.getItem('userIndex');
+                //判断是否有历史记录患者信息,没有就默认加载第一条
+                if (Number(historyIndex) > -1) {
+                    //全局患者对象赋值
+                    onePatient = allPatient[Number(historyIndex)];
+                    //列表定位到该患者
+                    $patientBar.chooseOne(Number(historyIndex));
+                    //渲染该患者的相关表单页面
+                    chooseItem();
+                } else {
+                    onePatient = $patientBar.oneItem();
+                    chooseItem();
+                }
+            },
+            onclickItem: function (item, ele) {
+                window.$main.updateHuLiMenu();
+                onePatient = item;
+                localStorage.setItem("onePatientCode", JSON.stringify(item));
+                var thisIndex = $(ele).attr('data-index');
+                localStorage.setItem("userIndex", thisIndex);
+                chooseItem();
+            }
+        });
+        formComponent();
+        $('#patientBox').height($(window).height() - 60 - 5 - 64 - 51 - 57)
+        setTimeout(function () {
+            bianju();
+        }, 1000);
+
+
+        // $("#patientList").click(function () {
+        //     $(".patient-wrapper").toggle("slide"); // 切换显示/隐藏，并添加动画效果
+        //     $(".wrapper-right").width("100%");
+        //     $("#VerticalTable").width($("#VerticalTable").width() - 170);
+        // });
+    });
+
+    function bianju() {
+        var kd = $("#patientBox").scrollTop();
+        $("#patientBox").find("li").each(function (i, val) {
+            if ($(this).attr("class") == "active") {
+                if (i - 26 > 0) {
+                    $("#patientBox").animate({ scrollTop: (i - 26) * 35 + 300 }, 500);
+                }
+
+            }
+        })
+    }
+
+    //获取次数
+    function getFrequency(code, onePatient, beginDate, endData, Frequency) {
+        $ajax.request({
+            host: $ajax.DOC_HOST,
+            type: 'get',
+            url: '/api/FormTemplate/GetDynamicFormCount?code=' + location.href.split("?")[1].split("&")[0] + '&patientCode=' + sessionStorage.getItem('PatientCode') + '&channel=0',
+            callback: function (ret) {
+                Frequency = ret.Data
+                localStorage.setItem("RuyuanTanChuNum", ret.Data);
+                requertLoadForm(code, onePatient, beginDate, endData, Frequency);
+            }
+        })
+    }
+
+    function chooseItem() {
+        var exp = new Date(onePatient.InHospatilDate);
+        exp = exp.format('yyyy-MM-dd');
+        sessionStorage.setItem("PatientCode", onePatient.PatientCode);
+        sessionStorage.setItem("InHospatilDate", exp);
+        var locationData = location.href.split("?")[1];
+        var code = ''
+        var isTable = ''
+        if (locationData == undefined) {
+            code = 'hlws';
+            isTable = ''
+        } else {
+            code = locationData.split("&")[0];
+            isTable = locationData.split("&")[1]
+        }
+        if (code == "hlws" || code == "crltj" || code == undefined) {
+            //console.log('=====++++')
+            $ajax.request({
+                host: $ajax.DATA_HOST,
+                type: 'get',
+                url: '/PatientInfo/GetPatientDetailInfo?patientCode=' + onePatient.PatientCode,
+                callback: function (ret) {
+                    if (ret.Status == 1) {
+                        infoData = ret.Data;
+
+                        $ajax.request({
+                            host: $ajax.DOC_HOST,
+                            type: 'get',
+                            url: '/api/PatientExtendInfo/GetPatientInfoByPatientCode?patientCode=' + onePatient.PatientCode,
+                            callback: function (retExData) {
+                                if (retExData.Status == 1 && retExData.Data) {
+                                    if (retExData.Data.InHospatilDate != null && retExData.Data.InHospatilDate.length > 0)
+                                        infoData.InHospatilDate = retExData.Data.InHospatilDate;
+                                    if (retExData.Data.OutHospatilDate != null && retExData.Data.OutHospatilDate.length > 0)
+                                        infoData.OutHospatilDate = retExData.Data.OutHospatilDate;
+                                }
+
+                                sessionStorage.setItem("info", JSON.stringify(infoData))
+                                hljld()
+                            }
+                        });
+
+                    }
+                }
+            });
+        } else if (code == "birth_record") {
+            birthRecord()
+        } else if (code == "seal") {
+            matherSonSeal()
+        } else if (code == 'newbornRecord') {
+            $(".FormTitle").html("新生儿记录单")
+            newbornRecord()
+        } else {
+            var beginDate
+            var endData
+            if (isTable != "1") {
+                // beginDate = $("#beginTime").val()
+                // endData = $("#endTime").val()
+                beginDate = new Date(onePatient.InHospatilDate).format('yyyy-MM-dd');
+                endData = new Date().addDays(1).format('yyyy-MM-dd');
+                requertLoadForm(code, onePatient, beginDate, endData, Frequency);
+            } else {
+                beginDate = "";
+                endData = "";
+                //调用表单共有多少次数据（针对表单多条数据情况）
+                getFrequency(code, onePatient, beginDate, endData, Frequency);
+            }
+        }
+    }
+
+    function requertLoadForm(code, onePatient, beginDate, endData, Frequency) {
+
+        var selectName = $("#orgSelect").attr("title");
+        var orgCode;
+        $("#orgSelect").children().each(function () {
+            if ($(this).html() == selectName) {
+                orgCode = $(this).attr("value");
+                return;
+            }
+
+        })
+
+        let all_size_page = 25;
+
+        var paramter = {
+            code: code,
+            cstId: onePatient.PatientCode,
+            channel: 0,
+            beginDate: beginDate,
+            endData: endData,
+            Frequency: Frequency
+        }
+
+        const parts = location.href.split('?');
+        let bl_table_code = '';
+        let bl_table_type = '';
+        let bl_vertical_page_size = 10;
+        if (parts.length > 1) {
+            bl_table_code = parts[1].split('&')[0];
+            bl_table_type = parts[1].split('&')[1];
+            bl_vertical_page_size = parts[1].split('&')[2];
+        }
+
+        if (bl_table_type == undefined || bl_table_type == "bl_vertical") {
+            if (bl_table_type == "bl_vertical")
+                all_size_page = bl_vertical_page_size;
+
+            paramter["OrgCode"] = orgCode;
+            paramter["PageIndex"] = 1;
+            paramter["PageSize"] = all_size_page;
+
+            //如果是表格形式的，需要获取数据总条数，用来计算总共有多少页
+            $ajax.request({
+                host: $ajax.DOC_HOST,
+                type: 'post',
+                url: '/api/FormTemplate/GetDynamicFormDataCount',
+                data: paramter,
+                callback: function (goRet) {
+                    if (goRet.Status == 1) {
+                        let my_wg_data_count = goRet.Data;
+
+                        paramter["PageIndex"] = Math.ceil(my_wg_data_count / all_size_page);
+                        if (sessionStorage.getItem("hold_wg_old_patient_code") == onePatient.PatientCode && sessionStorage.getItem("hold_wg_old_form_code") == code) {
+                            if (sessionStorage.getItem("hold_wg_page") != undefined && sessionStorage.getItem("hold_wg_page") != null && sessionStorage.getItem("hold_wg_page") != "") {
+                                paramter["PageIndex"] = sessionStorage.getItem("hold_wg_page");
+                            }
+                        }
+
+                        GetPatientFormeData(paramter);
+                    }
+                }
+            });
+        }
+        else {
+            GetPatientFormeData(paramter);
+        }
+    }
+
+    function GetPatientFormeData(paramter) {
+        //获取html
+        $ajax.request({
+            host: $ajax.DOC_HOST,
+            type: 'post',
+            url: '/api/FormTemplate/LoadDynamicForm',
+            data: paramter,
+            callback: function (ret) {
+                if (ret.Status == 1) {
+
+                    debugger;
+                    sessionStorage.setItem("DynamicFormData", JSON.stringify(ret.Data.Datas))
+                    sessionStorage.setItem("OriginalTemplate", ret.Data.OriginalTemplate)
+
+                    sessionStorage.setItem("html", ret.Data.Template)
+                    sessionStorage.setItem("formId", ret.Data.FormID)
+                    sessionStorage.setItem("wg_data_count", ret.Data.DataCount)
+                    sessionStorage.setItem("wg_curr_page_index", ret.Data.CurrPageIndex)
+                    if (sessionStorage.getItem("hold_wg_old_patient_code") == onePatient.PatientCode && sessionStorage.getItem("hold_wg_old_form_code") == paramter.code)   //需要保持的上一个病人的表单Code) 
+                    {
+                        if (sessionStorage.getItem("hold_wg_page") != undefined && sessionStorage.getItem("hold_wg_page") != null && sessionStorage.getItem("hold_wg_page") != "") {
+                            sessionStorage.setItem("wg_curr_page_index", sessionStorage.getItem("hold_wg_page"));
+                        }
+                    }
+
+                    //获取患者基本信息
+                    $ajax.request({
+                        host: $ajax.DATA_HOST,
+                        type: 'get',
+                        url: '/PatientInfo/GetPatientDetailInfo?patientCode=' + onePatient.PatientCode,
+                        callback: function (ret) {
+                            if (ret.Status == 1) {
+                                infoData = ret.Data;
+
+                                $ajax.request({
+                                    host: $ajax.DOC_HOST,
+                                    type: 'get',
+                                    url: '/api/PatientExtendInfo/GetPatientInfoByPatientCode?patientCode=' + onePatient.PatientCode,
+                                    callback: function (retExData) {
+                                        if (retExData.Status == 1 && retExData.Data) {
+                                            if (retExData.Data.InHospatilDate != null && retExData.Data.InHospatilDate.length > 0)
+                                                infoData.InHospatilDate = retExData.Data.InHospatilDate + ":00";
+                                            if (retExData.Data.OutHospatilDate != null && retExData.Data.OutHospatilDate.length > 0)
+                                                infoData.OutHospatilDate = retExData.Data.OutHospatilDate + ":00";
+                                        }
+
+                                        sessionStorage.setItem("info", JSON.stringify(infoData))
+                                        formComponent()
+                                    }
+                                });
+
+
+                            }
+                        }
+                    });
+                }
+            }
+        });
+    }
+
+    function formComponent() {
+        $.get('./form-con.html', {}, function (ret) {
+            $('.wrapper-right .header-content').html(ret);
+        });
+    }
+
+    //护理记录单
+    function hljld() {
+        $.get('./wrapperList.html', {}, function (ret) {
+            $('.wrapper-right .header-content').html(ret);
+        });
+    }
+    //产程护理记录单
+    function birthRecord() {
+        $('.FormTitle').html('产程监护记录单')
+        $.get('./birth-record-form.html', {}, function (ret) {
+            $('.wrapper-right .header-content').html(ret);
+        });
+    }
+    //母子印章
+    function matherSonSeal() {
+        $('.FormTitle').html('母子印章')
+        $.get('./mather-son-seal.html', {}, function (ret) {
+            $('.wrapper-right .header-content').html(ret);
+        });
+    }
+    //护理记录单
+    function newbornRecord() {
+        $.get('./form-newbornRecord.html', {}, function (ret) {
+            $('.wrapper-right .header-content').html(ret);
+        });
+    }
+    //入院评估单
+    function rypgComponent() {
+        $.get('./rypg-form.html', {}, function (ret) {
+            // console.log(ret);
+            $('.wrapper-right .header-content').html(ret);
+        });
+    }
+    //压疮风险评估
+    function ycfxpgComponent() {
+        $.get('./ycfxpg-form.html', {}, function (ret) {
+            // console.log(ret);
+            $('.wrapper-right .header-content').html(ret);
+        });
+    }
+    //出入量统计
+    function crltjComponent() {
+        $.get('./crltj-form.html', {}, function (ret) {
+            // console.log(ret);
+            $('.wrapper-right .header-content').html(ret);
+        });
+    }
+
+    //日期选择回调
+    function calendarCallback(param) {
+
+    }
+</script>
+
+</html>

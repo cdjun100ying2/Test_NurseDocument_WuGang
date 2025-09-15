@@ -1,0 +1,279 @@
+.csData {
+    display: none;
+}
+
+table {
+    /*width: 100%;*/
+    border-collapse: collapse;
+    font-size: 13px
+}
+
+input[type=text] {
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 1px solid;
+    cursor: pointer;
+}
+
+td {
+    padding: 5px;
+    /*border: 1px solid #DDDDDD*/
+    border: 1px solid #9D9D9D
+}
+
+input[type=checkbox] {
+    vertical-align: middle;
+}
+
+p {
+    margin: 0 0 5px 0
+}
+
+a {
+    text-decoration: none
+}
+
+textarea {
+    width: 100%;
+    height: 100px
+}
+
+#middle {
+    /*width: 1120px;*/
+    margin-bottom: 20px
+}
+
+.save, .del {
+    width: 40px;
+    display: inline-block;
+    text-align: center;
+    text-decoration: none !important
+}
+
+.del {
+    margin-bottom: 5px
+}
+
+select {
+    height: 29px
+}
+
+input[title=SysNo] {
+    display: none
+}
+
+#middle > p > span > strong {
+    font-size: 18px
+}
+
+.Remarks {
+    background-color: #fff;
+    /* border-top: 1px solid #E3E3E3; */
+    /* width: 98% !important; */
+    /* position: fixed; */
+    bottom: 0;
+    /* max-width: 1200px; */
+    word-break: break-all;
+    font-size: 12px;
+    line-height: 20px;
+    padding: 0 5px
+}
+
+select {
+    text-transform: none;
+    border: 0;
+    height: 25px !important;
+    vertical-align: bottom;
+}
+
+.tableForm select, textarea {
+    border: 1px solid #ddd !important
+}
+
+input[type=radio]:checked {
+    -webkit-appearance: none;
+    background: url('../../images/checked.png');
+    width: 20px;
+    height: 20px;
+    outline: none;
+    vertical-align: middle;
+}
+
+input[type=radio] {
+    -webkit-appearance: none;
+    background: url('../../images/nochecked.png');
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    outline: none;
+    vertical-align: middle;
+}
+
+a {
+    cursor: pointer;
+}
+
+#InHospitalDate {
+    text-align: center !important;
+}
+/* 优化滚动条 */
+::-webkit-scrollbar {
+    width: 0 !important;
+    height: 12px !important;
+    background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    border-radius: 2px;
+    background-color: #2273F2;
+    background: rgba(0,0,0,.3);
+}
+
+#patientName {
+    height: 30px;
+    vertical-align: middle
+}
+
+.con {
+    width: 100%;
+    overflow: auto;
+    position: relative;
+    padding: 0 0 50px 0;
+}
+
+@media print {
+    @page {
+        margin: 10px;
+        /*控制是使用a4还是使用其它纸张规格*/
+        size: auto;
+    }
+}
+
+span[leipiplugins=select] label {
+    vertical-align: -webkit-baseline-middle
+}
+
+#autograph {
+    text-align: center !important
+}
+
+#score {
+    text-align: center !important
+}
+
+.new td:first-child {
+    background-color: cornflowerblue
+}
+
+input[type=checkbox] {
+    margin: 0 3px 0 0
+}
+
+label {
+    font-weight: normal
+}
+
+.btn {
+    /*height:auto;
+    margin-right:5px*/
+    height: auto;
+    margin-right: 2px;
+    margin-top: 3px;
+}
+
+#DTable #dialogModel input {
+    border: 0
+}
+
+span[title=checkbox] {
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+    display: inline-block;
+}
+
+    span[title=checkbox] > input {
+        width: 20px;
+        height: 20px
+    }
+
+#wyprint {
+    position: fixed;
+    /*width: 1104px;*/
+    background-color: #fff;
+    /*top: 133px;*/
+    height: 55px;
+    line-height: 55px;
+    border-bottom: 1px solid #ddd;
+}
+
+@media(max-width:1300px) {
+    #wyprint {
+        /*width:calc(100% - 243px);
+        right:15px;*/
+    }
+
+        #wyprint form {
+            padding: 0 15px;
+        }
+}
+
+#formContainer {
+    margin-top: 60px;
+}
+
+#content {
+    margin: auto;
+    width: 100%;
+    overflow: scroll;
+}
+
+#dialogModel input[title=score] {
+    border: 1px solid #444444 !important;
+}
+
+#dialogModel input[title=cs] {
+    border: 1px solid #444444 !important;
+}
+
+textarea {
+    overflow: hidden;
+}
+
+.LodopFuncsHtml input {
+    border: 0;
+}
+
+.tableWrap {
+    height: 380px;
+    position: relative;
+    overflow-y: scroll;
+    overflow-x: scroll;
+}
+
+#DTable {
+    position: sticky;
+    top: 0;
+}
+
+#DTable, #DTtemplate {
+    width: 100%
+}
+
+.modal-dialog {
+    height: 600px;
+    overflow: auto
+}
+
+#exampleModal {
+    z-index: 10000;
+}
+
+#ttpgBW input[type=text] {
+    border: 1px solid #A9A9A9
+}
+
+#dialogModel input[type=checkbox], #dialogModel input[type=radio] {
+    border: none !important;
+}

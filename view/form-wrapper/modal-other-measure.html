@@ -1,0 +1,80 @@
+<head>
+    <style>
+        ul.check-list{
+            width: 100%;
+            height: auto;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            overflow: scroll;
+            padding-top:15px;
+        }
+        ul.check-list li{
+            padding-bottom: 15px;
+            font-size: 14px;
+            padding-left: 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<ul class="check-list" id='otherDbField'></ul>
+<script type="text/javascript" src="../../js/lib/loading.js"></script>
+<script type="text/javascript" src="../../js/lib/alert.js"></script>
+<script type="text/javascript">
+    
+    $(function(){
+        getList(function(ret){
+            $tag = $('#otherDbField');
+            var data = ret.Data;
+            if(data.length > 0){
+                data.forEach(function(item){
+                    var html = '<li>' +
+                        '<label class="check-label">' +
+                        '<span class="iconfont iconfuxuankuang-1"></span>' +
+                        '<span class="title" data-code="'+ item.Code +'">' + item.Name + '</span>' +
+                        '</label>' +
+                        '</li>';
+                    $tag.append(html);
+                });
+                bindClick();
+            }else{
+
+            }
+        });
+    });
+
+    function getList(func){
+        $ajax.request({
+            host: $ajax.LOGIN_HOST,
+            url: '/api/systemCodeController/getCodeListByType?type=' + otherDbField,
+            type: 'get',
+            callback: function(ret) {
+				typeof func === 'function' && func(ret);
+			}
+        });
+    }
+
+    /**
+	 * 绑定事件
+	 */
+
+	function bindClick() {
+		var listGroup = $('.check-list').find('.check-label');
+		listGroup.each(function chooseItem(i, e) {
+			$(e).click(function() {
+                var hasCls = $(this).hasClass('text-blue');
+                if(hasCls){
+                    $(this).removeClass('text-blue');
+                    $(this).find('.iconfont').addClass('iconfuxuankuang-1');
+                    $(this).find('.iconfont').removeClass('iconfuxuankuang-');
+                    $(this).find('.title').removeClass('chekced');
+                }else{
+                    $(this).addClass('text-blue');
+                    $(this).find('.iconfont').removeClass('iconfuxuankuang-1');
+                    $(this).find('.iconfont').addClass('iconfuxuankuang-');
+                    $(this).find('.title').addClass('chekced');
+                }
+			});
+		});
+	}
+</script>

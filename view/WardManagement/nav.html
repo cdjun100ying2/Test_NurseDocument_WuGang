@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>病区管理</title>
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap.css">
+    <link rel="stylesheet" type="text/css" href="../../css/iconfont.css">
+    <link rel="stylesheet" type="text/css" href="../../css/main.css">
+    <link rel="stylesheet" type="text/css" href="../../css/WardManagementNav.css">
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap.css">
+    <link rel="stylesheet" type="text/css" href="../../css/iconfont.css">
+    <link rel="stylesheet" type="text/css" href="../../css/main.css">
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap-table.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap-editable.css">
+    <link rel="stylesheet" type="text/css" href="../../css/doctorOrderFrom.css">
+    <link href="../../css/bootstrap-table.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap-datetimepicker.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/bootstrap-select.min.css">
+</head>
+
+<body>
+    <div id="webWrapper">
+        <div id="nav"></div>
+        <div class="content" style="height:100vh; width:100%; padding-top:54px;">
+            <div class="title blue-margin-t-15">
+                <div class="tab-select" id="menuTab"></div>
+            </div>
+            <div class="body" style="overflow:hidden;">
+                <div id="componentWrapper" style="height:100%;"></div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
+<script type="text/javascript" src="../../js/jquery.1.10.2.js"></script>
+<script type="text/javascript" src="../../js/bootstrap.js"></script>
+<!--树形表格css-->
+<script type="text/javascript" src="../../js/lib/jquery.treegrid.min.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-table.min.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-table-treegrid.min.js"></script>
+<script type="text/javascript" src="../../js/lib/tab.js"></script>
+<script type="text/javascript" src="../../js/lib/loading.js"></script>
+<script type="text/javascript" src="../../js/lib/alert.js"></script>
+<script type="text/javascript" src="../../js/lib/modal.js"></script>
+<script type="text/javascript" src="../../js/lib/jquery.ztree.core.js"></script>
+<script type="text/javascript" src="../../js/lib/jquery.ztree.excheck.min.js"></script>
+<script type="text/javascript" src="../../js/lib/drop.js"></script>
+<script type="text/javascript" src="../../js/lib/collapse.js"></script>
+<script type="text/javascript" src="../../js/lib/tree-menu.js"></script>
+<script type="text/javascript" src="../../js/lib/main.js"></script>
+<script type="text/javascript" src="../../js/lib/host.js"></script>
+<script type="text/javascript" src="../../js/lib/pagination.js"></script>
+<script type="text/javascript" src="../../js/bootstrap-select.min.js"></script>
+<script type="text/javascript">
+    var GetAuthority;
+    $(function() {
+        $main.nav({
+            nav: '病区管理',
+            notice: {
+                link: '#'
+            },
+            branch: '../../images/logo.png',
+            el: '#nav'
+        }, function(menus) {
+            GetAuthority = new GetAuthority('病区管理', menus);
+        });
+    });
+</script>

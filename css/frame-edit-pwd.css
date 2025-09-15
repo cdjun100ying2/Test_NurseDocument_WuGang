@@ -1,0 +1,43 @@
+::-webkit-scrollbar {
+  width: 2px;
+  height: 12px;
+  background-color: transparent; }
+
+::-webkit-scrollbar-thumb {
+  border-radius: 2px;
+  background-color: #2273F2;
+  background: rgba(0, 0, 0, 0.3); }
+
+input[type=checkbox]:checked {
+  -webkit-appearance: none;
+  background: url("../../images/checked.png");
+  width: 20px;
+  height: 20px;
+  outline: none; }
+
+input[type=checkbox] {
+  -webkit-appearance: none;
+  background: url("../../images/nochecked.png");
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  outline: none; }
+
+.calendar-wrapper {
+  z-index: 1000000; }
+
+.modal-backdrop.in {
+  opacity: .3 !important; }
+
+.btn-primary {
+  background-color: #3B87FF; }
+
+.alert {
+  z-index: 10000 !important; }
+
+.navbar-right .bs3 {
+  width: 150px !important; }
+
+body {
+  height: 100vh;
+  background: #fff; }

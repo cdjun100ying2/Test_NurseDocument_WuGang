@@ -1,0 +1,87 @@
+.alert{
+    margin-top: 30px;
+    &.alert-success{
+        background-color: $alert-success-bg;
+        border-color: $alert-success-border;
+        color: $alert-success-text;
+    }
+    &.alert-danger{
+        background-color: $alert-error-bg;
+        border-color: $alert-error-border;
+        color: $alert-error-text;
+    }
+    &.alert-show{
+        animation: {
+            name:alertFadeIn;
+            duration:0.3s;
+            fill-mode: forwards;
+            iming-function: linear;
+        }
+    }
+    &.alert-hide{
+        animation: {
+            name:alertFadeOut;
+            duration:0.3s;
+            fill-mode: forwards;
+            iming-function: linear;
+        }
+    }
+}
+.alert{
+    width: 400px;
+    position: fixed;
+    top: 0;
+    transition: all linear .2s;
+    z-index: 1000;
+}
+.alert-center{
+    left: 50%;
+    transform: translateX(-50%);
+}
+.alert-left{
+    left: 0;
+}
+.alert-right{
+    right: 0;
+}
+
+@keyframes alertFadeIn{
+    0% {
+        opacity: 0;
+        transform: translate(-50%,-100%);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%,0%);
+    }
+}
+@-webkit-keyframes alertFadeIn{
+    0% {
+        opacity: 0;
+        transform: translate(-50%,-100%);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%,0%);
+    }
+}
+@keyframes alertFadeOut{
+    0% {
+        opacity: 1;
+        transform: translate(-50%,0%);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%,-100%);
+    }
+}
+@-webkit-keyframes alertFadeOut{
+    0% {
+        opacity: 1;
+        transform: translate(-50%,0%);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%,-100%);
+    }
+}
